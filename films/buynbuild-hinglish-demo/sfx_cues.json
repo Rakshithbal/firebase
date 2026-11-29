@@ -32,11 +32,6 @@
    "gain": 1.0
   },
   {
-   "type": "marker",
-   "t": 16.3,
-   "gain": 0.6
-  },
-  {
    "type": "pop",
    "t": 17.81,
    "gain": 0.8
@@ -65,51 +60,6 @@
    "type": "pop",
    "t": 19.76,
    "gain": 0.8
-  },
-  {
-   "type": "tick",
-   "t": 21.7,
-   "gain": 0.6
-  },
-  {
-   "type": "tick",
-   "t": 21.82,
-   "gain": 0.6
-  },
-  {
-   "type": "tick",
-   "t": 21.94,
-   "gain": 0.6
-  },
-  {
-   "type": "tick",
-   "t": 22.06,
-   "gain": 0.6
-  },
-  {
-   "type": "tick",
-   "t": 22.18,
-   "gain": 0.6
-  },
-  {
-   "type": "tick",
-   "t": 22.3,
-   "gain": 0.6
-  },
-  {
-   "type": "tick",
-   "t": 22.42,
-   "gain": 0.6
-  },
-  {
-   "type": "marker",
-   "t": 24.7,
-   "gain": 0.6
-  },
-  {
-   "type": "marker",
-   "t": 25.1,
-   "gain": 0.6
   },
   {
    "type": "pop",

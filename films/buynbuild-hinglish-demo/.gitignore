@@ -1,2 +1,4 @@
 out/*.log
 __pycache__/
+audio/music_clean.wav
+audio/*.wav
