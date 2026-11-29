@@ -2,41 +2,6 @@
  "duration": 37.3,
  "cues": [
   {
-   "type": "slide",
-   "t": 6.21,
-   "gain": 0.45
-  },
-  {
-   "type": "slide",
-   "t": 8.93,
-   "gain": 0.45
-  },
-  {
-   "type": "slide",
-   "t": 12.88,
-   "gain": 0.45
-  },
-  {
-   "type": "slide",
-   "t": 17.76,
-   "gain": 0.45
-  },
-  {
-   "type": "slide",
-   "t": 19.71,
-   "gain": 0.45
-  },
-  {
-   "type": "slide",
-   "t": 23.15,
-   "gain": 0.45
-  },
-  {
-   "type": "slide",
-   "t": 30.14,
-   "gain": 0.45
-  },
-  {
    "type": "pop",
    "t": 4.59,
    "gain": 0.8
@@ -55,11 +20,6 @@
    "type": "pop",
    "t": 8.98,
    "gain": 0.8
-  },
-  {
-   "type": "shimmer",
-   "t": 10.23,
-   "gain": 0.35
   },
   {
    "type": "pop",
