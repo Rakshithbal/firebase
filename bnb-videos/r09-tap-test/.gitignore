@@ -1,0 +1,5 @@
+frames/
+stills/
+_built_*.html
+audio_ruhaan/*.wav
+audio/__pycache__/
