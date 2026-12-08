@@ -15,7 +15,7 @@
 
 ## 1. Hook (approved, verbatim)
 
-L01 "Don't pay a single rupee of token until you've seen this paper." On screen from frame 0: **NOT ONE RUPEE.** (dark bar) / **NOT YET.** (orange bar). Frame 0 also shows a TOKEN envelope (no amount) mid-handover from one hand icon to another, with the E-KHATA sheet already sliding up from the bottom; it lands at 0.60 s (the film's one slam: paper slap, music hit, small camera shake) and the envelope stops and pulls back.
+L01 "Don't pay a single rupee of token until you've seen this paper." On screen from frame 0: **NOT ONE RUPEE.** (dark bar) / **NOT YET.** (orange bar). Frame 0 also shows a TOKEN envelope (no amount) mid-handover from one hand icon to another, with a paper-slide sound under it; the E-KHATA sheet slides up from below (0.05 s) and lands at 0.60 s (the film's one slam: paper slap, music hit, small camera shake) and the envelope stops and pulls back.
 
 ## 2. Script (locked, `lines.json`)
 
@@ -34,7 +34,7 @@ L01 "Don't pay a single rupee of token until you've seen this paper." On screen 
 | Beat | Time (s) | Visual | On-screen text | Orange idea |
 |---|---|---|---|---|
 | Hook | 0.0 to 4.4 | Envelope between two flat hand icons; E-KHATA sheet slides up and slams down at 0.60; red pen underline under the title on "paper" (3.9) | NOT ONE RUPEE. · NOT YET. · TOKEN · E-KHATA (SAMPLE) | NOT YET. |
-| The e-khata | 4.4 to 7.2 | Push-in to the sheet centred; hook items fade | E-KHATA · (SAMPLE) · PROPERTY RECORD · SAMPLE FORMAT · OWNER NAME · PROPERTY DETAILS · MEASUREMENTS · PROPERTY ID · REMARKS · SIGNATURE · round SAMPLE ink stamp · FOR ILLUSTRATION ONLY · NOT A REAL RECORD | none |
+| The e-khata | 4.4 to 7.2 | Push-in to the sheet centred; hook items fade out as the camera moves | E-KHATA · (SAMPLE) · PROPERTY RECORD · SAMPLE FORMAT · OWNER NAME · PROPERTY DETAILS · MEASUREMENTS · PROPERTY ID · REMARKS · SIGNATURE · round SAMPLE ink stamp · FOR ILLUSTRATION ONLY · NOT A REAL RECORD | none |
 | Three fields | 7.1 to 12.0 | AGREEMENT FOR SALE drops beside it, rows at the same height. Yellow highlighter on OWNER NAME (7.9), PROPERTY DETAILS (8.6), MEASUREMENTS (9.8) on the e-khata, then the matching agreement row, each with a green tick; underline under AGREEMENT on "agreement" | SELLER : SAMPLE OWNER · PROPERTY : SAMPLE SITE, SAMPLE AREA · MEASUREMENTS : E-W ___ x N-S ___ | none |
 | Name mismatch | 12.0 to 16.6 | Slip "OWNER NAME / SAMPLE OWNER" (highlighted on "name") over slip with a hand icon "PERSON TAKING YOUR MONEY / A DIFFERENT NAME"; big orange ≠ drawn on "isn't" (13.2); red bar wipes in on "stop" (15.4), no stamp, no shake | ON THE E-KHATA · TAKING YOUR TOKEN · ≠ · STOP. ASK WHY. | ≠ |
 | Copy → advocate → pay | 16.6 to 20.2 | Small e-khata COPY drops on "copy", ink arrow to a kraft YOUR ADVOCATE card (scale + briefcase glyphs) on "advocate" with an orange underline, arrow to a TOKEN envelope; THEN PAY wipes in on "moves" | COPY · YOUR ADVOCATE · CHECKS THE COPY FIRST · TOKEN · THEN PAY | ADVOCATE underline |
@@ -42,7 +42,7 @@ L01 "Don't pay a single rupee of token until you've seen this paper." On screen 
 | Save | 24.3 to 26.8 | Yellow note; orange bookmark ribbon slides over its top edge on "Save" | SAVE THIS BEFORE YOU PAY A TOKEN | bookmark |
 | End card | 26.85 to 29.53 | Camera pulls back, dark wash, BNB logo | BNB logo · PAPER TRAIL · SAVE BEFORE YOU PAY A TOKEN | rule under logo |
 
-Throughout (not on the end card): top-left series bar **PAPER TRAIL · E-KHATA** with "Sample documents for illustration - not real records", BNB mark top right (x 900, y 150), typed paper-strip captions centred at y≈1470 (about 1410 to 1530) with the spoken word in yellow. Content sits in y 230 to 1340.
+Throughout (not on the end card): top-left series bar **PAPER TRAIL · E-KHATA** with "Sample documents for illustration - not real records", BNB mark top right (x 900, y 150), typed paper-strip captions centred at y≈1470 (about 1410 to 1530) with the spoken word in yellow. Content sits in y 230 to 1340. Each finished scene fades out once the camera has left it, so held frames show only the current scene; the end card is a fully opaque dark background (#1A1410) with only the logo and tagline.
 
 ## 4. Cover pick
 

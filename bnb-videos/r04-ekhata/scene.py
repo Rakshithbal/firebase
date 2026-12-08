@@ -521,6 +521,21 @@ class Tag(Item):
         draw_label(c, res, self.text, self.x, self.y, self.fade(t), self.size, self.rot, u, rgb=self.rgb)
 
 
+def fade_after(item, g, dur=0.5):
+    """Fade a whole item out from time g (drawn through an alpha layer while fading), then stop drawing it."""
+    draw0, vis0 = item.draw, item.visible
+
+    def draw(c, res, t):
+        a = 1 - ramp(t, g, dur)
+        if a <= 0:
+            return
+        if a >= 1:
+            return draw0(c, res, t)
+        c.saveLayerAlpha(None, int(255 * a)); draw0(c, res, t); c.restore()
+    item.draw = draw
+    item.visible = lambda t: vis0(t) and t < g + dur
+
+
 def build_film(doc):
     L, E = doc.L, doc.E
     W = Wt
@@ -530,8 +545,8 @@ def build_film(doc):
 
     # ---- L01 hook: frame 0 already reads NOT ONE RUPEE. NOT YET.; the token envelope is mid-handover,
     #      the E-KHATA slides up and lands (the one slam) and the envelope stops and pulls back.
-    T_SLIDE, T_LAND = -0.12, 0.6
-    T_HOOK_OUT = L(2) + 0.9
+    T_SLIDE, T_LAND = 0.05, 0.6
+    T_HOOK_OUT = L(2) - 0.05
     film.add(Headline("NOT ONE RUPEE.", 0, -2960, 300, -1.5, (34, 28, 24), t_out=T_HOOK_OUT))
     film.add(Headline("NOT YET.", 110, -2530, 300, 1.2, ORANGE, t_out=T_HOOK_OUT))
 
@@ -545,6 +560,8 @@ def build_film(doc):
     ek = film.add(EKhata(0, 0, 1900, 2600, -1.0, T_SLIDE, T_LAND))
     film.add(PenMark("underline", *ek.world(-800 + 520, -1300 + 360), 1080, 30, t_in=W(1, "paper") - 0.05, dur=0.45,
                      width=24, rot=-1, seed=4))
+
+    n_hook = len(film.items)
 
     # ---- L03: three fields matched against the agreement (rows share the e-khata field heights)
     rows_w = [ek.world(0, fy)[1] for fy in ek.FY]
@@ -562,6 +579,8 @@ def build_film(doc):
     film.add(PenMark("underline", *ag.world(0, -2350 / 2 + 430), 900, 26, t_in=W(3, "agreement") - 0.05, dur=0.45,
                      width=20, rot=1.5, seed=9))
 
+    n_l03 = len(film.items)
+
     # ---- L04: name mismatch -> orange not-equal -> STOP. ASK WHY. (a wipe, not a slam)
     top = film.add(Slip(-60, 2950, 2600, 760, -1.2, L(4) - 0.2, "ON THE E-KHATA", "OWNER NAME", "SAMPLE OWNER", z=12))
     bot = film.add(Slip(60, 4330, 2600, 820, 1.2, W(4, "name") - 0.05, "TAKING YOUR TOKEN", "PERSON TAKING YOUR MONEY",
@@ -572,6 +591,8 @@ def build_film(doc):
     film.add(PenMark("underline", *bot.world(-1300 + 560 + 760, -410 + 350), 1530, 28, t_in=W(4, "person") - 0.05,
                      dur=0.5, width=20, rot=1.2, seed=42))
     film.add(Tag("STOP. ASK WHY.", 0, 4880, 190, -2.5, W(4, "stop") - 0.04, rgb=RED))
+
+    n_l04 = len(film.items)
 
     # ---- L05: copy -> advocate -> then pay
     cp = film.add(Sheet(-560, 6250, 1300, 900, -3, W(5, "copy") - 0.2))
@@ -589,13 +610,26 @@ def build_film(doc):
     film.add(Envelope(-420, 8720, 1150, 700, 4, W(5, "money") - 0.3))
     film.add(Tag("THEN PAY", 500, 8560, 150, -3, W(5, "moves") - 0.02, rgb=(34, 28, 24)))
 
+    n_l05 = len(film.items)
+
     # ---- L06: calm disclaimer card
     film.add(IndexCard(200, 10450, 2500, 1040, 1.0, L(6) - 0.1,
                        ["GENERAL GUIDANCE.", "YOUR ADVOCATE CONFIRMS", "WHAT APPLIES."], size=116))
 
+    n_l06 = len(film.items)
+
     # ---- L07: save it (bookmark)
     film.add(Sticky(0, 12350, 1700, -2, L(7) - 0.35, [("SAVE THIS", -260, 215), ("BEFORE YOU", 20, 180), ("PAY A TOKEN", 270, 180)]))
     film.add(Bookmark(690, 12350 - 850 - 50, 180, 470, W(7, "save") + 0.05))
+
+    # ---- scene hand-off: items of a finished scene fade out once the camera leaves, so held frames show only
+    #      the current scene below the series bar (the e-khata and the L03 marks go when L04 starts)
+    for lo, hi, g in ((1, n_l03, L(4) - 0.1), (n_l03, n_l04, E(4) + 0.1), (n_l04, n_l05, E(5) + 0.15),
+                      (n_l05, n_l06, E(6) + 0.1)):
+        for it in film.items[lo:hi]:
+            if getattr(it, "t_out", None) is not None and it.t_out < g:
+                continue
+            fade_after(it, g)
 
     # ---- camera (subjects sit at screen y~785: inside the 230-1340 content band)
     def shot(t, x, y, z, rad=None, st=0.5, rot=0.0):

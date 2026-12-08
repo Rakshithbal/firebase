@@ -153,7 +153,8 @@ class Overlay:
         u = ease_out_cubic(ramp(t, END0, 0.8))
         if u <= 0:
             return
-        c.drawRect(skia.Rect.MakeXYWH(0, 0, W_, H_), skia.Paint(Color=skia.Color(14, 10, 8, int(205 * u))))
+        bg = ease_out_cubic(ramp(t, END0, 0.45))       # fully opaque: nothing from the board shows through
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, W_, H_), skia.Paint(Color=skia.Color(26, 20, 16, int(255 * bg))))
         w = 560 * (0.92 + 0.08 * u); h = w * self.logo.height() / self.logo.width()
         p = skia.Paint(AntiAlias=True); p.setAlphaf(u)
         c.drawImageRect(self.logo, skia.Rect.MakeXYWH(540 - w / 2, 760 - h / 2 + (1 - u) * 16, w, h),
