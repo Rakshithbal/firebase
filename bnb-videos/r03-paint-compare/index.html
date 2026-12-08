@@ -1,0 +1,373 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R03 · "Emulsion vs distemper: what you're really choosing" (series: Honest Compare).
+// BNB editorial blueprint house style (R05 v2 / R16 / R17 engine) on canvas: navy blueprint grid, Fraunces headline,
+// Plex Mono kicker, Inter captions, one orange (#EF4B06) idea per scene, ONE slam (s1, on "fails").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word). No numbers, prices or brands on screen.
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function W(id, word, nth=0){ const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+function outTag(s,x,y,p,withCheck=false,size=26){ if(p<=0) return; const tw=monoW(s,size,600), w=tw+(withCheck?84:44), h=58; ctx.save(); ctx.globalAlpha*=clamp(p*1.8);
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k); ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,5); ctx.fill();
+  ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+  if(withCheck){ ctx.save(); ctx.globalAlpha*=clamp(p*1.8); check(x-w/2+30,y,28,C.point,5,eo(prog(p,0.2,0.8))); ctx.restore(); }
+  mono(s,withCheck? x-w/2+58 : x,y+size*0.36,size,C.chalk,withCheck?'left':'center',clamp(p*1.8),600); }
+function callout(x,y,lx,ly,label,p=1,color=C.chalk,dir=1){
+  if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  ctx.fillStyle=C.ground; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+  const tw=monoW(label,24,600), sh=dir*(tw+10);
+  line([[x,y],[lx,ly],[lx+sh,ly]],color,2,eo(p));
+  mono(label, dir>0? lx : lx+sh, ly-12, 24, color, 'left', eo(prog(p,0.4,1)), 600);
+  ctx.restore();
+}
+// rupee coin icon with an arrow (no amounts)
+function rupee(x,y,p,up,color){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  const s=lerp(0.8,1,eo(p)); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.arc(0,0,64,0,7); ctx.fill(); ctx.strokeStyle=C.chalk; ctx.lineWidth=3; ctx.stroke();
+  ctx.strokeStyle=C.chalk4; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(0,0,54,0,7); ctx.stroke();
+  txt('₹',0,24,`600 70px ${SANS}`,C.chalk,'center');
+  ctx.restore();
+  const ap=eo(prog(p,0.35,1)); if(up) arrow(x+104,y+56,x+104,y-60,color,7,ap); else arrow(x+104,y-60,x+104,y+56,color,7,ap);
+}
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+function figcap(s,t,t0,y=1262){ const p=eo(prog(t,t0,t0+0.4)); if(p<=0) return; txt(s,72,y,`400 30px ${SANS}`,C.chalk2,'left',0,p); }
+
+// ---------- paint surfaces ----------
+// flat swatch (identical for A and B in the hook): fill + soft roller texture + chalk outline
+function swatch(x,y,w,h,kind='plain',t=0){
+  ctx.save(); ctx.fillStyle=C.paint; ctx.fillRect(x,y,w,h);
+  ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  const r=rng(Math.round(x*3+y)); ctx.globalAlpha=0.10; ctx.fillStyle=C.paintDk;
+  for(let i=0;i<9;i++){ const yy=y+r()*h; ctx.fillRect(x,yy,w,2+r()*5); }
+  ctx.globalAlpha=1;
+  if(kind==='matte'){ // chalky distemper surface: dense stipple, no sheen
+    const q=rng(41); for(let i=0;i<w*h/55;i++){ ctx.fillStyle= q()<0.5? 'rgba(236,232,220,0.30)' : 'rgba(70,95,70,0.20)'; ctx.fillRect(x+q()*w,y+q()*h,2+q()*2.5,2+q()*2.5); }
+    ctx.fillStyle='rgba(236,232,220,0.10)'; ctx.fillRect(x,y,w,h);
+  }
+  if(kind==='sheen'){ // emulsion: smooth, a soft moving highlight
+    const hx=x+((t*90)%(w+400))-200; const g=ctx.createLinearGradient(hx-160,y,hx+160,y+h*0.4);
+    g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.5,'rgba(255,255,255,0.20)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=g; ctx.fillRect(x,y,w,h);
+    const g2=ctx.createLinearGradient(x,y,x+w,y+h); g2.addColorStop(0,'rgba(255,255,255,0.10)'); g2.addColorStop(1,'rgba(0,0,0,0.06)'); ctx.fillStyle=g2; ctx.fillRect(x,y,w,h);
+  }
+  ctx.restore();
+  ctx.save(); ctx.strokeStyle=C.chalk; ctx.lineWidth=LW.std; ctx.strokeRect(x,y,w,h); ctx.restore();
+}
+// wet cloth (folded rag), centred at cx,cy
+function cloth(cx,cy,w,h,rot,stain=0,alpha=1){ if(alpha<=0) return; ctx.save(); ctx.globalAlpha*=alpha; ctx.translate(cx,cy); ctx.rotate(rot);
+  ctx.fillStyle='rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.roundRect(-w/2+10,-h/2+14,w,h,22); ctx.fill();
+  ctx.fillStyle=C.cloth; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,22); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,22); ctx.clip();
+  ctx.strokeStyle=C.clothDk; ctx.lineWidth=3; ctx.beginPath(); for(const k of [-0.28,0.05,0.3]){ ctx.moveTo(-w/2,k*h); ctx.bezierCurveTo(-w/6,k*h-18,w/6,k*h+22,w/2,k*h-6); } ctx.stroke();
+  ctx.fillStyle='rgba(120,150,190,0.25)'; ctx.fillRect(-w/2,-h/2,w,h*0.18);   // wet edge
+  if(stain>0){ ctx.globalAlpha*=stain; ctx.fillStyle=C.paint; const r=rng(17); for(let i=0;i<7;i++){ ctx.beginPath(); ctx.ellipse(w*0.3*(r()-0.2)+w*0.18,(r()-0.5)*h*0.8,14+r()*26,40+r()*60,0.1,0,7); ctx.fill(); } }
+  ctx.restore();
+  ctx.strokeStyle=C.chalk; ctx.lineWidth=3; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,22); ctx.stroke();
+  ctx.restore(); }
+function drops(cx,cy,n,seed,t0,t,spread=60){ const r=rng(seed); for(let i=0;i<n;i++){ const d=r()*0.4, x=cx+(r()-0.5)*spread, y0=cy+(r()-0.5)*spread*0.6, k=prog(t,t0+d,t0+d+0.8); if(k<=0||k>=1) continue;
+  ctx.save(); ctx.globalAlpha*=(1-k)*0.9; ctx.fillStyle='#bcd6f0'; ctx.beginPath(); ctx.ellipse(x,y0+k*k*120,4,6,0,0,7); ctx.fill(); ctx.restore(); } }
+
+// ---------- the hook wall (s1 + s2) ----------
+const WALL={x:80,y:690,w:920,h:540}, SA={x:130,y:770,w:380,h:340}, SB={x:570,y:770,w:380,h:340};
+const T_WIPE0 = ()=>W('L01','one',0)-0.05, T_WIPE1 = ()=>W('L01','fails')+0.02;
+function clothX(t){ return lerp(-140,1230,eio(prog(t,T_WIPE0(),T_WIPE1()))); }
+function damageA(cx,k){ if(k<=0) return; // smears and bare patches on swatch A, behind the cloth (x < cx-60)
+  const lim=cx-60; if(lim<=SA.x) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(SA.x-2,SA.y-30,Math.max(0,lim-SA.x+2),SA.h+60); ctx.clip();
+  const r=rng(303);
+  for(let i=0;i<15;i++){ const y=SA.y+12+r()*(SA.h-24), h=6+r()*26, xs=SA.x+r()*170, xe=SA.x+SA.w+20+r()*45, a=k*(0.55+r()*0.45);
+    // bare plaster showing where paint lifted
+    ctx.globalAlpha=a; ctx.fillStyle=C.bare; ctx.beginPath(); ctx.roundRect(xs,y,SA.x+SA.w-xs-r()*60,h,h/2); ctx.fill();
+    // pigment dragged in the wipe direction, onto the wall past the swatch
+    const g=ctx.createLinearGradient(SA.x+SA.w-120,0,xe,0); g.addColorStop(0,'rgba(184,210,179,0.85)'); g.addColorStop(1,'rgba(184,210,179,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(SA.x+SA.w-120,y+h*0.2,xe-(SA.x+SA.w-120),h*0.7,h/3); ctx.fill(); }
+  ctx.globalAlpha=k*0.55; ctx.fillStyle='rgba(236,232,220,0.6)';    // chalky haze
+  for(let i=0;i<220;i++){ ctx.fillRect(SA.x+r()*SA.w,SA.y+r()*SA.h,2+r()*3,2+r()*3); }
+  ctx.restore(); }
+function wet(S,cx,t){ const a=cx-60; if(a<=S.x) return; ctx.save(); ctx.beginPath(); ctx.rect(S.x,S.y,Math.min(S.w,a-S.x),S.h); ctx.clip();
+  const g=ctx.createLinearGradient(a-280,0,a,0); g.addColorStop(0,'rgba(20,50,80,0)'); g.addColorStop(1,'rgba(20,50,80,0.28)'); ctx.fillStyle=g; ctx.fillRect(a-280,S.y,280,S.h); ctx.restore(); }
+function dust(t,t0){ const k=t-t0; if(k<0||k>1.8) return; const r=rng(55); ctx.save();
+  for(let i=0;i<44;i++){ const x0=SA.x+20+r()*(SA.w-40), y0=SA.y+20+r()*(SA.h-40), d=r()*0.25, kk=Math.max(0,k-d), vx=(r()-0.3)*60;
+    ctx.globalAlpha=clamp(1-kk/1.5)*0.85; ctx.fillStyle= i%3? 'rgba(236,232,220,0.9)':C.paintLt; const s=2+r()*4;
+    ctx.fillRect(x0+vx*kk, y0+kk*kk*260+kk*20, s, s); }
+  ctx.restore(); }
+function hookWall(t, opts){
+  // wall panel (plaster) behind the two swatches
+  ctx.save(); ctx.fillStyle=C.ground2; ctx.fillRect(WALL.x,WALL.y,WALL.w,WALL.h); ctx.restore(); hatch(WALL.x,WALL.y,WALL.w,WALL.h,'rgba(238,243,250,0.035)',14,1);
+  ctx.save(); ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.strokeRect(WALL.x,WALL.y,WALL.w,WALL.h); ctx.restore();
+  const cx=opts.done? 2000 : clothX(t), tf=W('L01','fails');
+  swatch(SA.x,SA.y,SA.w,SA.h); swatch(SB.x,SB.y,SB.w,SB.h);
+  if(!opts.done){ wet(SA,cx,t); wet(SB,cx,t); }
+  const k = opts.done? 1 : lerp(0.45,1,eo(prog(t,tf-0.06,tf+0.25)));
+  damageA(cx,k);
+  if(!opts.done) dust(t,tf-0.05); else dust(t,tf-0.05);
+  // cloth sweeping across both
+  if(!opts.done && cx>-130 && cx<1220){ const bob=Math.sin(t*9)*8; cloth(cx,940+bob,150,400,-0.09+Math.sin(t*6)*0.03,eo(prog(cx,320,560)),1);
+    drops(cx,1140,6,Math.floor(cx/80),t-0.3,t,80); }
+}
+
+// ---------- scenes ----------
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L07').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, st('L07')-0.25, T.total];
+
+// s1 — L01 HOOK: two identical swatches A / B on one wall; a wet cloth sweeps across both; on "fails" A smears/chalks off.
+// Orange = "ONE FAILS." (the slam). Headline readable from frame 0.
+S('s1',B[0],B[1],t=>{
+  kicker('The wipe test',t,-0.4);
+  headline([['ONE WIPE. |',false],['ONE FAILS.',true]],t,-0.7,108,104,470,'600');
+  hookWall(t,{done:false});
+  // SAME COLOUR / SAME WALL bracket over the swatches
+  const tc=W('L01','colour'), tw=W('L01','wall'), fa=1-prog(t,T_WIPE0()-0.1,T_WIPE0()+0.2);
+  const bp_=eo(prog(t,tc-0.25,tc+0.2))*fa;
+  if(bp_>0){ ctx.save(); ctx.globalAlpha*=bp_; line([[SA.x+SA.w/2,752],[SA.x+SA.w/2,732],[SB.x+SB.w/2,732],[SB.x+SB.w/2,752]],C.chalk2,2);
+    ctx.fillStyle=C.ground2; ctx.fillRect(540-170,712,340,40); ctx.restore(); mono('SAME COLOUR',540,742,24,C.chalk,'center',bp_,600); }
+  mono('SAME WALL',WALL.x+20,WALL.y+WALL.h-18,22,C.blue,'left',eo(prog(t,tw-0.2,tw+0.2))*fa,600);
+  // A / B labels
+  tagBox('A',SA.x+SA.w/2,1170,C.chalk,C.ground,30,1); tagBox('B',SB.x+SB.w/2,1170,C.chalk,C.ground,30,1);
+  // callout on the failed swatch
+  const tf=W('L01','fails'); callout(300,880,250,660,'SMEARS OFF',eo(prog(t,tf+0.05,tf+0.45)),C.chalk,1);
+});
+
+// s2 — L02: A becomes DISTEMPER (the one that smeared), B becomes EMULSION. Orange = "vs".
+S('s2',B[1],B[2],t=>{
+  kicker('Same colour, different paint',t,B[1]+0.2);
+  headline([['Distemper ',false],['vs',true],[' emulsion.',false]],t,B[1]+0.25);
+  hookWall(t,{done:true});
+  const td=W('L02','distemper'), te=W('L02','emulsion');
+  const a1=prog(t,td-0.15,td+0.2), b1=prog(t,te-0.15,te+0.2);
+  tagBox('A',SA.x+SA.w/2,1170,C.chalk,C.ground,30,1-a1); tagBox('B',SB.x+SB.w/2,1170,C.chalk,C.ground,30,1-b1);
+  tagBox('DISTEMPER',SA.x+SA.w/2,1170,C.chalk,C.ground,28,a1); tagBox('EMULSION',SB.x+SB.w/2,1170,C.chalk,C.ground,28,b1);
+  callout(300,880,250,660,'SMEARS OFF',1-prog(t,B[1]+0.1,B[1]+0.5),C.chalk,1);
+  // B: holds up (chalk check)
+  ctx.save(); ctx.globalAlpha*=eo(prog(t,te,te+0.3)); check(SB.x+SB.w/2,SB.y+SB.h/2,70,C.chalk,7,eo(prog(t,te,te+0.4))); ctx.restore();
+  figcap('Here’s what you’re really choosing.',t,W('L02',"here's")-0.1);
+});
+
+// s3 — L03 distemper: chalky matte swatch, ₹ with arrow down (orange). LOWER UPFRONT COST · FLAT, CHALKY FINISH.
+S('s3',B[2],B[3],t=>{
+  kicker('Distemper',t,B[2]+0.2);
+  headline([['Distemper: ',false],['less now.',true]],t,B[2]+0.25);
+  const a0=eo(prog(t,B[2],B[2]+0.5)), tl=W('L03','less'), tu=W('L03','upfront'), tfl=W('L03','flat'), tch=W('L03','chalky');
+  ctx.save(); ctx.globalAlpha*=a0; swatch(100,690,520,420,'matte',t); ctx.restore();
+  mono('DISTEMPER',100,670,24,C.blue,'left',a0,600);
+  // chalky powder drifting off the surface on "chalky"
+  const k=t-tch; if(k>-0.1){ const r=rng(7); ctx.save(); for(let i=0;i<36;i++){ const x0=120+r()*480, y0=720+r()*370, d=r()*0.5, kk=Math.max(0,k-d);
+      ctx.globalAlpha=clamp(kk*4)*clamp(1-kk/1.6)*0.8; ctx.fillStyle='rgba(236,232,220,0.9)'; const s=2+r()*3; ctx.fillRect(x0+kk*(10+r()*30),y0+kk*kk*140,s,s); } ctx.restore(); }
+  callout(470,860,690,1010,'MATTE',eo(prog(t,tfl-0.1,tfl+0.35)),C.chalk,1);
+  rupee(780,830,prog(t,tl-0.25,tl+0.35),false,C.point);
+  outTag('LOWER UPFRONT COST',540,1180,prog(t,tu-0.15,tu+0.25));
+  outTag('FLAT, CHALKY FINISH',540,1258,prog(t,tfl-0.1,tfl+0.3));
+});
+
+// s4 — L04 emulsion: smooth sheen swatch, ₹ arrow up (chalk), a wipe that leaves it clean. Orange = the check on "better".
+S('s4',B[3],B[4],t=>{
+  kicker('Emulsion',t,B[3]+0.2);
+  headline([['Emulsion: ',false],['wipes better.',true]],t,B[3]+0.25);
+  const a0=eo(prog(t,B[3],B[3]+0.5)), tm=W('L04','more'), tw=W('L04','wiping'), tb=W('L04','better');
+  ctx.save(); ctx.globalAlpha*=a0; swatch(100,690,520,420,'sheen',t); ctx.restore();
+  mono('EMULSION',100,670,24,C.blue,'left',a0,600);
+  // wipe across: wet trail fades, surface stays clean
+  const cx=lerp(0,560,eio(prog(t,tw-0.35,tw+0.75))), ca=1-prog(t,tw+0.55,tw+0.8);
+  if(cx>0){ const S2={x:100,y:690,w:520,h:420}; const fade=1-prog(t,tw+0.75,tw+1.4); ctx.save(); ctx.globalAlpha*=fade; wet(S2,cx,t); ctx.restore();
+    if(ca>0) cloth(cx,900,120,340,-0.08+Math.sin(t*6)*0.03,0,ca); drops(cx,1070,5,3,tw-0.2,t,60); }
+  rupee(780,830,prog(t,tm-0.25,tm+0.35),true,C.chalk);
+  outTag('COSTS MORE',540,1180,prog(t,tm-0.1,tm+0.3));
+  outTag('USUALLY WIPES BETTER',540,1258,prog(t,tb-0.2,tb+0.25),true);
+});
+
+// s5 — L05 room by room: floor plan; kitchen, kids' room, passage light up as TOUGHER FINISH; bedrooms stay neutral.
+const ROOMS=[ {n:'BEDROOM',x:110,y:660,w:430,h:220,hot:null}, {n:'KIDS’ ROOM',x:540,y:660,w:430,h:220,hot:'touched'},
+  {n:'PASSAGE',x:110,y:880,w:860,h:90,hot:'touched+'}, {n:'KITCHEN',x:110,y:970,w:430,h:230,hot:'splashed'}, {n:'BEDROOM',x:540,y:970,w:430,h:230,hot:null} ];
+S('s5',B[4],B[5],t=>{
+  kicker('Room by room',t,B[4]+0.2);
+  headline([['Choose ',false],['room by room.',true]],t,B[4]+0.25);
+  const t0=B[4]+0.1, tt=W('L05','touched'), ts=W('L05','splashed'), tg=W('L05','tougher');
+  const hotT={touched:tt,'touched+':tt+0.2,splashed:ts};
+  // room fills
+  for(const r of ROOMS){ if(!r.hot) continue; const h=eo(prog(t,hotT[r.hot]-0.1,hotT[r.hot]+0.3)); if(h<=0) continue;
+    ctx.save(); ctx.globalAlpha*=h; ctx.fillStyle='rgba(239,75,6,0.26)'; ctx.fillRect(r.x,r.y,r.w,r.h); ctx.strokeStyle=C.point; ctx.lineWidth=4; ctx.strokeRect(r.x+4,r.y+4,r.w-8,r.h-8); ctx.restore(); }
+  // walls (draw-on)
+  const wp=eo(prog(t,t0,t0+0.9));
+  line([[110,660],[970,660],[970,1200],[110,1200],[110,660]],C.chalk,7,wp);
+  for(const seg of [[[540,660],[540,880]],[[110,880],[300,880]],[[380,880],[700,880]],[[780,880],[970,880]],[[110,970],[230,970]],[[310,970],[650,970]],[[730,970],[970,970]],[[540,970],[540,1200]]])
+    line(seg,C.chalk,4,eo(prog(t,t0+0.3,t0+1.1)));
+  // room names
+  for(const r of ROOMS){ const a=eo(prog(t,t0+0.6,t0+1.1)); const hot=r.hot? eo(prog(t,hotT[r.hot]-0.1,hotT[r.hot]+0.3)) : 0;
+    mono(r.n,r.x+r.w/2,r.y+r.h/2+(r.hot&&r.n!=='PASSAGE'?-4:9),26,hot>0.5?C.chalk:C.chalk2,'center',a,600);
+    if(r.hot && r.n!=='PASSAGE') mono('TOUGHER FINISH',r.x+r.w/2,r.y+r.h/2+38,20,C.chalk,'center',eo(prog(t,tg-0.1,tg+0.3)),600); }
+  // kids' room: crayon marks on "touched"
+  const kp=eo(prog(t,tt,tt+0.6)); if(kp>0){ line([[565,860],[585,830],[605,862],[625,832],[645,862]],C.chalk3,3,kp); line([[880,720],[905,692],[930,724],[950,696]],C.chalk3,3,kp); }
+  // passage: scuff marks
+  const pp=eo(prog(t,tt+0.2,tt+0.6)); if(pp>0){ ctx.save(); ctx.globalAlpha*=pp; ctx.strokeStyle=C.chalk3; ctx.lineWidth=3; ctx.beginPath(); for(const x of [170,250,820,900]){ ctx.moveTo(x,955); ctx.lineTo(x+40,950); } ctx.stroke(); ctx.restore(); }
+  // kitchen: splash drops
+  const sp=prog(t,ts-0.05,ts+0.6); if(sp>0){ const r=rng(21); ctx.save(); for(let i=0;i<9;i++){ const x=170+r()*80, y=1020+r()*40, a=r()*Math.PI-Math.PI; const d=eo(sp)*(30+r()*40);
+      ctx.globalAlpha=clamp(1-sp*0.6); ctx.fillStyle='#bcd6f0'; ctx.beginPath(); ctx.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d,5,7,0,0,7); ctx.fill(); } ctx.restore(); }
+  tagBox('TOUCHED OR SPLASHED  ·  TOUGHER FINISH',540,1262,C.chalk,C.ground,24,prog(t,tg-0.15,tg+0.25));
+});
+
+// s6 — L06 layer cutaway: wall -> putty / primer -> paint. Orange = outline of what goes under the paint.
+S('s6',B[5],B[6],t=>{
+  kicker('Under the paint',t,B[5]+0.2);
+  headline([['Ask what goes | ',false],['under it.',true]],t,B[5]+0.25);
+  const a0=eo(prog(t,B[5],B[5]+0.5)), tu=W('L06','under'), tp=W('L06','paint'), tpr=W('L06','preparation');
+  const X0=110, X1=970;
+  const paintL=lerp(X0,580,eio(prog(t,tu-0.1,tu+0.55))), puttyL=lerp(X0,345,eio(prog(t,tp-0.05,tp+0.5)));
+  ctx.save(); ctx.globalAlpha*=a0;
+  // wall (masonry + plaster)
+  ctx.fillStyle=C.plaster; ctx.fillRect(X0,1010,X1-X0,180);
+  ctx.save(); ctx.beginPath(); ctx.rect(X0,1010,X1-X0,180); ctx.clip(); ctx.strokeStyle='rgba(6,22,42,0.45)'; ctx.lineWidth=2; ctx.beginPath();
+  for(let row=0;row<4;row++){ const y=1010+row*45; ctx.moveTo(X0,y); ctx.lineTo(X1,y); for(let x=X0+(row%2?40:0);x<X1;x+=90){ ctx.moveTo(x,y); ctx.lineTo(x,y+45); } } ctx.stroke(); ctx.restore();
+  ctx.strokeStyle=C.chalk; ctx.lineWidth=3; ctx.strokeRect(X0,1010,X1-X0,180);
+  // putty / primer
+  ctx.fillStyle=C.putty; ctx.fillRect(puttyL,950,X1-puttyL,60); ctx.strokeStyle=C.chalk; ctx.lineWidth=3; ctx.strokeRect(puttyL,950,X1-puttyL,60);
+  hatch(puttyL,950,X1-puttyL,60,'rgba(6,22,42,0.12)',10,-1);
+  // paint
+  ctx.fillStyle=C.paint; ctx.fillRect(paintL,912,X1-paintL,38); ctx.strokeRect(paintL,912,X1-paintL,38);
+  ctx.restore();
+  // labels
+  callout((X0+345)/2,1100,150,700,'WALL',eo(prog(t,tp+0.1,tp+0.5)),C.chalk,1);
+  callout((345+580)/2,980,370,780,'PUTTY / PRIMER',eo(prog(t,tp+0.2,tp+0.6)),C.chalk,1);
+  callout(780,930,620,860,'PAINT',eo(prog(t,tu-0.1,tu+0.3)),C.chalk,1);
+  // orange: what goes under (preparation)
+  const pr=eo(prog(t,tpr-0.1,tpr+0.45)); if(pr>0){ line([[X0-14,944],[X0-14,1204],[X1+14,1204],[X1+14,944],[X0-14,944]],C.point,4,pr,[14,10]); }
+  outTag('PREPARATION MATTERS TOO',540,1262,prog(t,tpr-0.05,tpr+0.35));
+});
+
+// s7 — L07 save CTA: bookmark on "Save"; then logo end card (brand()).
+S('s7',B[6],B[7],t=>{
+  const t0=B[6];
+  headline([['Save this | before you talk | to your ',false],['painter.',true]],t,t0+0.1,112,108,560);
+  const ts=W('L07','save'), p=eo(prog(t,ts-0.1,ts+0.35));
+  if(p>0){ ctx.save(); ctx.translate(540,1030); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); ctx.globalAlpha*=p; ctx.beginPath(); ctx.moveTo(-60,-90); ctx.lineTo(60,-90); ctx.lineTo(60,90); ctx.lineTo(0,50); ctx.lineTo(-60,90); ctx.closePath(); ctx.fillStyle=C.point; ctx.fill(); ctx.restore(); }
+  txt('Education only. Ask your painter about your walls.',72,1262,`400 28px ${SANS}`,C.chalk2,'left',0,eo(prog(t,t0,t0+0.4)));
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.2,END0+0.3); if(a<=0) return;
+  mono('HONEST COMPARE',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('HONEST COMPARE',22,600);
+  mono('·  WALL PAINT',72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (cur.length>=4 && /[,.:?]$/.test(w.w)) || cur.length>=11){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+function brand(t){
+  const u=eo(prog(t,END0,END0+0.8)); if(u<=0) return;
+  ctx.save(); ctx.globalAlpha=u; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const w=560*lerp(.92,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,800-h/2+(1-u)*16,w,h); ctx.restore();
+  const a2=eo(prog(t,END0+0.4,END0+1.0)); mono('BUYNBUILD  ·  THE HONEST BUILDER’S GUIDE',540,800+h/2+80,24,C.chalk2,'center',a2,600);
+  ctx.save(); ctx.globalAlpha=a2; ctx.fillStyle=C.point; ctx.fillRect(510,800+h/2+30,60,5); ctx.restore();
+}
+const SLAM = W('L01','fails');
+const FADE=0.3;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a-FADE || t>s.b+FADE) continue; let a=1; if(s.id!=='s1' && t<s.a+FADE) a=clamp((t-(s.a-FADE))/(2*FADE)); if(s.id!=='s7' && t>s.b-FADE) a=Math.min(a,clamp(1-(t-(s.b-FADE))/(2*FADE)));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); brand(t); vignetteGrain(t);
+};
+</script></body></html>
