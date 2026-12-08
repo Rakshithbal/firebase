@@ -387,5 +387,7 @@
     }
    ]
   }
- ]
+ ],
+ "video_total": 27.6,
+ "audio": "audio_michael/narration.wav (already placed from t=0; lead-in 0.4 s baked in)"
 }
