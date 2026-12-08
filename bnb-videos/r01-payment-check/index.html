@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R01 Payment Check</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'MISTAKE OF THE WEEK', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R01 "Mistake of the Week: don't pay yet, check the stage that just finished".
+// Local extensions only (the shared engine is untouched): custom drawn elements (k:'x'), a header that is on from frame 0,
+// a pre-inked hook page (DON'T PAY. NOT YET. + note held back by a hand) and a stamp that re-presses as the single slam.
+
+// --- custom element kind 'x' (own draw fn), drawn in element order alongside the engine's kinds
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+// --- header + BNB mark visible from frame 0 (cover frame), fades out before the end card like the engine's
+header = function (t, endT) {
+  const a = 1 - L.prog(t, endT - .3, endT); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// things already on the page (no write/stroke sounds)
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+
+// rubber stamp already on the page at frame 0; at ts it lifts and slams back down (the film's one slam)
+function restamp(ts, text, cx, cy, o = {}) {
+  const c = document.createElement('canvas'); const size = o.size || 130; const g = c.getContext('2d');
+  g.font = `${size}px Bebas`; g.letterSpacing = '6px'; const tw = g.measureText(text).width; const pw = tw + 90, ph = size * 1.25;
+  c.width = pw + 40; c.height = ph + 40; const gg = c.getContext('2d'); gg.translate(20, 20);
+  gg.strokeStyle = OR; gg.lineWidth = 11; gg.beginPath(); gg.roundRect(6, 6, pw - 12, ph - 12, 14); gg.stroke();
+  gg.lineWidth = 4; gg.beginPath(); gg.roundRect(22, 22, pw - 44, ph - 44, 8); gg.stroke();
+  gg.fillStyle = OR; gg.font = `${size}px Bebas`; gg.letterSpacing = '6px'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.fillText(text, pw / 2 + 3, ph / 2 + size * .05);
+  gg.globalCompositeOperation = 'destination-out'; const r = L.rng(91);
+  for (let i = 0; i < 900; i++) { gg.globalAlpha = .25 + r() * .6; gg.beginPath(); gg.arc(r() * pw, r() * ph, .6 + r() * 2.4, 0, 6.3); gg.fill(); }
+  for (let i = 0; i < 9; i++) { gg.globalAlpha = .18; gg.fillRect(r() * pw, 0, 2 + r() * 10, ph); }
+  const rot = o.rot ?? -.06;
+  cur.E.push({ t0: -9, k: 'x', draw: (td) => {
+    let s = 1, a = .92;
+    if (td >= ts - .27 && td < ts) { const p = L.eio(L.prog(td, ts - .27, ts - .04)); s = L.lerp(1, 1.22, p); a = L.lerp(.92, .5, p); }
+    else if (td >= ts && td < ts + .14) { const p = L.eo(L.prog(td, ts, ts + .1)); s = L.lerp(1.22, 1, p); a = L.lerp(.6, .92, p); }
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(c, -c.width / 2, -c.height / 2); ctx.restore();
+  } });
+  cur.slam = ts; EV.push({ t: +ts.toFixed(3), d: .16, kind: 'slam', x: +(cx / W).toFixed(3), col: 'o' });
+}
+// a raised "stop" palm (no face, no detail): palm, four fingers, thumb, cuff
+function palm(t0, d, cx, cy, s = 1, o = {}) {
+  const q = (x, y) => [cx + x * s, cy + y * s], qa = a => a.map(([x, y]) => q(x, y));
+  S(t0, t0 + d * .3, qa([[-62, 22], [-64, 110], [-42, 160], [42, 160], [64, 110], [66, 14]]), Object.assign({ w: 8 }, o));
+  [[-45, 62], [-15, 92], [15, 88], [45, 60]].forEach(([fx, h], i) => {
+    const pts = [[fx - 14, 16], [fx - 14, -h]].concat(L.arcPts(fx, -h, 14, 14, Math.PI, Math.PI * 2, 10)).concat([[fx + 14, 16]]);
+    S(t0 + d * (.3 + i * .1), t0 + d * (.4 + i * .1), qa(pts), Object.assign({ w: 7, smooth: false, quiet: true }, o));
+  });
+  S(t0 + d * .72, t0 + d * .86, qa([[-62, 104], [-96, 70], [-114, 40], [-108, 22], [-92, 26], [-64, 56]]), Object.assign({ w: 7, quiet: true }, o));
+  S(t0 + d * .86, t0 + d, qa([[-50, 160], [-54, 232]]), Object.assign({ w: 7, smooth: false, quiet: true }, o));
+  S(t0 + d * .86, t0 + d, qa([[50, 160], [54, 232]]), Object.assign({ w: 7, smooth: false, quiet: true }, o));
+  S(t0 + d * .9, t0 + d, qa([[-56, 182], [58, 180]]), Object.assign({ w: 5, smooth: false, quiet: true }, o));
+}
+// a banknote: outline, inner border, oval with the rupee sign, plain ornament lines (no amount anywhere)
+function note(t0, d, x, y, w, h) {
+  fill(t0, d * .5, x, y, w, h, { c: 'rgba(250,247,238,.96)' });
+  rect(t0, d * .35, x, y, w, h, { w: 7 });
+  rect(t0 + d * .35, d * .2, x + 18, y + 18, w - 36, h - 36, { w: 3.5, quiet: true });
+  ell(t0 + d * .55, d * .25, x + w / 2, y + h / 2, 70, 62, { w: 5, quiet: true });
+  Wr(t0 + d * .75, '₹', x + w / 2, y + h / 2 + 34, { size: 100, align: 'center', cps: 8 });
+  [[x + 44, y + 58], [x + w - 120, y + h - 58]].forEach(([a, b2], i) => S(t0 + d * .8, t0 + d, L.arcPts(a + 38, b2, 38, 10, Math.PI, Math.PI * 3, 24), { w: 3, quiet: true }));
+}
+// plaster panel sliding in from the right and covering what is under it
+function slidePanel(t0, d, x, y, w, h) {
+  const st = new L.Stroke(rectPts(0, 0, w, h), { w: 7, smooth: false, seed: seed++ }); const r = L.rng(seed++);
+  const dots = [...Array(260)].map(() => [8 + r() * (w - 16), 8 + r() * (h - 16), .7 + r() * 1.8]);
+  const sw = [...Array(7)].map(() => [30 + r() * (w - 100), 30 + r() * (h - 60), 26 + r() * 40, r() * 3]);
+  cur.E.push({ t0, k: 'x', draw: (td, b) => {
+    const p = L.prog(td, t0, t0 + d); const dx = (1 - L.eio(p)) * (W + 80 - x);
+    ctx.save(); ctx.translate(x + dx, y);
+    ctx.shadowColor = 'rgba(80,60,30,.20)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; ctx.fillStyle = '#e2dccf'; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = 'rgba(120,108,90,.30)'; for (const [a, c, rr] of dots) { ctx.beginPath(); ctx.arc(a, c, rr, 0, 6.3); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(120,108,90,.35)'; ctx.lineWidth = 2.5; for (const [a, c, rr, a0] of sw) { ctx.beginPath(); ctx.arc(a, c, rr, a0, a0 + 2.2); ctx.stroke(); }
+    ink(st, 1, INK, b, false);
+    if (p > 0 && p < 1) { ctx.strokeStyle = 'rgba(27,28,32,.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [.25, .5, .75].forEach((k, i) => { ctx.beginPath(); ctx.moveTo(w + 24, h * k); ctx.lineTo(w + 24 + (90 + i * 30) * (1 - p), h * k); ctx.stroke(); }); }
+    ctx.restore();
+  } });
+  EV.push({ t: +t0.toFixed(3), d: +d.toFixed(3), kind: 'flip', x: .75, col: 'k' });
+}
+
+// end card (local copy of the engine's, logo lands sooner and the disclaimer speaks to paying)
+function endCardR01(t0) {
+  scene(t0, () => {
+    img(t0 + .12, .6, IMG_LOGO, 540, 760, 560);
+    S(t0 + .6, t0 + .95, [[330, 1000], [540, 1006], [750, 998]], { w: 7, col: INK });
+    txt(t0 + .8, .5, 'THE HONEST BUILDER’S GUIDE · HUBBALLI-DHARWAD', 540, 1080, { font: '600 24px Inter', ls: '3px', c: 'rgba(40,36,30,.62)' });
+    txt(t0 + 1.0, .5, 'General guidance.', 540, 1230, { font: '500 28px Inter', c: 'rgba(40,36,30,.6)' });
+    txt(t0 + 1.0, .5, 'Confirm with your engineer before you pay.', 540, 1272, { font: '500 28px Inter', c: 'rgba(40,36,30,.6)' });
+  });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .12, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  const END = 18.40;
+  // ---- p1 · L01 HOOK: DON'T PAY. NOT YET. on screen from frame 0; a ₹ note held back by a raised palm. THE SLAM: the stamp re-presses on "Not".
+  scene(0, () => {
+    pre(() => {
+      Wr(-4, 'DON’T PAY.', 150, 410, { size: 140, cps: 40 });
+      note(-3.5, .6, 190, 860, 470, 236);
+      palm(-2.8, .6, 812, 940, 1.22);
+    });
+    restamp(wt('L01', 'Not'), 'NOT YET.', 556, 600, { size: 156, rot: -.06 });
+    const tp = wt('L01', 'pay');
+    [[880, 0], [978, 26], [1076, 0]].forEach(([y, dx], i) => line(tp + .1 + i * .07, .14, [176 - dx * .4, y], [124 - dx * .4, y], { w: 5, quiet: i > 0 }));
+    arrow(wt('L01', 'contractor') - .05, .3, [[700, 1150], [600, 1166], [500, 1150]], { w: 6, head: 20 });
+    Wr(wt('L01', 'until') - .05, '…until you’ve done this.', 160, 1290, { size: 58, cps: 24 });
+  });
+  // ---- p2 · L02: the wall stage that just finished; the next stage (plaster) slides over it. Orange: "covered."
+  scene(3.98, () => {
+    Wr(4.12, 'Check the stage', 150, 370, { size: 80, cps: 22 });
+    Wr(wt('L02', 'just') - .25, 'that just finished.', 150, 462, { size: 62, cps: 22 });
+    const ts = wt('L02', 'stage');
+    line(ts - .1, .25, [220, 1168], [890, 1166], { w: 6 });
+    bricks(ts, 1.0, 272, 1162, 9, 8);
+    Wr(ts + .55, 'Wall', 272, 878, { size: 58, cps: 16 });
+    tick(wt('L02', 'finished.'), 430, 858, 1.1);
+    const tn = wt('L02', 'next');
+    Wr(tn - .3, 'next stage →', 640, 760, { size: 50, cps: 24 });
+    slidePanel(tn + .05, .65, 258, 912, 586, 252);
+    Wr(tn + .75, 'Plaster', 300, 1060, { size: 64, cps: 18 });
+    Wr(wt('L02', 'covered.') - .05, 'covered.', 540, 1290, { size: 84, cps: 16, col: OR, align: 'center' });
+  });
+  // ---- p3 · L03: the before-you-pay checklist; ticks land on Walk / drawing / pending. Orange: the "pending" tick.
+  scene(8.72, () => {
+    pre(() => {
+      sheet(7.6, .3, 150, 262, 790, 1062);
+      Wr(7.7, 'Before you pay:', 200, 366, { size: 70, cps: 40 });
+      S(7.8, 7.9, [[200, 388], [420, 393], [560, 386]], { w: 6 });
+      [[500, 'Walk it with your engineer'], [760, 'Match it to the drawing'], [1020, 'Note what’s pending']].forEach(([y, s]) => {
+        cbox(7.9, 200, y - 34, 36); Wr(7.9, s, 260, y, { size: 50, cps: 60 });
+      });
+    });
+    const tw = wt('L03', 'Walk');
+    tick(tw + .04, 222, 482, 1.05);
+    house(tw + .3, .55, 420, 690, .5);
+    arrow(wt('L03', 'engineer.') - .2, .45, [[300, 700], [292, 560], [420, 548], [548, 562], [560, 680]], { w: 5, head: 16 });
+    const tm = wt('L03', 'Match');
+    plan(tm, .6, 270, 800, 230, 140);
+    Wr(tm + .35, '=', 560, 900, { size: 80, cps: 10 });
+    bricks(tm + .45, .5, 640, 940, 4, 4);
+    tick(wt('L03', 'drawing.'), 222, 742, 1.05);
+    const tn = wt('L03', 'Note');
+    [1090, 1160, 1230].forEach((y, i) => { line(tn + i * .14, .06, [270, y], [296, y], { w: 5, quiet: i > 0 }); squig(tn + .05 + i * .14, .16, 318, y, 300 - i * 50, { w: 4, quiet: i > 0 }); });
+    tick(wt('L03', 'pending.'), 222, 1002, 1.25, { col: OR });
+  });
+  // ---- p4 · L04: DONE + CHECKED -> PAY. Orange: "promised" struck through.
+  scene(13.2, () => {
+    Wr(wt('L04', 'Pay') - .05, 'Pay for…', 150, 380, { size: 84, cps: 18 });
+    const td = wt('L04', 'done'), tc = wt('L04', 'checked,');
+    ctx.font = '700 76px Kalam'; const wD = ctx.measureText('DONE').width, wC = ctx.measureText('CHECKED').width, wP = ctx.measureText('+').width;
+    const gap = 20, tk = 58, tot = wD + gap + tk + gap + wP + gap + wC + gap + tk; let x = 540 - tot / 2;
+    Wr(td - .1, 'DONE', x, 640, { size: 76, cps: 16 }); x += wD + gap;
+    tick(td + .25, x + 22, 604, 1.0); x += tk + gap;
+    Wr(tc - .25, '+', x, 640, { size: 76, cps: 12 }); x += wP + gap;
+    Wr(tc - .12, 'CHECKED', x, 640, { size: 76, cps: 22 }); x += wC + gap;
+    tick(tc + .32, x + 22, 604, 1.0);
+    arrow(tc + .35, .2, [[540, 700], [534, 770], [540, 836]], { w: 7 });
+    Wr(tc + .45, 'PAY', 540, 970, { size: 132, cps: 14, align: 'center' });
+    rect(tc + .6, .22, 400, 860, 280, 150, { w: 7 });
+    const tp = wt('L04', 'promised.');
+    Wr(wt('L04', 'not') - .02, 'promised', 540, 1215, { size: 84, cps: 28, align: 'center' });
+    line(tp + .05, .26, [356, 1188], [726, 1180], { col: OR, w: 15 });
+  });
+  // ---- p5 · L05: save this: an orange bookmark holding the checklist. Orange: the bookmark.
+  scene(16.42, () => {
+    Wr(wt('L05', 'Save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
+    const tb = wt('L05', 'this');
+    const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    S(tb - .05, tb + .5, q([[-140, -250], [140, -250], [140, 240], [0, 130], [-140, 240], [-140, -250]]), { col: OR, w: 14, smooth: false });
+    const tl = wt('L05', 'for');
+    [-140, -50, 40].forEach((y, i) => { tick(tl + i * .12, cx - 62, cy + y, .7); squig(tl + .06 + i * .12, .12, cx - 22, cy + y + 6, 100, { w: 4, quiet: true }); });
+    Wr(wt('L05', 'payment') - .15, 'for payment day', 540, 1200, { size: 74, cps: 24, align: 'center' });
+  });
+  endCardR01(END);
+}
+window.ready = boot(build);
+</script></body></html>
