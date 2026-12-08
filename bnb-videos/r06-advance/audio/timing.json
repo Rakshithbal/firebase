@@ -1,0 +1,53 @@
+{
+ "total_duration": 35.47,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.212,
+   "vo": "Your contractor asks for an advance. Don't answer with a number."
+  },
+  {
+   "id": 2,
+   "start": 4.562,
+   "end": 6.676,
+   "vo": "First, ask what the advance is for."
+  },
+  {
+   "id": 3,
+   "start": 7.076,
+   "end": 11.637,
+   "vo": "One. What exactly does it cover? Materials, labour, or getting started?"
+  },
+  {
+   "id": 4,
+   "start": 12.087,
+   "end": 14.976,
+   "vo": "Two. How will it be adjusted against later bills?"
+  },
+  {
+   "id": 5,
+   "start": 15.276,
+   "end": 18.872,
+   "vo": "Three. If work stops, what happens to the money not used?"
+  },
+  {
+   "id": 6,
+   "start": 19.372,
+   "end": 24.334,
+   "vo": "Get the answers in writing, pay in a way that leaves a record, and keep the receipt."
+  },
+  {
+   "id": 7,
+   "start": 24.684,
+   "end": 29.189,
+   "vo": "General guidance. Confirm the terms with your engineer or advocate."
+  },
+  {
+   "id": 8,
+   "start": 29.589,
+   "end": 32.669,
+   "vo": "Got a question? Comment it. We might answer it next."
+  }
+ ]
+}

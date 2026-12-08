@@ -1,0 +1,8 @@
+frames/
+stills/
+venv/
+__pycache__/
+out/_video.mp4
+_chunk*
+_chunks.txt
+audio_michael/premix.wav
