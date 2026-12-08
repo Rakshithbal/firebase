@@ -1,0 +1,47 @@
+{
+ "total_duration": 29.53,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.32,
+   "vo": "Don't pay a single rupee of token until you've seen this paper."
+  },
+  {
+   "id": 2,
+   "start": 4.67,
+   "end": 6.982,
+   "vo": "The e-khata. Here's what to check on it."
+  },
+  {
+   "id": 3,
+   "start": 7.382,
+   "end": 11.984,
+   "vo": "Check the owner's name, property details and measurements against your agreement."
+  },
+  {
+   "id": 4,
+   "start": 12.434,
+   "end": 16.572,
+   "vo": "If the name isn't the person taking your money, stop and ask why."
+  },
+  {
+   "id": 5,
+   "start": 16.872,
+   "end": 20.157,
+   "vo": "Take a copy to your advocate before any money moves."
+  },
+  {
+   "id": 6,
+   "start": 20.657,
+   "end": 24.389,
+   "vo": "General guidance. Your advocate confirms what applies."
+  },
+  {
+   "id": 7,
+   "start": 24.739,
+   "end": 26.734,
+   "vo": "Save this before you pay a token."
+  }
+ ]
+}
