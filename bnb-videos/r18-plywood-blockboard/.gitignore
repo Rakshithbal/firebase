@@ -1,0 +1,5 @@
+frames/
+stills/
+audio_michael/final_mix*.wav
+audio/__pycache__/
+build.log
