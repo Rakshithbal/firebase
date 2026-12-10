@@ -1,0 +1,240 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R14 Kitchen Platform</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'FINISH LINE', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R14 "Kitchen platform: decide these before it's cast" (Finish Line).
+// Local extensions only (the shared engine is untouched): custom drawn elements (k:'x'), header on from frame 0,
+// a pre-inked hook page (DECIDE BEFORE IT'S CAST. + platform + a raised hammer), the hammer strike on "breaking" as the single slam,
+// a silhouette fill, captions that clear before the end card, and a clean end card (logo + one tagline).
+const END = 21.25;                 // end card page
+const SLAM_T = 3.466;              // "BREAK-ing": stressed syllable onset measured on the VO (the estimated word start is 3.65)
+
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+
+// front elevation of a kitchen platform: slab on three supports, a shelf, floor line
+function platform(t0, d, x0, x1, top, th, floor, o = {}) {
+  rect(t0, d * .3, x0, top, x1 - x0, th, { w: 7 });
+  const sw = 30, xs = o.mid === false ? [x0 + 14, x1 - 14 - sw] : [x0 + 14, (x0 + x1) / 2 - sw / 2, x1 - 14 - sw];
+  xs.forEach((x, i) => S(t0 + d * (.3 + i * .1), t0 + d * (.4 + i * .1), [[x, top + th], [x, floor], [x + sw, floor], [x + sw, top + th]], { w: 6, smooth: false, quiet: i > 0 }));
+  if (o.shelf !== false) S(t0 + d * .65, t0 + d * .8, [[x0 + 14 + sw, top + th + (floor - top - th) * .5], [x1 - 14 - sw, top + th + (floor - top - th) * .5 + 2]], { w: 5, smooth: false, quiet: true });
+  S(t0 + d * .8, t0 + d, [[x0 - 50, floor], [x1 + 50, floor + 2]], { w: 6, smooth: false, quiet: true });
+}
+// a tap standing on the platform (elevation)
+function tapElev(t0, d, x, y, o = {}) { S(t0, t0 + d, [[x, y], [x, y - 70], [x + 10, y - 86], [x + 34, y - 88], [x + 48, y - 74], [x + 48, y - 58]], Object.assign({ w: 7 }, o)); }
+// hammer: marker strokes in local coords, grip end at the pivot, head at -220 on the x axis, striking face at y = +52
+function hammer(pivot, ts) {
+  const mk = (pts, w, sm = false) => new L.Stroke(pts, { w, smooth: sm, seed: seed++ });
+  const st = [mk([[-200, -11], [0, -13], [8, 0], [0, 13], [-200, 11]], 7),
+              mk([[-258, -70], [-182, -70], [-182, 52], [-258, 52], [-258, -68]], 8),
+              mk([[-258, 34], [-182, 34]], 4), mk([[-258, -52], [-182, -52]], 4),
+              mk([[-60, -13], [-60, 13]], 4), mk([[-40, -13], [-40, 13]], 4)];
+  const ang = td => {
+    if (td < ts - .62) return .8;
+    if (td < ts - .32) return L.lerp(.8, .98, L.eio(L.prog(td, ts - .62, ts - .32)));
+    if (td < ts) { const p = L.prog(td, ts - .32, ts); return L.lerp(.98, 0, p * p * p); }
+    return .1 * Math.sin(Math.PI * L.prog(td, ts, ts + .2));
+  };
+  cur.E.push({ t0: -9, k: 'x', draw: (td, b) => {
+    const a = ang(td);
+    ctx.save(); ctx.translate(pivot[0], pivot[1]); ctx.rotate(a);
+    ctx.fillStyle = 'rgba(250,247,238,.9)'; ctx.fillRect(-258, -70, 76, 122);
+    for (const s of st) ink(s, 1, INK, b, false);
+    ctx.restore();
+    if (td >= ts - .14 && td < ts + .07) { // speed arcs on the way down
+      ctx.save(); ctx.strokeStyle = 'rgba(27,28,32,.5)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [240, 280].forEach(r => { ctx.beginPath(); ctx.arc(pivot[0], pivot[1], r, Math.PI + .12, Math.PI + .62); ctx.stroke(); });
+      ctx.restore();
+    }
+  } });
+  EV.push({ t: +(ts - .32).toFixed(3), d: .3, kind: 'swing', x: .7, col: 'k' });
+  cur.slam = ts - .1; EV.push({ t: +ts.toFixed(3), d: .16, kind: 'slam', x: .6, col: 'o' });
+}
+// soft silhouette fill under a figure outline
+function silFill(t0, d, pts) {
+  cur.E.push({ t0, k: 'x', draw: (td) => { const p = L.prog(td, t0, t0 + d); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = .16 * L.eo(p); ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) ctx.lineTo(q[0], q[1]); ctx.closePath(); ctx.fill(); ctx.restore(); } });
+}
+// a simple standing figure, side-on, no face: head, body outline, one arm to the platform
+function figure(t0, d, cx, head, feet, hand, o = {}) {
+  const hr = 38, sh = head + hr + 18, hip = sh + (feet - sh) * .48;
+  const body = [[cx - 46, sh + 14], [cx - 30, sh], [cx + 30, sh], [cx + 46, sh + 16], [cx + 40, hip], [cx + 34, feet], [cx + 6, feet], [cx + 2, hip + 50], [cx - 4, feet], [cx - 32, feet], [cx - 40, hip], [cx - 46, sh + 14]];
+  silFill(t0 + d * .2, d * .8, body.concat());
+  silFill(t0 + d * .1, d * .5, L.arcPts(cx, head, hr, hr, 0, 6.3, 24));
+  ell(t0, d * .25, cx, head, hr, hr, { w: 7, a0: -1.6, a1: 4.75 });
+  S(t0 + d * .25, t0 + d * .7, body, { w: 7, smooth: false, quiet: true });
+  S(t0 + d * .7, t0 + d, [[cx + 22, sh + 10], [cx + 44, sh + 110], hand], { w: 8, smooth: false, quiet: true });
+}
+
+function endCardR14(t0) {
+  scene(t0, () => {
+    img(t0 + .12, .6, IMG_LOGO, 540, 800, 560);
+    txt(t0 + .7, .5, 'THE HONEST BUILDER’S GUIDE · HUBBALLI-DHARWAD', 540, 1080, { font: '600 25px Inter', ls: '3px', c: 'rgba(40,36,30,.66)' });
+  });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .12, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+// numbered heading with a box that gets ticked when the line finishes
+function heading(t0, num, text, tickT, size = 76) {
+  cbox(t0, 150, 344, 56);
+  Wr(t0 + .05, num + '. ' + text, 232, 392, { size, cps: 24 });
+  tick(tickT, 176, 366, 1.15);
+}
+
+function build() {
+  // ---- p1 · L01 HOOK: DECIDE BEFORE IT'S CAST. on screen from frame 0, platform + raised hammer. THE SLAM: hammer hits on "breaking", orange crack.
+  scene(0, () => {
+    pre(() => {
+      Wr(-4, 'DECIDE BEFORE', 148, 400, { size: 118, cps: 40 });
+      Wr(-3.6, 'IT’S CAST.', 148, 540, { size: 118, cps: 40 });
+      platform(-3.2, .6, 200, 900, 880, 70, 1200);
+      tapElev(-2.6, .2, 330, 880);
+    });
+    hammer([892, 828], SLAM_T);
+    Wr(wt('L01', 'kitchen') - .05, 'kitchen platform', 196, 1292, { size: 56, cps: 24 });
+    line(wt('L01', 'cast,'), .25, [150, 566], [560, 562], { w: 7 });
+    const ts = SLAM_T, q = .1;
+    [[[670, 880], [652, 904], [678, 926], [656, 952]], [[670, 882], [712, 898], [742, 888], [788, 916], [826, 906], [850, 930]],
+     [[668, 884], [624, 902], [598, 890], [552, 918], [516, 908]], [[656, 952], [662, 992], [646, 1036]], [[742, 888], [752, 944]], [[598, 890], [590, 944]]].forEach((p, i) => S(ts + i * .03, ts + q + i * .03, p, { col: OR, w: 9, smooth: false, quiet: true }));
+    [[[636, 864], [606, 832]], [[706, 862], [738, 830]], [[600, 874], [566, 862]], [[742, 872], [778, 858]]].forEach((p, i) => S(ts + .02, ts + .1, p, { col: OR, w: 7, smooth: false, quiet: true }));
+  });
+  // ---- p2 · L02: BEFORE THE PLATFORM: + three empty boxes. Orange: underline on "first."
+  scene(4.50, () => {
+    Wr(wt('L02', 'So') - .1, 'BEFORE THE PLATFORM:', 150, 420, { size: 78, cps: 30 });
+    const t3 = wt('L02', 'three');
+    [640, 860, 1080].forEach((y, i) => {
+      const tt = t3 + i * .2;
+      Wr(tt, String(i + 1) + '.', 160, y + 58, { size: 70, cps: 14 });
+      cbox(tt + .06, 250, y, 74);
+      S(tt + .12, tt + .3, [[360, y + 70], [930, y + 68]], { w: 3.5, smooth: false, quiet: true, col: 'rgba(36,86,214,.7)' });
+    });
+    S(wt('L02', 'first.'), wt('L02', 'first.') + .3, [[150, 452], [520, 458], [900, 448]], { col: OR, w: 10 });
+  });
+  // ---- p3 · L03: the height. Figure (no face) at the platform, height arrow. Orange: the arrow + "SUITS THE COOK".
+  scene(6.78, () => {
+    heading(wt('L03', 'One.') - .05, '1', 'The height', wt('L03', 'most.'));
+    const th = wt('L03', 'height.');
+    platform(th - .05, .55, 400, 740, 860, 40, 1220, { mid: false });
+    figure(wt('L03', 'whoever') - .2, .5, 268, 668, 1220, [408, 856]);
+    const tsu = wt('L03', 'suit');
+    dashed(tsu - .3, .2, [748, 860], [830, 860], { n: 4, w: 4 });
+    S(tsu - .12, tsu + .18, [[806, 1214], [808, 868]], { col: OR, w: 8, smooth: false });
+    S(tsu + .18, tsu + .26, [[786, 892], [807, 866], [830, 890]], { col: OR, w: 7, smooth: false, quiet: true });
+    S(tsu + .18, tsu + .26, [[786, 1190], [807, 1216], [830, 1190]], { col: OR, w: 7, smooth: false, quiet: true });
+    Wr(tsu + .05, 'SUITS THE COOK', 400, 800, { size: 58, cps: 24, col: OR });
+  });
+  // ---- p4 · L04: sink + water points, top view. Orange: the tap and drain points.
+  scene(10.22, () => {
+    heading(wt('L04', 'Two.') - .05, '2', 'Sink + water', wt('L04', 'go.'));
+    const t0 = wt('L04', 'Where');
+    // wall (double line, hatched) + platform top, seen from above
+    S(t0, t0 + .2, [[160, 600], [930, 602]], { w: 7, smooth: false });
+    S(t0 + .1, t0 + .3, [[160, 640], [930, 641]], { w: 5, smooth: false, quiet: true });
+    for (let i = 0; i < 12; i++) S(t0 + .15 + i * .015, t0 + .2 + i * .015, [[186 + i * 64, 638], [214 + i * 64, 604]], { w: 3, smooth: false, quiet: true });
+    rect(t0 + .25, .3, 160, 640, 770, 290, { w: 7, quiet: true });
+    Wr(t0 + .4, 'platform (top view)', 176, 1010, { size: 44, cps: 30 });
+    const tsk = wt('L04', 'sink');
+    S(tsk - .05, tsk + .3, [[450, 690], [690, 690], [706, 706], [706, 870], [690, 886], [450, 886], [434, 870], [434, 706], [452, 689]], { w: 8, smooth: false });
+    S(tsk + .2, tsk + .4, [[462, 712], [678, 712], [680, 862], [460, 862], [460, 714]], { w: 4, smooth: false, quiet: true });
+    Wr(tsk + .1, 'SINK', 196, 808, { size: 60, cps: 16 });
+    arrow(tsk + .3, .18, [[352, 790], [420, 790]], { w: 5, head: 16, quiet: true });
+    const tw = wt('L04', 'water');
+    ell(tw - .05, .2, 570, 670, 22, 22, { col: OR, w: 7 });                 // tap / water point at the wall
+    S(tw + .12, tw + .25, [[570, 692], [570, 760]], { col: OR, w: 7, smooth: false, quiet: true });
+    Wr(tw + .1, 'tap', 760, 560, { size: 52, cps: 16 });
+    S(tw + .2, tw + .35, [[752, 548], [660, 560], [600, 660]], { w: 4, quiet: true });
+    const tp = wt('L04', 'points');
+    ell(tp - .05, .2, 570, 800, 20, 20, { col: OR, w: 7 });                 // drain
+    cross(tp + .12, 570, 800, .5, { col: OR, quiet: true });
+    Wr(tp + .1, 'drain', 770, 1110, { size: 52, cps: 16 });
+    S(tp + .2, tp + .35, [[790, 1070], [740, 940], [596, 812]], { w: 4, quiet: true });
+  });
+  // ---- p5 · L05: gas, switches, chimney on the wall (elevation). Orange: the chimney outline (dashed: planned, not fitted).
+  scene(12.80, () => {
+    heading(wt('L05', 'Three.') - .05, '3', 'Gas · switch · chimney', wt('L05', 'go.'), 60);
+    const t0 = wt('L05', 'Where');
+    platform(t0 - .1, .5, 180, 900, 900, 40, 1220);
+    // hob on the platform: low body + two burners
+    S(t0 + .3, t0 + .5, [[250, 900], [250, 872], [520, 872], [520, 900]], { w: 6, smooth: false, quiet: true });
+    ell(t0 + .45, .12, 320, 864, 40, 9, { w: 5, quiet: true }); ell(t0 + .5, .12, 450, 864, 40, 9, { w: 5, quiet: true });
+    const tg = wt('L05', 'gas,');
+    S(tg - .1, tg + .15, [[580, 640], [580, 760], [600, 790], [640, 790]], { w: 9, smooth: false });         // gas pipe point on the wall
+    S(tg + .1, tg + .2, [[566, 700], [594, 714], [594, 694], [566, 708], [566, 700]], { w: 5, smooth: false, quiet: true }); // valve
+    Wr(tg + .05, 'gas', 610, 690, { size: 50, cps: 14 });
+    const tsw = wt('L05', 'switches');
+    [[720, 660], [720, 760]].forEach(([x, y], i) => {
+      rect(tsw - .05 + i * .15, .15, x, y, 150, 70, { w: 6, quiet: i > 0 });
+      [0, 1, 2].forEach(k => S(tsw + .1 + i * .15 + k * .03, tsw + .14 + i * .15 + k * .03, rectPts(x + 22 + k * 40, y + 20, 24, 30), { w: 4, smooth: false, quiet: true }));
+    });
+    Wr(tsw + .2, 'switches', 716, 620, { size: 50, cps: 18 });
+    const tc = wt('L05', 'chimney');
+    const hood = [[230, 760], [540, 760], [490, 640], [420, 640], [420, 470], [350, 470], [350, 640], [280, 640], [230, 760]];
+    for (let i = 0; i < hood.length - 1; i++) dashed(tc - .1 + i * .06, .1, hood[i], hood[i + 1], { col: OR, w: 7, n: Math.max(2, Math.round(Math.hypot(hood[i + 1][0] - hood[i][0], hood[i + 1][1] - hood[i][1]) / 40)), quiet: i > 0 });
+    Wr(tc + .2, 'chimney', 440, 540, { size: 50, cps: 18 });
+  });
+  // ---- p6 · L06: mark them on the wall before the platform goes in. Orange: the X marks.
+  scene(16.12, () => {
+    Wr(wt('L06', 'Mark') - .1, 'Mark them on the wall', 150, 400, { size: 78, cps: 26 });
+    const tw = wt('L06', 'wall');
+    S(tw - .3, tw, [[160, 1220], [930, 1222]], { w: 6, smooth: false, quiet: true });
+    const marks = [[330, 560, 'chimney'], [300, 820, 'gas'], [560, 800, 'tap'], [780, 740, 'switch'], [560, 1100, 'drain']];
+    const tm = wt('L06', 'them');
+    marks.forEach(([x, y, s], i) => { cross(tm + i * .16, x, y, .8, { col: OR, quiet: i > 0 }); Wr(tm + .1 + i * .16, s, x + 34, y + 54, { size: 42, cps: 22 }); });
+    const tp = wt('L06', 'platform');
+    dashed(tp - .2, .45, [170, 900], [920, 900], { n: 14, w: 5 });
+    dashed(tp - .05, .45, [170, 940], [920, 940], { n: 14, w: 5, quiet: true });
+    Wr(tp + .1, 'platform goes here', 300, 1004, { size: 46, cps: 30 });
+  });
+  // ---- p7 · L07: save this. Orange: the bookmark.
+  scene(19.30, () => {
+    Wr(wt('L07', 'Save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
+    const tb = wt('L07', 'this');
+    const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    S(tb - .05, tb + .45, q([[-140, -250], [140, -250], [140, 240], [0, 130], [-140, 240], [-140, -250]]), { col: OR, w: 14, smooth: false });
+    const tl = wt('L07', 'for');
+    [-140, -50, 40].forEach((y, i) => { tick(tl + i * .1, cx - 62, cy + y, .7); squig(tl + .05 + i * .1, .12, cx - 22, cy + y + 6, 100, { w: 4, quiet: true }); });
+    Wr(wt('L07', 'kitchen') - .2, 'for kitchen day', 540, 1200, { size: 74, cps: 24, align: 'center' });
+  });
+  endCardR14(END);
+}
+window.ready = boot(build);
+</script></body></html>
