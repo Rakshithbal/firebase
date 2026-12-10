@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R21 Need Engineer</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R21 "Ask BNB: do I really need an engineer for a small house?"
+// Local extensions only (the shared engine is untouched): custom drawn elements (k:'x'), header on from frame 0,
+// a pre-inked hook page (SMALL HOUSE. BIG DECISIONS. + the quote in a speech bubble), the engine's rubber stamp "?" on "agree"
+// as the single slam, sticky notes, a flat-roof house with footings, a rolled drawing, captions cleared before a clean end card.
+const END = 26.70;                 // end card page (VO ends 26.46)
+const SLAM_T = 3.85;               // stamp event; it lands 0.12 s later = 3.97 s, the "-GREE" onset of "agree" measured on the VO
+
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: the engine's slip, cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+
+// sticky note: pale yellow square dropped onto the pad (tiny settle), blue tape strip, lifted lower corner
+function sticky(t0, x, y, w, h, o = {}) {
+  const r = L.rng(seed++); const specks = [...Array(120)].map(() => [r() * w, r() * h, .5 + r() * 1.2]);
+  cur.E.push({ t0, k: 'x', draw: (td) => {
+    const p = L.prog(td, t0, t0 + .22); if (p <= 0) return; const e = L.eo(p), s = L.lerp(1.06, 1, e);
+    ctx.save(); ctx.globalAlpha = Math.min(1, p * 2.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.shadowColor = 'rgba(80,60,30,.22)'; ctx.shadowBlur = 18 * e; ctx.shadowOffsetY = 8 * e;
+    ctx.fillStyle = '#fbeeb0'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h - 40); ctx.quadraticCurveTo(w - 8, h - 6, w - 60, h + 2); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(160,120,40,.08)'); ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = 'rgba(150,120,60,.18)'; for (const [a, c, rr] of specks) { ctx.beginPath(); ctx.arc(a, c, rr, 0, 6.3); ctx.fill(); }
+    ctx.fillStyle = 'rgba(200,170,90,.35)'; ctx.beginPath(); ctx.moveTo(w, h - 40); ctx.quadraticCurveTo(w - 14, h - 22, w - 60, h + 2); ctx.quadraticCurveTo(w - 30, h - 30, w, h - 40); ctx.fill();
+    ctx.save(); ctx.translate(w / 2, -6); ctx.rotate(o.tape ?? -.04); ctx.fillStyle = 'rgba(36,86,214,.20)'; ctx.fillRect(-90, -18, 180, 40); ctx.restore();
+    ctx.restore();
+  } });
+  EV.push({ t: +t0.toFixed(3), d: .22, kind: 'stick', x: +((x + w / 2) / W).toFixed(3), col: 'k' });
+}
+// flat-roof house in elevation: walls, an RCC slab overhanging on top, door, window; ground line; optional footings + soil hatch
+function flatHouse(t0, d, cx, gy, s = 1, o = {}) {
+  const w = 300 * s, h = 210 * s, x = cx - w / 2, top = gy - h, ov = 26 * s, st = 34 * s;
+  S(t0, t0 + d * .3, [[x, gy], [x, top], [x + w, top], [x + w, gy]], Object.assign({ smooth: false, w: 7 }, o));
+  S(t0 + d * .3, t0 + d * .5, rectPts(x - ov, top - st, w + ov * 2, st), Object.assign({ smooth: false, w: 7, quiet: true }, o));
+  S(t0 + d * .5, t0 + d * .65, [[cx + 40 * s, gy], [cx + 40 * s, gy - 120 * s], [cx + 96 * s, gy - 120 * s], [cx + 96 * s, gy]], Object.assign({ smooth: false, w: 5, quiet: true }, o));
+  S(t0 + d * .65, t0 + d * .8, rectPts(x + 40 * s, top + 50 * s, 74 * s, 60 * s), Object.assign({ smooth: false, w: 5, quiet: true }, o));
+  S(t0 + d * .65, t0 + d * .8, [[x + 77 * s, top + 50 * s], [x + 77 * s, top + 110 * s]], Object.assign({ smooth: false, w: 3.5, quiet: true }, o));
+  S(t0 + d * .8, t0 + d, [[x - 120 * s, gy], [x + w + 120 * s, gy + 2]], Object.assign({ smooth: false, w: 6, quiet: true }, o));
+  if (o.footings) {
+    const fd = 100 * s, fw = 90 * s;
+    [x, x + w].forEach((wx, i) => {
+      S(t0 + d * (.85 + i * .05), t0 + d * (.95 + i * .05), [[wx - 12 * s, gy], [wx - 12 * s, gy + fd], [wx - fw / 2, gy + fd], [wx - fw / 2, gy + fd + 28 * s], [wx + fw / 2, gy + fd + 28 * s], [wx + fw / 2, gy + fd], [wx + 12 * s, gy + fd], [wx + 12 * s, gy]], Object.assign({ smooth: false, w: 5, quiet: true }, o));
+    });
+  }
+}
+function soilHatch(t0, d, x0, x1, y0, y1) { // short ground hatch strokes below the ground line
+  const r = L.rng(seed++); let k = 0;
+  for (let y = y0; y < y1; y += 34) for (let x = x0 + (k++ % 2) * 20; x < x1; x += 52) {
+    const tt = t0 + d * r(); S(tt, tt + .06, [[x, y], [x + 18, y + 16]], { w: 3.5, smooth: false, quiet: true, col: 'rgba(27,28,32,.75)' });
+  }
+}
+// a rolled drawing: cylinder roll with a partly unrolled sheet showing plan lines
+function rolledSheet(t0, d, x, y, w, h) {
+  fill(t0, d * .4, x, y, w, h, { c: 'rgba(250,247,238,.95)' });
+  S(t0, t0 + d * .3, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { w: 6, smooth: false });
+  ell(t0 + d * .3, d * .15, x + w, y + h / 2, 16, h / 2, { w: 5, quiet: true, a0: -1.6, a1: 4.7 });       // roll end
+  ell(t0 + d * .45, d * .1, x + w, y + h / 2, 6, h * .22, { w: 3.5, quiet: true, a0: -1.6, a1: 4.7 });
+  S(t0 + d * .55, t0 + d * .75, rectPts(x + 18, y + 18, w * .55, h - 36), { w: 3.5, smooth: false, quiet: true, col: BLUE });   // plan lines (blue pencil)
+  S(t0 + d * .75, t0 + d * .9, [[x + 18 + w * .3, y + 18], [x + 18 + w * .3, y + h * .6]], { w: 3, smooth: false, quiet: true, col: BLUE });
+  S(t0 + d * .8, t0 + d, [[x + 18, y + h * .55], [x + 18 + w * .3, y + h * .55]], { w: 3, smooth: false, quiet: true, col: BLUE });
+}
+function endCardR21(t0) {
+  scene(t0, () => {
+    img(t0 + .12, .6, IMG_LOGO, 540, 800, 560);
+    txt(t0 + .7, .5, 'THE HONEST BUILDER’S GUIDE · HUBBALLI-DHARWAD', 540, 1080, { font: '600 25px Inter', ls: '3px', c: 'rgba(40,36,30,.66)' });
+  });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .12, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // ---- p1 · L01 HOOK: SMALL HOUSE. BIG DECISIONS. + the quote, all on screen from frame 0. THE SLAM: orange "?" stamp on "agree".
+  scene(0, () => {
+    pre(() => {
+      Wr(-4, 'SMALL HOUSE.', 148, 398, { size: 112, cps: 40 });
+      Wr(-3.6, 'BIG DECISIONS.', 148, 528, { size: 112, cps: 40 });
+      bubble(-3.2, .5, 480, 800, 350, 150, [240, 1010], { w: 7 });
+      Wr(-2.8, '“Small house,', 470, 780, { size: 64, cps: 40, align: 'center' });
+      Wr(-2.5, 'no engineer needed.”', 470, 862, { size: 64, cps: 40, align: 'center' });
+    });
+    flatHouse(wt('L01', 'Small') - .05, .9, 640, 1240, .95);
+    line(wt('L01', 'Hear') - .05, .3, [150, 552], [640, 548], { w: 7 });
+    stamp(SLAM_T, '?', 846, 760, { size: 300, rot: .1 });
+  });
+  // ---- p2 · L02: "Someone asked us:" + ASK BNB sticky with the question. Orange: a ring round "engineer".
+  scene(4.52, () => {
+    Wr(wt('L02', 'Someone') - .05, 'Someone asked us:', 150, 410, { size: 72, cps: 26 });
+    const ts = wt('L02', 'asked');
+    sticky(ts, 180, 520, 720, 620, { tape: -.05 });
+    Wr(ts + .25, 'ASK BNB', 230, 640, { size: 76, cps: 22 });
+    S(ts + .55, ts + .75, [[230, 664], [400, 668], [520, 662]], { w: 6 });
+    Wr(wt('L02', 'Do') - .02, 'Do I really need', 240, 800, { size: 70, cps: 17 });
+    const te = wt('L02', 'an');
+    Wr(te - .02, 'an engineer for', 240, 920, { size: 70, cps: 19 });
+    Wr(wt('L02', 'a', 1) - .02, 'a small house?', 240, 1040, { size: 70, cps: 15 });
+    ctx.font = '700 70px Kalam'; const x0 = 240 + ctx.measureText('an ').width, we = ctx.measureText('engineer').width;
+    ell(wt('L02', 'engineer') + .1, .4, x0 + we / 2, 900, we / 2 + 14, 46, { col: OR, w: 8, a0: -2.6, a1: 3.9 });
+  });
+  // ---- p3 · L03: a small flat-roof house; SOIL / SLAB / DRAWINGS label in on their words. Orange: the three pointer arrows.
+  scene(8.95, () => {
+    Wr(wt('L03', 'Even') - .05, 'Even a small house…', 150, 410, { size: 74, cps: 26 });
+    const th = wt('L03', 'house', 0);
+    flatHouse(th - .1, .8, 470, 1010, 1.05, { footings: true });
+    const tso = wt('L03', 'soil,');
+    soilHatch(tso - .3, .5, 170, 800, 1030, 1150);
+    Wr(tso, 'SOIL', 160, 1262, { size: 64, cps: 14 });
+    arrow(tso + .15, .25, [[230, 1210], [262, 1170], [296, 1140]], { col: OR, w: 7, head: 20 });
+    const tsl = wt('L03', 'slab,');
+    Wr(tsl - .05, 'SLAB', 160, 640, { size: 64, cps: 14 });
+    arrow(tsl + .1, .25, [[300, 646], [312, 672], [318, 700]], { col: OR, w: 7, head: 18 });
+    const tdr = wt('L03', 'drawings');
+    rolledSheet(tdr - .35, .5, 720, 820, 190, 150);
+    Wr(tdr + .05, 'DRAWINGS', 640, 1262, { size: 64, cps: 18 });
+    arrow(tdr + .3, .25, [[820, 1210], [818, 1100], [812, 990]], { col: OR, w: 7, head: 20 });
+    const tm = wt('L03', 'match.');
+    Wr(tm - .1, 'match', 742, 770, { size: 50, cps: 14 });
+    S(tm + .2, tm + .35, [[704, 880], [660, 880]], { w: 5, smooth: false, quiet: true });
+    S(tm + .3, tm + .45, [[704, 906], [660, 906]], { w: 5, smooth: false, quiet: true });
+  });
+  // ---- p4 · L04: An engineer: a checklist on a sheet; three orange ticks on soil / structure / stage.
+  scene(14.42, () => {
+    Wr(wt('L04', 'An') - .05, 'An engineer…', 150, 410, { size: 80, cps: 22 });
+    sheet(wt('L04', 'engineer') + .1, .35, 150, 500, 790, 780);
+    const rows = [[640, 'checks the soil', wt('L04', 'checks', 0), wt('L04', 'soil,') + .1],
+                  [860, 'designs the structure', wt('L04', 'designs'), wt('L04', 'structure,') + .35],
+                  [1080, 'checks each stage', wt('L04', 'checks', 1), wt('L04', 'stage') + .1]];
+    rows.forEach(([y, s, tw, tt]) => {
+      cbox(tw - .2, 200, y - 44, 52);
+      Wr(tw - .05, s, 290, y, { size: 62, cps: 26 });
+      tick(tt, 222, y - 30, 1.25, { col: OR });
+    });
+    Wr(wt('L04', 'before') - .02, '…before you pay', 290, 1170, { size: 50, cps: 22 });
+  });
+  // ---- p5 · L05: the line itself, big and calm. Orange: underline under "small mistakes." (no slam).
+  scene(20.30, () => {
+    Wr(wt('L05', 'A') - .05, 'A small house', 540, 640, { size: 100, cps: 22, align: 'center' });
+    Wr(wt('L05', 'doesn\'t') - .08, 'doesn’t mean', 540, 800, { size: 100, cps: 24, align: 'center' });
+    Wr(wt('L05', 'small', 1) - .1, 'small mistakes.', 540, 980, { size: 108, cps: 24, align: 'center' });
+    ctx.font = '700 108px Kalam'; const wm = ctx.measureText('small mistakes').width;
+    S(wt('L05', 'mistakes.') + .2, wt('L05', 'mistakes.') + .7, [[540 - wm / 2 - 10, 1018], [540, 1024], [540 + wm / 2 + 10, 1014]], { col: OR, w: 11 });
+    S(wt('L05', 'mistakes.') + .55, wt('L05', 'mistakes.') + .85, [[540 - wm / 2 + 30, 1046], [540, 1050], [540 + wm / 2 - 30, 1042]], { col: OR, w: 7, quiet: true });
+  });
+  // ---- p6 · L06: "Got a question?" + ASK BNB sticky, then an orange comment bubble.
+  scene(23.10, () => {
+    Wr(wt('L06', 'Got') - .05, 'Got a question?', 150, 410, { size: 80, cps: 22 });
+    const tq = wt('L06', 'question?');
+    sticky(tq - .05, 200, 510, 600, 420, { tape: .04 });
+    Wr(tq + .15, 'ASK BNB', 250, 620, { size: 76, cps: 22 });
+    S(tq + .45, tq + .62, [[250, 644], [420, 648], [540, 642]], { w: 6 });
+    squig(tq + .5, .3, 254, 730, 360, { w: 4.5, quiet: true }); squig(tq + .7, .25, 254, 800, 280, { w: 4.5, quiet: true });
+    Wr(tq + .6, '?', 690, 820, { size: 150, cps: 8 });
+    const tc = wt('L06', 'Comment');
+    bubble(tc - .05, .4, 620, 1080, 280, 100, [470, 1250], { col: OR, w: 8 });
+    Wr(tc + .15, 'comment it', 620, 1102, { size: 70, cps: 20, align: 'center' });
+    Wr(wt('L06', 'We') - .02, 'we might answer it next', 940, 1310, { size: 46, cps: 28, align: 'right' });
+  });
+  endCardR21(END);
+}
+window.ready = boot(build);
+</script></body></html>
