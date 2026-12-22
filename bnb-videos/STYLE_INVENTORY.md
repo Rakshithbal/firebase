@@ -39,6 +39,24 @@ Every video style found across this repo, the skills and libraries used in these
 
 The PC folders (`VAASTU`, `bnb`, `banda baja bandhook` on DESKTOP-BJLDH1S) are in your Remote Control list but aren't offered to cloud sessions, so this session can't open them.
 
+## 4b. Found in your local Claude Code chats on the PC (scanned 329 chats, 23 with style lists)
+- **Earlier BNB style decision (3 Dec):** the 9 BNB samples were ranked for construction content:
+  - **Hero styles:** 02 isometric 3D house and 05 instruction manual.
+  - **Series styles:** 07 Swiss data (money) and 03 exploded teardown (comparisons).
+  - **Seasonal:** 09 Karnataka heritage.
+  - **Niche:** 01 document board, 04 notebook (a cheap workhorse) and 06 local map.
+- **Already made on the PC:** a **Vox-style explainer** cement video and a **Remotion** OPC-grades Short. There's also a Remotion **map-reels** project in `bnb\map-reels`, a **takiya 3D** demo, and a **"Zack D Films"-style** cartoon demo (`bnb\zach-pro-demo`). The last one imitates a real creator's look, so don't use it for BNB.
+- **Lemo-Opuscar is installed locally** at `F:\lemo-opuscar`: 66 styles, an older version than the 99-style clone here.
+- **More libraries counted on 8 Dec:** about 290 styles in total, including **210 HyperFrames scene blocks** and **13 HyperFrames frame presets** (biennale-yellow, cobalt-grid, editorial-forest, bold-poster…), plus ghost-editor with 19 styles and 7 presets (cinematic, clean, editorial, kinetic, launch, meme, pop).
+- **civil-reel project (15 Dec), 10 reference formats:** three-way test, isometric step-by-step build, realistic 3D assembly, 3D explainer with word captions, AI construction time-lapse, "comment X for the prompt", drone before/after with overlays, collage documentary, talking head with animated text, catalogue 3D pop-out. Also a finished **"red style"** talking-head recreation (`civil-reel\whats-your-niche-red-style.mp4`).
+- **Instagram reference analysis (G:\Instagram Reels 2026-12-15):**
+  - Style layers: 12 looks (game-style 3D, X-ray 3D, house cut open, neon blueprint, drone with labels…), 17 formats, 8 presenter types, 8 text styles, 6 CTAs and 4 audio styles.
+  - 6 recipes: "What if…" failures, Your site decoded, Same plot two builders, Watch your house get built, Handover proof, "Mistri ji, why…?".
+  - 61 editing moves.
+- **Other projects (not BNB):**
+  - Devi episode: 6 rendered style tests in `G:\devi-episode\style-tests-out` (gilded illumination, shadow puppetry, stained glass, woodcut, paper-cut lightbox, silhouette rhythm), plus a custom Kangra × Pattachitra look.
+  - AasaN: glass product render, Swiss motion and Memphis diorama tests, and a clay-3D image design system.
+
 ## 5. Shortlist for the 60 YouTube videos (16:9)
 1. **Vox-style editorial explainer** as the channel's main look (legal, money, calculators, mistakes, repairs)
 2. **Editorial blueprint** for house plans, elevation, Vaastu, facing (YT01 hook already built)
