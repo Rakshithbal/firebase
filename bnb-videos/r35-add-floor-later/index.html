@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R35 Add a Floor Later</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R35 "Ask BNB #1: Can I add another floor later?" (Ask BNB). R14/R28 local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). The single slam: the orange ASK FIRST stamp on "safe".
+// No loads, sizes or rules are drawn: the answer is "ask your engineer", and the reel says only what the script says.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+// house elevation, one storey (or two with dashed upper floor): slab lines, columns, footings
+function frame2d(t0, d, x0, x1, gnd, storeyH, floors, o = {}) {
+  const cols = [x0, (x0 + x1) / 2, x1];
+  S(t0, t0 + d * .2, [[x0 - 80, gnd], [x1 + 80, gnd + 2]], { w: 6, smooth: false, quiet: o.quiet });
+  cols.forEach((x, i) => { rect(t0 + d * (.2 + i * .05), d * .1, x - 40, gnd + 40, 80, 40, { w: 6, quiet: true });         // footing
+    S(t0 + d * (.3 + i * .05), t0 + d * (.45 + i * .05), [[x - 14, gnd + 40], [x - 14, gnd - storeyH], [x + 14, gnd - storeyH], [x + 14, gnd + 40]], { w: 6, smooth: false, quiet: true }); });
+  rect(t0 + d * .6, d * .2, x0 - 30, gnd - storeyH - 34, x1 - x0 + 60, 34, { w: 7, quiet: true });                         // beam + slab
+}
+function endCardR35(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // ---- p1 · L01 HOOK: ADD A FLOOR LATER? on screen from frame 0, a one-storey frame with a dashed second floor above.
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'ADD A FLOOR', 148, 420, { size: 112, cps: 40 });
+      Wr(-3.6, 'LATER?', 148, 556, { size: 112, cps: 40 });
+      frame2d(-3.2, .6, 300, 780, 1180, 250, 1);
+    });
+    Wr(wt('L01', 'question') - .1, 'a question we hear a lot', 160, 1300, { size: 48, cps: 26 });
+    const ta = wt('L01', 'another');
+    dashed(ta, .35, [270, 650], [810, 650], { n: 8, w: 6, col: BLUE });
+    dashed(ta + .1, .35, [270, 900], [270, 650], { n: 5, w: 6, col: BLUE, quiet: true });
+    dashed(ta + .2, .35, [810, 900], [810, 650], { n: 5, w: 6, col: BLUE, quiet: true });
+    Wr(ta + .25, '+1 ?', 470, 800, { size: 80, cps: 12, col: BLUE });
+  });
+  // ---- p2 · L02: it depends on the design of the foundation, columns, beams (each circled as it is said)
+  scene(TW(ls('L02') - .3), () => {
+    Wr(ls('L02') - .05, 'It depends on the design of:', 150, 400, { size: 64, cps: 28 });
+    const t0 = ls('L02') + .2;
+    frame2d(t0, .7, 300, 780, 1150, 380, 1, { quiet: true });
+    const tf = wt('L02', 'foundation,'), tc = wt('L02', 'columns'), tb = wt('L02', 'beams');
+    ell(tf - .05, .3, 540, 1210, 330, 70, { col: OR, w: 7 }); Wr(tf + .1, 'foundation', 640, 1300, { size: 50, cps: 22 });
+    ell(tc - .05, .3, 780, 960, 70, 230, { col: OR, w: 7, quiet: true }); Wr(tc + .1, 'columns', 860, 900, { size: 50, cps: 22 });
+    ell(tb - .05, .3, 540, 750, 330, 60, { col: OR, w: 7, quiet: true }); Wr(tb + .1, 'beams', 150, 640, { size: 50, cps: 22 });
+  });
+  // ---- p3 · L03: designed for one floor may not be safe for two. THE SLAM: ASK FIRST stamp on "safe".
+  scene(TW(ls('L03') - .3), () => {
+    Wr(ls('L03') - .05, 'Designed for 1 floor', 150, 400, { size: 72, cps: 28 });
+    const t0 = ls('L03') + .3;
+    frame2d(t0, .6, 300, 780, 1150, 260, 1);
+    const tt = wt('L03', 'two.');
+    dashed(tt - .7, .4, [270, 856], [810, 856], { n: 8, w: 6 });
+    dashed(tt - .6, .4, [300, 856], [300, 600], { n: 5, w: 6, quiet: true }); dashed(tt - .5, .4, [780, 856], [780, 600], { n: 5, w: 6, quiet: true });
+    Wr(tt - .3, 'for 2?', 380, 760, { size: 78, cps: 16 });
+    stamp(wt('L03', 'safe') + .02, 'ASK FIRST', 560, 1040, { size: 120, rot: -.07 });
+  });
+  // ---- p4 · L04: might build up later? tell your engineer NOW, before the design. Orange: NOW.
+  scene(TW(ls('L04') - .3), () => {
+    Wr(ls('L04') - .05, 'Might build up later?', 150, 400, { size: 72, cps: 28 });
+    const te = wt('L04', 'engineer'), tn = wt('L04', 'now,'), td = wt('L04', 'design');
+    Wr(te - .2, 'tell your engineer', 150, 560, { size: 66, cps: 26 });
+    Wr(tn - .05, 'NOW', 680, 560, { size: 84, cps: 12, col: OR });
+    sheet(td - .35, .35, 250, 700, 580, 420, {});
+    for (let i = 0; i < 5; i++) squig(td - .1 + i * .06, .12, 290, 770 + i * 56, 420 - i * 30, { w: 3, quiet: true });
+    Wr(td + .1, 'before the design', 250, 1220, { size: 60, cps: 24 });
+  });
+  // ---- p5 · L05: already built? a structural engineer checks before you add anything. Orange: the check.
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Already built?', 150, 400, { size: 80, cps: 26 });
+    const t0 = wt('L05', 'built,') + .1;
+    frame2d(t0, .6, 300, 780, 1150, 300, 1, { quiet: true });
+    const ts = wt('L05', 'structural'), tc = wt('L05', 'check');
+    Wr(ts - .1, 'structural engineer', 150, 560, { size: 62, cps: 26 });
+    magnifier(tc - .15, .35, 640, 900, 110, {});
+    tick(tc + .3, 800, 1010, 1.4, { col: OR });
+    Wr(wt('L05', 'add') - .2, 'check before you add', 150, 1300, { size: 60, cps: 24 });
+  });
+  // ---- p6 · L06: got a question? comment it.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Got a question?', 150, 400, { size: 90, cps: 22 });
+    const tc = wt('L06', 'comment');
+    bubble(tc - .1, .4, 540, 820, 300, 170, [420, 1060], {});
+    squig(tc + .25, .2, 360, 790, 330, { w: 4, quiet: true }); squig(tc + .35, .2, 360, 850, 250, { w: 4, quiet: true });
+    Wr(tc + .1, 'comment it', 330, 1200, { size: 70, cps: 22 });
+    S(wt('L06', 'next.') - .05, wt('L06', 'next.') + .3, [[330, 1232], [620, 1238], [760, 1228]], { col: OR, w: 10 });
+  });
+  endCardR35(END);
+}
+window.ready = boot(build);
+</script></body></html>
