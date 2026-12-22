@@ -1,6 +1,6 @@
 # Y07 · 10 mistakes during house construction (script v1)
 
-- Length: about 6.5 min (≈ 900 words). Look: 3D kit site stages (`A.site`: pit, footings, columns, plinth, slab, bricks) + numbered UI counter. Review: engineer; payment advice: CA / advocate.
+- Length: **draft narration 285 words ≈ 1.9 min; target 6–7 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit site stages (`A.site`: pit, footings, columns, plinth, slab, bricks) + numbered UI counter. Review: engineer; payment advice: CA / advocate.
 - No loss figures. The sheet's Short title "costs lakhs" is reworded unless a source is provided.
 
 ## 0. Opening (0:00–0:20)

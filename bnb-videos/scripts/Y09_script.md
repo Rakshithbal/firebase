@@ -1,6 +1,6 @@
 # Y09 · Best cement for house construction 2026 (script v1)
 
-- Length: about 5 min (≈ 700 words). Look: 3D kit unbranded cement bags labelled by type (`A.cementBag`, `A.pallet`, `A.mixer`) + compare cards + an isometric house showing where each type is used. Review: engineer; **no brand names or brand ranking**.
+- Length: **draft narration 229 words ≈ 1.5 min; target 5–6 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit unbranded cement bags labelled by type (`A.cementBag`, `A.pallet`, `A.mixer`) + compare cards + an isometric house showing where each type is used. Review: engineer; **no brand names or brand ranking**.
 - Cement types and uses are general guidance; every "use X for Y" is [VERIFY] with the engineer and relevant IS codes.
 
 ## 0. Opening (0:00–0:20)

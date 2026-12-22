@@ -1,6 +1,6 @@
 # Y05 · Vaastu basics for building a house (script v1)
 
-- Length: about 5.5 min (≈ 760 words). Look: 3D kit with **Karnataka heritage skin** (`A.heritageLook`, `A.compass`, `A.kolam`) + UI cards. Review: Vaastu consultant (optional).
+- Length: **draft narration 356 words ≈ 2.4 min; target 5–6 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit with **Karnataka heritage skin** (`A.heritageLook`, `A.compass`, `A.kolam`) + UI cards. Review: Vaastu consultant (optional).
 - Tone: practical and respectful. Vaastu is presented as traditional guidance followed by many families. Structure, light and ventilation come first. No health, wealth or luck claims. No deity images or temple photos.
 
 ## 0. Opening (0:00–0:22)

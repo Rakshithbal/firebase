@@ -1,6 +1,6 @@
 # Y02 · 30x40 G+1 (duplex) house plan (script v1)
 
-- Length: about 5.5 min (≈ 780 words). Look: 3D kit (`plans/30x40_duplex.json`, two storeys). Review: engineer.
+- Length: **draft narration 457 words ≈ 3.0 min; target 5–6 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit (`plans/30x40_duplex.json`, two storeys). Review: engineer.
 - Layout is a generic example. No room sizes, setbacks or rules are stated; those are [VERIFY].
 
 ## 0. Opening (0:00–0:25)

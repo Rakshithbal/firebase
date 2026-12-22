@@ -1,6 +1,6 @@
 # Y03 · 2BHK house plan ideas for small plots (script v1)
 
-- Length: about 5.5 min (≈ 770 words). Look: 3D kit, three layouts side by side on one board. Review: engineer.
+- Length: **draft narration 398 words ≈ 2.7 min; target 5–6 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit, three layouts side by side on one board. Review: engineer.
 - All layouts are generic examples. No room sizes or rules are stated.
 
 ## 0. Opening (0:00–0:22)

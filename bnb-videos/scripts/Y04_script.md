@@ -1,6 +1,6 @@
 # Y04 · Modern house front elevation ideas (script v1)
 
-- Length: about 5.5 min (≈ 760 words). Look: 3D kit, one house whose front swaps through facade styles (`A.facade`, `A.sunPath`, `A.rain`). Review: engineer.
+- Length: **draft narration 325 words ≈ 2.2 min; target 5–6 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit, one house whose front swaps through facade styles (`A.facade`, `A.sunPath`, `A.rain`). Review: engineer.
 - No prices, brands or durability figures. Material claims are [VERIFY].
 
 ## 0. Opening (0:00–0:22)

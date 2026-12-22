@@ -1,6 +1,6 @@
 # Y08 · House construction cost calculator explained (script v1)
 
-- Length: about 3.5 min (≈ 500 words). Look: 3D kit massing (`A.massing`) beside calculator UI cards. Review: none listed, but **no real rates on screen**: demo values are labelled "demo values".
+- Length: **draft narration 208 words ≈ 1.4 min; target 3–4 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit massing (`A.massing`) beside calculator UI cards. Review: none listed, but **no real rates on screen**: demo values are labelled "demo values".
 - Points to buynbuild.blog/cost-calculator. Whatever the calculator outputs is shown only as a blurred or "demo values" example.
 
 ## 0. Opening (0:00–0:18)

@@ -1,6 +1,6 @@
 # Y10 · Khata A vs B in Karnataka explained (script v1)
 
-- Length: about 3.5 min (≈ 520 words). Look: 3D kit plot with boundary pegs + sample document cards (`A.document`, marked "SAMPLE · NOT A REAL DOCUMENT") + stamp + compare panel. Review: **advocate (legal)**; loan statements: bank / CA.
+- Length: **draft narration 223 words ≈ 1.5 min; target 3–4 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit plot with boundary pegs + sample document cards (`A.document`, marked "SAMPLE · NOT A REAL DOCUMENT") + stamp + compare panel. Review: **advocate (legal)**; loan statements: bank / CA.
 - Every legal statement is [VERIFY]. Ends with "confirm with an advocate". No real document images.
 
 ## 0. Opening (0:00–0:20)

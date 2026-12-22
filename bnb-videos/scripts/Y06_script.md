@@ -1,6 +1,6 @@
 # Y06 · How to fix a leaking terrace (script v1)
 
-- Length: about 3.5 min (≈ 500 words). Look: 3D kit terrace cut-away (`A.terrace`: slab, layers, outlets, crack, ponding). Review: engineer / waterproofing specialist.
+- Length: **draft narration 255 words ≈ 1.7 min; target 3–4 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit terrace cut-away (`A.terrace`: slab, layers, outlets, crack, ponding). Review: engineer / waterproofing specialist.
 - No slope figures, product names or test durations on screen; those are [VERIFY].
 
 ## 0. Opening (0:00–0:18)
