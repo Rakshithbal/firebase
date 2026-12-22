@@ -106,7 +106,8 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
     if (aoPass) { const k = Math.max(0, Math.min(1, (c.pitch - 0.35) / 0.3)) * aoGate.v; aoPass.enabled = k > 0.02; aoPass.blendIntensity = aoBase * k; }
     if (tilt) { const r = 0.5 + ((c.ty ?? height / 2) - height / 2) / height * -1 * 0.2; tilt.h.uniforms.r.value = tilt.v.uniforms.r.value = r; } }
   // free (drone / FPV) camera: world position + look-at point, wide lens, no view offset
-  function setFree({ pos, look, fov = 62, near = 0.3 }) { camera.fov = fov; camera.near = near; camera.clearViewOffset(); camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix();
+  function setFree({ pos, look, fov = 62, near = 0.3, tx = width / 2, ty = height / 2 }) { camera.fov = fov; camera.near = near; camera.position.copy(pos); camera.lookAt(look);
+    camera.setViewOffset(width, height, -(tx - width / 2), -(ty - height / 2), width, height); camera.updateProjectionMatrix();
     if (aoPass) { aoPass.enabled = aoGate.v > 0.02; aoPass.blendIntensity = aoBase * aoGate.v; } if (tilt) tilt.h.uniforms.r.value = tilt.v.uniforms.r.value = 0.5; }
   // the rig's camera position for a pose (used to blend a free path into the rig without a jump)
   function rigPose(c) { const el = Math.PI / 2 - c.pitch, d = height / (c.s * 2 * Math.tan(THREE.MathUtils.degToRad(16 / 2))); const tg = c.target || rig.target;
@@ -127,4 +128,20 @@ export function camTrack(keys, ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math
     let i = 0; while (i < keys.length - 2 && t > keys[i + 1].t) i++; const a = keys[i], b = keys[i + 1], u = ease((t - a.t) / Math.max(1e-6, b.t - a.t)), o = {};
     for (const k in b) { if (k === 't') continue; if (k === 'target') { o.target = a.target && b.target ? a.target.clone().lerp(b.target, u) : b.target; continue; } o[k] = (a[k] ?? b[k]) + ((b[k] - (a[k] ?? b[k])) * u); }
     return o; };
+}
+
+// ---------- smooth camera spline ----------
+// Monotone cubic (Fritsch–Carlson) per field over non-uniform key times: the camera glides through keys without stopping
+// and without overshoot. keys: [{t, s, yaw, pitch, tx, ty}] (all numeric fields interpolated).
+export function camSpline(keys) {
+  const fields = Object.keys(keys[0]).filter((k) => k !== 't' && typeof keys[0][k] === 'number'), n = keys.length, ts = keys.map((k) => k.t);
+  const tan = {}; fields.forEach((f) => { const y = keys.map((k) => k[f]), d = [], m = new Array(n).fill(0);
+    for (let i = 0; i < n - 1; i++) d.push((y[i + 1] - y[i]) / Math.max(1e-6, ts[i + 1] - ts[i]));
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) { if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b; if (h > 9) { const s = 3 / Math.sqrt(h); m[i] = s * a * d[i]; m[i + 1] = s * b * d[i]; } }
+    tan[f] = m; });
+  return (t) => { if (t <= ts[0]) return { ...keys[0] }; if (t >= ts[n - 1]) return { ...keys[n - 1] }; let i = 0; while (i < n - 2 && t > ts[i + 1]) i++;
+    const h = ts[i + 1] - ts[i], u = (t - ts[i]) / h, u2 = u * u, u3 = u2 * u, o = {};
+    fields.forEach((f) => { const y0 = keys[i][f], y1 = keys[i + 1][f], m0 = tan[f][i] * h, m1 = tan[f][i + 1] * h;
+      o[f] = (2 * u3 - 3 * u2 + 1) * y0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * y1 + (u3 - u2) * m1; }); return o; };
 }
