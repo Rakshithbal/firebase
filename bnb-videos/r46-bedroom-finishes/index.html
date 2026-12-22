@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R41 How do I check a contractor before hiring?</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'FINISH LINE', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R46 "Bedroom finishes that last" (Finish Line, engineer's-notebook). R14/R28/R35 local overrides: header on from frame 0,
+// captions cleared before the end card, a clean end card (logo only). The single slam: the orange MARK FIRST stamp on "wiring".
+// No product claims: floor, paint and switch choices are shown as questions of use, not brands or specs.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 76) { cbox(t0, 150, 344, 56); Wr(t0 + .05, num + '. ' + text, 232, 392, { size, cps: 24 }); tick(tickT, 176, 366, 1.15); }
+function build() {
+  // p1 · L01 HOOK: FLOOR · PAINT · SWITCHES from frame 0; a bedroom plan (bed, door, table).
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'FLOOR · PAINT ·', 148, 420, { size: 96, cps: 40 });
+      Wr(-3.6, 'SWITCHES', 148, 550, { size: 110, cps: 40 });
+      rect(-3.2, .3, 200, 680, 680, 520, { w: 8 });
+      rect(-3, .2, 240, 760, 260, 340, { w: 6, quiet: true }); rect(-2.9, .2, 260, 770, 220, 70, { w: 4, quiet: true });
+      rect(-2.8, .2, 700, 1000, 150, 100, { w: 6, quiet: true });
+      S(-2.7, -2.6, [[560, 1200], [560, 1120], [640, 1124]], { w: 5, smooth: false, quiet: true });
+    });
+    Wr(wt('L01', 'years') - .1, 'years later?', 560, 640, { size: 60, cps: 20 });
+    const t3 = wt('L01', 'three');
+    [0, 1, 2].forEach(i => { cbox(t3 + i * .12, 200 + i * 250, 1250, 56); Wr(t3 + .05 + i * .12, String(i + 1), 280 + i * 250, 1300, { size: 56, cps: 12 }); });
+  });
+  // p2 · L02: 1. Floor: easy to clean, comfortable underfoot. Orange: easy to clean.
+  scene(TW(ls('L02') - .3), () => {
+    heading(ls('L02'), '1', 'Floor', le('L02'));
+    const t0 = ls('L02') + .2;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) rect(t0 + (r * 4 + c) * .02, .1, 220 + c * 160, 520 + r * 160, 150, 150, { w: 4, quiet: true });
+    const tc = wt('L02', 'clean'), tu = wt('L02', 'underfoot');
+    Wr(tc - .2, 'easy to clean', 200, 1110, { size: 64, cps: 24 });
+    S(tc + .05, tc + .35, [[200, 1140], [520, 1146], [640, 1136]], { col: OR, w: 10 });
+    Wr(tu - .3, 'comfortable underfoot', 200, 1240, { size: 58, cps: 26 });
+  });
+  // p3 · L03: 2. Paint: washable near the bed and the switches, where hands touch. Orange: the washable zones.
+  scene(TW(ls('L03') - .3), () => {
+    heading(ls('L03'), '2', 'Paint', le('L03'));
+    const t0 = ls('L03') + .2;
+    S(t0, t0 + .3, [[160, 1150], [920, 1152]], { w: 6, smooth: false });
+    rect(t0 + .2, .3, 220, 960, 420, 190, { w: 6, quiet: true }); rect(t0 + .3, .2, 220, 880, 60, 270, { w: 6, quiet: true });
+    rect(t0 + .4, .15, 760, 760, 70, 100, { w: 6, quiet: true });
+    const tw = wt('L03', 'washable'), tb = wt('L03', 'bed'), ts = wt('L03', 'switches');
+    Wr(tw - .1, 'washable', 180, 560, { size: 66, cps: 22 });
+    hl(tb - .05, .3, 220, 860, 420, 150);
+    hl(ts - .05, .3, 700, 800, 190, 220);
+    Wr(wt('L03', 'hands') - .1, 'where hands touch', 400, 660, { size: 54, cps: 24 });
+  });
+  // p4 · L04: 3. Switches by the bed, the door, the study table. Orange: the X marks.
+  scene(TW(ls('L04') - .3), () => {
+    heading(ls('L04'), '3', 'Switches', le('L04'));
+    const t0 = ls('L04') + .2;
+    rect(t0, .3, 200, 520, 680, 620, { w: 8 });
+    rect(t0 + .1, .2, 240, 600, 260, 340, { w: 6, quiet: true });
+    rect(t0 + .2, .2, 700, 960, 150, 100, { w: 6, quiet: true });
+    S(t0 + .3, t0 + .4, [[560, 1140], [560, 1060], [640, 1064]], { w: 5, smooth: false, quiet: true });
+    [['bed', 530, 620], ['door', 600, 1100], ['table', 820, 930]].forEach(([w, x, y], i) => { const tt = wt('L04', w); cross(tt - .05, x, y, .6, { col: OR, quiet: i > 0 }); Wr(tt + .05, w, x - 40 + (i === 2 ? -40 : 0), y + 70, { size: 44, cps: 18 }); });
+  });
+  // p5 · L05: mark switch and socket points before wiring. THE SLAM: MARK FIRST stamp on "wiring".
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Mark them on the wall', 150, 400, { size: 72, cps: 26 });
+    const t0 = ls('L05') + .3;
+    S(t0, t0 + .3, [[160, 1100], [920, 1102]], { w: 6, smooth: false });
+    [[260, 700], [420, 700], [700, 860], [820, 980]].forEach(([x, y], i) => rect(t0 + .2 + i * .1, .12, x, y, 60, 80, { w: 5, quiet: i > 0 }));
+    Wr(wt('L05', 'switch') - .1, 'switch', 220, 640, { size: 48, cps: 18 }); Wr(wt('L05', 'socket') - .1, 'socket', 660, 820, { size: 48, cps: 18 });
+    stamp(wt('L05', 'wiring') + .02, 'MARK FIRST', 540, 1220, { size: 120, rot: -.06 });
+  });
+  // p6 · L06: small choices, used every day.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Small choices,', 150, 400, { size: 90, cps: 24 });
+    const te = wt('L06', 'every');
+    Wr(te - .3, 'used every day', 150, 540, { size: 80, cps: 24 });
+    for (let c = 0; c < 7; c++) { rect(te + c * .05, .1, 180 + c * 105, 700, 90, 90, { w: 5, quiet: c > 0 }); tick(te + .3 + c * .06, 225 + c * 105, 745, .9, { col: c === 6 ? OR : INK, quiet: c > 0 }); }
+  });
+  // p7 · L07: save this. Orange: the bookmark.
+  scene(TW(ls('L07') - .3), () => {
+    Wr(wt('L07', 'Save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
+    const tb = wt('L07', 'this');
+    const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    S(tb - .05, tb + .45, q([[-140, -250], [140, -250], [140, 240], [0, 130], [-140, 240], [-140, -250]]), { col: OR, w: 14, smooth: false });
+    Wr(wt('L07', 'bedroom') - .3, 'before you finish', 540, 1170, { size: 70, cps: 24, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
