@@ -64,7 +64,7 @@ export function fitMap(m, w, d, ft = 8) { if (m.map) { m.map = m.map.clone(); m.
 export function createStage({ width = 1920, height = 1080, look = 'vivid', dof = true, ao = true } = {}) {
   const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(1); gl.setSize(width, height); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = look === 'vivid' ? 0.9 : look === 'teal' ? 0.92 : 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = look === 'vivid' ? 0.9 : look === 'teal' ? 0.92 : look === 'sand' ? 0.95 : 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;
   gl.domElement.style.cssText = 'position:absolute;left:-99999px'; document.body.appendChild(gl.domElement);
   const glc = gl.getContext(), dbg = glc.getExtension('WEBGL_debug_renderer_info'); const gpu = dbg ? glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
 
@@ -72,19 +72,19 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
   const scene = new THREE.Scene(); const BG = new THREE.Color(vivid ? '#E9CFAE' : look === 'golden' ? '#EFE2CC' : '#EEF0F2');
   let _vbg = null; const vividBG = () => { if (_vbg) return _vbg; const c = document.createElement('canvas'); c.width = 16; c.height = 512; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
     g.addColorStop(0, '#F5E6CF'); g.addColorStop(0.55, '#E8C59B'); g.addColorStop(1, '#CF8F60'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); _vbg = new THREE.CanvasTexture(c); _vbg.colorSpace = THREE.SRGBColorSpace; return _vbg; };
-  const teal = look === 'teal'; let _tbg = null; const tealBG = () => { if (_tbg) return _tbg; const c = document.createElement('canvas'); c.width = 16; c.height = 512; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
-    g.addColorStop(0, '#1F98A2'); g.addColorStop(0.6, '#117A84'); g.addColorStop(1, '#0A5962'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); _tbg = new THREE.CanvasTexture(c); _tbg.colorSpace = THREE.SRGBColorSpace; return _tbg; };
+  const sand = look === 'sand'; const teal = look === 'teal' || sand; let _tbg = null; const tealBG = () => { if (_tbg) return _tbg; const c = document.createElement('canvas'); c.width = 16; c.height = 512; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
+    if (sand) { g.addColorStop(0, '#F6D3AE'); g.addColorStop(0.6, '#EDB284'); g.addColorStop(1, '#DC9461'); } else { g.addColorStop(0, '#1F98A2'); g.addColorStop(0.6, '#117A84'); g.addColorStop(1, '#0A5962'); } x.fillStyle = g; x.fillRect(0, 0, 16, 512); _tbg = new THREE.CanvasTexture(c); _tbg.colorSpace = THREE.SRGBColorSpace; return _tbg; };
   if (vivid) scene.background = vividBG();
   else if (teal) scene.background = tealBG();
   else scene.background = BG;
-  scene.fog = new THREE.Fog(teal ? new THREE.Color('#17858F') : BG, teal ? 520 : 420, teal ? 1300 : 900);
+  scene.fog = new THREE.Fog(sand ? new THREE.Color('#EDB488') : teal ? new THREE.Color('#17858F') : BG, teal ? 520 : 420, teal ? 1300 : 900);
   const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = look === 'teal' ? 0.5 : 0.35;
   const camera = new THREE.PerspectiveCamera(16, width / height, 20, 2000);
-  const hemi = teal ? new THREE.HemisphereLight('#DFFBFF', '#08434B', 1.0) : new THREE.HemisphereLight(look === 'golden' || vivid ? '#FFF4E2' : '#F4F7FA', vivid ? '#A9774F' : '#B9A184', vivid ? 0.85 : 1.25); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(teal ? '#FFF4E8' : vivid ? '#FFD49A' : look === 'golden' ? '#FFE0B0' : '#FFF6EA', teal ? 2.9 : vivid ? 4.4 : 3.6); sun.position.set(-38, 52, 40);
+  const hemi = sand ? new THREE.HemisphereLight('#FFF3E4', '#8A4A2A', 1.05) : teal ? new THREE.HemisphereLight('#DFFBFF', '#08434B', 1.0) : new THREE.HemisphereLight(look === 'golden' || vivid ? '#FFF4E2' : '#F4F7FA', vivid ? '#A9774F' : '#B9A184', vivid ? 0.85 : 1.25); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(sand ? '#FFE6C8' : teal ? '#FFF4E8' : vivid ? '#FFD49A' : look === 'golden' ? '#FFE0B0' : '#FFF6EA', teal ? 2.9 : vivid ? 4.4 : 3.6); sun.position.set(-38, 52, 40);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 170 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = teal ? 14 : 6; scene.add(sun, sun.target);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: teal ? '#0F6F79' : vivid ? '#E2BE93' : look === 'golden' ? '#EADBC2' : '#E3E6E8', roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: sand ? '#E3A270' : teal ? '#0F6F79' : vivid ? '#E2BE93' : look === 'golden' ? '#EADBC2' : '#E3E6E8', roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -1.25; ground.receiveShadow = true; scene.add(ground);
 
   const composer = new EffectComposer(gl, new THREE.WebGLRenderTarget(width, height, { samples: 4, type: THREE.HalfFloatType }));
