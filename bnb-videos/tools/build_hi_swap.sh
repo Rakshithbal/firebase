@@ -10,5 +10,5 @@ restore() { git checkout -- timing_michael.json audio_michael 2>/dev/null || tru
   case "$f" in *index.html|*make_audio.py|*.mjs|*engine*) ;; *) git checkout -- "$(git rev-parse --show-toplevel)/$f" 2>/dev/null || true;; esac; done; rm -f build_hi_run.sh; }
 trap restore EXIT
 cp timing_hi.json timing_michael.json; cp audio_ruhaan_hi/narration.wav audio_michael/narration.wav
-sed -e "s#$EN#$HI#g" ${CEN:+-e "s#$CEN#$CHI#g"} build.sh > build_hi_run.sh
+sed -e "s#$EN#$HI#g" ${CEN:+-e "s#$CEN#$CHI#g"} ${HI_SED:+-e "$HI_SED"} build.sh > build_hi_run.sh
 bash build_hi_run.sh
