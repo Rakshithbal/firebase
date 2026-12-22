@@ -1,0 +1,53 @@
+{
+ "total_duration": 36.84,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.544,
+   "vo": "There's one paper most plot buyers never ask for: the mother deed."
+  },
+  {
+   "id": 2,
+   "start": 4.894,
+   "end": 8.912,
+   "vo": "It shows how the property came to the seller, and who owned it before."
+  },
+  {
+   "id": 3,
+   "start": 9.312,
+   "end": 13.09,
+   "vo": "Together with the earlier deeds, it shows the chain of ownership."
+  },
+  {
+   "id": 4,
+   "start": 13.54,
+   "end": 18.561,
+   "vo": "Look for gaps. If the chain jumps, or a name doesn't connect, stop and ask why."
+  },
+  {
+   "id": 5,
+   "start": 18.861,
+   "end": 23.102,
+   "vo": "Ask for copies of every deed in the chain, not just the latest one."
+  },
+  {
+   "id": 6,
+   "start": 23.602,
+   "end": 27.567,
+   "vo": "Then let your advocate check the full chain before any money moves."
+  },
+  {
+   "id": 7,
+   "start": 27.917,
+   "end": 31.649,
+   "vo": "General guidance. Your advocate confirms what applies."
+  },
+  {
+   "id": 8,
+   "start": 32.049,
+   "end": 34.044,
+   "vo": "Save this before you pay a token."
+  }
+ ]
+}
