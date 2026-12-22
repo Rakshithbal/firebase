@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R37 Can I build during the monsoon?</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R37 "Ask BNB #3: Can I build during the monsoon?" (Ask BNB, engineer's-notebook). R14/R28/R35 local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). The single slam: the orange PROTECT IT stamp on "protection".
+// Process advice only: no numbers, prices, rules or brands are drawn.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // p1 · L01 HOOK: BUILD IN THE RAIN? from frame 0; a cloud over a house; the rain draws in on "monsoon".
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'BUILD IN', 148, 420, { size: 112, cps: 40 });
+      Wr(-3.6, 'THE RAIN?', 148, 556, { size: 112, cps: 40 });
+      cloud(-3.2, .4, 540, 700, 260, 90);
+      house(-2.8, .5, 540, 1220, 1.6);
+    });
+    const tm = wt('L01', 'monsoon');
+    for (let i = 0; i < 9; i++) S(tm - .2 + i * .04, tm + i * .04, [[330 + i * 50, 810], [310 + i * 50, 880]], { col: BLUE, w: 5, quiet: i > 0 });
+  });
+  // p2 · L02: work can go on, but some stages need extra care. Orange: extra care.
+  scene(TW(ls('L02') - .3), () => {
+    Wr(ls('L02') - .05, 'Work can go on,', 150, 400, { size: 84, cps: 24 });
+    Wr(wt('L02', 'but') - .05, 'but some stages', 150, 560, { size: 76, cps: 24 });
+    Wr(wt('L02', 'need') - .05, 'need extra care', 150, 700, { size: 76, cps: 24 });
+    const te = wt('L02', 'care');
+    S(te - .1, te + .25, [[450, 730], [700, 738], [880, 726]], { col: OR, w: 10 });
+  });
+  // p3 · L03: pits fill with water; cement + steel stored dry and covered. Orange: the cover.
+  scene(TW(ls('L03') - .3), () => {
+    const tp = wt('L03', 'pits'), tw = wt('L03', 'water'), tc = wt('L03', 'cement'), td = wt('L03', 'covered');
+    Wr(tp - .2, 'pits fill with water', 150, 400, { size: 66, cps: 24 });
+    S(tp - .1, tp + .3, [[160, 560], [260, 560], [260, 800], [520, 800], [520, 560], [620, 560]], { w: 8, smooth: false });
+    for (let i = 0; i < 4; i++) S(tw + i * .08, tw + .2 + i * .08, [[280, 780 - i * 40], [380, 772 - i * 40], [500, 780 - i * 40]], { col: BLUE, w: 5, quiet: i > 0 });
+    Wr(tc - .15, 'cement + steel', 150, 960, { size: 62, cps: 24 });
+    rect(tc, .2, 560, 1100, 160, 90, { w: 6 }); rect(tc + .1, .2, 730, 1100, 160, 90, { w: 6, quiet: true });
+    S(tc + .2, tc + .4, [[540, 1200], [920, 1200]], { w: 6, smooth: false, quiet: true });
+    Wr(wt('L03', 'dry') - .05, 'dry,', 170, 1100, { size: 60, cps: 16 });
+    S(td - .1, td + .3, [[520, 1090], [600, 1010], [730, 990], [860, 1010], [940, 1090]], { col: OR, w: 10 });
+    Wr(td + .05, 'covered', 170, 1180, { size: 60, cps: 20 });
+  });
+  // p4 · L04: fresh concrete or plaster: protect it from rain. THE SLAM: PROTECT IT stamp on "protection".
+  scene(TW(ls('L04') - .3), () => {
+    Wr(ls('L04') - .05, 'Fresh concrete', 150, 400, { size: 80, cps: 24 });
+    Wr(wt('L04', 'plaster') - .15, 'or plaster', 150, 520, { size: 70, cps: 24 });
+    rect(ls('L04') + .3, .3, 200, 860, 680, 90, { w: 7 });
+    const tr = wt('L04', 'rain');
+    for (let i = 0; i < 8; i++) S(tr - .4 + i * .04, tr - .2 + i * .04, [[240 + i * 80, 650], [225 + i * 80, 720]], { col: BLUE, w: 5, quiet: i > 0 });
+    stamp(wt('L04', 'protection') + .02, 'PROTECT IT', 540, 1120, { size: 120, rot: -.06 });
+  });
+  // p5 · L05: ask your engineer which stages to plan around the rain, how the site is protected.
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Ask your engineer:', 150, 400, { size: 80, cps: 24 });
+    const ts = wt('L05', 'stages'), tp = wt('L05', 'protected');
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) rect(ts - .3 + (r * 5 + c) * .02, .08, 200 + c * 140, 540 + r * 120, 120, 100, { w: 4, quiet: true });
+    [[1, 1], [2, 0], [3, 2]].forEach(([c, r], i) => ell(ts + .1 + i * .12, .2, 260 + c * 140, 590 + r * 120, 44, 36, { col: BLUE, w: 5, quiet: i > 0 }));
+    Wr(ts + .2, 'which stages?', 200, 1000, { size: 62, cps: 24 });
+    Wr(tp - .3, 'how is the site protected?', 160, 1130, { size: 58, cps: 26 });
+  });
+  // ---- last page · L06: got a question? comment it.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Got a question?', 150, 400, { size: 90, cps: 22 });
+    const tc = wt('L06', 'comment');
+    bubble(tc - .1, .4, 540, 820, 300, 170, [420, 1060], {});
+    squig(tc + .25, .2, 360, 790, 330, { w: 4, quiet: true }); squig(tc + .35, .2, 360, 850, 250, { w: 4, quiet: true });
+    Wr(tc + .1, 'comment it', 330, 1200, { size: 70, cps: 22 });
+    S(wt('L06', 'next') - .05, wt('L06', 'next') + .3, [[330, 1232], [620, 1238], [760, 1228]], { col: OR, w: 10 });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
