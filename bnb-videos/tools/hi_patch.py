@@ -8,7 +8,7 @@ def patch_html(p):
     if 'NotoDeva' not in s:
         ff = ''.join(f"@font-face{{font-family:NotoDeva;font-weight:{w};src:url({FONTDIR}/NotoDeva-{w}.woff)}}\n" for w in (500, 600, 700, 800))
         s = s.replace('@font-face', ff + '@font-face', 1)
-        s = re.sub(r"(const SANS ?= ?')Inter(')", r"\1Inter, NotoDeva\2", s)
+        s = re.sub(r"(SANS ?= ?')Inter(')", r"\1Inter, NotoDeva\2", s)
     # JS word lookup: insert cue redirect as the first statement of W()/wt()
     s = re.sub(r"(function W\((\w+), ?(\w+), ?(\w+) ?= ?0\) ?\{)(?! ?const cu)", lambda m: f"{m.group(1)} const cu=T.cue&&T.cue[{m.group(2)}]&&T.cue[{m.group(2)}][{m.group(3)}]; if(cu) return HW({m.group(2)},cu[0],cu[1]||0);", s)
     if 'function HW(' not in s and 'HW(' in s:
