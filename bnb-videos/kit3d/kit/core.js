@@ -98,20 +98,26 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
 
   // camera rig: s = px per foot at the target, yaw/pitch in the same convention as the 2D engine, tx/ty = screen pos of target
   const rig = { target: new THREE.Vector3(0, 0, 0) };
-  function setCam(c) { const el = Math.PI / 2 - c.pitch, d = height / (c.s * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  function setCam(c) { if (camera.fov !== 16 || camera.near !== 20) { camera.fov = 16; camera.near = 20; } const el = Math.PI / 2 - c.pitch, d = height / (c.s * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const dx = -Math.sin(c.yaw), dz = Math.cos(c.yaw), tg = c.target || rig.target;
     camera.position.set(tg.x + d * Math.cos(el) * dx, tg.y + d * Math.sin(el), tg.z + d * Math.cos(el) * dz); camera.lookAt(tg);
     camera.setViewOffset(width, height, -((c.tx ?? width / 2) - width / 2), -((c.ty ?? height / 2) - height / 2), width, height); camera.updateProjectionMatrix();
     // ambient occlusion misreads flat ground when looking almost straight down: fade it in as the camera tilts
     if (aoPass) { const k = Math.max(0, Math.min(1, (c.pitch - 0.35) / 0.3)) * aoGate.v; aoPass.enabled = k > 0.02; aoPass.blendIntensity = aoBase * k; }
     if (tilt) { const r = 0.5 + ((c.ty ?? height / 2) - height / 2) / height * -1 * 0.2; tilt.h.uniforms.r.value = tilt.v.uniforms.r.value = r; } }
+  // free (drone / FPV) camera: world position + look-at point, wide lens, no view offset
+  function setFree({ pos, look, fov = 62, near = 0.3 }) { camera.fov = fov; camera.near = near; camera.clearViewOffset(); camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix();
+    if (aoPass) { aoPass.enabled = aoGate.v > 0.02; aoPass.blendIntensity = aoBase * aoGate.v; } if (tilt) tilt.h.uniforms.r.value = tilt.v.uniforms.r.value = 0.5; }
+  // the rig's camera position for a pose (used to blend a free path into the rig without a jump)
+  function rigPose(c) { const el = Math.PI / 2 - c.pitch, d = height / (c.s * 2 * Math.tan(THREE.MathUtils.degToRad(16 / 2))); const tg = c.target || rig.target;
+    return new THREE.Vector3(tg.x + d * Math.cos(el) * -Math.sin(c.yaw), tg.y + d * Math.sin(el), tg.z + d * Math.cos(el) * Math.cos(c.yaw)); }
   // screen projection of a world point
   const project = (v) => { const p = v.clone().project(camera); return [(p.x + 1) * width / 2, (1 - p.y) * height / 2]; };
   // re-apply a look's colours (used after a topic skin such as the Vaastu heritage look)
   function applyLook(name = LOOK.name) { const v = name === 'vivid'; if (v) scene.background = vividBG(); else scene.background = new THREE.Color('#EFE2CC'); scene.fog.color = new THREE.Color(v ? '#E9CFAE' : '#EFE2CC');
     ground.material.color.set(v ? '#E2BE93' : '#EADBC2'); sun.color.set(v ? '#FFD49A' : '#FFE0B0'); sun.intensity = v ? 4.4 : 3.6; hemi.color.set('#FFF4E2'); hemi.groundColor.set(v ? '#A9774F' : '#B9A184'); hemi.intensity = v ? 0.85 : 1.25; }
   function render() { composer.render(); return gl.domElement; }
-  return { THREE, gl, gpu, scene, camera, sun, hemi, ground, composer, setCam, project, render, applyLook, setAO, width, height };
+  return { THREE, gl, gpu, scene, camera, sun, hemi, ground, composer, setCam, setFree, rigPose, project, render, applyLook, setAO, width, height };
 }
 
 // ---------- keyframed camera ----------
