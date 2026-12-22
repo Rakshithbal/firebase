@@ -22,7 +22,7 @@ Read this first. It replaces the memory of the long cloud session that did this 
    - Start with **Y01 "20x30 house plan — best layout ideas"**, then go in order.
    - Per video: script, then user approval, then build at 16:9.
    - Use a **free Kokoro Michael draft voice** to time the visuals; swap in the final voice later with the re-timing tools.
-   - **Style not decided.** Recommendation: Vox-style editorial explainer as the main look, blueprint scenes for plans, cinematic evidence-board moves for hooks and story videos. Next step: 20–30 s Y01 style samples for the user to pick from.
+   - **Style decided 22 Dec: A, isometric 3D cut-away** (sample `yt01-samples/out/Y01_sample_A_isometric.mp4`, engine `yt01-samples/A_isometric.js`). Earlier note: Recommendation: Vox-style editorial explainer as the main look, blueprint scenes for plans, cinematic evidence-board moves for hooks and story videos. Next step: 20–30 s Y01 style samples for the user to pick from.
    - An existing 16:9 blueprint hook test is in `yt01-hook/`.
    - Estimated throughput: about 2–3 long videos per 5-hour session.
 
