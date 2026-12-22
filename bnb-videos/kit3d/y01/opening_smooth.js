@@ -52,15 +52,17 @@ const rA = rig(F2[0]), rB = rig(BACK[1]);
 const path2 = new THREE.CatmullRomCurve3([stage.rigPose(rA), W(6.3, -7, 7), W(6.4, -0.5, 4.3), W(6.8, 5, 4.2), W(8.4, 9.6, 4.2), W(11.0, 12.0, 4.2), W(11.5, 14.2, 4.2),
   W(11.5, 17.0, 4.2), W(11.2, 19.8, 4.2), W(9.6, 22.8, 4.8), W(9.4, 24.2, 9.5), W(10, 28, 17), stage.rigPose(rB)], false, 'centripetal');
 house.ground.doors.forEach((d, i) => (d.open = i === 0 ? 1 : i === 4 ? -1 : 0.06));   // doors on the route open fully; the rest stay nearly shut so none swings into the camera's path
+const BEATS = [[W(6.4, -0.5, 4.3), 0.55], [W(9.7, 11.0, 4.2), 0.45], [W(11.5, 15.5, 4.2), 0.5], [W(9.4, 24.2, 9.5), 0.4]];   // front doorway, passage, bed from above
 const WARP = (() => { const N = 600, pts = [], cum = [0], FT = W(0, 0, 0).distanceTo(W(1, 0, 0)), C = W(10, 15, 0);
   for (let i = 0; i <= N; i++) pts.push(path2.getPoint(i / N));
-  for (let i = 1; i <= N; i++) { const d = pts[i].distanceTo(pts[i - 1]), r = (pts[i].distanceTo(C) + pts[i - 1].distanceTo(C)) / 2 / FT; const speed = 1 + 4 * smooth((r - 22) / 40); cum.push(cum[i - 1] + d / speed); }
+  for (let i = 1; i <= N; i++) { const d = pts[i].distanceTo(pts[i - 1]), r = (pts[i].distanceTo(C) + pts[i - 1].distanceTo(C)) / 2 / FT; const mid = pts[i].clone().add(pts[i - 1]).multiplyScalar(0.5); let hold = 0; BEATS.forEach(([b, k]) => { const q = mid.distanceTo(b) / FT; hold = Math.max(hold, k * Math.exp(-(q * q) / 9)); });
+    const speed = (1 + 9 * smooth((r - 20) / 36)) * (1 - hold); cum.push(cum[i - 1] + d / speed); }
   const tot = cum[N]; return (u) => { const target = u * tot; let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < target) lo = m; else hi = m; }
     const f = (target - cum[lo]) / Math.max(1e-9, cum[hi] - cum[lo]); return (lo + f) / N; }; })();
 function camAt(t) {
   if (t < F1[1]) { const u = smooth(U.prog(t, F1[0], F1[1])); const pos = path1.getPoint(u), look = look1.getPoint(u);
     stage.setFree({ pos, look, fov: fovFor(pos), near: pos.length() > 120 ? 20 : 0.3 }); return 'free'; }
-  if (t >= F2[0] && t < BACK[1]) { const v = WARP(smooth(U.prog(t, F2[0], BACK[1]))); const pos = path2.getPoint(v), ahead = path2.getPoint(Math.min(1, v + 0.03));
+  if (t >= F2[0] && t < BACK[1]) { const v = WARP(smooth(U.prog(t, F2[0], BACK[1]))); const pos = path2.getPoint(v), ahead = new THREE.Vector3(); [0.02, 0.035, 0.05, 0.065].forEach((k) => ahead.add(path2.getPoint(Math.min(1, v + k)))); ahead.multiplyScalar(0.25);
     // look at the house centre at both ends, look ahead while flying through
     const w = Math.max(1 - smooth(v / 0.12), smooth((v - 0.74) / 0.14)); const look = ahead.clone().lerp(BED, smooth((v - 0.5) / 0.2)).lerp(O3, w);
     const edge = Math.max(1 - smooth(v / 0.12), smooth((v - 0.88) / 0.12)); const tx = U.lerp(960, v < 0.5 ? rA.tx : rB.tx, edge), ty = U.lerp(540, v < 0.5 ? rA.ty : rB.ty, edge);
@@ -136,6 +138,7 @@ window.renderAt = function (t) {
   O.note('Example layout · check setbacks with your local authority', U.prog(t, K.rooms[0], K.rooms[0] + 0.4));
   { const lb = smooth(U.prog(t, F2[0] - 0.1, F2[0] + 0.5)) * (1 - smooth(U.prog(t, BACK[1] - 0.6, BACK[1]))); if (lb > 0) { ctx.fillStyle = '#120C07'; const h = 120 * lb; ctx.fillRect(0, 0, 1920, h); ctx.fillRect(0, 1080 - h, 1920, h); O.text('WALK-THROUGH', 960, h - 60, 26, 'rgba(255,245,230,0.85)', 700, 'center', lb, 'Inter', 8); } }
   { const g = ctx.createRadialGradient(960, 540, 520, 960, 540, 1150); g.addColorStop(0, 'rgba(40,20,5,0)'); g.addColorStop(1, 'rgba(40,20,5,0.22)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080); }
+  { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; const g = ctx.createLinearGradient(0, 0, 1920, 1080); g.addColorStop(0, 'rgba(255,170,90,0.35)'); g.addColorStop(1, 'rgba(60,110,120,0.22)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
   O.captions(T, t, new Set(['600', 'hundred', 'small', 'fits', 'trick', 'wall', 'door', 'window', 'ideas', 'mistakes']));
   O.mark(mark); O.grain(t);
 };
