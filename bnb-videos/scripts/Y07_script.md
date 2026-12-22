@@ -1,46 +1,52 @@
-# Y07 · 10 mistakes during house construction (script v1)
+# Y07 · 10 mistakes during house construction (script v2)
 
-- Length: **draft narration 285 words ≈ 1.9 min; target 6–7 min.** v1 sets the structure; each chapter gets expanded to full length after you approve the structure. Look: 3D kit site stages (`A.site`: pit, footings, columns, plinth, slab, bricks) + numbered UI counter. Review: engineer; payment advice: CA / advocate.
+- Length: 739 words of narration ≈ 4.5 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 6–7 min. Look: 3D kit site stages (`A.site`: pit, footings, columns, plinth, slab, bricks) + numbered UI counter. Review: engineer; payment advice: CA / advocate.
 - No loss figures. The sheet's Short title "costs lakhs" is reworded unless a source is provided.
 
-## 0. Opening (0:00–0:20)
-**VO:** Most house problems don't come from bad luck. They come from the same ten mistakes, repeated on site after site. Here they are, in the order you'd make them, and how to avoid each one.
-**Visual:** empty plot; a counter "0/10"; the site builds in time-lapse; title "10 Construction Mistakes".
+## 0. Opening (0:00–0:28)
+**VO:** Most house problems don't come from bad luck. Cracks, leaks, damp walls, broken budgets: they usually come from the same ten mistakes, made again and again on site after site. The good news is that every one of them can be avoided, if you know what to watch for. Here they are, in the order you'd meet them while building, and exactly how to avoid each one.
+**Visual:** an empty plot; a counter "0/10"; the site builds in time-lapse; title "10 Construction Mistakes".
 
-## 1. Before you start (0:20–1:30)
-**VO:** Mistake one: skipping the soil test. The foundation depends on what's under it, and only a test tells you that. Ask your engineer whether your plot needs one, and follow the result.
-Mistake two: starting without approved drawings. Get the plan approved, and keep the structural drawings on site.
-**Visual:** a test pit digs; a soil-layer card; a stamped drawing roll lands on site with "SAMPLE".
+## 1. Before you start (0:28–1:45)
+**VO:** Mistake one: skipping the soil test. Everything you build sits on the soil, and the foundation design depends on what that soil can carry. Two plots on the same street can be very different underneath. Ask your engineer whether your plot needs a soil test, and if it does, get it done before the foundation is designed, then follow what it says.
+Mistake two: starting without approved drawings. Build without an approved plan, and you risk problems with loans, with the local authority, and when you sell. Get the plan approved first, and make sure the structural drawings, with sizes of footings, columns, beams and steel, are actually on site and followed. A drawing locked in someone's office doesn't help the mason.
+**Visual:** a test pit digs; a soil-layer card with "ask your engineer"; a stamped drawing roll marked "SAMPLE" lands on site; the counter ticks to 2.
 **[VERIFY]:** when a soil test is needed (engineer); approval process (local authority).
 
-## 2. Foundation (1:30–2:35)
-**VO:** Mistake three: changing the foundation size on site to save money. Footings are designed for loads. Don't shrink them without your engineer's written approval.
-Mistake four: no proper waterproofing at plinth level. Damp rising into walls is hard to fix later.
-**Visual:** footings rise; one shrinks in red and snaps back; a plinth beam forms; a damp line creeps up a wall in red.
+## 2. Foundation (1:45–2:55)
+**VO:** Mistake three: changing the foundation on site to save money. It happens more than you'd think: footings made a little smaller, a little shallower, or with less steel, because "it's enough". Footings are designed for the loads of your house. Never change them without your engineer's written approval.
+Mistake four: no proper protection against damp at plinth level. Moisture from the ground can climb up into the walls. Once it's inside, it shows as peeling paint, salt marks and musty rooms, and it's very hard to fix later. Ask your engineer what damp protection your plinth needs, and make sure it's done before the walls go up.
+**Visual:** footings rise; one shrinks in red and snaps back to size; a plinth beam forms; a damp line creeps up a wall in red, then a protection layer appears and stops it; counter to 4.
 **[VERIFY]:** plinth damp-proofing method (engineer).
 
-## 3. Structure (2:35–3:50)
-**VO:** Mistake five: not checking steel before the slab is poured. Count the bars, check the spacing and cover blocks, against the drawing, before the concrete arrives.
-Mistake six: poor curing. Concrete gets its strength by staying wet while it sets. Ask your engineer how long to cure, and make sure it happens.
-**Visual:** columns rise; a slab drops in; a steel grid flashes with check marks; water sprinkles on the slab with a "cure as advised" card.
+## 3. Structure (2:55–4:15)
+**VO:** Mistake five: not checking the steel before the slab is poured. Once concrete covers it, you can never see it again. So before the concrete arrives, check the steel against the drawing: the number of bars, their size, the spacing, and the cover blocks that keep steel away from the formwork. Better still, have your engineer inspect it and sign off.
+Mistake six: poor curing. Concrete doesn't get strong by drying out; it gets strong by staying wet while it sets. If it's left in the sun without water, it can end up weaker and more likely to crack. Ask your engineer how long to cure each part, and make sure someone is actually doing it every day, not just on the first.
+**Visual:** columns rise; a slab drops in; a steel grid flashes with check marks for count, size, spacing and cover; water sprinkles on the slab with a "cure as advised" card; counter to 6.
 **[VERIFY]:** curing duration (engineer).
 
-## 4. Services (3:50–4:50)
-**VO:** Mistake seven: no plan for pipes and wires. If plumbing and electrical routes aren't marked before plastering, walls get broken later.
-Mistake eight: putting bathrooms on different sides of each floor. Pipes then cross the house. Stack wet areas above each other.
-**Visual:** bricks rise; blue pipes and yellow conduits route in the walls; a broken wall patch in red; stacked bathrooms in green.
+## 4. Services (4:15–5:15)
+**VO:** Mistake seven: no plan for pipes and wires. If plumbing and electrical routes aren't marked before plastering, walls get broken later to run them, again and again. Decide where every switch, light, socket, tap and drain goes, and run the conduits and pipes before the plaster.
+Mistake eight: bathrooms placed on different sides of each floor. Pipes then have to cross the house, with long horizontal runs that block easily and leak at the joints. Stack bathrooms and kitchens above each other, so pipes drop straight down.
+**Visual:** brick walls rise; blue pipes and yellow conduits route through the walls; a broken wall patch appears in red; stacked bathrooms align in green; counter to 8.
 
-## 5. Finishing (4:50–5:40)
-**VO:** Mistake nine: rushing the finishes. Plastering over wet walls, tiling without checking slopes, painting before surfaces dry. Each shortcut shows up as cracks, damp or loose tiles within a year or two.
-**Visual:** tiles lift; paint bubbles; the same areas done right with a green check.
+## 5. Finishing (5:15–6:00)
+**VO:** Mistake nine: rushing the finishes. Plastering over walls that are still wet. Tiling a bathroom without checking the slope to the drain. Painting before the plaster has dried. Each shortcut saves a few days, and each one shows up later as cracks, damp patches, loose tiles or standing water. Give every stage the time it needs.
+**Visual:** tiles lift; paint bubbles; water pools on a flat bathroom floor; the same areas redone right with a green check; counter to 9.
 
-## 6. Payments (5:40–6:25)
-**VO:** Mistake ten: paying big advances. Tie payments to completed, checked stages, put the schedule in a written agreement, and keep every receipt. Ask your advocate or CA to review the contract before you sign.
-**Visual:** a payment bar that fills only as stages complete; a contract card "SAMPLE"; counter reaches 10/10.
+## 6. Payments (6:00–6:45)
+**VO:** And mistake ten: paying big advances. When too much money is paid before work is done, you lose control of the project. Tie every payment to a completed and checked stage. Put the payment schedule in a written agreement, and keep every receipt. Before you sign, ask your advocate or CA to review the contract.
+**Visual:** a payment bar that fills only as stages complete; a contract card marked "SAMPLE"; counter reaches 10/10.
 **[VERIFY]:** payment schedule practices (CA / advocate).
 
-## 7. Close (6:25–6:35 + end card)
-**VO:** Ten mistakes, and all of them avoidable with one habit: check before you pay, and check before you pour.
+## 7. Your site checklist
+**VO:** Here's a simple routine that prevents most of these ten. Keep the approved and structural drawings on site, in a plastic sleeve, where the mason can see them. Before every concrete pour, call your engineer to check the steel and the formwork. Take dated photos of every stage, especially of what will be hidden later, like steel, pipes and waterproofing. Keep a notebook of what was done each day and what was paid. And never release a payment for a stage until it's been checked. It takes a few minutes a day, and it protects the biggest investment most families ever make.
+**Visual:** a drawing sleeve pinned on site; an engineer check before a pour; a phone camera snapping steel and pipes; a site diary; a payment bar that only moves after a green check.
+**[VERIFY]:** inspection stages to call the engineer for (engineer).
+
+## 8. Close (6:45–6:58 + end card)
+**VO:** Ten mistakes, and all of them avoidable with one simple habit: check before you pour, and check before you pay.
+**Visual:** the finished house stands on the site; checklist of the 10; BNB end card.
 
 ## Shorts
 - **Y07-A "Mistake #1: skipping the soil test"**. **Y07-B "The payment mistake that costs you"** (reworded from "costs lakhs"). **Y07-C "The service-pipe mistake you can't undo"**.
