@@ -64,7 +64,7 @@ export function fitMap(m, w, d, ft = 8) { if (m.map) { m.map = m.map.clone(); m.
 export function createStage({ width = 1920, height = 1080, look = 'vivid', dof = true, ao = true } = {}) {
   const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(1); gl.setSize(width, height); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = look === 'vivid' ? 0.9 : 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = look === 'vivid' ? 0.9 : look === 'teal' ? 0.92 : 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;
   gl.domElement.style.cssText = 'position:absolute;left:-99999px'; document.body.appendChild(gl.domElement);
   const glc = gl.getContext(), dbg = glc.getExtension('WEBGL_debug_renderer_info'); const gpu = dbg ? glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
 
@@ -72,16 +72,19 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
   const scene = new THREE.Scene(); const BG = new THREE.Color(vivid ? '#E9CFAE' : look === 'golden' ? '#EFE2CC' : '#EEF0F2');
   let _vbg = null; const vividBG = () => { if (_vbg) return _vbg; const c = document.createElement('canvas'); c.width = 16; c.height = 512; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
     g.addColorStop(0, '#F5E6CF'); g.addColorStop(0.55, '#E8C59B'); g.addColorStop(1, '#CF8F60'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); _vbg = new THREE.CanvasTexture(c); _vbg.colorSpace = THREE.SRGBColorSpace; return _vbg; };
+  const teal = look === 'teal'; let _tbg = null; const tealBG = () => { if (_tbg) return _tbg; const c = document.createElement('canvas'); c.width = 16; c.height = 512; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, '#1F98A2'); g.addColorStop(0.6, '#117A84'); g.addColorStop(1, '#0A5962'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); _tbg = new THREE.CanvasTexture(c); _tbg.colorSpace = THREE.SRGBColorSpace; return _tbg; };
   if (vivid) scene.background = vividBG();
+  else if (teal) scene.background = tealBG();
   else scene.background = BG;
-  scene.fog = new THREE.Fog(BG, 420, 900);
-  const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
+  scene.fog = new THREE.Fog(teal ? new THREE.Color('#17858F') : BG, teal ? 520 : 420, teal ? 1300 : 900);
+  const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = look === 'teal' ? 0.5 : 0.35;
   const camera = new THREE.PerspectiveCamera(16, width / height, 20, 2000);
-  const hemi = new THREE.HemisphereLight(look === 'golden' || vivid ? '#FFF4E2' : '#F4F7FA', vivid ? '#A9774F' : '#B9A184', vivid ? 0.85 : 1.25); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(vivid ? '#FFD49A' : look === 'golden' ? '#FFE0B0' : '#FFF6EA', vivid ? 4.4 : 3.6); sun.position.set(-38, 52, 40);
+  const hemi = teal ? new THREE.HemisphereLight('#DFFBFF', '#08434B', 1.0) : new THREE.HemisphereLight(look === 'golden' || vivid ? '#FFF4E2' : '#F4F7FA', vivid ? '#A9774F' : '#B9A184', vivid ? 0.85 : 1.25); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(teal ? '#FFF4E8' : vivid ? '#FFD49A' : look === 'golden' ? '#FFE0B0' : '#FFF6EA', teal ? 2.9 : vivid ? 4.4 : 3.6); sun.position.set(-38, 52, 40);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 170 });
-  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 6; scene.add(sun, sun.target);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: vivid ? '#E2BE93' : look === 'golden' ? '#EADBC2' : '#E3E6E8', roughness: 1 }));
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = teal ? 14 : 6; scene.add(sun, sun.target);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: teal ? '#0F6F79' : vivid ? '#E2BE93' : look === 'golden' ? '#EADBC2' : '#E3E6E8', roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -1.25; ground.receiveShadow = true; scene.add(ground);
 
   const composer = new EffectComposer(gl, new THREE.WebGLRenderTarget(width, height, { samples: 4, type: THREE.HalfFloatType }));
@@ -144,4 +147,19 @@ export function camSpline(keys) {
     const h = ts[i + 1] - ts[i], u = (t - ts[i]) / h, u2 = u * u, u3 = u2 * u, o = {};
     fields.forEach((f) => { const y0 = keys[i][f], y1 = keys[i + 1][f], m0 = tan[f][i] * h, m1 = tan[f][i + 1] * h;
       o[f] = (2 * u3 - 3 * u2 + 1) * y0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * y1 + (u3 - u2) * m1; }); return o; };
+}
+
+// ---------- one-colour world: re-tint every material of a group into a single hue, keeping orange accents ----------
+// shades are picked from each material's own brightness, so light walls stay light and dark furniture stays dark.
+export function monoSkin(root, { dark = '#073F47', light = '#55C0C6', mint = '#2FB3A6', glass = '#BDF2F2' } = {}) {
+  const D = new THREE.Color(dark), Lc = new THREE.Color(light), Mc = new THREE.Color(mint), seen = new Set();
+  const avg = (m) => { if (!m.map || !m.map.image) return m.color.clone(); const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); x.drawImage(m.map.image, 0, 0, 8, 8);
+    const d = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const n = d.length / 4;
+    return new THREE.Color().setRGB(r / n / 255, g / n / 255, b / n / 255, THREE.SRGBColorSpace).multiply(m.color); };
+  root.traverse((o) => { if (!o.isMesh) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!m || seen.has(m)) return; seen.add(m);
+    if (m.transparent) { m.color.set(glass); m.opacity = Math.min(m.opacity, 0.55); return; }
+    const c = avg(m), hsl = {}; c.getHSL(hsl, THREE.SRGBColorSpace);
+    if (hsl.h * 360 > 4 && hsl.h * 360 < 34 && hsl.s > 0.62 && hsl.l > 0.3 && hsl.l < 0.66) { m.color.set(BRAND.orange); m.map = null; m.roughness = 0.45; m.needsUpdate = true; return; }   // accent stays orange
+    const green = hsl.h * 360 > 60 && hsl.h * 360 < 160 && hsl.s > 0.15; const L = Math.pow(Math.min(1, hsl.l * 1.08), 0.85);
+    m.color.copy(green ? Mc.clone().lerp(D, 0.35 * (1 - L)) : D.clone().lerp(Lc, L)); m.map = null; m.roughness = 0.55; m.metalness = 0; m.needsUpdate = true; }); });
 }

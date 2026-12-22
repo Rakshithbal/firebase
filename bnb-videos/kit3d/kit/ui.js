@@ -74,7 +74,7 @@ export function createOverlay(canvas, { lang = 'en' } = {}) {
     ctx.globalAlpha = a; ctx.fillStyle = 'rgba(32,30,27,0.62)'; ctx.beginPath(); ctx.roundRect(W / 2 - tot / 2 - 30, y - size * 0.85, tot + 60, size * 1.7, 999); ctx.fill(); let x = W / 2 - tot / 2; ctx.textBaseline = 'middle';
     words.forEach((w, i) => { const on = t >= w.s - 0.04, key = keys.has(U.norm(w.w)), pop = U.bump(t, w.s + 0.05, 0.09); ctx.fillStyle = on ? (key ? BRAND.orange : '#fff') : 'rgba(255,255,255,0.55)';
       ctx.save(); ctx.translate(x + ws[i] / 2, y - pop * 6); ctx.scale(1 + pop * 0.06, 1 + pop * 0.06); ctx.fillText(w.w, -ws[i] / 2, 0); ctx.restore(); x += ws[i] + sp; }); ctx.restore(); };
-  O.note = (s, a) => O.text(s, 60, 74, 24, BRAND.soft, 600, 'left', a);
+  O.note = (s, a, color = BRAND.soft) => O.text(s, 60, 74, 24, color, 600, 'left', a);
   O.mark = (img, a = 1) => { if (a <= 0 || !img || !img.complete) return; const h = 64, w = h * img.naturalWidth / img.naturalHeight; ctx.save(); ctx.globalAlpha = a; ctx.drawImage(img, W - 56 - w, 44, w, h); ctx.restore(); };
   O.endCard = (img, t, start, bg = '#F3EDE2') => { const a = U.prog(t, start - 0.25, start + 0.2); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = bg; ctx.fillRect(0, 0, W, Hh); ctx.restore();
     const s = U.backOut(U.prog(t, start, start + 0.5)); if (s > 0 && img && img.complete) { const h = 300 * s, w = h * img.naturalWidth / img.naturalHeight; ctx.save(); ctx.globalAlpha = a; ctx.drawImage(img, W / 2 - w / 2, 470 - h / 2, w, h); ctx.restore(); }
