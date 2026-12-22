@@ -77,7 +77,7 @@ class Overlay:
             fl = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', 44, layout_engine=ImageFont.Layout.RAQM)
             runs = [(r, fd if _re.match(r'[\u0900-\u097f]', r) else fl) for r in _re.findall(r'[\u0900-\u097f]+|[^\u0900-\u097f]+', s)]
             x1 = sum(int(f.getlength(r)) for r, f in runs); im = Image.new('RGBA', (x1 + 6, 76), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 0
-            for r, f in runs: d.text((x, 4 if f is fd else 14), r, font=f, fill=(30, 26, 22, 255)); x += f.getlength(r)
+            for r, f in runs: d.text((x, 56), r, font=f, fill=(30, 26, 22, 255), anchor="ls"); x += f.getlength(r)
             self._hw[s] = (skia.Image.fromarray(np.ascontiguousarray(np.asarray(im)), colorType=skia.ColorType.kRGBA_8888_ColorType), x1)
         return self._hw[s]
 
