@@ -43,7 +43,7 @@ export function createOverlay(canvas, { lang = 'en' } = {}) {
   // room / object label with a thin leader line from a 3D point (screen coords) up to the label
   O.label = (base, top, s, a, color = BRAND.ink) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(43,42,40,0.6)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1] + 14); ctx.stroke(); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(base[0], base[1], 3.5, 0, 7); ctx.fill();
-    ctx.shadowColor = 'rgba(255,250,240,0.95)'; ctx.shadowBlur = 12; O.text(s, top[0], top[1], 34, color, 700, 'center', 1, 'Cormorant'); ctx.restore(); };
+    ctx.shadowColor = 'rgba(255,250,240,0.95)'; ctx.shadowBlur = 14; O.text(s, top[0], top[1], 44, color, 700, 'center', 1, 'Cormorant'); ctx.restore(); };
   // full-screen chapter card over a blurred frame
   O.chapter = (n, title, kicker, a) => { if (a <= 0) return; const e = U.easeOut(a); ctx.save(); ctx.globalAlpha = a; ctx.drawImage(snap, 0, 0, W, Hh); ctx.fillStyle = 'rgba(243,237,226,0.78)'; ctx.fillRect(0, 0, W, Hh); ctx.restore();
     O.text(String(n).padStart(2, '0'), W / 2, 430 - (1 - e) * 20, 150, BRAND.orange, 700, 'center', a, 'Cormorant'); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = BRAND.ink; ctx.fillRect(W / 2 - 60 * e, 525, 120 * e, 2); ctx.restore();
@@ -62,7 +62,7 @@ export function createOverlay(canvas, { lang = 'en' } = {}) {
   // centred number card (600 sq ft style)
   O.bigNumber = (p, value, unit, a, land = 0) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0], p[1]); ctx.scale(1 + land * 0.1, 1 + land * 0.1);
     ctx.fillStyle = 'rgba(255,252,246,0.92)'; ctx.shadowColor = 'rgba(60,40,20,0.22)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; ctx.beginPath(); ctx.roundRect(-170, -95, 340, 190, 28); ctx.fill(); ctx.shadowColor = 'transparent';
-    O.text(String(value), 0, -14, 128, BRAND.orange, 700, 'center', 1, 'Cormorant'); O.text(unit, 0, 58, 22, BRAND.soft, 600, 'center', 1, 'Inter', 6); ctx.restore(); };
+    O.text(String(value), 0, -14, 128, BRAND.orange, 700, 'center', 1, 'Cormorant'); O.text(unit, 0, 60, 30, BRAND.soft, 700, 'center', 1, 'Inter', 6); ctx.restore(); };
   // compare panel (A vs B), each side: {title, lines[]}
   O.compare = (A, Bs, a, y = 300) => { if (a <= 0) return; [A, Bs].forEach((S, i) => { const x = i ? 1010 : 170; O.card(x, y, S.title, S.sub, a, i ? BRAND.ink : BRAND.orange, 740);
     (S.lines || []).forEach((l, k) => O.text('· ' + l, x + 50, y + 180 + k * 56, 34, BRAND.ink, 600, 'left', a)); }); };

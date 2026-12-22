@@ -67,7 +67,7 @@ export function buildHouse(plan, opt = {}) {
     S.doorMaterial = doorM;
     (P.doors || []).forEach(([hx, hy, len, a0]) => { const pv = new THREE.Group(), leaf = new THREE.Mesh(new RoundedBoxGeometry(len, 4.6, 0.15, 2, 0.04), doorM); leaf.position.set(len / 2, 2.3, 0); leaf.castShadow = true;
       const handle = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), mat('metal', { color: '#C9B48A' })); handle.position.set(len - 0.35, 2.4, 0.15); pv.add(leaf, handle);
-      pv.position.copy(W(hx, hy)); g.add(pv); S.doors.push({ pv, a0, set(p) { const e = easeOut(clamp(p)); pv.visible = p > 0.01; pv.rotation.y = a0 + Math.PI / 2 * 0.75 * e; } }); });
+      pv.position.copy(W(hx, hy)); g.add(pv); S.doors.push({ pv, a0, open: 0.75, set(p) { const e = easeOut(clamp(p)); pv.visible = p > 0.01; pv.rotation.y = a0 + Math.PI / 2 * this.open * e; } }); });
     // furniture
     (P.furniture || []).forEach((f) => { const obj = makeFurniture(f); if (!obj) return; obj.position.copy(W(f.x, f.y)); obj.rotation.y = (f.rot || 0) * Math.PI / 180; g.add(obj);
       S.furniture.push({ obj, room: f.room, set(p) { obj.visible = p > 0.01; obj.scale.setScalar(Math.max(0.001, backOut(clamp(p)))); } }); });
