@@ -2,6 +2,10 @@
 <html><head><meta charset="utf-8"><title>R02 Slab Day</title>
 <style>
 @font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
 @font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
 html,body{margin:0;background:#222}canvas{display:block}</style>
 </head><body><canvas id="c" width="1080" height="1920"></canvas>
@@ -18,10 +22,10 @@ const lin = (t, a, b) => cl((t - a) / (b - a));
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const eo = x => 1 - Math.pow(1 - x, 3);
 const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, sans-serif`;
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
 const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
-const clean = s => s.toLowerCase().replace(/[^a-z']/g, '');
-const W = (id, word, nth = 0) => { let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
 
 // ---------------- beats ----------------
 const T = {
@@ -357,7 +361,7 @@ const CHUNKS = [];
     for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
     return bs; };
   for (const l of TM.lines) { let ph = [], phrases = [];
-    for (const w of l.words) { ph.push(w); if (/[.,]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    for (const w of l.words) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
     if (ph.length) phrases.push(ph);
     const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
     for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
@@ -371,7 +375,7 @@ function caption(t) {
     g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
     g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
     let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
-    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+    for (const w of c.words) { const hot = w.hot || (HOT[c.id] || []).includes(clean(w.w));
       g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
     g.restore(); }
 }
@@ -469,6 +473,6 @@ window.renderAt = t => {
   if (t < T.end + .4) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .4); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
   if (t < T.end) caption(t);
 };
-await document.fonts.load('800 50px Inter'); await document.fonts.load('500 24px Plex');
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('800 44px NotoDeva'); await document.fonts.load('500 24px Plex');
 window.renderAt(0); window.READY = true;
 </script></body></html>

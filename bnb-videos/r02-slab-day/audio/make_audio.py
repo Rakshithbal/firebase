@@ -23,6 +23,8 @@ rng = np.random.default_rng(202)
 
 
 def W(lid, word, nth=0):
+    cu = TIM.get('cue', {}).get(lid, {}).get(word)
+    if cu: return next(w['s'] for i, w in enumerate([w for w in LN[lid]['words'] if w['w'].replace('\u0964', '') == cu[0].replace('\u0964', '')]) if i == (cu[1] if len(cu) > 1 else 0))
     k = 0
     for w in LN[lid]['words']:
         if re.sub(r"[^a-z']", '', w['w'].lower()) == word:
