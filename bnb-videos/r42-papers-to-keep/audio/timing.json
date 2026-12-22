@@ -1,0 +1,47 @@
+{
+ "total_duration": 33.3,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 5.055,
+   "vo": "A question we hear a lot: what papers should I keep after the house is built?"
+  },
+  {
+   "id": 2,
+   "start": 5.405,
+   "end": 9.601,
+   "vo": "Keep the approved plan, and any completion or occupancy papers."
+  },
+  {
+   "id": 3,
+   "start": 10.001,
+   "end": 13.385,
+   "vo": "Keep the property papers, the khata and tax receipts."
+  },
+  {
+   "id": 4,
+   "start": 13.835,
+   "end": 18.884,
+   "vo": "Keep the bills and warranties for materials, pumps, fittings and appliances."
+  },
+  {
+   "id": 5,
+   "start": 19.184,
+   "end": 22.534,
+   "vo": "Store them in one file, with a digital copy too."
+  },
+  {
+   "id": 6,
+   "start": 23.034,
+   "end": 27.066,
+   "vo": "Your advocate can tell you which papers matter most for your property."
+  },
+  {
+   "id": 7,
+   "start": 27.416,
+   "end": 30.496,
+   "vo": "Got a question? Comment it. We might answer it next."
+  }
+ ]
+}
