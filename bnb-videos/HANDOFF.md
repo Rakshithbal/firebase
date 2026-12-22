@@ -68,3 +68,11 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - `G:\Instagram Reels 2026-12-15\`: 55 styles + 6 recipes (`01_STYLE_CATALOG.md`), 61 editing moves (`02_EDITING_STYLES.md`), 5 editing presets.
 - `D:\BNB Video Factory`: Gemini pipeline; needs `GEMINI_API_KEY` in its `.env`.
 - Spreadsheets (Prompt Pack, Reels & YouTube Master, Social Plans, Ultimate Video Lists) were uploaded to the cloud session; keep copies locally.
+
+## PC GPU render test (22 Dec)
+- PC: RTX 3050 Ti Laptop (4 GB), Chrome headless with ANGLE D3D11 uses the NVIDIA GPU.
+- Test folder on the PC: `bnb\render-test\` (three.js 0.170 + fonts via npm, `render.mjs`, needs `python -m http.server 8791` in that folder).
+- Result: Y01 3D opening, 600 frames in 123 s = **0.21 s/frame** (cloud SwiftShader: 4–9 s/frame, ~20–40x slower). Full 4:39 video ≈ 30 min render + ~3 min x264 encode.
+- NVENC encode fails: NVIDIA driver 581.32 is older than ffmpeg 8.1 needs (610+). x264 on CPU works (21 s per 20 s clip). Updating the driver is optional.
+- The PC's `gh` is not signed in, so files were copied to the PC directly; the PC `bnb` folder is not a git checkout.
+- Plan: build 3D videos in the repo (`y01-3d/`), render finals on the PC.
