@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R41 How do I check a contractor before hiring?</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R41 "Ask BNB #7: How do I check a contractor before hiring?" (Ask BNB, engineer's-notebook). R14/R28/R35 local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). The single slam: the orange WRITTEN QUOTE stamp on "quote".
+// Process advice only: no numbers, prices, rules or brands are drawn.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // p1 · L01 HOOK: SEE THEIR LAST HOUSE. from frame 0; a finished house.
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'SEE THEIR', 148, 420, { size: 120, cps: 40 });
+      Wr(-3.6, 'LAST HOUSE.', 148, 560, { size: 112, cps: 40 });
+      house(-3.2, .6, 540, 1200, 2.0);
+    });
+    Wr(wt('L01', 'contractor') - .05, 'before hiring', 190, 1300, { size: 52, cps: 22 });
+  });
+  // p2 · L02: see two or three houses they've finished, not just photos. Orange: the cross on photos.
+  scene(TW(ls('L02') - .3), () => {
+    Wr(ls('L02') - .05, 'See finished houses', 150, 400, { size: 76, cps: 26 });
+    const th = wt('L02', 'houses');
+    [240, 540, 840].forEach((x, i) => house(th - .3 + i * .15, .4, x, 820, .9, { quiet: i > 0 }));
+    const tp = wt('L02', 'photos');
+    phone(tp - .3, .3, 540, 1060, .7);
+    cross(tp + .05, 540, 1060, 1.3, { col: OR });
+    Wr(tp + .1, 'not just photos', 640, 1100, { size: 52, cps: 22 });
+  });
+  // p3 · L03: talk to those owners: finished as promised? problems handled?
+  scene(TW(ls('L03') - .3), () => {
+    Wr(ls('L03') - .05, 'Talk to the owners', 150, 400, { size: 76, cps: 26 });
+    const tf = wt('L03', 'finish'), tp = wt('L03', 'problems');
+    bubble(tf - .3, .35, 420, 640, 280, 110, [320, 780], {});
+    Wr(tf - .1, 'as promised?', 250, 660, { size: 56, cps: 22 });
+    bubble(tp - .3, .35, 640, 940, 300, 110, [740, 1080], {});
+    Wr(tp - .1, 'problems handled?', 400, 960, { size: 52, cps: 24 });
+  });
+  // p4 · L04: look at the details: wall finish, tile joints, bathroom slopes. Orange: the magnifier.
+  scene(TW(ls('L04') - .3), () => {
+    Wr(ls('L04') - .05, 'Look at the details', 150, 400, { size: 76, cps: 26 });
+    [['wall finish', 'wall', 560], ['tile joints', 'tile', 680], ['bathroom slopes', 'slopes', 800]].forEach(([s, w, y]) => { const tt = wt('L04', w); cbox(tt - .1, 170, y - 50, 56); Wr(tt - .05, s, 260, y, { size: 60, cps: 22 }); tick(tt + .25, 196, y - 28, 1.1); });
+    magnifier(wt('L04', 'details') - .05, .35, 760, 1000, 110, { col: OR });
+  });
+  // p5 · L05: and a written quote before you decide. THE SLAM: WRITTEN QUOTE stamp on "quote".
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Then:', 150, 400, { size: 84, cps: 16 });
+    sheet(ls('L05') + .1, .3, 250, 520, 580, 560, {});
+    for (let i = 0; i < 5; i++) squig(ls('L05') + .3 + i * .05, .12, 300, 600 + i * 70, 440 - i * 30, { w: 3, quiet: true });
+    stamp(wt('L05', 'quote') + .02, 'WRITTEN QUOTE', 540, 900, { size: 110, rot: -.07 });
+    Wr(wt('L05', 'decide') - .25, 'before you decide', 220, 1220, { size: 62, cps: 24 });
+  });
+  // ---- last page · L06: got a question? comment it.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Got a question?', 150, 400, { size: 90, cps: 22 });
+    const tc = wt('L06', 'comment');
+    bubble(tc - .1, .4, 540, 820, 300, 170, [420, 1060], {});
+    squig(tc + .25, .2, 360, 790, 330, { w: 4, quiet: true }); squig(tc + .35, .2, 360, 850, 250, { w: 4, quiet: true });
+    Wr(tc + .1, 'comment it', 330, 1200, { size: 70, cps: 22 });
+    S(wt('L06', 'next') - .05, wt('L06', 'next') + .3, [[330, 1232], [620, 1238], [760, 1228]], { col: OR, w: 10 });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
