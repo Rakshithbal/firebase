@@ -52,7 +52,7 @@ export function topicAssets({ W, root }) {
     for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), m); d.position.set(i * r * 0.28, 0.12, j * r * 0.28); g.add(d); }
     g.position.copy(W(x, y)); root.add(g); g.visible = false; return pop(g); };
   // heritage palette: swaps the stage colours to warm laterite / temple stone
-  A.resetLook = (stage) => { stage.scene.background = new THREE.Color('#EFE2CC'); stage.scene.fog.color = stage.scene.background; stage.ground.material.color.set('#EADBC2'); stage.sun.color.set('#FFE0B0'); stage.hemi.color.set('#FFF4E2'); };
+  A.resetLook = (stage) => stage.applyLook();
   A.heritageLook = (stage) => { stage.scene.background = new THREE.Color('#E7D3B5'); stage.scene.fog.color = stage.scene.background; stage.ground.material.color.set('#DCC3A0'); stage.sun.color.set('#FFD29A'); stage.hemi.color.set('#FFEBD0'); };
 
   // ---- Y06 terrace: sloped roof slab with outlets, crack, waterproof layers, ponding water

@@ -11,7 +11,9 @@ import { HorizontalTiltShiftShader } from 'three/addons/shaders/HorizontalTiltSh
 import { VerticalTiltShiftShader } from 'three/addons/shaders/VerticalTiltShiftShader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-export const BRAND = { orange: '#EF4B06', ink: '#2B2A28', soft: '#7A7064', bg: '#EFE2CC', paper: '#F6EFE3' };
+export const BRAND = { orange: '#EF4B06', ink: '#2B2A28', soft: '#7A7064', bg: '#EFE2CC', paper: '#F6EFE3', teal: '#0E6B70' };
+// looks: 'golden' (v1 soft cream) and 'vivid' (deeper cream→terracotta, stronger contrast, glowing orange, teal second accent)
+export const LOOK = { name: 'golden' };
 
 // ---------- deterministic random ----------
 export function rng(seed = 7) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
@@ -50,7 +52,8 @@ export function mat(kind, opt = {}) {
     case 'glass': return new THREE.MeshStandardMaterial({ color: '#9CC6E6', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.72, envMapIntensity: 1.6 });
     case 'fabric': return std(opt.color || '#8A969A', 0.98);
     case 'metal': return std(opt.color || '#3D3A36', 0.35, { metalness: 0.6 });
-    case 'accent': return std(BRAND.orange, 0.5, opt.glow ? { emissive: new THREE.Color(BRAND.orange), emissiveIntensity: opt.glow } : {});
+    case 'accent': { const g = opt.glow ?? (LOOK.name === 'vivid' ? 0.28 : 0); return std(LOOK.name === 'vivid' ? '#F2500A' : BRAND.orange, 0.45, g ? { emissive: new THREE.Color(BRAND.orange), emissiveIntensity: g } : {}); }
+    case 'teal': return std(BRAND.teal, 0.35, { metalness: 0.15, emissive: new THREE.Color(BRAND.teal), emissiveIntensity: 0.12 });
     default: return std(opt.color || '#EEE8DE', opt.rough ?? 0.85, opt.extra || {});
   }
 }
@@ -61,26 +64,31 @@ export function fitMap(m, w, d, ft = 8) { if (m.map) { m.map = m.map.clone(); m.
 export function createStage({ width = 1920, height = 1080, look = 'golden', dof = true, ao = true } = {}) {
   const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(1); gl.setSize(width, height); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = look === 'vivid' ? 0.9 : 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;
   gl.domElement.style.cssText = 'position:absolute;left:-99999px'; document.body.appendChild(gl.domElement);
   const glc = gl.getContext(), dbg = glc.getExtension('WEBGL_debug_renderer_info'); const gpu = dbg ? glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
 
-  const scene = new THREE.Scene(); const BG = new THREE.Color(look === 'golden' ? '#EFE2CC' : '#EEF0F2');
-  scene.background = BG; scene.fog = new THREE.Fog(BG, 420, 900);
+  LOOK.name = look; const vivid = look === 'vivid';
+  const scene = new THREE.Scene(); const BG = new THREE.Color(vivid ? '#E9CFAE' : look === 'golden' ? '#EFE2CC' : '#EEF0F2');
+  let _vbg = null; const vividBG = () => { if (_vbg) return _vbg; const c = document.createElement('canvas'); c.width = 16; c.height = 512; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, '#F5E6CF'); g.addColorStop(0.55, '#E8C59B'); g.addColorStop(1, '#CF8F60'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); _vbg = new THREE.CanvasTexture(c); _vbg.colorSpace = THREE.SRGBColorSpace; return _vbg; };
+  if (vivid) scene.background = vividBG();
+  else scene.background = BG;
+  scene.fog = new THREE.Fog(BG, 420, 900);
   const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
   const camera = new THREE.PerspectiveCamera(16, width / height, 20, 2000);
-  const hemi = new THREE.HemisphereLight(look === 'golden' ? '#FFF4E2' : '#F4F7FA', '#B9A184', 1.25); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(look === 'golden' ? '#FFE0B0' : '#FFF6EA', 3.6); sun.position.set(-38, 52, 40);
+  const hemi = new THREE.HemisphereLight(look === 'golden' || vivid ? '#FFF4E2' : '#F4F7FA', vivid ? '#A9774F' : '#B9A184', vivid ? 0.85 : 1.25); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(vivid ? '#FFD49A' : look === 'golden' ? '#FFE0B0' : '#FFF6EA', vivid ? 4.4 : 3.6); sun.position.set(-38, 52, 40);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 170 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 6; scene.add(sun, sun.target);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: look === 'golden' ? '#EADBC2' : '#E3E6E8', roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: vivid ? '#E2BE93' : look === 'golden' ? '#EADBC2' : '#E3E6E8', roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -1.25; ground.receiveShadow = true; scene.add(ground);
 
   const composer = new EffectComposer(gl, new THREE.WebGLRenderTarget(width, height, { samples: 4, type: THREE.HalfFloatType }));
   composer.addPass(new RenderPass(scene, camera));
   let aoPass = null; if (ao) { aoPass = new GTAOPass(scene, camera, width, height); aoPass.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 2, scale: 1.2, samples: 12 });
-    aoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); aoPass.blendIntensity = 0.9; composer.addPass(aoPass); }
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), 0.2, 0.6, 0.9));
+    aoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); aoPass.blendIntensity = vivid ? 1.0 : 0.9; composer.addPass(aoPass); }
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), 0.2, 0.5, 0.92));
   let tilt = null; if (dof) { const h = new ShaderPass(HorizontalTiltShiftShader), v = new ShaderPass(VerticalTiltShiftShader);
     h.uniforms.h.value = 0.8 / width; v.uniforms.v.value = 0.8 / height; h.uniforms.r.value = v.uniforms.r.value = 0.52; composer.addPass(h); composer.addPass(v); tilt = { h, v }; }
   composer.addPass(new OutputPass());
@@ -94,8 +102,11 @@ export function createStage({ width = 1920, height = 1080, look = 'golden', dof 
     if (tilt) { const r = 0.5 + ((c.ty ?? height / 2) - height / 2) / height * -1 * 0.2; tilt.h.uniforms.r.value = tilt.v.uniforms.r.value = r; } }
   // screen projection of a world point
   const project = (v) => { const p = v.clone().project(camera); return [(p.x + 1) * width / 2, (1 - p.y) * height / 2]; };
+  // re-apply a look's colours (used after a topic skin such as the Vaastu heritage look)
+  function applyLook(name = LOOK.name) { const v = name === 'vivid'; if (v) scene.background = vividBG(); else scene.background = new THREE.Color('#EFE2CC'); scene.fog.color = new THREE.Color(v ? '#E9CFAE' : '#EFE2CC');
+    ground.material.color.set(v ? '#E2BE93' : '#EADBC2'); sun.color.set(v ? '#FFD49A' : '#FFE0B0'); sun.intensity = v ? 4.4 : 3.6; hemi.color.set('#FFF4E2'); hemi.groundColor.set(v ? '#A9774F' : '#B9A184'); hemi.intensity = v ? 0.85 : 1.25; }
   function render() { composer.render(); return gl.domElement; }
-  return { THREE, gl, gpu, scene, camera, sun, hemi, ground, composer, setCam, project, render, width, height };
+  return { THREE, gl, gpu, scene, camera, sun, hemi, ground, composer, setCam, project, render, applyLook, width, height };
 }
 
 // ---------- keyframed camera ----------
