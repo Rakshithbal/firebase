@@ -1,0 +1,420 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R22 Fe500 vs Fe550</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R22 · "Fe500 vs Fe550: the drawing decides, not the dealer" · style 10 (instruction manual + 3D teardown), R02 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word). No grade is claimed: the two names come from the
+// script; the drawing's grade field is shown as a pen mark, never a value.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  steel: '#5A5650', steelL: '#8A857D', ply: '#D9B98C', plyD: '#B8956A' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+
+// ---------------- beats ----------------
+const T = {
+  fe1: W('L01', 'hundred'), fe2: W('L01', 'fifty'), dont: W('L01', "don't"), shop: W('L01', 'shop'), decide: W('L01', 'decide'), L1e: LN.L01.end,
+  L2: LN.L02.start, number2: W('L02', 'number'), grade2: W('L02', 'grade'), strength: W('L02', 'strength'), made: W('L02', 'made'), L2e: LN.L02.end,
+  L3: LN.L03.start, higher: W('L03', 'higher'), number3: W('L03', 'number'), isnt: W('L03', "isn't"), better: W('L03', 'better'), house: W('L03', 'house'), L3e: LN.L03.end,
+  L4: LN.L04.start, engineer4: W('L04', 'engineer'), picks: W('L04', 'picks'), design: W('L04', 'design'), writes: W('L04', 'writes'), drawing4: W('L04', 'drawing'), L4e: LN.L04.end,
+  L5: LN.L05.start, buy: W('L05', 'buy'), drawing5: W('L05', 'drawing'), check5: W('L05', 'check'), marked: W('L05', 'marked'), bar5: W('L05', 'bar'), itself: W('L05', 'itself'), L5e: LN.L05.end,
+  L6: LN.L06.start, dealer: W('L06', 'dealer'), different: W('L06', 'different'), ask: W('L06', 'ask'), engineer6: W('L06', 'engineer'), first: W('L06', 'first'), L6e: LN.L06.end,
+  L7: LN.L07.start, save: W('L07', 'save'), L7e: LN.L07.end,
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.hookOut = [T.L1e + .02, T.L1e + .22];          // hook fades to bare paper ...
+T.pageIn = [T.L1e + .22, T.L2 + .25];             // ... then the manual page inks in (no overlapping text crossfade)
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = ['GRADE', 'HIGHER?', 'DRAWING', 'CHECK'], NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [            // [a, b, to, dip]
+  [T.L2 + .35, T.L2 + 1.05, ST.z(0), 0],
+  [T.L3 - .45, T.L3 + .2, ST.z(1), .26],
+  [T.L4 - .45, T.L4 + .2, ST.z(2), .26],
+  [T.L5 - .4, T.L5 + .2, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+const done = [T.made + .4, T.house + .45, T.drawing4 + .45, T.itself + .45];
+const cardA = t => lin(t, T.L6 - .5, T.L6 - .25);     // L06 card: paper wipe to opaque first, then its content
+
+// ---------------- 3D: a TMT bar (core + crescent ribs + two longitudinal ribs) ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.35));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.4); key.position.set(-3, 6, 4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 20 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.16; floor.receiveShadow = true; scene.add(floor);
+const MS = new THREE.MeshStandardMaterial({ color: 0x5f5a53, roughness: .5, metalness: .55 });
+const BRAD = .1, BLEN = 6.4;
+function makeBar() {
+  const grp = new THREE.Group(), spin = new THREE.Group(); grp.add(spin);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(BRAD, BRAD, BLEN, 24), MS); core.rotation.z = Math.PI / 2; core.castShadow = core.receiveShadow = true; spin.add(core);
+  for (const a of [0, Math.PI]) { const r = new THREE.Mesh(new THREE.BoxGeometry(BLEN, .024, .022), MS); r.position.set(0, Math.cos(a) * BRAD, Math.sin(a) * BRAD); r.castShadow = true; spin.add(r); }
+  const rg = new THREE.TorusGeometry(BRAD * .98, .016, 5, 14, Math.PI * .82);
+  for (let x = -BLEN / 2 + .1; x < BLEN / 2 - .05; x += .11) for (const side of [0, 1]) {
+    const m = new THREE.Mesh(rg, MS); const h = new THREE.Group(); h.position.x = x + side * .055;
+    m.rotation.y = Math.PI / 2; m.rotation.x = .2;             // torus axis along the bar, tilted a little
+    const w = new THREE.Group(); w.add(m); w.rotation.x = side * Math.PI + Math.PI * .09; h.add(w); m.castShadow = true; spin.add(h);
+  }
+  return { grp, spin };
+}
+const barA = makeBar(), barB = makeBar();
+scene.add(barA.grp); scene.add(barB.grp);
+// hook view: two bars lying side by side at a slight angle
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+function poseHook(t) {
+  barA.grp.visible = barB.grp.visible = true;
+  barA.grp.position.set(0, 0, -.42); barB.grp.position.set(0, 0, .42);
+  barA.grp.rotation.set(0, -.5, 0); barB.grp.rotation.set(0, -.5, 0);
+  barA.spin.rotation.x = .3 + t * .25; barB.spin.rotation.x = 1.1 - t * .2;
+  const u = eio(lin(t, 0, T.L1e));
+  camH.position.set(.6 - .4 * u, 6.6 - .6 * u, 6.2 - .7 * u); camH.lookAt(new THREE.Vector3(0, -.1, -.75)); camH.updateProjectionMatrix(); camH.updateMatrixWorld();
+}
+// panel 1 view: one bar, slow roll, seen close
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(22, RW / RHh, .1, 60);
+function poseP1(t) {
+  barB.grp.visible = false; barA.grp.visible = true;
+  barA.grp.position.set(0, 0, 0); barA.grp.rotation.set(0, -.62, 0); barA.spin.rotation.x = .2 + t * .35;
+  const u = eio(lin(t, T.L2, T.L2e));
+  camP.position.set(1.2 - .3 * u, 3.4, 4.9 - .3 * u); camP.lookAt(new THREE.Vector3(-.15, 0, 0)); camP.updateProjectionMatrix(); camP.updateMatrixWorld();
+}
+const PV = new THREE.Vector3();
+const scr = (cam, o, x, y, z, w, h) => { PV.set(x, y, z); o.localToWorld(PV); PV.project(cam); return [(PV.x + 1) / 2 * w, (1 - PV.y) / 2 * h]; };
+
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+// shop tag on a string: anchored at (ax, ay), hangs to (x, y)
+function tag(ax, ay, x, y, label, size, p = 1, sway = 0) {
+  if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p));
+  g.strokeStyle = PAL.ink; g.lineWidth = 2.2; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo((ax + x) / 2 + sway, (ay + y) / 2 + 20, x, y); g.stroke();
+  g.translate(x, y); g.rotate(.06 + sway * .002); const sc = eback(cl(p)); g.scale(sc, sc);
+  g.font = F(800, size); const w = g.measureText(label).width + size * 1.4, h = size * 1.8;
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.6; g.shadowColor = 'rgba(30,29,27,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
+  g.beginPath(); g.moveTo(-h * .32, 0); g.lineTo(0, -h * .5 + 6); g.lineTo(w, -h * .5 + 6); g.lineTo(w, h * .5 + 6); g.lineTo(0, h * .5 + 6); g.closePath(); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  g.fillStyle = PAL.paper; g.beginPath(); g.arc(0, 6, 5, 0, 7); g.fill(); g.stroke();
+  txt(label, size * .7, 7, F(800, size), PAL.ink, 'left', .5); g.restore();
+}
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+// flat side view of a TMT bar segment (2D), used in panels 2 and 4
+function bar2d(x0, y, len, r, marks) {
+  g.save(); g.fillStyle = PAL.steelL; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; rr(x0, y - r, len, 2 * r, r * .5); g.fill(); g.stroke();
+  g.save(); rr(x0, y - r, len, 2 * r, r * .5); g.clip();
+  g.strokeStyle = PAL.steel; g.lineWidth = 3.2; for (let x = x0 - 10; x < x0 + len + 10; x += 15) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + 7, y - 2); g.stroke(); g.beginPath(); g.moveTo(x + 7, y + 2); g.lineTo(x, y + r); g.stroke(); }
+  g.fillStyle = PAL.steel; g.fillRect(x0, y - 2.5, len, 5);
+  if (marks) { g.fillStyle = PAL.steelL; g.fillRect(x0 + marks[0] - 6, y - r, marks[1] + 12, 2 * r); g.strokeStyle = PAL.steel; g.lineWidth = 1.5; g.strokeRect(x0 + marks[0] - 6, y - r + 2, marks[1] + 12, 2 * r - 4); }
+  g.restore(); g.restore();
+}
+
+// ---- panel 1 · GRADE (3D bar roll, a tag, GRADE, STRENGTH IT'S MADE FOR) ----
+function art1(t, inkK, d3) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  // tag hung on the bar on "number"; "= GRADE" on "grade"
+  const ta = lin(t, T.number2 - .1, T.number2 + .35);
+  tag(150, 196, 120, 270, 'Fe 500', 26, ta, 6 * Math.sin(t * 2.4) * (1 - lin(t, T.grade2, T.grade2 + 1)));
+  plateAt(250, 286, '= GRADE', 24, false, lin(t, T.grade2 - .05, T.grade2 + .3));
+  plateAt(207, 404, "STRENGTH IT'S MADE FOR", 18, true, lin(t, T.strength - .05, T.strength + .3), 'center');
+  g.restore();
+}
+// ---- panel 2 · HIGHER? (two tags, taller number, ≠, house) ----
+function art2(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  const hk = eio(lin(t, T.higher - .15, T.higher + .45));
+  // two columns: same width, the right one taller ("higher number")
+  const base = 236, h1 = 70, h2 = 70 + 62 * hk;
+  g.fillStyle = PAL.w2; g.strokeStyle = PAL.ink; g.lineWidth = 2.2;
+  g.fillRect(84, base - h1, 84, h1); g.strokeRect(84, base - h1, 84, h1); g.fillRect(246, base - h2, 84, h2); g.strokeRect(246, base - h2, 84, h2);
+  line([40, base], [375, base], PAL.ink, 2.4);
+  txt('Fe 500', 126, base + 26, F(800, 22), PAL.ink, 'center'); txt('Fe 550', 288, base + 26, F(800, 22), PAL.ink, 'center');
+  if (hk > 0) { g.save(); g.globalAlpha *= hk; g.strokeStyle = PAL.blue; g.fillStyle = PAL.blue; g.lineWidth = 3; const ay = base - h2 - 16; g.beginPath(); g.moveTo(288, ay); g.lineTo(288, ay - 22); g.stroke();
+    g.beginPath(); g.moveTo(279, ay - 18); g.lineTo(288, ay - 30); g.lineTo(297, ay - 18); g.fill(); g.restore(); }
+  plateAt(60, 98, 'HIGHER NUMBER', 18, false, lin(t, T.number3 - .05, T.number3 + .3));
+  // ≠ on "isn't"
+  const nk = lin(t, T.isnt - .08, T.isnt + .3);
+  if (nk > 0) { g.save(); g.globalAlpha *= eo(nk); const sc = eback(nk); g.translate(207, 308); g.scale(sc, sc); g.fillStyle = PAL.org;
+    g.fillRect(-34, -16, 68, 9); g.fillRect(-34, 7, 68, 9); g.save(); g.rotate(.45); g.fillRect(-4.5, -40, 9, 80); g.restore(); g.restore(); }
+  // house + BETTER FOR YOUR HOUSE?
+  const bk = lin(t, T.better - .1, T.better + .3), hs = lin(t, T.house - .2, T.house + .3);
+  g.save(); g.globalAlpha *= ghost(hs); g.strokeStyle = PAL.ink; g.lineWidth = 2.6; g.lineJoin = 'round'; g.fillStyle = '#fff';
+  g.beginPath(); g.moveTo(62, 392); g.lineTo(98, 360); g.lineTo(134, 392); g.lineTo(134, 428); g.lineTo(62, 428); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = PAL.w2; g.fillRect(90, 404, 16, 24); g.strokeRect(90, 404, 16, 24); g.restore();
+  g.save(); g.globalAlpha *= ghost(bk); txt('BETTER FOR', 152, 382, F(800, 26), PAL.ink); txt('YOUR HOUSE?', 152, 414, F(800, 26), PAL.ink); g.restore();
+  g.restore();
+}
+// ---- panel 3 · DRAWING (structural sheet, grade field filled by the engineer's pen) ----
+function art3(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  g.save(); g.translate(207, 262); g.rotate(-.02); g.translate(-207, -262);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 12; g.shadowOffsetY = 4; g.fillRect(30, 84, 354, 350); g.shadowColor = 'transparent'; g.strokeRect(30, 84, 354, 350);
+  g.lineWidth = 1; g.strokeRect(40, 94, 334, 330);
+  // framing plan draws in from "picks" to "design"
+  const pk = eio(lin(t, T.picks - .1, T.design + .3));
+  g.strokeStyle = PAL.blue; g.lineWidth = 2;
+  const segs = [[[66, 136], [348, 136]], [[66, 246], [348, 246]], [[66, 136], [66, 246]], [[160, 136], [160, 246]], [[254, 136], [254, 246]], [[348, 136], [348, 246]], [[66, 191], [348, 191]]];
+  segs.forEach((s, i) => { const u = cl(pk * segs.length - i); if (u <= 0) return; line(s[0], [s[0][0] + (s[1][0] - s[0][0]) * u, s[0][1] + (s[1][1] - s[0][1]) * u], PAL.blue, i === 6 ? 1.2 : 2); });
+  if (pk > .9) { g.fillStyle = PAL.blue; for (const x of [66, 160, 254, 348]) for (const y of [136, 246]) g.fillRect(x - 5, y - 5, 10, 10); }
+  // title block
+  g.strokeStyle = PAL.ink; g.lineWidth = 1.4; g.strokeRect(150, 268, 224, 146); line([150, 296], [374, 296], PAL.ink, 1.2);
+  txt('STRUCTURAL · GENERAL NOTES', 160, 282, F(500, 11, 'Plex'), PAL.g2, 'left', 1);
+  txt('STEEL GRADE', 162, 326, F(800, 19), PAL.ink);
+  line([162, 386], [360, 386], PAL.w2, 1.2); line([162, 402], [300, 402], PAL.w2, 1.2);
+  g.restore(); g.restore();
+  // pen mark in the grade field on "writes" (no value), orange box = the one idea
+  g.save(); g.translate(207, 262); g.rotate(-.02); g.translate(-207, -262);
+  const wk = lin(t, T.writes - .05, T.writes + .55);
+  if (wk > 0) { g.save(); g.strokeStyle = PAL.blue; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); const n = Math.floor(40 * wk);
+    for (let i = 0; i <= n; i++) { const u = i / 40, x = 168 + 180 * u, y = 358 + 7 * Math.sin(u * 30) * (1 - Math.abs(u - .5)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
+    g.save(); g.globalAlpha *= eo(lin(t, T.writes, T.writes + .3)); g.strokeStyle = PAL.org; g.lineWidth = 3.5; rr(155, 306, 214, 72, 8); g.stroke(); g.restore(); }
+  g.restore();
+  plateAt(207, 108, 'STRUCTURAL ENGINEER', 17, false, lin(t, T.engineer4 - .05, T.engineer4 + .3), 'center');
+}
+// ---- panel 4 · CHECK (drawing note = mark on the bar) ----
+function art4(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  // drawing note card
+  const bk = lin(t, T.buy - .1, T.buy + .35);
+  g.save(); g.globalAlpha *= ghost(bk); g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; rr(40, 86, 238, 104, 10); g.fill(); g.stroke();
+  txt('DRAWING', 58, 110, F(500, 13, 'Plex'), PAL.g2, 'left', 2); txt('STEEL GRADE', 58, 142, F(800, 18), PAL.ink);
+  g.strokeStyle = PAL.blue; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30, x = 60 + 150 * u, y = 170 + 5 * Math.sin(u * 26); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
+  plateAt(290, 138, 'BUY THIS', 17, false, lin(t, T.drawing5 - .05, T.drawing5 + .3));
+  // bar with rolled-in marks; the lens sweeps in on "check"
+  bar2d(28, 318, 360, 26, [150, 96]);
+  g.save(); g.fillStyle = PAL.steel; g.globalAlpha *= .85; txt('BRAND  ·  GRADE', 226, 319, F(800, 9.5), PAL.steel, 'center', 1); g.restore();
+  const ck = eio(lin(t, T.check5 - .15, T.marked + .1));
+  if (ck > 0) { const lx = 420 - 194 * ck, ly = 318; g.save(); g.globalAlpha *= eo(lin(t, T.check5 - .15, T.check5 + .2));
+    g.save(); g.beginPath(); g.arc(lx, ly, 58, 0, 7); g.clip(); g.fillStyle = PAL.steelL; g.fillRect(lx - 60, ly - 60, 120, 120);
+    g.fillStyle = PAL.steel; g.fillRect(lx - 60, ly - 4, 120, 8); txt('GRADE', lx, ly - 26, F(800, 24), PAL.ink, 'center', 1); txt('BRAND', lx, ly + 28, F(800, 20), PAL.g2, 'center', 1); g.restore();
+    g.strokeStyle = PAL.ink; g.lineWidth = 5; g.beginPath(); g.arc(lx, ly, 58, 0, 7); g.stroke(); g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(lx + 42, ly + 42); g.lineTo(lx + 74, ly + 74); g.stroke(); g.restore(); }
+  // = MATCH on "itself" (the one orange idea)
+  const mk = lin(t, T.itself - .1, T.itself + .3);
+  if (mk > 0) { g.save(); g.globalAlpha *= eo(mk); g.strokeStyle = PAL.org; g.lineWidth = 3; g.setLineDash([7, 6]); g.beginPath(); g.moveTo(160, 196); g.lineTo(206, 252); g.stroke(); g.restore(); }
+  plateAt(290, 236, 'MATCH', 22, true, mk);
+  g.restore();
+}
+
+function inkOf(i, t) { const k = [T.pageIn[1] - .1, T.pageIn[1] + .05, T.pageIn[1] + .2, T.pageIn[1] + .35][i]; return lin(t, k, k + .3); }
+function page(t, d3) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt('BEFORE YOU BUY STEEL', 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  txt('WHO PICKS THE GRADE?', 90, 312, F(800, 60), PAL.ink);
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64, 5); g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (i === 0) { if (d3 > 0) { g.save(); g.globalAlpha *= d3; g.drawImage(RP.domElement, 0, 62, PW, PH - 64); g.restore(); } else bar2d(40, 210, 335, 20); art1(t, ik, d3); }
+    if (i === 1) art2(t, ik); if (i === 2) art3(t, ik); if (i === 3) art4(t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+// ---------------- captions (word-synced) ----------------
+const HOT = { L01: ['shop'], L02: ['strength'], L03: ["isn't"], L04: ['drawing'], L05: ['itself'], L06: ['ask'], L07: ['save'] };
+const DISP = [[['f-e', 'five', 'hundred'], 'Fe500'], [['f-e', 'five', 'fifty?'], 'Fe550?']];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0);
+  // tags hang off the bar ends on "hundred" / "fifty"
+  const a = scr(camH, barA.grp, -.9, .1, 0, W_, H_), b = scr(camH, barB.grp, -.1, .1, 0, W_, H_);
+  const dim = lin(t, T.decide - .02, T.decide + .1);
+  tag(a[0], a[1], a[0] - 60, a[1] + 190, 'Fe 500', 46, lin(t, T.fe1 - .1, T.fe1 + .3), 10 * Math.sin(t * 2.1));
+  tag(b[0], b[1], b[0] + 70, b[1] + 105, 'Fe 550', 46, lin(t, T.fe2 - .1, T.fe2 + .3), 10 * Math.sin(t * 2.1 + 1));
+  // shop counter strip slides in on "shop" (dealer's side of the counter)
+  const sk = eo(lin(t, T.shop - .15, T.shop + .25));
+  if (sk > 0 && t < T.decide) { g.save(); g.globalAlpha *= sk; const y = 1290 + 60 * (1 - sk);
+    g.fillStyle = PAL.plyD; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.fillRect(-10, y, W_ + 20, 110); g.strokeRect(-10, y, W_ + 20, 110); g.fillStyle = PAL.ply; g.fillRect(-10, y, W_ + 20, 22); g.strokeRect(-10, y, W_ + 20, 22);
+    txt('SHOP COUNTER', 540, y + 66, F(500, 26, 'Plex'), PAL.ink, 'center', 4); g.restore(); }
+  if (dim > 0) { g.fillStyle = `rgba(244,241,234,${.55 * eo(dim)})`; g.fillRect(0, 0, W_, H_); }
+  // card: question until "decide", then a hard cut to THE DRAWING DECIDES. (the film's single slam)
+  const slam = t >= T.decide - .02;
+  const pk = lin(t, T.decide - .02, T.decide + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt('STEEL GRADE', -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  if (!slam) { txt('Fe500 OR', -372, -32, F(800, 88), PAL.ink); txt('Fe550?', -372, 72, F(800, 88), PAL.ink); }
+  else { txt('THE DRAWING', -372, -32, F(800, 88), PAL.org); txt('DECIDES.', -372, 72, F(800, 88), PAL.ink); }
+  g.restore();
+}
+
+// ---------------- L06 card: the dealer suggests another grade ----------------
+function dealerCard(t) {
+  const a = cardA(t); if (a <= 0) return;
+  g.save(); g.globalAlpha = a; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L6 - .25) return;
+  const up = eo(lin(t, T.L6 - .25, T.L6 + .15));
+  g.save(); g.globalAlpha = up; g.translate(0, 40 * (1 - up));
+  txt('AT THE SHOP', 120, 300, F(500, 26, 'Plex'), PAL.g2, 'left', 3);
+  // counter
+  g.fillStyle = PAL.plyD; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.fillRect(120, 820, 840, 150); g.strokeRect(120, 820, 840, 150); g.fillStyle = PAL.ply; g.fillRect(100, 800, 880, 34); g.strokeRect(100, 800, 880, 34);
+  // bundle of bars on the counter
+  for (let i = 0; i < 5; i++) { g.save(); g.translate(0, 0); const y = 770 - i * 4, x0 = 170 + i * 6; g.fillStyle = i % 2 ? PAL.steelL : PAL.steel; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(x0, y - 12, 470, 24, 10); g.fill(); g.stroke(); g.restore(); }
+  // speech bubble from the dealer's side of the counter (no person shown)
+  const bk = lin(t, T.dealer - .1, T.dealer + .3);
+  if (bk > 0) { g.save(); g.globalAlpha *= eo(bk); const s = eback(bk); g.translate(700, 560); g.scale(s, s);
+    g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; rr(-230, -110, 430, 180, 26); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(80, 68); g.lineTo(150, 170); g.lineTo(20, 68); g.closePath(); g.fill(); g.stroke(); g.fillRect(24, 62, 54, 10);
+    txt('Try a', -190, -42, F(800, 52), PAL.ink); txt('different grade?', -190, 18, F(800, 52), PAL.ink); g.restore(); }
+  // ASK YOUR ENGINEER FIRST. on "ask"
+  const ak = lin(t, T.ask - .08, T.ask + .3);
+  if (ak > 0) { g.save(); g.globalAlpha *= eo(ak); const s = eback(ak); g.translate(540, 1150); g.scale(s, s); g.fillStyle = PAL.org; rr(-400, -70, 800, 140, 20); g.fill();
+    txt('ASK YOUR ENGINEER', 0, -14, F(800, 60), '#fff', 'center', 1); g.restore(); }
+  const fk = lin(t, T.first - .08, T.first + .25);
+  g.save(); g.globalAlpha *= eo(fk); txt('FIRST.', 540, 1278, F(800, 64), PAL.ink, 'center', 2); g.restore();
+  g.restore();
+}
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt('BEFORE YOU BUY STEEL', 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt('Save this before', 170, cy + 230, F(800, 72), PAL.ink); txt('you buy steel.', 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = ['Drawing', 'Bar mark', 'Engineer'];
+  items.forEach((s, i) => { const x = 170 + i * 250, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt('Your engineer has the final word.', 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0 && cardA(t) < 1) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    const d3 = lin(t, MOVES[0][0], MOVES[0][1]) * (1 - lin(t, MOVES[1][1], MOVES[1][1] + .3));
+    if (d3 > 0) { poseP1(t); scene.updateMatrixWorld(true); RP.render(scene, camP); }
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t, d3);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  dealerCard(t);
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.decide && t < T.decide + .17) { const f = Math.floor((t - T.decide) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+window.renderAt(0); window.READY = true;
+</script></body></html>
