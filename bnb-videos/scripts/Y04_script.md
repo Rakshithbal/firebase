@@ -1,6 +1,6 @@
 # Y04 · Modern house front elevation ideas (script v2)
 
-- Length: 746 words of narration ≈ 4.5 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 5–6 min. Look: 3D kit, one house whose front swaps through facade styles (`A.facade`, `A.sunPath`, `A.rain`). Review: engineer.
+- Length: 886 words of narration ≈ 5.4 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 5–6 min. Look: 3D kit, one house whose front swaps through facade styles (`A.facade`, `A.sunPath`, `A.rain`). Review: engineer.
 - No prices, brands or durability figures. Material claims are [VERIFY].
 
 ## 0. Opening (0:00–0:28)
@@ -50,7 +50,13 @@ Spend on shade and proportion first. They cost very little and change everything
 **Visual:** the house turns; each question highlights a part: the western face with fins, a drip edge with water, a cladding fixing detail, night-time wall lights glowing, a mason's tools.
 **[VERIFY]:** fixing and maintenance advice (engineer / supplier).
 
-## 7. Close (5:40–5:55 + end card)
+## 7. Colour and night lighting
+**VO:** Two finishing touches make a front look expensive: colour and light.
+For colour, lighter shades usually work best on the main walls. They keep the house cooler in strong sun and make shadows from sunshades and fins stand out. Use one darker or natural accent, on the feature wall or the frames, not everywhere. And before you decide, paint a large test patch on the actual wall and look at it in morning, noon and evening light. Colours on a small card almost always look different on a whole house.
+For lighting, a few warm lights placed well beat many bright ones. A soft light washing down the feature wall. Small uplights at the base of the fins. A warm light at the entrance and the house number. At night, these turn a simple front into something that looks designed.
+**Visual:** the house cycles through main-wall colours with one accent; a large test patch appears at morning, noon and dusk; the scene turns to night, and warm wall-washers, fin uplights and an entrance light fade in.
+
+## 8. Close (5:40–5:55 + end card)
 **VO:** A great elevation is mostly shade, proportion and restraint. Pick one or two ideas, build them well, and check the details with your engineer before work starts.
 **Visual:** the final front holds in golden light; slow orbit; checklist; BNB end card.
 

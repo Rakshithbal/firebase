@@ -1,6 +1,6 @@
 # Y07 · 10 mistakes during house construction (script v2)
 
-- Length: 739 words of narration ≈ 4.5 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 6–7 min. Look: 3D kit site stages (`A.site`: pit, footings, columns, plinth, slab, bricks) + numbered UI counter. Review: engineer; payment advice: CA / advocate.
+- Length: 942 words of narration ≈ 5.7 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 6–7 min. Look: 3D kit site stages (`A.site`: pit, footings, columns, plinth, slab, bricks) + numbered UI counter. Review: engineer; payment advice: CA / advocate.
 - No loss figures. The sheet's Short title "costs lakhs" is reworded unless a source is provided.
 
 ## 0. Opening (0:00–0:28)
@@ -44,7 +44,23 @@ Mistake eight: bathrooms placed on different sides of each floor. Pipes then hav
 **Visual:** a drawing sleeve pinned on site; an engineer check before a pour; a phone camera snapping steel and pipes; a site diary; a payment bar that only moves after a green check.
 **[VERIFY]:** inspection stages to call the engineer for (engineer).
 
-## 8. Close (6:45–6:58 + end card)
+## 8. How to spot them early
+**VO:** Here's the same list as ten quick checks you can do yourself.
+Before you start: do we have a soil test report, if the engineer asked for one? Are the approved and structural drawings on site?
+At the foundation: do the footings match the drawing in size and depth? Is the plinth damp protection done before the walls?
+At the structure: has the engineer checked the steel before the pour? Is someone curing the slab and columns every day?
+For services: are pipe and wire routes marked before plastering? Are the bathrooms stacked?
+At finishing: are walls dry before paint? Do bathroom floors slope to the drain?
+For payments: is every payment linked to a checked stage?
+Ten questions, and each one takes a minute to ask.
+**Visual:** the counter replays 1 to 10 quickly; each question appears as a small card beside the stage it belongs to, with a tick.
+
+## 9. If a mistake has already happened
+**VO:** And if you discover one of these mistakes after it's happened? Don't hide it, and don't let work carry on over it. Stop that part of the work. Take dated photos. Call your engineer, explain what happened, and ask for a written fix before the next stage starts. Some mistakes are easy to correct early and almost impossible later, once they're buried under concrete or plaster. Fixing it now is always cheaper than fixing it after.
+**Visual:** a red warning pauses the site time-lapse; a phone photographs the problem; an engineer card with a written-fix note; the site resumes only after a green check.
+**[VERIFY]:** advice wording on corrective action (engineer).
+
+## 10. Close (6:45–6:58 + end card)
 **VO:** Ten mistakes, and all of them avoidable with one simple habit: check before you pour, and check before you pay.
 **Visual:** the finished house stands on the site; checklist of the 10; BNB end card.
 

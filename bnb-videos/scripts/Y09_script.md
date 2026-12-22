@@ -1,6 +1,6 @@
 # Y09 · Best cement for house construction 2026 (script v2)
 
-- Length: 593 words of narration ≈ 3.6 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 5–6 min. Look: 3D kit unbranded cement bags labelled by type (`A.cementBag`, `A.pallet`, `A.mixer`) + compare cards + an isometric house showing where each type is used. Review: engineer; **no brand names or brand ranking**.
+- Length: 772 words of narration ≈ 4.7 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 5–6 min. Look: 3D kit unbranded cement bags labelled by type (`A.cementBag`, `A.pallet`, `A.mixer`) + compare cards + an isometric house showing where each type is used. Review: engineer; **no brand names or brand ranking**.
 - Cement types and uses are general guidance; every "use X for Y" is [VERIFY] with the engineer and relevant IS codes.
 
 ## 0. Opening (0:00–0:28)
@@ -46,7 +46,17 @@ Ask your engineer how long each part should be cured, and make sure someone actu
 **Visual:** a delivery truck unloads; a bag's printed type and date are checked against a spec card; batches arrive in waves; a simple register fills in day by day.
 **[VERIFY]:** buying and checking guidance (engineer).
 
-## 7. Close (5:20–5:35 + end card)
+## 7. Grades, simply
+**VO:** You'll also see a grade printed on cement bags. In simple terms, the grade tells you the strength class the cement is designed to reach, as tested under standard conditions. A higher grade isn't automatically better for every job. Your engineer chooses the grade together with the concrete mix, so the result is strong enough without being wasteful or more prone to cracking. So don't upgrade or downgrade the grade on your own, or because a dealer suggests it. Stick to what your engineer has specified.
+**Visual:** bag labels show a generic "GRADE" field (no numbers); a spec card links grade to mix; a dealer's suggestion card fades out.
+**[VERIFY]:** grade explanation (engineer / IS codes).
+
+## 8. Water and the mix
+**VO:** The cement is only one part of concrete. The mix of cement, sand, aggregate and water decides the final strength. The most common site problem is adding extra water to make concrete easier to pour and spread. It does make the work easier, but it also makes the concrete weaker. So follow the mix your engineer specifies, measure the materials instead of guessing with shovels, and don't let extra water go in at the last minute. If you're using ready-mix concrete, ask for the delivery ticket and check it matches what was ordered.
+**Visual:** a mixer turns; measured boxes of cement, sand, aggregate and water; an extra bucket of water flashes red; a ready-mix truck with a delivery ticket checked against the spec.
+**[VERIFY]:** mix and water guidance, ready-mix checks (engineer).
+
+## 9. Close (5:20–5:35 + end card)
 **VO:** So it's not about the "best" cement. It's the right type for each job, as your engineer specifies, stored dry, used fresh, and cured properly.
 **Visual:** the bags settle on the pallet; checklist; BNB end card.
 

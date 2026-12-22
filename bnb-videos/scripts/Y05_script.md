@@ -1,6 +1,6 @@
 # Y05 · Vaastu basics for building a house (script v2)
 
-- Length: 714 words of narration ≈ 4.3 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 5–6 min. Look: 3D kit with **Karnataka heritage skin** (`A.heritageLook`, `A.compass`, `A.kolam`) + UI cards. Review: Vaastu consultant (optional).
+- Length: 858 words of narration ≈ 5.2 min at the Y01 pace, plus ~20–30 s of chapter cards and holds. Target 5–6 min. Look: 3D kit with **Karnataka heritage skin** (`A.heritageLook`, `A.compass`, `A.kolam`) + UI cards. Review: Vaastu consultant (optional).
 - Tone: practical and respectful. Vaastu is presented as traditional guidance followed by many families. Structure, light and ventilation come first. No health, wealth or luck claims. No deity images or temple photos.
 
 ## 0. Opening (0:00–0:28)
@@ -50,7 +50,16 @@ When something can't fit, talk to your consultant about alternatives. But never 
 **VO:** If you're working with a Vaastu consultant, a few habits make it go smoothly. Give them your plot's exact orientation and road side, not a guess. Share the first draft plan early, not the final one. Ask them to mark their suggestions on the drawing, so your architect can see exactly what's being asked. And when a suggestion conflicts with structure, light or ventilation, put your consultant and your engineer in the same conversation. Most of the time there's a way that satisfies both.
 **Visual:** a compass reading lines up with the plot; a draft plan with orange marks; two cards (consultant, engineer) meet over the plan and turn green together.
 
-## 8. Close (5:35–5:50 + end card)
+## 8. Other rooms: pooja, stairs and toilets
+**VO:** A few more rooms come up in almost every Vaastu discussion.
+The pooja room or prayer corner is traditionally often placed in the north-east. Practically, it works best as a calm, clean corner, away from the toilet and the kitchen noise, with a little natural light.
+For the staircase, traditional guidance often mentions the south, the west or the south-west part of the house. Practically, the staircase should be easy to reach, well lit, and not cut through the middle of the living room, as we saw in our duplex video.
+Toilets are usually advised away from the north-east corner. Whatever the direction, every toilet needs a window or an exhaust to the outside, and its pipes should line up with the drainage, so they're easy to maintain.
+As always, ask your consultant for your specific plot, and let your architect make it work.
+**Visual:** the compass rose glows under the plan; the pooja corner, staircase and toilets highlight in turn with soft cards; a vent and a stacked pipe light up on the toilet.
+**[VERIFY]:** pooja, staircase and toilet directions (Vaastu consultant).
+
+## 9. Close (5:35–5:50 + end card)
 **VO:** If Vaastu matters to your family, decide it early, fit it to your plot, and let your engineer check every structural choice. That way, your home follows tradition and works beautifully every day.
 **Visual:** kolam completes; compass rose turns once; BNB end card.
 
