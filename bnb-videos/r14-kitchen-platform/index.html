@@ -18,7 +18,7 @@ window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new 
 // Local extensions only (the shared engine is untouched): custom drawn elements (k:'x'), header on from frame 0,
 // a pre-inked hook page (DECIDE BEFORE IT'S CAST. + platform + a raised hammer), the hammer strike on "breaking" as the single slam,
 // a silhouette fill, captions that clear before the end card, and a clean end card (logo + one tagline).
-const END = 21.25;                 // end card page
+const END = TW(21.25);                 // end card page
 const SLAM_T = 3.466;              // "BREAK-ing": stressed syllable onset measured on the VO (the estimated word start is 3.65)
 
 const _drawEls = drawEls;
@@ -122,7 +122,7 @@ function heading(t0, num, text, tickT, size = 76) {
 
 function build() {
   // ---- p1 · L01 HOOK: DECIDE BEFORE IT'S CAST. on screen from frame 0, platform + raised hammer. THE SLAM: hammer hits on "breaking", orange crack.
-  scene(0, () => {
+  scene(TW(0), () => {
     pre(() => {
       Wr(-4, 'DECIDE BEFORE', 148, 400, { size: 118, cps: 40 });
       Wr(-3.6, 'IT’S CAST.', 148, 540, { size: 118, cps: 40 });
@@ -138,7 +138,7 @@ function build() {
     [[[636, 864], [606, 832]], [[706, 862], [738, 830]], [[600, 874], [566, 862]], [[742, 872], [778, 858]]].forEach((p, i) => S(ts + .02, ts + .1, p, { col: OR, w: 7, smooth: false, quiet: true }));
   });
   // ---- p2 · L02: BEFORE THE PLATFORM: + three empty boxes. Orange: underline on "first."
-  scene(4.50, () => {
+  scene(TW(4.50), () => {
     Wr(wt('L02', 'So') - .1, 'BEFORE THE PLATFORM:', 150, 420, { size: 78, cps: 30 });
     const t3 = wt('L02', 'three');
     [640, 860, 1080].forEach((y, i) => {
@@ -150,7 +150,7 @@ function build() {
     S(wt('L02', 'first.'), wt('L02', 'first.') + .3, [[150, 452], [520, 458], [900, 448]], { col: OR, w: 10 });
   });
   // ---- p3 · L03: the height. Figure (no face) at the platform, height arrow. Orange: the arrow + "SUITS THE COOK".
-  scene(6.78, () => {
+  scene(TW(6.78), () => {
     heading(wt('L03', 'One.') - .05, '1', 'The height', wt('L03', 'most.'));
     const th = wt('L03', 'height.');
     platform(th - .05, .55, 400, 740, 860, 40, 1220, { mid: false });
@@ -163,7 +163,7 @@ function build() {
     Wr(tsu + .05, 'SUITS THE COOK', 400, 800, { size: 58, cps: 24, col: OR });
   });
   // ---- p4 · L04: sink + water points, top view. Orange: the tap and drain points.
-  scene(10.22, () => {
+  scene(TW(10.22), () => {
     heading(wt('L04', 'Two.') - .05, '2', 'Sink + water', wt('L04', 'go.'));
     const t0 = wt('L04', 'Where');
     // wall (double line, hatched) + platform top, seen from above
@@ -189,7 +189,7 @@ function build() {
     S(tp + .2, tp + .35, [[790, 1070], [740, 940], [596, 812]], { w: 4, quiet: true });
   });
   // ---- p5 · L05: gas, switches, chimney on the wall (elevation). Orange: the chimney outline (dashed: planned, not fitted).
-  scene(12.80, () => {
+  scene(TW(12.80), () => {
     heading(wt('L05', 'Three.') - .05, '3', 'Gas · switch · chimney', wt('L05', 'go.'), 60);
     const t0 = wt('L05', 'Where');
     platform(t0 - .1, .5, 180, 900, 900, 40, 1220);
@@ -212,7 +212,7 @@ function build() {
     Wr(tc + .2, 'chimney', 440, 540, { size: 50, cps: 18 });
   });
   // ---- p6 · L06: mark them on the wall before the platform goes in. Orange: the X marks.
-  scene(16.12, () => {
+  scene(TW(16.12), () => {
     Wr(wt('L06', 'Mark') - .1, 'Mark them on the wall', 150, 400, { size: 78, cps: 26 });
     const tw = wt('L06', 'wall');
     S(tw - .3, tw, [[160, 1220], [930, 1222]], { w: 6, smooth: false, quiet: true });
@@ -225,7 +225,7 @@ function build() {
     Wr(tp + .1, 'platform goes here', 300, 1004, { size: 46, cps: 30 });
   });
   // ---- p7 · L07: save this. Orange: the bookmark.
-  scene(19.30, () => {
+  scene(TW(19.30), () => {
     Wr(wt('L07', 'Save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
     const tb = wt('L07', 'this');
     const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);
