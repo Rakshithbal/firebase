@@ -26,6 +26,19 @@ Read this first. It replaces the memory of the long cloud session that did this 
    - An existing 16:9 blueprint hook test is in `yt01-hook/`.
    - Estimated throughput: about 2–3 long videos per 5-hour session.
 
+## First task for the new session
+1. **Analyse these 6 Instagram reels** the user shared as style references (22 Dec):
+   - https://www.instagram.com/reel/DhMXuGrhqJv/
+   - https://www.instagram.com/reel/DhNb6VLowge/
+   - https://www.instagram.com/reel/DhI0IThB-Xo/
+   - https://www.instagram.com/reel/DhNZ83aBimc/
+   - https://www.instagram.com/reel/DhOVCesNvnF/
+   - https://www.instagram.com/reel/DhIry17Np_n/
+
+   Download them on the user's PC (Instagram is usually blocked from the cloud). Pull key frames, and transcribe if there's speech. For each reel, describe its look, format, pacing, text style and audio. Say whether it suits BNB YouTube (16:9) and reels. Add the findings to `STYLE_INVENTORY.md`.
+2. **Then propose the YouTube style.** Combine those findings with section 4b of `STYLE_INVENTORY.md`: on 3 Dec the user's own ranking made isometric 3D house and instruction manual the BNB hero styles, and a Vox-style cement video and the map-reels Remotion project already exist on the PC.
+3. **Make three 20–30 s, 16:9 Y01 opening samples** (isometric 3D, blueprint extending `yt01-hook/`, Vox-style editorial) with a free Kokoro draft voice. Ask the user before building.
+
 ## How the tools work
 - **Styles and engines:**
   - Notebook: `tools/notebook/` (engine.js, render.mjs, make_audio.py).
