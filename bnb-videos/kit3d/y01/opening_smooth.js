@@ -20,14 +20,14 @@ const K = { L2: tl.start('L2'), L3: tl.start('L3'), L4: tl.start('L4'), L5: tl.s
 K.rooms = [0, 1, 2, 3, 4, 5].map((i) => K.L3 + 0.2 + i * 0.22);
 const F1 = [0, 2.0];                          // FPV reveal
 const F2 = [K.rooms[5] + 0.15, K.wall - 0.55]; // FPV fly-through
-const BACK = [F2[1], K.wall - 0.05];          // whip back to the rig
+const BACK = [F2[1], K.wall + 0.3];          // whip back to the rig
 const KEYW = [K.hundred, K.too, K.wall, K.door, K.window, K.L5 + 0.5];
 
 // ---- rig moves (bolder: faster swoops with a quick settle)
 const settle = (x) => 1 - Math.pow(1 - x, 4);
 const rig = camSpline([
-  { t: F1[1], s: 22, yaw: -0.55, pitch: 0.80, tx: 980, ty: 640 },
-  { t: K.six, s: 24, yaw: -0.66, pitch: 0.84, tx: 1080, ty: 640 },
+  { t: F1[1], s: 22, yaw: -0.55, pitch: 0.80, tx: 980, ty: 720 },
+  { t: K.six, s: 24, yaw: -0.66, pitch: 0.84, tx: 1080, ty: 700 },
   { t: K.L2, s: 26, yaw: -0.78, pitch: 0.84, tx: 1100, ty: 620 },
   { t: K.too + 0.4, s: 31, yaw: -0.88, pitch: 0.80, tx: 1100, ty: 600 },
   { t: K.L3 + 0.2, s: 27, yaw: -0.95, pitch: 0.88, tx: 1100, ty: 560 },
@@ -35,8 +35,9 @@ const rig = camSpline([
   { t: BACK[1], s: 25, yaw: -1.30, pitch: 0.84, tx: 1250, ty: 590 },
   { t: K.window + 0.5, s: 27, yaw: -1.40, pitch: 0.82, tx: 1250, ty: 590 },
   { t: K.L5 + 0.15, s: 27, yaw: -1.44, pitch: 0.84, tx: 1230, ty: 590 },
-  { t: K.L5 + 1.2, s: 21, yaw: -1.15, pitch: 0.98, tx: 960, ty: 400 },
-  { t: 24, s: 22, yaw: -0.55, pitch: 0.98, tx: 960, ty: 400 }]);
+  { t: K.L5 + 1.2, s: 25, yaw: -1.2, pitch: 0.96, tx: 960, ty: 410 },
+  { t: K.L5 + 6, s: 29, yaw: -0.45, pitch: 0.9, tx: 960, ty: 420 },
+  { t: 30, s: 30, yaw: -0.2, pitch: 0.9, tx: 960, ty: 420 }]);
 
 // ---- FPV paths (plan coords x, y, z)
 const P = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => W(x, y, z)), false, 'centripetal');
@@ -46,19 +47,19 @@ const look1 = new THREE.CatmullRomCurve3([W(6, 4, 1), W(9, 10, 0.5), W(10, 14, 0
 const smooth = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));   // sine ease: gentle start and stop
 // lens follows distance: far = 16° (the rig), close = 60° (FPV); so zoom changes are gradual, never a jump
 const fovFor = (pos) => { const d = pos.length(); return 16 + 44 * smooth((85 - d) / 55); };
-const O3 = new THREE.Vector3(0, 0, 0);
+const O3 = new THREE.Vector3(0, 0, 0), BED = W(5.5, 25, 0);
 const rA = rig(F2[0]), rB = rig(BACK[1]);
 const path2 = new THREE.CatmullRomCurve3([stage.rigPose(rA), W(6.3, -7, 7), W(6.4, -0.5, 4.3), W(6.8, 5, 4.2), W(8.4, 9.6, 4.2), W(11.0, 12.0, 4.2), W(11.5, 14.2, 4.2),
-  W(11.5, 17.0, 4.2), W(11.2, 19.8, 4.2), W(9.9, 22.4, 4.6), W(8.4, 24.6, 8), W(8.4, 27.5, 14.5), stage.rigPose(rB)], false, 'centripetal');
+  W(11.5, 17.0, 4.2), W(11.2, 19.8, 4.2), W(9.6, 22.8, 4.8), W(9.4, 24.2, 9.5), W(10, 28, 17), stage.rigPose(rB)], false, 'centripetal');
 house.ground.doors.forEach((d, i) => (d.open = i === 0 ? 1 : i === 4 ? -1 : 0.06));   // doors on the route open fully; the rest stay nearly shut so none swings into the camera's path
 function camAt(t) {
   if (t < F1[1]) { const u = smooth(U.prog(t, F1[0], F1[1])); const pos = path1.getPoint(u), look = look1.getPoint(u);
     stage.setFree({ pos, look, fov: fovFor(pos), near: pos.length() > 120 ? 20 : 0.3 }); return 'free'; }
   if (t >= F2[0] && t < BACK[1]) { const v = smooth(U.prog(t, F2[0], BACK[1])); const pos = path2.getPoint(v), ahead = path2.getPoint(Math.min(1, v + 0.03));
     // look at the house centre at both ends, look ahead while flying through
-    const w = Math.max(1 - smooth(v / 0.12), smooth((v - 0.7) / 0.18)); const look = ahead.clone().lerp(O3, w);
+    const w = Math.max(1 - smooth(v / 0.12), smooth((v - 0.74) / 0.14)); const look = ahead.clone().lerp(BED, smooth((v - 0.55) / 0.12)).lerp(O3, w);
     const edge = Math.max(1 - smooth(v / 0.12), smooth((v - 0.88) / 0.12)); const tx = U.lerp(960, v < 0.5 ? rA.tx : rB.tx, edge), ty = U.lerp(540, v < 0.5 ? rA.ty : rB.ty, edge);
-    stage.setFree({ pos, look, fov: fovFor(pos), near: pos.length() > 120 ? 20 : 0.3, tx, ty }); stage.camera.rotateZ(Math.sin(v * Math.PI * 2) * 0.035 * (1 - w)); return 'free'; }
+    stage.setFree({ pos, look, fov: fovFor(pos), near: pos.length() > 120 ? 20 : 0.3, tx, ty }); stage.camera.rotateZ(Math.sin(v * Math.PI * 2) * 0.03 * (1 - w) * (1 - smooth((v - 0.6) / 0.15))); return 'free'; }
   stage.setCam(rig(t)); return 'rig';
 }
 
@@ -99,7 +100,7 @@ window.renderAt = function (t) {
 
   // hook: giant 20 × 30 with flash, 600 counter as the slab grows
   const hookOut = 1 - U.prog(t, K.L2 - 0.2, K.L2 + 0.1);
-  if (hookOut > 0) { ctx.save(); ctx.globalAlpha = hookOut; slam('20 × 30', 960, 190, 230, t, 0.0, BRAND.ink, 'Cormorant', 'center', 1, true); ctx.restore(); }
+  if (hookOut > 0) { ctx.save(); ctx.globalAlpha = hookOut; slam('20 × 30', 780, 150, 200, t, 0.0, BRAND.ink, 'Cormorant', 'center', 1, true); ctx.restore(); }
   flash(t, K.d20 - 0.06, 0.25);
   const ci = U.prog(t, K.six - 0.05, K.six + 0.12) * (1 - U.prog(t, K.L3 - 0.1, K.L3 + 0.3));
   if (ci > 0) { const v = Math.round(600 * U.easeOut(U.prog(t, K.six, K.hundred))), land = U.bump(t, K.hundred, 0.12); O.bigNumber([380, 700], v, 'SQ FT', ci, land * 2); ring([380, 690], t, K.hundred, BRAND.orange, 60, 300); }
@@ -113,21 +114,23 @@ window.renderAt = function (t) {
   // walls rise with dust; rooms land with rings and floating labels
   if (mode === 'rig' && t < F2[0]) { PLAN_W.forEach(([x, y, own]) => { const t0 = own < 0 ? K.L3 : K.rooms[own]; dust(scr(x, y), t, t0); });
     plan.rooms.forEach((r, i) => { const [x0, y0, x1, y1] = r.r, b = scr((x0 + x1) / 2, (y0 + y1) / 2, 0.3); ring(b, t, K.rooms[i] + 0.05, BRAND.orange, 10, 100);
-      const a = U.prog(t, K.rooms[i] + 0.1, K.rooms[i] + 0.3) * (1 - U.prog(t, K.rooms[i] + 1.1, K.rooms[i] + 1.4)) * (1 - U.prog(t, F2[0] - 0.3, F2[0])); if (a > 0) O.label(b, scr((x0 + x1) / 2, (y0 + y1) / 2, 8.6 + Math.sin(t * 2.2 + i) * 0.4), r.n, a); }); }
+      const a = U.prog(t, K.rooms[i] + 0.1, K.rooms[i] + 0.3) * (1 - U.prog(t, K.rooms[i] + 1.1, K.rooms[i] + 1.4)) * (1 - U.prog(t, F2[0] - 0.3, F2[0])); if (a > 0) O.label(b, scr((x0 + x1) / 2, (y0 + y1) / 2, 11 + Math.sin(t * 2.2 + i) * 0.4), r.n, a); }); }
   // FPV: a small "walk-through" tag while flying
-  const fa = U.prog(t, F2[0] + 0.4, F2[0] + 0.7) * (1 - U.prog(t, F2[1] - 0.3, F2[1])); if (fa > 0) O.tag('WALK-THROUGH', 960, 120, 24, '#fff', 'rgba(32,30,27,0.7)', fa);
+  const fa = U.prog(t, F2[0] + 0.4, F2[0] + 0.7) * (1 - U.prog(t, F2[1] - 0.3, F2[1])); 
   // placement + key words
   const lo = 1 - U.prog(t, K.L5 - 0.3, K.L5);
   if (lo > 0 && t > BACK[1] - 0.05) { ctx.save(); ctx.globalAlpha = lo; slam('placement.', 200, 340, 110, t, BACK[1], BRAND.ink, 'Cormorant', 'left'); ctx.restore();
     [['Walls', K.wall], ['Doors', K.door], ['Windows', K.window]].forEach(([s, tt], i) => { const a = U.prog(t, tt - 0.05, tt + 0.12); if (a <= 0) return; const y = 480 + i * 92, hot = U.bump(t, tt + 0.2, 0.45);
       ctx.save(); ctx.globalAlpha = a * lo; ctx.fillStyle = hot > 0.2 ? BRAND.orange : BRAND.ink; ctx.beginPath(); ctx.arc(250, y, 12 + hot * 7, 0, 7); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.globalAlpha = lo; O.text(s, 284, y, 62, hot > 0.4 ? BRAND.orange : BRAND.ink, 700, 'left', a, 'Cormorant'); ctx.restore(); ring([250, y], t, tt, BRAND.orange, 10, 70); flash(t, tt, 0.08); }); }
+      ctx.save(); ctx.globalAlpha = lo; O.text(s, 284, y, 62, hot > 0.4 ? BRAND.orange : BRAND.ink, 700, 'left', a, 'Cormorant'); ctx.restore(); ring([250, y], t, tt, BRAND.orange, 6, 34); flash(t, tt, 0.08); }); }
   // title slam with flash and chips
-  if (t > K.L5 + 0.45) { slam('20×30 House Plan', 960, 800, 140, t, K.L5 + 0.5); flash(t, K.L5 + 0.48, 0.1); const e = U.easeOut(U.prog(t, K.L5 + 0.7, K.L5 + 1.0));
+  if (t > K.L5 + 0.45) { slam('20×30 House Plan', 960, 820, 140, t, K.L5 + 0.5); flash(t, K.L5 + 0.48, 0.1); const e = U.easeOut(U.prog(t, K.L5 + 0.7, K.L5 + 1.0));
     ctx.save(); ctx.fillStyle = BRAND.orange; ctx.shadowColor = 'rgba(239,75,6,0.7)'; ctx.shadowBlur = 22; ctx.fillRect(960 - 330 * e, 878, 660 * e, 7); ctx.restore();
     const c1 = U.prog(t, K.work - 0.1, K.work + 0.12), c2 = U.prog(t, K.mistakes - 0.1, K.mistakes + 0.12);
-    O.tag('✓ layout ideas that work', 680, 940, 34, '#fff', BRAND.teal, c1, U.backOut(c1)); O.tag('✗ mistakes that waste space', 1250, 940, 34, '#fff', BRAND.orange, c2, U.backOut(c2)); pop(t, K.L5 + 0.5, 0.07); }
+    O.tag('✓ layout ideas that work', 660, 930, 40, '#fff', BRAND.teal, c1, U.backOut(c1)); O.tag('✗ mistakes that waste space', 1270, 930, 40, '#fff', BRAND.orange, c2, U.backOut(c2)); pop(t, K.L5 + 0.5, 0.04); }
   O.note('Example layout · check setbacks with your local authority', U.prog(t, K.rooms[0], K.rooms[0] + 0.4));
+  { const lb = smooth(U.prog(t, F2[0] - 0.1, F2[0] + 0.5)) * (1 - smooth(U.prog(t, BACK[1] - 0.6, BACK[1]))); if (lb > 0) { ctx.fillStyle = '#120C07'; const h = 120 * lb; ctx.fillRect(0, 0, 1920, h); ctx.fillRect(0, 1080 - h, 1920, h); O.text('WALK-THROUGH', 960, h - 60, 26, 'rgba(255,245,230,0.85)', 700, 'center', lb, 'Inter', 8); } }
+  { const g = ctx.createRadialGradient(960, 540, 520, 960, 540, 1150); g.addColorStop(0, 'rgba(40,20,5,0)'); g.addColorStop(1, 'rgba(40,20,5,0.22)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080); }
   O.captions(T, t, new Set(['600', 'hundred', 'small', 'fits', 'trick', 'wall', 'door', 'window', 'ideas', 'mistakes']));
   O.mark(mark); O.grain(t);
 };

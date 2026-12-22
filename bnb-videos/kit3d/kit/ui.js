@@ -62,7 +62,7 @@ export function createOverlay(canvas, { lang = 'en' } = {}) {
   // centred number card (600 sq ft style)
   O.bigNumber = (p, value, unit, a, land = 0) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0], p[1]); ctx.scale(1 + land * 0.1, 1 + land * 0.1);
     ctx.fillStyle = 'rgba(255,252,246,0.92)'; ctx.shadowColor = 'rgba(60,40,20,0.22)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; ctx.beginPath(); ctx.roundRect(-170, -95, 340, 190, 28); ctx.fill(); ctx.shadowColor = 'transparent';
-    O.text(String(value), 0, -14, 128, BRAND.orange, 700, 'center', 1, 'Cormorant'); O.text(unit, 0, 60, 30, BRAND.soft, 700, 'center', 1, 'Inter', 6); ctx.restore(); };
+    O.text(String(value), 0, -26, 116, BRAND.orange, 700, 'center', 1, 'Cormorant'); O.text(unit, 0, 66, 28, BRAND.soft, 700, 'center', 1, 'Inter', 6); ctx.restore(); };
   // compare panel (A vs B), each side: {title, lines[]}
   O.compare = (A, Bs, a, y = 300) => { if (a <= 0) return; [A, Bs].forEach((S, i) => { const x = i ? 1010 : 170; O.card(x, y, S.title, S.sub, a, i ? BRAND.ink : BRAND.orange, 740);
     (S.lines || []).forEach((l, k) => O.text('· ' + l, x + 50, y + 180 + k * 56, 34, BRAND.ink, 600, 'left', a)); }); };
