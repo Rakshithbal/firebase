@@ -57,6 +57,25 @@ The PC folders (`VAASTU`, `bnb`, `banda baja bandhook` on DESKTOP-BJLDH1S) are i
   - Devi episode: 6 rendered style tests in `G:\devi-episode\style-tests-out` (gilded illumination, shadow puppetry, stained glass, woodcut, paper-cut lightbox, silhouette rhythm), plus a custom Kangra × Pattachitra look.
   - AasaN: glass product render, Swiss motion and Memphis diorama tests, and a clay-3D image design system.
 
+## 4c. Six Instagram reference reels (analysed 22 Dec)
+Downloaded on the PC to `bnb\ig-refs-2212\` (MP4 + info JSON + contact sheets in `sheets\`). All are 9:16.
+
+| Reel | Creator · length | Look and format | Pacing | Text | Audio | For BNB |
+|---|---|---|---|---|---|---|
+| DhMXuGrhqJv | Abhishek Prabhu · 16 s | Parchment background; one small isometric pixel-art object at a time (dosa, Corner House, vada, RCB shirt, auto, Nandi, filter kaapi, umbrella in rain, Bob's Bar) that morphs into the next. "Pieces of Bangalore" | ~1 object per second, no cuts, morph transitions | None on screen | Music only | **Yes, strongly.** Cheap to make, very local. Use as a "Hubballi-Dharwad / home-building items" icon montage, or as section dividers in YouTube (materials, tools, rooms). Works in 16:9 with objects on a shelf or a row. Our art, our objects only |
+| DhNb6VLowge | Varun Mahaan · 39 s | 3D reindeer scene on a frozen lake, cut with flat navy UI cards (prompt box, grid of "?" boxes, easing-curve chip, numbered list, comment box). Before/after: cheap vs directed | Fast: a cut every ~3 s | Big bold sans, 2–4 words per line, one key word in yellow; centred near top | Voice-over + SFX | **Yes.** The "UI card + real scene" mix and the one-yellow-word captions match our orange-one-idea rule. Good for YouTube explainers (checklists, "1 · 2 · 3") and the comment-keyword CTA for reels |
+| DhI0IThB-Xo | Briar Cochran · 60 s | Podcast talking head, letterboxed in black; yellow two-line headline on top ("Content Strategist: This is how…") | Static camera, no cuts | One or two words per caption, small white, lower centre | Speech | **No for visuals** (needs a face; BNB is faceless). Keep only the idea: a fixed two-line "who + what" headline bar |
+| DhNZ83aBimc | Late Matcha Studios · 100 s · 1.6M likes | Original 3D animated story: simple cartoon characters in a painterly 3D landscape; drone reveal of a heart-shaped forest at the end. Hindi narration | Slow, 8–10 scenes, long camera moves | One bold word at a time, centre | Hindi storytelling voice + soft music | **Story idea yes, look no.** The "secret only seen from the sky" reveal suits a BNB story video (a plot, a house, an aerial reveal). Don't copy their characters or look; their caption says re-uploading/copying is forbidden |
+| DhOVCesNvnF | Architect and interior design · 39 s | "Why doesn't this brick ceiling collapse?" Jack-arch build: 3D cut-away of I-beams + brick arch on navy, then AI-realistic build stages (beams lifted, formwork, bricks, concrete), arrows showing load going sideways, ends on a finished loft | Medium: 4–5 big shots, slow pushes | Bold white captions, key word in yellow | Voice-over + build SFX | **Yes, closest to BNB.** Question hook → 3D cut-away → build steps → force arrows → finished room. Perfect for "how it works" videos (slab, lintel, foundation, waterproofing). Our version: 3D (three.js teardown engine) rather than AI-realistic footage, so no fake people |
+| DhIry17Np_n | Oren John · 41 s | Talking head with fast cut-aways to many photos; serif magazine title card ("The Character Era of Personal Brand") | Very fast: ~30 cuts in 41 s | Serif title; tiny white subtitles | Speech | **Partly.** No faces for BNB. Take the advice in it: a signature look plus a signature series. And the serif magazine title card |
+
+**What the six say together**
+1. One look per series, repeated (Prabhu's pixel objects, the jack-arch cut-aways).
+2. Question hook in the first second, then the answer is *shown*, not just said.
+3. Captions: big, few words, one coloured key word (BNB = orange).
+4. 3D cut-away + force arrows is the strongest way to explain structure.
+5. Faceless works (3 of 6 are faceless; the most-liked one is fully animated).
+
 ## 5. Shortlist for the 60 YouTube videos (16:9)
 1. **Vox-style editorial explainer** as the channel's main look (legal, money, calculators, mistakes, repairs)
 2. **Editorial blueprint** for house plans, elevation, Vaastu, facing (YT01 hook already built)
