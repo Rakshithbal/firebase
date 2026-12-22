@@ -1,0 +1,53 @@
+{
+ "total_duration": 34.13,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 2.921,
+   "vo": "Your plot may still be farmland, on paper."
+  },
+  {
+   "id": 2,
+   "start": 3.271,
+   "end": 7.968,
+   "vo": "Farmland usually needs a conversion order before a house can be built on it."
+  },
+  {
+   "id": 3,
+   "start": 8.368,
+   "end": 11.979,
+   "vo": "Without the right order, plan approval and loans can get stuck."
+  },
+  {
+   "id": 4,
+   "start": 12.429,
+   "end": 16.056,
+   "vo": "So before any token, ask the seller for the conversion order."
+  },
+  {
+   "id": 5,
+   "start": 16.356,
+   "end": 20.207,
+   "vo": "Check that the survey number and area match your sale agreement."
+  },
+  {
+   "id": 6,
+   "start": 20.707,
+   "end": 24.256,
+   "vo": "Then take every paper to your advocate before money moves."
+  },
+  {
+   "id": 7,
+   "start": 24.606,
+   "end": 29.055,
+   "vo": "General guidance. Your advocate confirms what applies to your plot."
+  },
+  {
+   "id": 8,
+   "start": 29.455,
+   "end": 31.334,
+   "vo": "Save this before you buy a plot."
+  }
+ ]
+}

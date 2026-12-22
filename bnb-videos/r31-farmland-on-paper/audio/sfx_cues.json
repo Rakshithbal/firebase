@@ -1,0 +1,195 @@
+[
+ {
+  "type": "paper_slide",
+  "t": 1.279,
+  "gain": 1.0
+ },
+ {
+  "type": "slam",
+  "t": 1.829,
+  "gain": 1.0
+ },
+ {
+  "type": "marker",
+  "t": 2.507,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 4.549,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 5.4,
+  "gain": 0.6,
+  "dur": 0.45
+ },
+ {
+  "type": "pencil",
+  "t": 6.283,
+  "gain": 0.6,
+  "dur": 0.4
+ },
+ {
+  "type": "slide",
+  "t": 7.154,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 7.933,
+  "gain": 0.79
+ },
+ {
+  "type": "pop",
+  "t": 9.509,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 10.552,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 11.581,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 11.681,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 12.0,
+  "gain": 0.76
+ },
+ {
+  "type": "pop",
+  "t": 12.987,
+  "gain": 0.7
+ },
+ {
+  "type": "slide",
+  "t": 13.437,
+  "gain": 0.6
+ },
+ {
+  "type": "pop",
+  "t": 13.447,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 14.126,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 16.033,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 16.106,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 16.97,
+  "gain": 0.8
+ },
+ {
+  "type": "marker",
+  "t": 17.19,
+  "gain": 0.8
+ },
+ {
+  "type": "marker",
+  "t": 17.44,
+  "gain": 0.8
+ },
+ {
+  "type": "marker",
+  "t": 18.271,
+  "gain": 0.8
+ },
+ {
+  "type": "marker",
+  "t": 18.521,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 18.636,
+  "gain": 0.6
+ },
+ {
+  "type": "tick",
+  "t": 18.756,
+  "gain": 0.8
+ },
+ {
+  "type": "tick",
+  "t": 18.956,
+  "gain": 0.8
+ },
+ {
+  "type": "whoosh",
+  "t": 20.233,
+  "gain": 0.68
+ },
+ {
+  "type": "pop",
+  "t": 21.077,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 21.277,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 22.216,
+  "gain": 0.6,
+  "dur": 0.4
+ },
+ {
+  "type": "pop",
+  "t": 22.366,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 23.474,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 24.3,
+  "gain": 0.68
+ },
+ {
+  "type": "pop",
+  "t": 24.506,
+  "gain": 0.7
+ },
+ {
+  "type": "whoosh",
+  "t": 29.0,
+  "gain": 0.56
+ },
+ {
+  "type": "pop",
+  "t": 29.105,
+  "gain": 0.7
+ },
+ {
+  "type": "bookmark",
+  "t": 29.605,
+  "gain": 1.0
+ }
+]
