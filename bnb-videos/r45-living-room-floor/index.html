@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R45 · "Living room floor: what changes as the price goes up" (series: Finish Line).
+// BNB editorial blueprint house style (R05 v2 / R16 / R17 / R03 engine) on canvas: navy blueprint grid, Fraunces headline,
+// Plex Mono kicker, Inter captions, one orange (#EF4B06) idea per scene, ONE slam (s1, the orange PAYING MORE FOR? frame on "up").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word). No numbers, prices, sizes or brands on screen.
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+function outTag(s,x,y,p,withCheck=false,size=26){ if(p<=0) return; const tw=monoW(s,size,600), w=tw+(withCheck?84:44), h=58; ctx.save(); ctx.globalAlpha*=clamp(p*1.8);
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k); ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,5); ctx.fill();
+  ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+  if(withCheck){ ctx.save(); ctx.globalAlpha*=clamp(p*1.8); check(x-w/2+30,y,28,C.point,5,eo(prog(p,0.2,0.8))); ctx.restore(); }
+  mono(s,withCheck? x-w/2+58 : x,y+size*0.36,size,C.chalk,withCheck?'left':'center',clamp(p*1.8),600); }
+function callout(x,y,lx,ly,label,p=1,color=C.chalk,dir=1){
+  if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  ctx.fillStyle=C.ground; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+  const tw=monoW(label,24,600), sh=dir*(tw+10);
+  line([[x,y],[lx,ly],[lx+sh,ly]],color,2,eo(p));
+  mono(label, dir>0? lx : lx+sh, ly-12, 24, color, 'left', eo(prog(p,0.4,1)), 600);
+  ctx.restore();
+}
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+function figcap(s,t,t0,y=1262){ const p=eo(prog(t,t0,t0+0.4)); if(p<=0) return; txt(s,72,y,`400 30px ${SANS}`,C.chalk2,'left',0,p); }
+
+// ---------- R45 materials ----------
+const TOPIC='FLOOR';
+const FT={ a:'#cfc8bb', b:'#bdb5a6', c:'#d8d1c4' };
+function tiles(x,y,w,h,n,a=1,vary=0,gloss=0){ if(a<=0) return; const s=w/n; ctx.save(); ctx.globalAlpha*=a; const r=rng(n*7+Math.round(vary*10));
+  for(let i=0;i<n;i++) for(let j=0;j<Math.round(h/s);j++){ const v=vary*(r()-0.5)*40; ctx.fillStyle=`rgb(${207+v},${200+v},${187+v})`; ctx.fillRect(x+i*s+2,y+j*s+2,s-4,s-4);
+    if(gloss){ ctx.fillStyle=`rgba(255,255,255,${0.25*gloss})`; ctx.beginPath(); ctx.moveTo(x+i*s+2,y+j*s+2); ctx.lineTo(x+i*s+s*0.5,y+j*s+2); ctx.lineTo(x+i*s+2,y+j*s+s*0.5); ctx.closePath(); ctx.fill(); } }
+  ctx.strokeStyle=C.chalk; ctx.lineWidth=3; ctx.strokeRect(x,y,w,Math.round(h/s)*s); ctx.restore(); }
+
+// ---------- scenes ----------
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L07').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, st('L07')-0.25, T.total];
+const SLAM = W('L01','up')+0.04;
+
+// s1 — HOOK: a living-room floor; on "up" an orange PRICE ↑ tag slams beside it (no amounts).
+S('s1',B[0],B[1],t=>{
+  kicker('Living room floor',t,-0.4);
+  headline([['What changes as |',false],['the price goes up?',true]],t,-0.7,100,100,476,'600');
+  tiles(140,720,800,420,5,1,.6);
+  const sp=eo(prog(t,SLAM-0.06,SLAM+0.12));
+  if(sp>0){ ctx.save(); ctx.globalAlpha*=sp; ctx.strokeStyle=C.point; ctx.lineWidth=7; ctx.setLineDash([22,14]); ctx.beginPath(); ctx.roundRect(110,690,860,480,18); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    tagBox('PAYING MORE FOR?',540,1200,C.point,C.chalk,28,prog(t,SLAM-0.02,SLAM+0.3)); }
+});
+// s2 — L02: size, finish, match.
+S('s2',B[1],B[2],t=>{
+  kicker('Mostly three things',t,B[1]+0.2);
+  headline([['Size · finish · ',false],['match.',true]],t,B[1]+0.25);
+  const ts=W('L02','size'), tf=W('L02','finish'), tm=W('L02','match');
+  tiles(110,760,260,260,4,lerp(0.3,1,eo(prog(t,ts-0.2,ts+0.2)))*eo(prog(t,B[1]+0.05,B[1]+0.45))); mono('SIZE',240,1080,26,C.chalk,'center',eo(prog(t,ts-0.1,ts+0.3)),600);
+  tiles(410,760,260,260,2,lerp(0.3,1,eo(prog(t,tf-0.2,tf+0.2)))*eo(prog(t,B[1]+0.1,B[1]+0.5)),0,1); mono('FINISH',540,1080,26,C.chalk,'center',eo(prog(t,tf-0.1,tf+0.3)),600);
+  tiles(710,760,260,260,3,lerp(0.3,1,eo(prog(t,tm-0.2,tm+0.2)))*eo(prog(t,B[1]+0.15,B[1]+0.55)),1); mono('MATCH',840,1080,26,C.chalk,'center',eo(prog(t,tm-0.1,tm+0.3)),600);
+});
+// s3 — L03: bigger tiles, fewer joints, but a very level base and careful laying. Orange: VERY LEVEL BASE.
+S('s3',B[2],B[3],t=>{
+  kicker('Bigger tiles',t,B[2]+0.2);
+  headline([['Fewer joints, | ',false],['flatter base.',true]],t,B[2]+0.25);
+  const tb=W('L03','bigger'), tl=W('L03','level'), tc=W('L03','careful');
+  tiles(240,700,600,300,2,eo(prog(t,tb-0.2,tb+0.3)));
+  mono('FEWER JOINTS',540,1040,24,C.chalk2,'center',eo(prog(t,W('L03','joints')-0.1,W('L03','joints')+0.3)),600);
+  const lp=eo(prog(t,tl-0.3,tl+0.2));
+  ctx.save(); ctx.globalAlpha*=lp; ctx.fillStyle='#6f7b8a'; ctx.beginPath(); ctx.moveTo(140,1130); for(let x=140;x<=940;x+=40) ctx.lineTo(x,1130+8*Math.sin(x/37)); ctx.lineTo(940,1180); ctx.lineTo(140,1180); ctx.closePath(); ctx.fill(); ctx.restore();
+  line([[140,1118],[940,1118]],C.chalk,3,lp,[12,8]);
+  tagBox('VERY LEVEL BASE',540,1230,C.point,C.chalk,24,prog(t,tl-0.05,tl+0.3));
+  mono('+ CAREFUL LAYING',540,1300,22,C.chalk2,'center',eo(prog(t,tc-0.1,tc+0.3)),600);
+});
+// s4 — L04: glossy looks rich, but can show scratches and get slippery when wet.
+S('s4',B[3],B[4],t=>{
+  kicker('Glossy',t,B[3]+0.2);
+  headline([['Rich look, | ',false],['two catches.',true]],t,B[3]+0.25);
+  const tg=W('L04','glossy'), ts=W('L04','scratches'), tw=W('L04','wet');
+  tiles(140,700,800,400,3,eo(prog(t,tg-0.2,tg+0.3)),0,1.6);
+  const sp=prog(t,ts-0.15,ts+0.3); line([[260,780],[340,820]],C.chalk,2,eo(sp)); line([[300,770],[360,800]],C.chalk,2,eo(sp)); line([[620,900],[720,940]],C.chalk,2,eo(sp));
+  outTag('CAN SHOW SCRATCHES',330,1180,sp,false,22);
+  const wp=prog(t,tw-0.2,tw+0.2); if(wp>0){ ctx.save(); ctx.globalAlpha*=clamp(wp*2); ctx.fillStyle='#9cc6ee'; ctx.beginPath(); ctx.ellipse(760,1000,70,20,0,0,7); ctx.fill(); ctx.restore(); line([[700,960],[820,940]],C.chalk,4,eo(wp)); }
+  outTag('SLIPPERY WHEN WET',760,1260,wp,false,22);
+});
+// s5 — L05: better grades usually mean more even size and colour.
+S('s5',B[4],B[5],t=>{
+  kicker('Better grades',t,B[4]+0.2);
+  headline([['Usually: | ',false],['more even.',true]],t,B[4]+0.25);
+  const ts=W('L05','size'), tc=W('L05','colour');
+  tiles(140,700,360,360,3,eo(prog(t,B[4]+0.2,B[4]+0.6)),1.6); mono('UNEVEN',320,1110,24,C.chalk2,'center',eo(prog(t,B[4]+0.2,B[4]+0.6)),600);
+  tiles(580,700,360,360,3,eo(prog(t,ts-0.2,ts+0.2)),0.05); mono('EVEN SIZE + COLOUR',760,1110,24,C.chalk,'center',eo(prog(t,tc-0.1,tc+0.3)),600);
+});
+// s6 — L06: ask your tiler what base the tile size needs, before you buy.
+S('s6',B[5],B[6],t=>{
+  kicker('Before you buy',t,B[5]+0.2);
+  headline([['Ask your tiler ',false],['first.',true]],t,B[5]+0.25);
+  const tb=W('L06','base'), tu=W('L06','buy');
+  tagBox('ASK YOUR TILER',540,780,C.point,C.chalk,26,prog(t,W('L06','tiler')-0.1,W('L06','tiler')+0.25));
+  outTag('WHAT BASE DOES THIS SIZE NEED?',540,900,prog(t,tb-0.1,tb+0.25),false,22);
+  outTag('BEFORE YOU BUY',540,1020,prog(t,tu-0.1,tu+0.25),true,22);
+});
+S('s7',B[6],B[7],t=>{
+  const t0=B[6];
+  headline([['Save this | before you pick | your ',false],['floor.',true]],t,t0+0.1,108,106,560);
+  const ts=W('L07','save'), p=eo(prog(t,ts-0.1,ts+0.35));
+  if(p>0){ ctx.save(); ctx.translate(540,1040); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); ctx.globalAlpha*=p; ctx.beginPath(); ctx.moveTo(-60,-90); ctx.lineTo(60,-90); ctx.lineTo(60,90); ctx.lineTo(0,50); ctx.lineTo(-60,90); ctx.closePath(); ctx.fillStyle=C.point; ctx.fill(); ctx.restore(); }
+  txt('Education only. Check with your tiler or engineer.',72,1262,`400 28px ${SANS}`,C.chalk2,'left',0,eo(prog(t,t0,t0+0.4)));
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono('FINISH LINE',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('FINISH LINE',22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>
