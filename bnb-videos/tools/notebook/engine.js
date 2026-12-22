@@ -12,7 +12,7 @@ const FLIP = .5;
 function wt(id, word, k = 0) {
   const l = T.lines.find(x => x.id === id); if (!l) throw new Error('no line ' + id);
   const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z0-9'\u0900-\u097f]/g, '');
-  const cue = T.cue && T.cue[id] && T.cue[id][word]; if (cue) { word = cue[0]; k = cue[1] || 0; }
+  const cue = T.cue && T.cue[id] && ((k && T.cue[id][word + '#' + k]) || T.cue[id][word]); if (cue) { word = cue[0]; k = cue[1] || 0; }
   const hits = l.words.filter(w => clean(w.w) === clean(word)); if (!hits.length) throw new Error('no word ' + word + ' in ' + id);
   return hits[Math.min(k, hits.length - 1)].s;
 }

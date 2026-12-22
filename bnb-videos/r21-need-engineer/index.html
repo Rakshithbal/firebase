@@ -18,8 +18,8 @@ window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new 
 // Local extensions only (the shared engine is untouched): custom drawn elements (k:'x'), header on from frame 0,
 // a pre-inked hook page (SMALL HOUSE. BIG DECISIONS. + the quote in a speech bubble), the engine's rubber stamp "?" on "agree"
 // as the single slam, sticky notes, a flat-roof house with footings, a rolled drawing, captions cleared before a clean end card.
-const END = 26.70;                 // end card page (VO ends 26.46)
-const SLAM_T = 3.85;               // stamp event; it lands 0.12 s later = 3.97 s, the "-GREE" onset of "agree" measured on the VO
+const END = TW(26.70);                 // end card page (VO ends 26.46)
+const SLAM_T = T.lang === 'hi' ? wt('L01', 'agree') - .12 : 3.85;               // stamp event; it lands 0.12 s later = 3.97 s, the "-GREE" onset of "agree" measured on the VO
 
 const _drawEls = drawEls;
 drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
@@ -111,7 +111,7 @@ function endCardR21(t0) {
 
 function build() {
   // ---- p1 · L01 HOOK: SMALL HOUSE. BIG DECISIONS. + the quote, all on screen from frame 0. THE SLAM: orange "?" stamp on "agree".
-  scene(0, () => {
+  scene(TW(0), () => {
     pre(() => {
       Wr(-4, 'SMALL HOUSE.', 148, 398, { size: 112, cps: 40 });
       Wr(-3.6, 'BIG DECISIONS.', 148, 528, { size: 112, cps: 40 });
@@ -124,7 +124,7 @@ function build() {
     stamp(SLAM_T, '?', 846, 760, { size: 300, rot: .1 });
   });
   // ---- p2 · L02: "Someone asked us:" + ASK BNB sticky with the question. Orange: a ring round "engineer".
-  scene(4.52, () => {
+  scene(TW(4.52), () => {
     Wr(wt('L02', 'Someone') - .05, 'Someone asked us:', 150, 410, { size: 72, cps: 26 });
     const ts = wt('L02', 'asked');
     sticky(ts, 180, 520, 720, 620, { tape: -.05 });
@@ -138,7 +138,7 @@ function build() {
     ell(wt('L02', 'engineer') + .1, .4, x0 + we / 2, 900, we / 2 + 14, 46, { col: OR, w: 8, a0: -2.6, a1: 3.9 });
   });
   // ---- p3 · L03: a small flat-roof house; SOIL / SLAB / DRAWINGS label in on their words. Orange: the three pointer arrows.
-  scene(8.95, () => {
+  scene(TW(8.95), () => {
     Wr(wt('L03', 'Even') - .05, 'Even a small house…', 150, 410, { size: 74, cps: 26 });
     const th = wt('L03', 'house', 0);
     flatHouse(th - .1, .8, 470, 1010, 1.05, { footings: true });
@@ -159,7 +159,7 @@ function build() {
     S(tm + .3, tm + .45, [[704, 906], [660, 906]], { w: 5, smooth: false, quiet: true });
   });
   // ---- p4 · L04: An engineer: a checklist on a sheet; three orange ticks on soil / structure / stage.
-  scene(14.42, () => {
+  scene(TW(14.42), () => {
     Wr(wt('L04', 'An') - .05, 'An engineer…', 150, 410, { size: 80, cps: 22 });
     sheet(wt('L04', 'engineer') + .1, .35, 150, 500, 790, 780);
     const rows = [[640, 'checks the soil', wt('L04', 'checks', 0), wt('L04', 'soil,') + .1],
@@ -173,7 +173,7 @@ function build() {
     Wr(wt('L04', 'before') - .02, '…before you pay', 290, 1170, { size: 50, cps: 22 });
   });
   // ---- p5 · L05: the line itself, big and calm. Orange: underline under "small mistakes." (no slam).
-  scene(20.30, () => {
+  scene(TW(20.30), () => {
     Wr(wt('L05', 'A') - .05, 'A small house', 540, 640, { size: 100, cps: 22, align: 'center' });
     Wr(wt('L05', 'doesn\'t') - .08, 'doesn’t mean', 540, 800, { size: 100, cps: 24, align: 'center' });
     Wr(wt('L05', 'small', 1) - .1, 'small mistakes.', 540, 980, { size: 108, cps: 24, align: 'center' });
@@ -182,7 +182,7 @@ function build() {
     S(wt('L05', 'mistakes.') + .55, wt('L05', 'mistakes.') + .85, [[540 - wm / 2 + 30, 1046], [540, 1050], [540 + wm / 2 - 30, 1042]], { col: OR, w: 7, quiet: true });
   });
   // ---- p6 · L06: "Got a question?" + ASK BNB sticky, then an orange comment bubble.
-  scene(23.10, () => {
+  scene(TW(23.10), () => {
     Wr(wt('L06', 'Got') - .05, 'Got a question?', 150, 410, { size: 80, cps: 22 });
     const tq = wt('L06', 'question?');
     sticky(tq - .05, 200, 510, 600, 420, { tape: .04 });
