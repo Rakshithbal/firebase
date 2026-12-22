@@ -41,8 +41,6 @@ export function buildHouse(plan, opt = {}) {
       if (r.stairs) { const st = new THREE.Group(); const n = 8, vertical = d >= w; for (let k = 0; k < n; k++) {
           const tread = new THREE.Mesh(new THREE.BoxGeometry(vertical ? w - 1.6 : 1, 0.4 * (k + 1), vertical ? 1 : d - 1.6), mat('base', { color: k % 2 ? '#C9C5BD' : '#BDB8AF', rough: 0.7 }));
           tread.position.copy(vertical ? W((x0 + x1) / 2, y0 + 1.5 + k, 0.2 * (k + 1)) : W(x0 + 1.5 + k, (y0 + y1) / 2, 0.2 * (k + 1))); tread.castShadow = tread.receiveShadow = true; st.add(tread); }
-        // handrail
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, vertical ? n + 0.5 : 0.12), mat('metal')); rail.position.copy(W(vertical ? x0 + 0.6 : 0, (vertical ? y0 + 1 + n / 2 : 0), 0)); if (vertical) { rail.position.y = 2.6 + 1.6; rail.rotation.x = -Math.atan2(0.4 * n, n); st.add(rail); }
         g.add(st); room.stairs = st; room.hi = (on) => st.children.forEach((c) => { if (c.material.emissive) { c.material = c.material.clone(); c.material.emissive = new THREE.Color(BRAND.orange); c.material.emissiveIntensity = on; } }); }
       S.rooms.push(room); });
     // walls: plaster body + skirting + dark cap; the cap can glow orange
