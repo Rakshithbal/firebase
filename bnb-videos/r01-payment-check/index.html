@@ -107,9 +107,9 @@ function endCardR01(t0) {
 }
 
 function build() {
-  const END = 18.40;
+  const END = TW(18.40);
   // ---- p1 · L01 HOOK: DON'T PAY. NOT YET. on screen from frame 0; a ₹ note held back by a raised palm. THE SLAM: the stamp re-presses on "Not".
-  scene(0, () => {
+  scene(TW(0), () => {
     pre(() => {
       Wr(-4, 'DON’T PAY.', 150, 410, { size: 140, cps: 40 });
       note(-3.5, .6, 190, 860, 470, 236);
@@ -122,7 +122,7 @@ function build() {
     Wr(wt('L01', 'until') - .05, '…until you’ve done this.', 160, 1290, { size: 58, cps: 24 });
   });
   // ---- p2 · L02: the wall stage that just finished; the next stage (plaster) slides over it. Orange: "covered."
-  scene(3.98, () => {
+  scene(TW(3.98), () => {
     Wr(4.12, 'Check the stage', 150, 370, { size: 80, cps: 22 });
     Wr(wt('L02', 'just') - .25, 'that just finished.', 150, 462, { size: 62, cps: 22 });
     const ts = wt('L02', 'stage');
@@ -137,7 +137,7 @@ function build() {
     Wr(wt('L02', 'covered.') - .05, 'covered.', 540, 1290, { size: 84, cps: 16, col: OR, align: 'center' });
   });
   // ---- p3 · L03: the before-you-pay checklist; ticks land on Walk / drawing / pending. Orange: the "pending" tick.
-  scene(8.72, () => {
+  scene(TW(8.72), () => {
     pre(() => {
       sheet(7.6, .3, 150, 262, 790, 1062);
       Wr(7.7, 'Before you pay:', 200, 366, { size: 70, cps: 40 });
@@ -160,7 +160,7 @@ function build() {
     tick(wt('L03', 'pending.'), 222, 1002, 1.25, { col: OR });
   });
   // ---- p4 · L04: DONE + CHECKED -> PAY. Orange: "promised" struck through.
-  scene(13.2, () => {
+  scene(TW(13.2), () => {
     Wr(wt('L04', 'Pay') - .05, 'Pay for…', 150, 380, { size: 84, cps: 18 });
     const td = wt('L04', 'done'), tc = wt('L04', 'checked,');
     ctx.font = '700 76px Kalam'; const wD = ctx.measureText('DONE').width, wC = ctx.measureText('CHECKED').width, wP = ctx.measureText('+').width;
@@ -178,7 +178,7 @@ function build() {
     line(tp + .05, .26, [356, 1188], [726, 1180], { col: OR, w: 15 });
   });
   // ---- p5 · L05: save this: an orange bookmark holding the checklist. Orange: the bookmark.
-  scene(16.42, () => {
+  scene(TW(16.42), () => {
     Wr(wt('L05', 'Save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
     const tb = wt('L05', 'this');
     const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);

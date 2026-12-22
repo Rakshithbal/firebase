@@ -11,10 +11,15 @@ const FLIP = .5;
 // ---------- word time lookup ----------
 function wt(id, word, k = 0) {
   const l = T.lines.find(x => x.id === id); if (!l) throw new Error('no line ' + id);
-  const clean = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+  const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z0-9'\u0900-\u097f]/g, '');
+  const cue = T.cue && T.cue[id] && T.cue[id][word]; if (cue) { word = cue[0]; k = cue[1] || 0; }
   const hits = l.words.filter(w => clean(w.w) === clean(word)); if (!hits.length) throw new Error('no word ' + word + ' in ' + id);
   return hits[Math.min(k, hits.length - 1)].s;
 }
+// Hindi (or any re-voiced) build: T.warp maps the English-timed hardcoded scene starts onto the new voice. Identity otherwise.
+function TW(t) { const w = T.warp; if (!w || !w.length) return t; if (t <= w[0][0]) return t + w[0][1] - w[0][0];
+  for (let i = 1; i < w.length; i++) if (t <= w[i][0]) { const [a, b] = w[i - 1], [c, d] = w[i]; return c === a ? d : b + (t - a) * (d - b) / (c - a); }
+  const [a, b] = w[w.length - 1]; return t + b - a; }
 function ls(id) { return T.lines.find(x => x.id === id).start; }
 function le(id) { return T.lines.find(x => x.id === id).end; }
 
@@ -198,7 +203,7 @@ function captions(t) {
   let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
   // long lines: show the half being spoken (split at the punctuation nearest the middle)
   let words = line.words;
-  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?\u0964]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
     if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
   const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, last.end + .5, last.end + .7));
   const y0 = 1376 + (1 - L.eo(a)) * 8;
