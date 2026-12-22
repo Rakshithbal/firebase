@@ -76,3 +76,8 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - NVENC encode fails: NVIDIA driver 581.32 is older than ffmpeg 8.1 needs (610+). x264 on CPU works (21 s per 20 s clip). Updating the driver is optional.
 - The PC's `gh` is not signed in, so files were copied to the PC directly; the PC `bnb` folder is not a git checkout.
 - Plan: build 3D videos in the repo (`y01-3d/`), render finals on the PC.
+
+## Y02–Y10 scripts approved (22 Dec)
+- User approved all nine scripts (`scripts/Y02_script.md` … `Y10_script.md`, v2 + lengthened) as a batch. They can now be built on the 3D kit.
+- Still needed before posting: the [VERIFY] checks in each script (engineer / advocate / CA / Vaastu consultant), and the final Ruhaan voice once ElevenLabs is bought.
+- Next: palette before/after still for the user's OK, then Y01 rebuilt in 3D, then Y02–Y10 builds with PC renders.
