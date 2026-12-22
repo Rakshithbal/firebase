@@ -17,27 +17,27 @@ const K = { L2: tl.start('L2'), L3: tl.start('L3'), L4: tl.start('L4'), L5: tl.s
   d20: tl.word('L1', 'twenty'), d30: tl.word('L1', 'thirty'), six: tl.word('L1', 'six'), hundred: tl.wordEnd('L1', 'hundred'),
   think: tl.word('L2', 'think'), too: tl.word('L2', 'too'), trick: tl.word('L4', 'trick'), space: tl.word('L4', 'space'),
   wall: tl.word('L4', 'wall'), door: tl.word('L4', 'door'), window: tl.word('L4', 'window'), work: tl.word('L5', 'work'), mistakes: tl.word('L5', 'mistakes') };
-K.rooms = [0, 1, 2, 3, 4, 5].map((i) => K.L3 + 0.2 + i * 0.22);
+K.rooms = [0, 1, 2, 3, 4, 5].map((i) => K.L3 + 0.18 + i * 0.17);
 const F1 = [0, 2.0];                          // FPV reveal
-const F2 = [K.rooms[5] + 0.15, K.wall - 0.55]; // FPV fly-through
-const BACK = [F2[1], K.wall + 0.3];          // whip back to the rig
+const F2 = [K.rooms[5] + 0.1, K.wall - 0.55]; // FPV fly-through
+const BACK = [F2[1], K.wall + 0.5];          // whip back to the rig
 const KEYW = [K.hundred, K.too, K.wall, K.door, K.window, K.L5 + 0.5];
 
 // ---- rig moves (bolder: faster swoops with a quick settle)
 const settle = (x) => 1 - Math.pow(1 - x, 4);
 const rig = camSpline([
-  { t: F1[1], s: 22, yaw: -0.55, pitch: 0.80, tx: 980, ty: 720 },
-  { t: K.six, s: 24, yaw: -0.66, pitch: 0.84, tx: 1080, ty: 700 },
-  { t: K.L2, s: 26, yaw: -0.78, pitch: 0.84, tx: 1100, ty: 620 },
-  { t: K.too + 0.4, s: 31, yaw: -0.88, pitch: 0.80, tx: 1100, ty: 600 },
-  { t: K.L3 + 0.2, s: 27, yaw: -0.95, pitch: 0.88, tx: 1100, ty: 560 },
-  { t: F2[0], s: 28, yaw: -1.02, pitch: 0.88, tx: 1100, ty: 560 },
-  { t: BACK[1], s: 25, yaw: -1.30, pitch: 0.84, tx: 1250, ty: 590 },
-  { t: K.window + 0.5, s: 27, yaw: -1.40, pitch: 0.82, tx: 1250, ty: 590 },
-  { t: K.L5 + 0.15, s: 27, yaw: -1.44, pitch: 0.84, tx: 1230, ty: 590 },
-  { t: K.L5 + 1.2, s: 25, yaw: -1.2, pitch: 0.96, tx: 960, ty: 410 },
-  { t: K.L5 + 6, s: 29, yaw: -0.45, pitch: 0.9, tx: 960, ty: 420 },
-  { t: 30, s: 30, yaw: -0.2, pitch: 0.9, tx: 960, ty: 420 }]);
+  { t: F1[1], s: 26.0, yaw: -0.55, pitch: 0.80, tx: 980, ty: 720 },
+  { t: K.six, s: 28.3, yaw: -0.66, pitch: 0.84, tx: 1080, ty: 700 },
+  { t: K.L2, s: 30.7, yaw: -0.78, pitch: 0.84, tx: 1100, ty: 620 },
+  { t: K.too + 0.4, s: 36.6, yaw: -0.88, pitch: 0.80, tx: 1100, ty: 600 },
+  { t: K.L3 + 0.2, s: 31.9, yaw: -0.95, pitch: 0.88, tx: 1100, ty: 560 },
+  { t: F2[0], s: 33.0, yaw: -1.02, pitch: 0.88, tx: 1100, ty: 560 },
+  { t: BACK[1], s: 29.5, yaw: -1.30, pitch: 0.84, tx: 1250, ty: 590 },
+  { t: K.window + 0.5, s: 31.9, yaw: -1.40, pitch: 0.82, tx: 1250, ty: 590 },
+  { t: K.L5 + 0.15, s: 31.9, yaw: -1.44, pitch: 0.84, tx: 1230, ty: 590 },
+  { t: K.L5 + 1.2, s: 28, yaw: -1.2, pitch: 0.96, tx: 960, ty: 370 },
+  { t: K.L5 + 6, s: 30, yaw: -0.45, pitch: 0.9, tx: 960, ty: 360 },
+  { t: 30, s: 30.5, yaw: -0.2, pitch: 0.9, tx: 960, ty: 360 }]);
 
 // ---- FPV paths (plan coords x, y, z)
 const P = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => W(x, y, z)), false, 'centripetal');
@@ -52,14 +52,19 @@ const rA = rig(F2[0]), rB = rig(BACK[1]);
 const path2 = new THREE.CatmullRomCurve3([stage.rigPose(rA), W(6.3, -7, 7), W(6.4, -0.5, 4.3), W(6.8, 5, 4.2), W(8.4, 9.6, 4.2), W(11.0, 12.0, 4.2), W(11.5, 14.2, 4.2),
   W(11.5, 17.0, 4.2), W(11.2, 19.8, 4.2), W(9.6, 22.8, 4.8), W(9.4, 24.2, 9.5), W(10, 28, 17), stage.rigPose(rB)], false, 'centripetal');
 house.ground.doors.forEach((d, i) => (d.open = i === 0 ? 1 : i === 4 ? -1 : 0.06));   // doors on the route open fully; the rest stay nearly shut so none swings into the camera's path
+const WARP = (() => { const N = 600, pts = [], cum = [0], FT = W(0, 0, 0).distanceTo(W(1, 0, 0)), C = W(10, 15, 0);
+  for (let i = 0; i <= N; i++) pts.push(path2.getPoint(i / N));
+  for (let i = 1; i <= N; i++) { const d = pts[i].distanceTo(pts[i - 1]), r = (pts[i].distanceTo(C) + pts[i - 1].distanceTo(C)) / 2 / FT; const speed = 1 + 4 * smooth((r - 22) / 40); cum.push(cum[i - 1] + d / speed); }
+  const tot = cum[N]; return (u) => { const target = u * tot; let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < target) lo = m; else hi = m; }
+    const f = (target - cum[lo]) / Math.max(1e-9, cum[hi] - cum[lo]); return (lo + f) / N; }; })();
 function camAt(t) {
   if (t < F1[1]) { const u = smooth(U.prog(t, F1[0], F1[1])); const pos = path1.getPoint(u), look = look1.getPoint(u);
     stage.setFree({ pos, look, fov: fovFor(pos), near: pos.length() > 120 ? 20 : 0.3 }); return 'free'; }
-  if (t >= F2[0] && t < BACK[1]) { const v = smooth(U.prog(t, F2[0], BACK[1])); const pos = path2.getPoint(v), ahead = path2.getPoint(Math.min(1, v + 0.03));
+  if (t >= F2[0] && t < BACK[1]) { const v = WARP(smooth(U.prog(t, F2[0], BACK[1]))); const pos = path2.getPoint(v), ahead = path2.getPoint(Math.min(1, v + 0.03));
     // look at the house centre at both ends, look ahead while flying through
-    const w = Math.max(1 - smooth(v / 0.12), smooth((v - 0.74) / 0.14)); const look = ahead.clone().lerp(BED, smooth((v - 0.55) / 0.12)).lerp(O3, w);
+    const w = Math.max(1 - smooth(v / 0.12), smooth((v - 0.74) / 0.14)); const look = ahead.clone().lerp(BED, smooth((v - 0.5) / 0.2)).lerp(O3, w);
     const edge = Math.max(1 - smooth(v / 0.12), smooth((v - 0.88) / 0.12)); const tx = U.lerp(960, v < 0.5 ? rA.tx : rB.tx, edge), ty = U.lerp(540, v < 0.5 ? rA.ty : rB.ty, edge);
-    stage.setFree({ pos, look, fov: fovFor(pos), near: pos.length() > 120 ? 20 : 0.3, tx, ty }); stage.camera.rotateZ(Math.sin(v * Math.PI * 2) * 0.03 * (1 - w) * (1 - smooth((v - 0.6) / 0.15))); return 'free'; }
+    const lens = smooth(v / 0.22) * (1 - smooth((v - 0.8) / 0.2)); stage.setFree({ pos, look, fov: 16 + (fovFor(pos) - 16) * lens, near: pos.length() > 120 ? 20 : 0.3, tx, ty }); stage.camera.rotateZ(Math.sin(v * Math.PI * 2) * 0.03 * (1 - w) * (1 - smooth((v - 0.6) / 0.15))); return 'free'; }
   stage.setCam(rig(t)); return 'rig';
 }
 
