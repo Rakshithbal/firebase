@@ -37,6 +37,11 @@ def _norm(w):
 def Wt(line, word, nth=0):
     """Start time of `word` (prefix match) in line `line` (1-based), from the word timings."""
     ws = TIM["lines"][line - 1]["words"]
+    cu = TIM.get("cue", {}).get(f"L{line:02d}", {}).get(word)  # Hindi build: English cue word -> Hindi word
+    if cu:
+        st = lambda x: x.replace("\u0964", "").replace(",", "").replace("?", "")
+        hs = [w for w in ws if st(w["w"]) == st(cu[0])]
+        return hs[min(cu[1] if len(cu) > 1 else 0, len(hs) - 1)]["s"]
     hits = [w for w in ws if _norm(w["w"]).startswith(_norm(word))]
     if len(hits) <= nth:
         raise ValueError(f"{word!r} not in line {line}")
