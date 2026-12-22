@@ -61,7 +61,7 @@ export function mat(kind, opt = {}) {
 export function fitMap(m, w, d, ft = 8) { if (m.map) { m.map = m.map.clone(); m.map.repeat.set(w / ft, d / ft); m.map.needsUpdate = true; } return m; }
 
 // ---------- stage ----------
-export function createStage({ width = 1920, height = 1080, look = 'golden', dof = true, ao = true } = {}) {
+export function createStage({ width = 1920, height = 1080, look = 'vivid', dof = true, ao = true } = {}) {
   const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(1); gl.setSize(width, height); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
   gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = look === 'vivid' ? 0.9 : 0.95; gl.outputColorSpace = THREE.SRGBColorSpace;

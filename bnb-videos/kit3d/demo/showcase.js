@@ -5,7 +5,7 @@ import { buildHouse, overlays } from '../kit/house.js';
 import { topicAssets } from '../kit/assets.js';
 import { createOverlay } from '../kit/ui.js';
 
-const LOOKQ = new URLSearchParams(location.search).get('look') || 'golden'; const stage = createStage({ look: LOOKQ });
+const LOOKQ = new URLSearchParams(location.search).get('look') || 'vivid'; const stage = createStage({ look: LOOKQ });
 const O = createOverlay(document.getElementById('c')); const mark = document.getElementById('mark');
 const plan1 = await (await fetch('../plans/20x30_2bhk.json')).json(), plan2 = await (await fetch('../plans/30x40_duplex.json')).json();
 const SHOTS = [];

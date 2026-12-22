@@ -81,3 +81,6 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - User approved all nine scripts (`scripts/Y02_script.md` … `Y10_script.md`, v2 + lengthened) as a batch. They can now be built on the 3D kit.
 - Still needed before posting: the [VERIFY] checks in each script (engineer / advocate / CA / Vaastu consultant), and the final Ruhaan voice once ElevenLabs is bought.
 - Next: palette before/after still for the user's OK, then Y01 rebuilt in 3D, then Y02–Y10 builds with PC renders.
+
+## Look decided (22 Dec): vivid
+- All ten videos (Y01–Y10) use the kit's **vivid** look: warm sand→terracotta gradient, stronger shadows, glowing BNB orange, teal second accent only for water / pipes / "correct" ticks. It is now the kit default (`createStage({ look: 'vivid' })`). Comparison: `kit3d/demo/palette_golden_vs_vivid.jpg`.
