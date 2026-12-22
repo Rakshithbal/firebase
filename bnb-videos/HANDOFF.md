@@ -1,0 +1,56 @@
+# BNB video work: handoff for a fresh session (22 Dec 2026)
+
+Read this first. It replaces the memory of the long cloud session that did this work.
+
+## Where things are
+- Repo `rakshithbal/firebase`, branch **`ccr-9834b4be-twc5oq`**. Everything below is under `bnb-videos/`.
+- Brand rules (apply to every video): education only; **never invent prices, rates, grades, curing days, legal rules or statistics** (write `[VERIFY: what + who confirms]` instead); no faces; no logos except BNB; orange `#EF4B06` for one idea per scene; one "slam" per film; clean BNB logo end card in the last ~2.8 s; captions in the lower band; the BNB mark top-right. Legal, loan and structural content tells viewers to confirm with their engineer, advocate, CA or local authority.
+- The user's standing rule: **before building a new video, say exactly what you'll do and get permission.**
+
+## Done
+- **21 English reels** (Prompt Pack numbering R01–R21), all in `r01-…` to `r21-…`, each with `out/*.mp4`, `*_caption.txt` and `*_package.md` (the [VERIFY] lists). 19 use the Kokoro Michael voice; R09 and R17 use ElevenLabs Ruhaan.
+- **YouTube Shorts titles and descriptions** for the 21 reels: `youtube/BNB_YouTube_Shorts_titles_descriptions.md`.
+- **Hindi scripts for R01–R21**: `scripts/BNB_Hindi_scripts_R01-R21.md` plus `lines_hi.json` in each reel folder.
+- **8 Hindi reels in Ruhaan**: R01, R02, R03, R04, R06, R11, R14, R21 (`out/*_ruhaan_hi.mp4`). Hindi captions, short English labels.
+- **30 new reel scripts R22–R60** (Reels & YouTube Master numbering, English + Hindi): `scripts/BNB_Reels_R22-R60_scripts.md`. Skipped as asked: R53–R56. Already covered by our set: R23, R27, R29, R30, R34.
+- **Style inventory**: `STYLE_INVENTORY.md`.
+
+## Open
+1. **13 Hindi reels left**: R05, R07, R08, R09, R10, R12, R13, R15, R16, R17, R18, R19, R20. Blocked on ElevenLabs credits: the free plan resets 27 Dec, and the Creator plan is needed for commercial use anyway. Voice: Ruhaan `iae6jJUCSBOtTkBXKD65`, model `eleven_v4`. Hindi text is already in each reel's `lines_hi.json`.
+2. **Build the 30 new reels R22–R60** from the scripts file.
+3. **YouTube: 60 long videos Y01–Y60 + 120 Shorts** (list in `BUYNBUILD_Reels_and_YouTube_Master.xlsx`, sheets "YouTube (60)" and "YouTube Shorts (120)"). None made yet. Agreed so far:
+   - Start with **Y01 "20x30 house plan — best layout ideas"**, then go in order.
+   - Per video: script, then user approval, then build at 16:9.
+   - Use a **free Kokoro Michael draft voice** to time the visuals; swap in the final voice later with the re-timing tools.
+   - **Style not decided.** Recommendation: Vox-style editorial explainer as the main look, blueprint scenes for plans, cinematic evidence-board moves for hooks and story videos. Next step: 20–30 s Y01 style samples for the user to pick from.
+   - An existing 16:9 blueprint hook test is in `yt01-hook/`.
+   - Estimated throughput: about 2–3 long videos per 5-hour session.
+
+## How the tools work
+- **Styles and engines:**
+  - Notebook: `tools/notebook/` (engine.js, render.mjs, make_audio.py).
+  - Blueprint: `r03`, `r11` (canvas + Playwright, `render.mjs`).
+  - Manual + teardown: `r02` (three.js).
+  - Document board: `r04`, `r06` (skia-python `render.py` + `scene.py`, which uses the cinematic-film engine in `.claude/skills/cinematic-film`).
+- **English voice:** `tools/make_vo_voice.py <reel>/lines.json <reel>/audio_michael <reel>/timing_michael.json --voice am_michael` (Kokoro via Lemo-Opuscar `core/tts/tts.py`).
+- **Hindi or any re-voice:**
+  - `tools/make_hi_timing.py <reel>` takes `lines_hi.json`, `cue_hi.json` (maps English cue words to Hindi words, with `word#k` for the k-th occurrence) and `audio_ruhaan_hi/{ruhaan.mp3,words.json}`. It writes `timing_hi.json` (with `cue`, a `warp` map for hard-coded scene times, and `video_total`) and `narration.wav`.
+  - Builds:
+    - **Notebook reels:** `sh <reel>/build_hi.sh`. Wrap hard-coded `scene(N)` calls and `END` in `TW()`.
+    - **Blueprint and manual reels:** `python3 tools/hi_patch.py <reel>`, then `bash tools/build_hi_swap.sh <reel> <EN_out> <HI_out> [contact_en contact_hi]`. Set `HI_SED` to change a hard-coded `TOTAL`.
+    - **Document-board reels:** `python3 tools/hi_patch_board.py <reel>` (shaped Hindi captions via PIL/raqm), then the swap build.
+  - Contact sheet: `sh tools/contact.sh in.mp4 out.png`.
+- **Audio:** master to -14 LUFS with a two-pass loudnorm, true peak at or below -1.5 dBTP.
+- **Fonts:** Devanagari is `style-samples/fonts/NotoDeva-*.woff`. Kalam (notebook captions) also covers Devanagari.
+
+## Setup on a fresh machine (Linux / WSL)
+- Node 22 + Playwright Chromium, FFmpeg, Python 3.
+- Clone `github.com/lemomo-ai/lemo-opuscar` and link it as `/root/lemo-opuscar` (scripts expect that path). Make `/root/lemo-opuscar/.venv` with `numpy scipy soundfile numba`. Lemo-Opuscar is MIT and CC-BY-NC-4.0: check the licence for commercial use.
+- Skia venv: `pip install skia-python numpy pillow scipy` (needs `libegl1`). R04 and R06 `build.sh` read `VENV`; set it to your venv.
+- `ffmpeg` and `ffprobe` must also be reachable at `~/.local/bin/` (some scripts use that path).
+- Kokoro voices are downloaded by Lemo-Opuscar's voice setup (`sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice music`).
+
+## On the user's PC only (cloud sessions can't reach these)
+- `G:\Instagram Reels 2026-12-15\`: 55 styles + 6 recipes (`01_STYLE_CATALOG.md`), 61 editing moves (`02_EDITING_STYLES.md`), 5 editing presets.
+- `D:\BNB Video Factory`: Gemini pipeline; needs `GEMINI_API_KEY` in its `.env`.
+- Spreadsheets (Prompt Pack, Reels & YouTube Master, Social Plans, Ultimate Video Lists) were uploaded to the cloud session; keep copies locally.
