@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R36 Should I buy materials myself?</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R36 "Ask BNB #2: Should I buy materials myself?" (Ask BNB, engineer's-notebook). R14/R28/R35 local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). The single slam: the orange IN WRITING stamp on "down".
+// Process advice only: no numbers, prices, rules or brands are drawn.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // p1 · L01 HOOK: WHO BUYS THE MATERIAL? from frame 0; YOU or CONTRACTOR either side of a material pile.
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'WHO BUYS THE', 148, 420, { size: 104, cps: 40 });
+      Wr(-3.6, 'MATERIAL?', 148, 550, { size: 112, cps: 40 });
+      bricks(-3.2, .4, 410, 1060, 4, 3);
+      rect(-2.8, .2, 420, 860, 220, 100, { w: 6 }); Wr(-2.7, 'cement', 440, 925, { size: 40, cps: 30 });
+    });
+    Wr(wt('L01', 'myself') - .1, 'you?', 170, 760, { size: 70, cps: 16 });
+    Wr(wt('L01', 'contractor') - .05, 'contractor?', 640, 760, { size: 60, cps: 20 });
+    arrow(wt('L01', 'myself'), .25, [[230, 800], [380, 920]], { w: 5, head: 16, quiet: true });
+    arrow(wt('L01', 'contractor') + .1, .25, [[780, 800], [680, 920]], { w: 5, head: 16, quiet: true });
+  });
+  // p2 · L02: you buy: + control, + the bills, - your time, - checking every delivery. Orange: every delivery.
+  scene(TW(ls('L02') - .3), () => {
+    Wr(ls('L02') - .05, 'You buy:', 150, 400, { size: 90, cps: 20 });
+    [['+ control', 'control', 560], ['+ the bills', 'bills', 680], ['- your time', 'time', 800], ['- check each delivery', 'checking', 920]].forEach(([s, w, y]) => Wr(wt('L02', w) - .1, s, 190, y, { size: 64, cps: 24 }));
+    const td = wt('L02', 'delivery');
+    S(td - .05, td + .3, [[190, 950], [600, 958], [820, 946]], { col: OR, w: 10 });
+  });
+  // p3 · L03: contractor buys: saves effort, but quality + quantity written in the quote. Orange: the box round them.
+  scene(TW(ls('L03') - .3), () => {
+    Wr(ls('L03') - .05, 'Contractor buys:', 150, 400, { size: 84, cps: 24 });
+    Wr(wt('L03', 'saves') - .1, '+ saves effort', 190, 540, { size: 62, cps: 24 });
+    const tq = wt('L03', 'quote');
+    sheet(wt('L03', 'quality') - .4, .3, 220, 640, 640, 480, {});
+    Wr(wt('L03', 'quality') - .05, 'quality:', 270, 760, { size: 56, cps: 20 }); squig(wt('L03', 'quality') + .3, .2, 520, 750, 260, { w: 4, quiet: true });
+    Wr(wt('L03', 'quantity') - .05, 'quantity:', 270, 880, { size: 56, cps: 20 }); squig(wt('L03', 'quantity') + .3, .2, 540, 870, 240, { w: 4, quiet: true });
+    rect(wt('L03', 'written') - .05, .3, 250, 700, 580, 220, { col: OR, w: 8 });
+    Wr(tq - .1, 'in the quote', 300, 1230, { size: 56, cps: 20 });
+  });
+  // p4 · L04: either way, three things clear. Orange: the ticks land as each is said.
+  scene(TW(ls('L04') - .3), () => {
+    Wr(ls('L04') - .05, 'Either way, be clear:', 150, 400, { size: 74, cps: 26 });
+    [['who buys what', 'who', 560], ['which grade or type', 'grade', 720], ['how it is checked', 'checked', 880]].forEach(([s, w, y], i) => {
+      const tt = wt('L04', w); cbox(tt - .2, 170, y - 50, 60); Wr(tt - .1, s, 260, y, { size: 60, cps: 24 }); tick(tt + .3, 198, y - 26, 1.15, { col: OR }); });
+  });
+  // p5 · L05: write that down before work starts. THE SLAM: IN WRITING stamp on "down".
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Write it down', 150, 400, { size: 90, cps: 24 });
+    sheet(ls('L05') + .1, .3, 250, 520, 580, 560, {});
+    for (let i = 0; i < 5; i++) squig(ls('L05') + .3 + i * .05, .12, 300, 600 + i * 70, 440 - i * 30, { w: 3, quiet: true });
+    stamp(wt('L05', 'down') + .02, 'IN WRITING', 560, 900, { size: 120, rot: -.07 });
+    Wr(wt('L05', 'starts') - .2, 'before work starts', 220, 1220, { size: 62, cps: 24 });
+  });
+  // ---- last page · L06: got a question? comment it.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Got a question?', 150, 400, { size: 90, cps: 22 });
+    const tc = wt('L06', 'comment');
+    bubble(tc - .1, .4, 540, 820, 300, 170, [420, 1060], {});
+    squig(tc + .25, .2, 360, 790, 330, { w: 4, quiet: true }); squig(tc + .35, .2, 360, 850, 250, { w: 4, quiet: true });
+    Wr(tc + .1, 'comment it', 330, 1200, { size: 70, cps: 22 });
+    S(wt('L06', 'next') - .05, wt('L06', 'next') + .3, [[330, 1232], [620, 1238], [760, 1228]], { col: OR, w: 10 });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
