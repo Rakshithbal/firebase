@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R38 Labour contract or full contract?</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R38 "Ask BNB #4: Labour contract or full contract?" (Ask BNB, engineer's-notebook). R14/R28/R35 local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). The single slam: the orange IN WRITING stamp on "writing".
+// Process advice only: no numbers, prices, rules or brands are drawn.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // p1 · L01 HOOK: LABOUR ONLY, OR BOTH? from frame 0; two boxes LABOUR and LABOUR + MATERIAL.
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'LABOUR ONLY,', 148, 420, { size: 104, cps: 40 });
+      Wr(-3.6, 'OR BOTH?', 148, 556, { size: 112, cps: 40 });
+      rect(-3.2, .3, 160, 700, 360, 300, { w: 7 }); rect(-3, .3, 570, 700, 360, 300, { w: 7 });
+    });
+    Wr(wt('L01', 'labour') - .05, 'labour', 220, 870, { size: 66, cps: 20 });
+    Wr(wt('L01', 'full') - .05, 'labour +', 620, 830, { size: 60, cps: 20 }); Wr(wt('L01', 'contract', 1) - .05, 'material', 620, 920, { size: 60, cps: 20 });
+  });
+  // p2 · L02: labour contract: you buy the materials; the contractor provides the work.
+  scene(TW(ls('L02') - .3), () => {
+    Wr(ls('L02') - .05, 'Labour contract', 150, 400, { size: 84, cps: 24 });
+    const ty = wt('L02', 'you'), tc = wt('L02', 'contractor');
+    Wr(ty - .05, 'you', 180, 620, { size: 70, cps: 16 }); arrow(ty + .15, .25, [[330, 600], [520, 600]], { w: 6, head: 18 });
+    Wr(wt('L02', 'materials') - .05, 'materials', 560, 620, { size: 66, cps: 20 });
+    Wr(tc - .05, 'contractor', 180, 820, { size: 66, cps: 20 }); arrow(tc + .2, .25, [[500, 800], [620, 800]], { w: 6, head: 18 });
+    Wr(wt('L02', 'work') - .05, 'work', 660, 820, { size: 66, cps: 16 });
+    S(wt('L02', 'work') + .1, wt('L02', 'work') + .4, [[650, 850], [800, 856], [870, 846]], { col: OR, w: 10 });
+  });
+  // p3 · L03: full contract: the contractor supplies both. Orange: the bracket "both".
+  scene(TW(ls('L03') - .3), () => {
+    Wr(ls('L03') - .05, 'Full contract', 150, 400, { size: 84, cps: 24 });
+    const tc = wt('L03', 'contractor'), tb = wt('L03', 'both');
+    Wr(tc - .05, 'contractor', 180, 720, { size: 66, cps: 20 });
+    Wr(tb - .3, 'materials', 640, 620, { size: 60, cps: 22 }); Wr(tb - .2, 'work', 640, 820, { size: 60, cps: 16 });
+    S(tb - .05, tb + .3, [[600, 570], [570, 580], [570, 830], [600, 840]], { col: OR, w: 9, smooth: false });
+    arrow(tb + .1, .25, [[500, 700], [560, 700]], { w: 6, head: 18 });
+  });
+  // p4 · L04: labour = more control, more work; full = simpler, needs a very clear quote. Orange: very clear quote.
+  scene(TW(ls('L04') - .3), () => {
+    const tl = wt('L04', 'labour'), tf = wt('L04', 'full');
+    Wr(tl - .1, 'Labour:', 150, 420, { size: 70, cps: 20 });
+    Wr(wt('L04', 'control') - .1, '+ more control', 190, 540, { size: 58, cps: 24 }); Wr(wt('L04', 'work') - .1, '- more work', 190, 640, { size: 58, cps: 24 });
+    Wr(tf - .1, 'Full:', 150, 820, { size: 70, cps: 20 });
+    Wr(wt('L04', 'simpler') - .1, '+ simpler', 190, 940, { size: 58, cps: 24 }); Wr(wt('L04', 'clear') - .2, '! a very clear quote', 190, 1040, { size: 58, cps: 24 });
+    const tq = wt('L04', 'quote');
+    S(tq - .05, tq + .3, [[220, 1070], [600, 1078], [800, 1066]], { col: OR, w: 10 });
+  });
+  // p5 · L05: whichever: scope, materials, payment stages in writing. THE SLAM: IN WRITING stamp on "writing".
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Whichever you choose:', 150, 400, { size: 70, cps: 26 });
+    [['scope', 'scope', 540], ['materials', 'materials', 660], ['payment stages', 'payment', 780]].forEach(([s, w, y]) => { const tt = wt('L05', w); cbox(tt - .1, 170, y - 50, 56); Wr(tt - .05, s, 260, y, { size: 60, cps: 22 }); tick(tt + .25, 196, y - 28, 1.1); });
+    stamp(wt('L05', 'writing') + .02, 'IN WRITING', 540, 1020, { size: 120, rot: -.06 });
+  });
+  // ---- last page · L06: got a question? comment it.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Got a question?', 150, 400, { size: 90, cps: 22 });
+    const tc = wt('L06', 'comment');
+    bubble(tc - .1, .4, 540, 820, 300, 170, [420, 1060], {});
+    squig(tc + .25, .2, 360, 790, 330, { w: 4, quiet: true }); squig(tc + .35, .2, 360, 850, 250, { w: 4, quiet: true });
+    Wr(tc + .1, 'comment it', 330, 1200, { size: 70, cps: 22 });
+    S(wt('L06', 'next') - .05, wt('L06', 'next') + .3, [[330, 1232], [620, 1238], [760, 1228]], { col: OR, w: 10 });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
