@@ -88,6 +88,9 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
   composer.addPass(new RenderPass(scene, camera));
   let aoPass = null; if (ao) { aoPass = new GTAOPass(scene, camera, width, height); aoPass.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 2, scale: 1.2, samples: 12 });
     aoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); aoPass.blendIntensity = vivid ? 1.0 : 0.9; composer.addPass(aoPass); }
+  const aoBase = aoPass ? aoPass.blendIntensity : 0;
+  // AO is gated off on an empty plot (it shows a dark streak on the bare grass slab); scenes fade it in once walls rise
+  const aoGate = { v: 1 }; const setAO = (v) => (aoGate.v = Math.max(0, Math.min(1, v)));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), 0.2, 0.5, 0.92));
   let tilt = null; if (dof) { const h = new ShaderPass(HorizontalTiltShiftShader), v = new ShaderPass(VerticalTiltShiftShader);
     h.uniforms.h.value = 0.8 / width; v.uniforms.v.value = 0.8 / height; h.uniforms.r.value = v.uniforms.r.value = 0.52; composer.addPass(h); composer.addPass(v); tilt = { h, v }; }
@@ -99,6 +102,8 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
     const dx = -Math.sin(c.yaw), dz = Math.cos(c.yaw), tg = c.target || rig.target;
     camera.position.set(tg.x + d * Math.cos(el) * dx, tg.y + d * Math.sin(el), tg.z + d * Math.cos(el) * dz); camera.lookAt(tg);
     camera.setViewOffset(width, height, -((c.tx ?? width / 2) - width / 2), -((c.ty ?? height / 2) - height / 2), width, height); camera.updateProjectionMatrix();
+    // ambient occlusion misreads flat ground when looking almost straight down: fade it in as the camera tilts
+    if (aoPass) { const k = Math.max(0, Math.min(1, (c.pitch - 0.35) / 0.3)) * aoGate.v; aoPass.enabled = k > 0.02; aoPass.blendIntensity = aoBase * k; }
     if (tilt) { const r = 0.5 + ((c.ty ?? height / 2) - height / 2) / height * -1 * 0.2; tilt.h.uniforms.r.value = tilt.v.uniforms.r.value = r; } }
   // screen projection of a world point
   const project = (v) => { const p = v.clone().project(camera); return [(p.x + 1) * width / 2, (1 - p.y) * height / 2]; };
@@ -106,7 +111,7 @@ export function createStage({ width = 1920, height = 1080, look = 'vivid', dof =
   function applyLook(name = LOOK.name) { const v = name === 'vivid'; if (v) scene.background = vividBG(); else scene.background = new THREE.Color('#EFE2CC'); scene.fog.color = new THREE.Color(v ? '#E9CFAE' : '#EFE2CC');
     ground.material.color.set(v ? '#E2BE93' : '#EADBC2'); sun.color.set(v ? '#FFD49A' : '#FFE0B0'); sun.intensity = v ? 4.4 : 3.6; hemi.color.set('#FFF4E2'); hemi.groundColor.set(v ? '#A9774F' : '#B9A184'); hemi.intensity = v ? 0.85 : 1.25; }
   function render() { composer.render(); return gl.domElement; }
-  return { THREE, gl, gpu, scene, camera, sun, hemi, ground, composer, setCam, project, render, applyLook, width, height };
+  return { THREE, gl, gpu, scene, camera, sun, hemi, ground, composer, setCam, project, render, applyLook, setAO, width, height };
 }
 
 // ---------- keyframed camera ----------

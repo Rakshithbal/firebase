@@ -52,6 +52,7 @@ window.renderAt = function (t) {
   house.buildIn(t, { slab: [0.05, 0.75], shell: [K.L3 - 0.05, K.L3 + 0.7], rooms: K.rooms, door: [K.door - 0.05, K.door + 0.6], window: [K.window - 0.05, K.window + 0.5], landscape: [0.5, 1.5] });
   house.glowWalls(2.4 * U.bump(t, K.wall + 0.15, 0.35)); house.glowWindows(0.9 * U.bump(t, K.window + 0.3, 0.4));
   house.ground.doorMaterial.emissiveIntensity = 0.28 + 1.4 * U.bump(t, K.door + 0.35, 0.4);
+  stage.setAO(U.prog(t, K.L3 - 0.1, K.L3 + 0.5));
   const c = cam(t), [sx, sy] = shake(t); stage.setCam({ ...c, tx: c.tx + sx, ty: c.ty + sy });
   O.base(stage.render());
 
