@@ -1,0 +1,392 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R26 CPVC uPVC PPR</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R26 · "CPVC, uPVC or PPR pipes? Which pipe goes where" · style 10 (instruction manual + 3D teardown), R02/R22 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word). No pipe is matched to a use on screen: the
+// three names are only names; the drawing's pipe-type notes are pen marks, never values. Pipe colours are neutral.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  steel: '#5A5650', steelL: '#8A857D', ply: '#D9B98C', plyD: '#B8956A', water: '#7FB3D9' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+
+// ---------------- beats ----------------
+const T = {
+  cpvc: W('L01', 'cpvc'), upvc: W('L01', 'upvc'), ppr: W('L01', 'ppr'), names: W('L01', 'names'), wrong: W('L01', 'wrong'), leaks: W('L01', 'leaks'), L1e: LN.L01.end,
+  L2: LN.L02.start, best: W('L02', 'best'), where: W('L02', 'where'), L2e: LN.L02.end,
+  L3: LN.L03.start, hot: W('L03', 'hot'), lines3: W('L03', 'lines'), meant: W('L03', 'meant'), hot2: W('L03', 'hot', 1), L3e: LN.L03.end,
+  L4: LN.L04.start, cold: W('L04', 'cold'), outside: W('L04', 'outside'), drainage: W('L04', 'drainage'), different: W('L04', 'different'), type4: W('L04', 'type'), L4e: LN.L04.end,
+  L5: LN.L05.start, plumber: W('L05', 'plumber'), mark5: W('L05', 'mark'), every: W('L05', 'every'), drawing5: W('L05', 'drawing'), check5: W('L05', 'check'), markings: W('L05', 'markings'), site: W('L05', 'site'), L5e: LN.L05.end,
+  L6: LN.L06.start, test: W('L06', 'test'), tiles: W('L06', 'tiles'), plaster: W('L06', 'plaster'), before6: W('L06', 'before'), cover: W('L06', 'cover'), L6e: LN.L06.end,
+  L7: LN.L07.start, save: W('L07', 'save'), L7e: LN.L07.end,
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.hookOut = [T.L1e + .02, T.L1e + .22];          // hook fades to bare paper ...
+T.pageIn = [T.L1e + .22, T.L2 + .25];             // ... then the manual page inks in (no overlapping text crossfade)
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = ['HOT', 'OTHER LINES', 'MARK', 'TEST'], NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [            // [a, b, to, dip]
+  [T.L3 - .45, T.L3 + .2, ST.z(0), 0],
+  [T.L4 - .45, T.L4 + .2, ST.z(1), .26],
+  [T.L5 - .4, T.L5 + .2, ST.z(2), .26],
+  [T.L6 - .45, T.L6 + .2, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+const done = [T.L3e + .1, T.type4 + .45, T.site + .45, T.cover + .45];
+const cardA = t => lin(t, T.L7 - .45, T.L7 - .25);     // save card: paper wipe to opaque first, then its content
+
+
+// ---------------- 3D: plastic pipe runs (pipe + socket couplers + an elbow fitting + a printed line) ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.35));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.2); key.position.set(-3, 6, 4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 20 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.2; floor.receiveShadow = true; scene.add(floor);
+const PR = .14, PLEN = 5.6;
+function makePipe(col) {
+  const m = new THREE.MeshStandardMaterial({ color: col, roughness: .38, metalness: .02 });
+  const mk = new THREE.MeshStandardMaterial({ color: 0x55524c, roughness: .6 });
+  const grp = new THREE.Group();
+  const add = (geo, mat, x, y, z, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = o.receiveShadow = true; grp.add(o); return o; };
+  add(new THREE.CylinderGeometry(PR, PR, PLEN, 32), m, 0, 0, 0, 0, Math.PI / 2);
+  for (const x of [-PLEN / 2 + .1, -.6, 1.5]) add(new THREE.CylinderGeometry(PR * 1.22, PR * 1.22, .34, 32), m, x, 0, 0, 0, Math.PI / 2);
+  add(new THREE.SphereGeometry(PR * 1.3, 24, 16), m, PLEN / 2, 0, 0);                         // elbow body
+  add(new THREE.CylinderGeometry(PR * 1.22, PR * 1.22, .34, 32), m, PLEN / 2, 0, -.2, Math.PI / 2, 0);
+  add(new THREE.CylinderGeometry(PR, PR, 1.3, 32), m, PLEN / 2, 0, -.85, Math.PI / 2, 0);    // turn
+  for (let x = -2.2; x < 1.2; x += .7) add(new THREE.BoxGeometry(.4, .012, .03), mk, x, PR * .97, 0);   // printed line (generic)
+  return grp;
+}
+const pipes = [makePipe(0xe6dcc4), makePipe(0xc2c5c8), makePipe(0xdfe3dc)];
+for (const p of pipes) scene.add(p);
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+function poseHook(t) {
+  pipes.forEach((p, i) => { p.visible = true; p.position.set(.5, 0, -1.1 + i * 1.1); p.rotation.set(0, -.5, 0); });
+  const u = eio(lin(t, 0, T.L1e));
+  camH.position.set(.6 - .4 * u, 10.2 - .7 * u, 9.4 - .8 * u); camH.lookAt(new THREE.Vector3(0, -.1, -.75)); camH.updateProjectionMatrix(); camH.updateMatrixWorld();
+}
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(24, RW / RHh, .1, 60);
+function poseP1(t) {
+  pipes.forEach((p, i) => p.visible = i === 0);
+  pipes[0].position.set(-.8, 0, .3); pipes[0].rotation.set(0, -.35 + .12 * eio(lin(t, T.L3, T.L3e)), 0);
+  camP.position.set(1.3, 4.2, 5.6); camP.lookAt(new THREE.Vector3(.2, 0, -.2)); camP.updateProjectionMatrix(); camP.updateMatrixWorld();
+}
+const PV = new THREE.Vector3();
+const scr = (cam, o, x, y, z, w, h) => { PV.set(x, y, z); o.localToWorld(PV); PV.project(cam); return [(PV.x + 1) / 2 * w, (1 - PV.y) / 2 * h]; };
+
+
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+// shop tag on a string: anchored at (ax, ay), hangs to (x, y)
+function tag(ax, ay, x, y, label, size, p = 1, sway = 0) {
+  if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p));
+  g.strokeStyle = PAL.ink; g.lineWidth = 2.2; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo((ax + x) / 2 + sway, (ay + y) / 2 + 20, x, y); g.stroke();
+  g.translate(x, y); g.rotate(.06 + sway * .002); const sc = eback(cl(p)); g.scale(sc, sc);
+  g.font = F(800, size); const w = g.measureText(label).width + size * 1.4, h = size * 1.8;
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.6; g.shadowColor = 'rgba(30,29,27,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
+  g.beginPath(); g.moveTo(-h * .32, 0); g.lineTo(0, -h * .5 + 6); g.lineTo(w, -h * .5 + 6); g.lineTo(w, h * .5 + 6); g.lineTo(0, h * .5 + 6); g.closePath(); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  g.fillStyle = PAL.paper; g.beginPath(); g.arc(0, 6, 5, 0, 7); g.fill(); g.stroke();
+  txt(label, size * .7, 7, F(800, size), PAL.ink, 'left', .5); g.restore();
+}
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+// flat side view of a TMT bar segment (2D), used in panels 2 and 4
+function bar2d(x0, y, len, r, marks) {
+  g.save(); g.fillStyle = PAL.steelL; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; rr(x0, y - r, len, 2 * r, r * .5); g.fill(); g.stroke();
+  g.save(); rr(x0, y - r, len, 2 * r, r * .5); g.clip();
+  g.strokeStyle = PAL.steel; g.lineWidth = 3.2; for (let x = x0 - 10; x < x0 + len + 10; x += 15) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + 7, y - 2); g.stroke(); g.beginPath(); g.moveTo(x + 7, y + 2); g.lineTo(x, y + r); g.stroke(); }
+  g.fillStyle = PAL.steel; g.fillRect(x0, y - 2.5, len, 5);
+  if (marks) { g.fillStyle = PAL.steelL; g.fillRect(x0 + marks[0] - 6, y - r, marks[1] + 12, 2 * r); g.strokeStyle = PAL.steel; g.lineWidth = 1.5; g.strokeRect(x0 + marks[0] - 6, y - r + 2, marks[1] + 12, 2 * r - 4); }
+  g.restore(); g.restore();
+}
+
+// simple 2D pipe segment (side view) with socket rings
+function pipe2d(x0, y, len, r, col = '#E6DCC4', marks = false) {
+  g.save(); g.fillStyle = col; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; rr(x0, y - r, len, 2 * r, 4); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(x0 + 4, y - r + 4, len - 8, r * .45);
+  for (const fx of [0, len - 22]) { rr(x0 + fx - 3, y - r - 4, 28, 2 * r + 8, 4); g.fillStyle = col; g.fill(); g.stroke(); }
+  if (marks) { g.fillStyle = PAL.g2; for (let x = x0 + 40; x < x0 + len - 50; x += 70) g.fillRect(x, y - 2, 40, 4); }
+  g.restore();
+}
+function drop(x, y, s, a = 1) { g.save(); g.globalAlpha *= a; g.fillStyle = PAL.water; g.beginPath(); g.moveTo(x, y - 12 * s); g.quadraticCurveTo(x + 9 * s, y + 2 * s, x, y + 8 * s); g.quadraticCurveTo(x - 9 * s, y + 2 * s, x, y - 12 * s); g.fill(); g.restore(); }
+// ---- panel 1 · HOT (3D pipe run, geyser, HOT WATER LINE, MEANT FOR HOT WATER) ----
+function art1(t, inkK, d3) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  // geyser (no brand) top-right with heat wiggles on "hot"
+  const hk = lin(t, T.hot - .15, T.hot + .3);
+  g.save(); g.globalAlpha *= ghost(hk); g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(300, 124, 80, 110, 30); g.fill(); g.stroke();
+  g.fillStyle = PAL.ink; g.beginPath(); g.arc(340, 164, 7, 0, 7); g.fill(); line([322, 234], [322, 252], PAL.ink, 3); line([358, 234], [358, 252], PAL.ink, 3);
+  if (hk > 0) { g.strokeStyle = PAL.ink; g.lineWidth = 2; for (let k = 0; k < 3; k++) { g.beginPath(); for (let i = 0; i <= 12; i++) { const y = 114 - i * 3, x = 318 + k * 22 + 4 * Math.sin(i * .9 + t * 6); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }
+  g.restore();
+  plateAt(24, 108, 'HOT WATER LINE', 18, false, lin(t, T.lines3 - .05, T.lines3 + .3));
+  plateAt(207, 404, 'MEANT FOR HOT WATER', 19, true, lin(t, T.meant - .05, T.meant + .3), 'center');
+  g.restore();
+}
+// ---- panel 2 · OTHER LINES (cold, outside, drainage; each can differ) ----
+function art2(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  const rows = [['COLD WATER', T.cold, 120], ['OUTSIDE LINES', T.outside, 210], ['DRAINAGE', T.drainage, 300]];
+  rows.forEach(([s, tt, y], i) => { const k = lin(t, tt - .12, tt + .25);
+    g.save(); g.globalAlpha *= ghost(k);
+    // icon
+    if (i === 0) { g.strokeStyle = PAL.ink; g.lineWidth = 3; g.beginPath(); g.moveTo(30, y - 18); g.lineTo(62, y - 18); g.lineTo(62, y - 6); g.stroke(); drop(62, y + 12, .9, k); }
+    if (i === 1) { g.fillStyle = '#9fbf9a'; g.strokeStyle = PAL.ink; g.lineWidth = 2; g.beginPath(); g.arc(46, y - 10, 16, 0, 7); g.fill(); g.stroke(); line([46, y + 6], [46, y + 22], PAL.ink, 3); }
+    if (i === 2) { g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; g.beginPath(); g.arc(46, y, 18, 0, 7); g.fill(); g.stroke(); for (const dx of [-8, 0, 8]) line([46 + dx, y - 10], [46 + dx, y + 10], PAL.ink, 2); }
+    pipe2d(84, y + 22, 300, 9, ['#dfe3dc', '#c2c5c8', '#d4d0c8'][i]);
+    txt(s, 90, y - 12, F(800, 20), PAL.ink);
+    g.restore();
+    plateAt(385, y - 12, 'TYPE ?', 16, false, lin(t, T.different - .1 + i * .08, T.different + .2 + i * .08), 'right'); });
+  plateAt(207, 404, 'EACH CAN NEED ITS OWN', 18, true, lin(t, T.type4 - .1, T.type4 + .25), 'center');
+  g.restore();
+}
+// ---- panel 3 · MARK (every line marked on the drawing; markings checked on the pipe) ----
+function art3(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  g.save(); g.translate(207, 170); g.rotate(-.02); g.translate(-207, -170);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 12; g.shadowOffsetY = 4; g.fillRect(30, 80, 354, 196); g.shadowColor = 'transparent'; g.strokeRect(30, 80, 354, 196);
+  txt('PLUMBING LAYOUT', 46, 100, F(500, 11, 'Plex'), PAL.g2, 'left', 1);
+  const L = [[[56, 140], [250, 140]], [[56, 190], [260, 190]], [[56, 240], [210, 240]]];
+  L.forEach(([a, b], i) => { line(a, b, PAL.blue, 4); const wk = lin(t, T.every - .2 + i * .25, T.every + .25 + i * .25);
+    if (wk > 0) { g.save(); g.strokeStyle = PAL.blue; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); const n = Math.floor(18 * wk); for (let k = 0; k <= n; k++) { const u = k / 18, x = b[0] + 14 + 70 * u, y = b[1] - 2 + 5 * Math.sin(u * 20); k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); } });
+  g.restore();
+  plateAt(207, 66, 'ASK YOUR PLUMBER', 17, false, lin(t, T.plumber - .05, T.plumber + .3), 'center');
+  // pipe with printed markings; the lens sweeps in on "markings"
+  pipe2d(28, 340, 360, 20, '#E6DCC4', true);
+  const ck = eio(lin(t, T.markings - .35, T.markings + .2));
+  if (ck > 0) { const lx = 440 - 230 * ck, ly = 340; g.save(); g.globalAlpha *= eo(lin(t, T.markings - .35, T.markings));
+    g.save(); g.beginPath(); g.arc(lx, ly, 52, 0, 7); g.clip(); g.fillStyle = '#E6DCC4'; g.fillRect(lx - 60, ly - 60, 120, 120);
+    txt('TYPE', lx, ly - 10, F(800, 22), PAL.ink, 'center', 1); txt('· · ·', lx, ly + 16, F(800, 18), PAL.g2, 'center', 2); g.restore();
+    g.strokeStyle = PAL.ink; g.lineWidth = 5; g.beginPath(); g.arc(lx, ly, 52, 0, 7); g.stroke(); g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(lx + 38, ly + 38); g.lineTo(lx + 66, ly + 66); g.stroke(); g.restore(); }
+  plateAt(207, 418, 'CHECK ON SITE', 20, true, lin(t, T.site - .1, T.site + .25), 'center');
+  g.restore();
+}
+// ---- panel 4 · TEST (exposed lines in the wall, a gauge, before tiles / plaster) ----
+function art4(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  g.fillStyle = PAL.w1; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.fillRect(30, 80, 354, 300); g.strokeRect(30, 80, 354, 300);
+  g.strokeStyle = PAL.w2; g.lineWidth = 1.5; for (let y = 100; y < 380; y += 24) { line([30, y], [384, y], PAL.w2, 1.5); for (let x = 30 + ((y / 24) % 2 ? 0 : 30); x < 384; x += 60) line([x, y - 24], [x, y], PAL.w2, 1.5); }
+  // exposed pipe run in a chase
+  g.fillStyle = PAL.w2; g.fillRect(84, 120, 26, 240); g.fillRect(84, 120, 250, 26);
+  pipe2dV(97, 132, 226); pipe2d(97, 133, 230, 9, '#E6DCC4');
+  // gauge (no scale numbers) on "test"
+  const tk = lin(t, T.test - .15, T.test + .3);
+  if (tk > 0) { g.save(); g.globalAlpha *= eo(tk); const gx = 330, gy = 200; line([330, 146], [gx, gy - 34], PAL.ink, 4);
+    g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.beginPath(); g.arc(gx, gy, 34, 0, 7); g.fill(); g.stroke();
+    for (let k = 0; k <= 6; k++) { const a = Math.PI * (.8 + 1.4 * k / 6); line([gx + Math.cos(a) * 24, gy + Math.sin(a) * 24], [gx + Math.cos(a) * 30, gy + Math.sin(a) * 30], PAL.ink, 2); }
+    const na = Math.PI * (.8 + 1.0 * eio(lin(t, T.test, T.test + .8))); line([gx, gy], [gx + Math.cos(na) * 24, gy + Math.sin(na) * 24], PAL.ink, 3.5); g.restore(); }
+  plateAt(160, 232, 'TEST THE LINES', 17, false, lin(t, T.test, T.test + .3));
+  // tiles / plaster waiting, dashed, below the wall
+  const wk = lin(t, T.tiles - .15, T.tiles + .3);
+  g.save(); g.globalAlpha *= ghost(wk); g.setLineDash([8, 6]); g.strokeStyle = PAL.ink; g.lineWidth = 2; g.strokeRect(30, 288, 354, 92); g.setLineDash([]);
+  txt('TILES · PLASTER', 207, 334, F(800, 20), PAL.g2, 'center', 2); g.restore();
+  plateAt(207, 420, 'TEST BEFORE THEY COVER IT', 17, true, lin(t, T.before6 - .1, T.before6 + .25), 'center');
+  g.restore();
+}
+function pipe2dV(x, y0, len) { g.save(); g.fillStyle = '#E6DCC4'; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; rr(x - 9, y0, 18, len, 4); g.fill(); g.stroke(); g.restore(); }
+
+function inkOf(i, t) { const k = [T.where - .3, T.where - .15, T.where, T.where + .15][i]; return lin(t, k, k + .3); }
+function page(t, d3) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt('BEFORE PLUMBING STARTS', 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  const wk = lin(t, T.where - .1, T.where + .25);
+  g.save(); g.globalAlpha *= ghost(wk); txt('WHICH PIPE GOES WHERE?', 90, 312, F(800, 56), PAL.ink); g.restore();
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64 * eo(wk), 5);
+  // "WHICH IS BEST?" struck through on "isn't ... best"
+  const bk = lin(t, T.best - .3, T.best), sk = lin(t, T.best + .1, T.best + .4);
+  if (bk > 0 && wk < 1) { g.save(); g.globalAlpha *= eo(bk) * (1 - wk); txt('WHICH IS BEST?', 540, 210, F(800, 34), PAL.g2, 'center', 1); if (sk > 0) line([380, 212], [380 + 320 * eo(sk), 212], PAL.ink, 4); g.restore(); }
+  g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (i === 0) { if (d3 > 0) { g.save(); g.globalAlpha *= d3; g.drawImage(RP.domElement, 0, 62, PW, PH - 64); g.restore(); } else { pipe2d(40, 260, 330, 14); } art1(t, ik, d3); }
+    if (i === 1) art2(t, ik); if (i === 2) art3(t, ik); if (i === 3) art4(t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+
+// ---------------- captions (word-synced) ----------------
+const HOT = { L01: ['leaks'], L02: ['where'], L03: ['meant'], L04: ['different'], L05: ['site'], L06: ['before'], L07: ['save'] };
+const DISP = [[['c-p-v-c,'], 'CPVC,'], [['u-p-v-c,'], 'uPVC,'], [['p-p-r.'], 'PPR.']];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0);
+  // name tags hang off the three pipes as each name is said
+  const nm = [['CPVC', T.cpvc], ['uPVC', T.upvc], ['PPR', T.ppr]];
+  nm.forEach(([s, tt], i) => { const a = scr(camH, pipes[i], [-.6, -1.2, -1.8][i], PR, 0, W_, H_);
+    tag(a[0], a[1], a[0] + 20, a[1] + 90, s, 40, lin(t, tt - .1, tt + .3), 8 * Math.sin(t * 2.1 + i)); });
+  // "wrong place": a dashed ? marker over the middle pipe's coupler; leak spray on "leaks"
+  const j = scr(camH, pipes[1], -.6, PR * 1.2, 0, W_, H_);
+  const wk = lin(t, T.wrong - .1, T.wrong + .3);
+  if (wk > 0 && t < T.leaks) { g.save(); g.globalAlpha *= eo(wk); g.strokeStyle = PAL.ink; g.lineWidth = 3; g.setLineDash([8, 6]); g.beginPath(); g.arc(j[0], j[1], 46, 0, 7); g.stroke(); g.restore(); }
+  if (t >= T.leaks - .02) { const k = t - T.leaks; for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + (i / 13 - .5) * 2.2, v = 260 + 90 * (i % 3), tt = (k * 1.1 + i * .05) % .9;
+      drop(j[0] + Math.cos(a) * v * tt, j[1] + Math.sin(a) * v * tt + 500 * tt * tt, 1.4, 1 - tt / .9); } }
+  // card: three names until "leaks", then a hard cut to WHICH PIPE GOES WHERE? (the film's single slam)
+  const slam = t >= T.leaks - .02;
+  const pk = lin(t, T.leaks - .02, T.leaks + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(slam ? 'THE REAL QUESTION' : 'THREE PIPE NAMES', -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  if (!slam) { txt('CPVC, uPVC', -372, -32, F(800, 88), PAL.ink); txt('OR PPR?', -372, 72, F(800, 88), PAL.ink); }
+  else { txt('WHICH PIPE', -372, -32, F(800, 88), PAL.ink); g.font = F(800, 88); const w = g.measureText('GOES ').width; txt('GOES ', -372, 72, F(800, 88), PAL.ink); txt('WHERE?', -372 + w, 72, F(800, 88), PAL.org); }
+  g.restore();
+}
+
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt('BEFORE PLUMBING STARTS', 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt('Save this before', 170, cy + 230, F(800, 72), PAL.ink); txt('plumbing starts.', 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = ['Pipe type', 'Marked', 'Tested'];
+  items.forEach((s, i) => { const x = 170 + i * 250, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt('Your plumber and engineer confirm the details.', 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0 && cardA(t) < 1) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    const d3 = lin(t, MOVES[0][0], MOVES[0][1]) * (1 - lin(t, MOVES[1][1], MOVES[1][1] + .3));
+    if (d3 > 0) { poseP1(t); scene.updateMatrixWorld(true); RP.render(scene, camP); }
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t, d3);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.leaks && t < T.leaks + .17) { const f = Math.floor((t - T.leaks) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+window.renderAt(0); window.READY = true;
+</script></body></html>
