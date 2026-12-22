@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterV";src:url(assets/Inter-var.woff)}
+@font-face{font-family:"Cormorant";src:url(assets/CormorantGaramond-700.woff);font-weight:700}
+@font-face{font-family:"Caveat";src:url(assets/Caveat-600.woff);font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<img id="logoW" src="assets/bnb_logo_white.png" hidden><img id="logoO" src="assets/bnb_logo_orange.png" hidden>
+<img id="markW" src="assets/bnb_mark_white.png" hidden><img id="markO" src="assets/bnb_mark_orange.png" hidden>
+<div style="font-family:Cormorant;font-weight:700;position:absolute;opacity:0">a</div><div style="font-family:Caveat;font-weight:600;position:absolute;opacity:0">a</div>
+<script src="common.js"></script>
+<script>window.T = __TIMING__;</script>
+<script src="__SCENE__"></script>
+<script>
+const ctx = document.getElementById('c').getContext('2d');
+window.IMG = { logoW: logoW, logoO: logoO, markW: markW, markO: markO };
+window.K = beats(T); if (window.sceneSetup) sceneSetup(T, K);
+window.renderAt = function (t) { ctx.save(); drawScene(ctx, t, T, K); ctx.restore(); };
+</script></body></html>
