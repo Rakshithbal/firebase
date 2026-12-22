@@ -1,0 +1,169 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R28 Granite or Quartz</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'HONEST COMPARE', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R28 "Granite or quartz for the kitchen counter?" (Honest Compare). Same local overrides as R14: header on from frame 0,
+// captions cleared before the end card, a clean end card (logo only, its own line is the one tagline). The single slam: the
+// orange ASK 3 FIRST stamp on "pay". No material claims are drawn: every page is a question to ask, not an answer.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function heading(t0, num, text, tickT, size = 76) {
+  cbox(t0, 150, 344, 56);
+  Wr(t0 + .05, num + '. ' + text, 232, 392, { size, cps: 24 });
+  tick(tickT, 176, 366, 1.15);
+}
+// counter elevation: slab with an edge band, a base cabinet line, floor
+function counter(t0, d, x0, x1, top, o = {}) {
+  rect(t0, d * .4, x0, top, x1 - x0, 46, Object.assign({ w: 7 }, o));
+  S(t0 + d * .4, t0 + d * .6, [[x0 + 20, top + 46], [x0 + 20, top + 260]], { w: 5, smooth: false, quiet: true });
+  S(t0 + d * .5, t0 + d * .7, [[x1 - 20, top + 46], [x1 - 20, top + 260]], { w: 5, smooth: false, quiet: true });
+  S(t0 + d * .7, t0 + d, [[x0 - 30, top + 262], [x1 + 30, top + 264]], { w: 6, smooth: false, quiet: true });
+}
+function pot(t0, d, cx, by, s = 1, o = {}) {   // a cooking vessel, side view, with two handles
+  const w = 200 * s, h = 120 * s, x = cx - w / 2;
+  S(t0, t0 + d * .6, [[x, by - h], [x + 6 * s, by], [x + w - 6 * s, by], [x + w, by - h]], Object.assign({ w: 7, smooth: false }, o));
+  ell(t0 + d * .5, d * .3, cx, by - h, w / 2, 16 * s, Object.assign({ w: 6, quiet: true }, o));
+  S(t0 + d * .8, t0 + d * .9, [[x - 34 * s, by - h + 24 * s], [x, by - h + 24 * s]], { w: 6, smooth: false, quiet: true });
+  S(t0 + d * .85, t0 + d, [[x + w, by - h + 24 * s], [x + w + 34 * s, by - h + 24 * s]], { w: 6, smooth: false, quiet: true });
+}
+function endCardR28(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function build() {
+  // ---- p1 · L01 HOOK: GRANITE or QUARTZ? on screen from frame 0, a counter + two samples. THE SLAM: ASK 3 FIRST stamp on "pay".
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'GRANITE or', 148, 420, { size: 112, cps: 40 });
+      Wr(-3.6, 'QUARTZ?', 148, 556, { size: 112, cps: 40 });
+      counter(-3.2, .6, 170, 910, 760);
+      rect(-2.6, .2, 250, 690, 200, 60, { w: 6 }); rect(-2.5, .2, 590, 690, 200, 60, { w: 6 });
+    });
+    Wr(wt('L01', 'Granite') - .05, 'granite', 262, 650, { size: 48, cps: 20 });
+    Wr(wt('L01', 'quartz') - .05, 'quartz', 610, 650, { size: 48, cps: 20 });
+    const t3 = wt('L01', 'three');
+    [0, 1, 2].forEach(i => { cbox(t3 + i * .12, 200 + i * 250, 1130, 60); Wr(t3 + .05 + i * .12, String(i + 1), 280 + i * 250, 1182, { size: 60, cps: 12 }); });
+    stamp(wt('L01', 'pay?'.replace('?', '')) + .02, 'ASK 3 FIRST', 560, 960, { size: 120, rot: -.07 });
+  });
+  // ---- p2 · L02: 1. Stains. Turmeric (orange) and oil sit on a sample. "what happens?"
+  scene(TW(ls('L02') - .3), () => {
+    heading(ls('L02'), '1', 'Stains', le('L02'));
+    const t0 = wt('L02', 'What');
+    rect(t0 - .3, .3, 220, 700, 640, 300, { w: 7 });
+    Wr(t0 - .2, 'sample', 236, 1060, { size: 44, cps: 24 });
+    const tt = wt('L02', 'turmeric');
+    const blob = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, r = 70 + 14 * Math.sin(a * 5) + 8 * Math.cos(a * 3); blob.push([420 + r * Math.cos(a), 840 + r * .7 * Math.sin(a)]); }
+    S(tt - .05, tt + .35, blob, { col: OR, w: 9 });
+    Wr(tt + .1, 'turmeric', 360, 660, { size: 48, cps: 22 });
+    const to = wt('L02', 'oil');
+    ell(to - .05, .25, 700, 870, 50, 32, { w: 7, col: BLUE });
+    Wr(to + .1, 'oil', 760, 960, { size: 48, cps: 16 });
+    Wr(wt('L02', 'sits') - .05, 'what happens?', 300, 1220, { size: 66, cps: 24 });
+  });
+  // ---- p3 · L03: 2. Heat. A hot vessel; can it go straight on it? yes / no boxes. Orange: the down arrow.
+  scene(TW(ls('L03') - .3), () => {
+    heading(ls('L03'), '2', 'Heat', le('L03'));
+    const t0 = wt('L03', 'Can');
+    counter(t0 - .35, .4, 170, 910, 1000);
+    const tv = wt('L03', 'vessel');
+    pot(tv - .2, .5, 540, 760, 1.1);
+    [470, 540, 610].forEach((x, i) => S(tv + .2 + i * .06, tv + .4 + i * .06, [[x, 600], [x - 14, 570], [x + 10, 540], [x - 6, 510]], { w: 5, quiet: i > 0 }));
+    Wr(tv + .1, 'hot', 720, 660, { size: 52, cps: 16 });
+    const ts = wt('L03', 'straight');
+    arrow(ts - .1, .3, [[540, 800], [540, 980]], { w: 9, head: 26, col: OR });
+    const tn = wt('L03', 'not?'.replace('?', ''));
+    cbox(tn - .5, 220, 1150, 56); Wr(tn - .45, 'ok', 300, 1196, { size: 56, cps: 16 });
+    cbox(tn - .1, 560, 1150, 56); Wr(tn - .05, 'not ok', 640, 1196, { size: 56, cps: 16 });
+    Wr(tn + .25, '?', 900, 1200, { size: 90, cps: 10 });
+  });
+  // ---- p4 · L04: 3. Joints. L-shaped counter top view; where the joints fall (orange dashes).
+  scene(TW(ls('L04') - .3), () => {
+    heading(ls('L04'), '3', 'Joints', le('L04'));
+    const t0 = wt('L04', 'How');
+    S(t0 - .3, t0 + .3, [[170, 560], [910, 560], [910, 1180], [740, 1180], [740, 730], [170, 730], [170, 562]], { w: 8, smooth: false });
+    Wr(t0 - .1, 'counter (top view)', 190, 660, { size: 44, cps: 30 });
+    const tm = wt('L04', 'many');
+    dashed(tm - .05, .3, [620, 560], [620, 730], { col: OR, w: 7, n: 5 });
+    dashed(tm + .2, .3, [740, 860], [910, 860], { col: OR, w: 7, n: 5, quiet: true });
+    Wr(tm + .1, 'how many?', 220, 880, { size: 56, cps: 22 });
+    const tf = wt('L04', 'fall?'.replace('?', ''));
+    Wr(tf - .25, 'where?', 360, 1080, { size: 64, cps: 20 });
+    arrow(tf, .25, [[520, 1040], [700, 900]], { w: 5, head: 16, quiet: true });
+  });
+  // ---- p5 · L05: ask for a sample, test it the way you cook. Orange: the "the way you cook" underline.
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Ask for a sample', 150, 400, { size: 80, cps: 26 });
+    const ts = wt('L05', 'sample,'.replace(',', ''));
+    rect(ts, .3, 300, 560, 480, 380, { w: 8 });
+    const tt = wt('L05', 'test');
+    ell(tt, .2, 420, 700, 46, 30, { w: 6, quiet: false });
+    pot(tt + .25, .35, 640, 860, .6);
+    ell(tt + .5, .2, 430, 860, 30, 20, { w: 6, col: BLUE, quiet: true });
+    const tc = wt('L05', 'cook.'.replace('.', ''));
+    Wr(wt('L05', 'way') - .1, 'the way you cook', 190, 1120, { size: 70, cps: 26 });
+    S(tc + .05, tc + .35, [[190, 1150], [600, 1158], [800, 1146]], { col: OR, w: 10 });
+  });
+  // ---- p6 · L06: compare quotes only AFTER three ticks. Orange: AFTER.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(ls('L06') - .05, 'Compare quotes', 150, 400, { size: 84, cps: 26 });
+    const ta = wt('L06', 'after');
+    Wr(ta - .05, 'only AFTER:', 150, 520, { size: 70, cps: 24, col: OR });
+    ['stains', 'heat', 'joints'].forEach((s, i) => { const t0 = wt('L06', 'three') + i * .2; cbox(t0, 170, 610 + i * 110, 56); Wr(t0 + .05, s, 260, 656 + i * 110, { size: 56, cps: 20 }); tick(wt('L06', 'answered.'.replace('.', '')) + i * .12, 196, 632 + i * 110, 1.1); });
+    const tq = wt('L06', 'quotes');
+    sheet(tq - .1, .3, 600, 640, 160, 210, {}); sheet(tq + .05, .3, 790, 660, 160, 210, {});
+    for (let i = 0; i < 4; i++) { squig(tq + .2 + i * .05, .1, 620, 700 + i * 34, 110, { w: 3, quiet: true }); squig(tq + .3 + i * .05, .1, 810, 720 + i * 34, 110, { w: 3, quiet: true }); }
+  });
+  // ---- p7 · L07: save this. Orange: the bookmark.
+  scene(TW(ls('L07') - .3), () => {
+    Wr(wt('L07', 'Save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
+    const tb = wt('L07', 'this');
+    const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    S(tb - .05, tb + .45, q([[-140, -250], [140, -250], [140, 240], [0, 130], [-140, 240], [-140, -250]]), { col: OR, w: 14, smooth: false });
+    Wr(wt('L07', 'choose') - .2, 'before you choose', 540, 1170, { size: 70, cps: 24, align: 'center' });
+  });
+  endCardR28(END);
+}
+window.ready = boot(build);
+</script></body></html>
