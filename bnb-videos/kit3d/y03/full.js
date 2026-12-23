@@ -81,7 +81,7 @@ const env = { THREE, U, BRAND, stage, houses, house, PLANS, plan, W, WL, WLi, XO
   tileRoots, ring, slam, flash, card, chapterCard, scr: (x, y, z = 0) => stage.project(WL(x, y, z)), scri: (i, x, y, z = 0) => stage.project(WLi(i, x, y, z)),
   panel: (spec) => { panelSpec = spec; }, setCity: (v) => { cityOverride = v; }, mono: (obj, pal) => monoSkin(obj, pal || WARM2) };
 const CH = (await Promise.all([0, 1, 2, 3, 4, 5, 6, 7].map((n) => import(`./chapters/ch${n}.js`).then((m) => m.default(env)).catch((e) => { console.warn('chapter', n, e); return null; })))).filter(Boolean);
-const keys = CH.flatMap((c) => c.keys || []).sort((a, b) => a.t - b.t);
+const keys = CH.flatMap((c) => c.keys || []).map((k) => Object.assign({ fx: 37, fy: 15 }, k)).sort((a, b) => a.t - b.t);   // every key gets a focus so the spline never sees a missing field
 const DEF = { s: 9, yaw: -0.8, pitch: 0.92, tx: 960, ty: 560, fx: 37, fy: 15 };   // fx/fy = camera focus in row plan coords (37,15 = middle plot centre)
 const rig0 = camSpline(keys.length ? [...keys, HOLD(1000, Object.assign({}, keys[keys.length - 1], { t: 1000 }))] : [HOLD(0, DEF), HOLD(1000, DEF)]);
 const rig = (t) => { const k = rig0(t); if (k.fx == null) k.fx = 37; if (k.fy == null) k.fy = 15; k.target = W(k.fx, k.fy, 0).add(LIFT); return k; };
