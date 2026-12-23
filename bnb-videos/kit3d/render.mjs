@@ -7,7 +7,7 @@ const req = createRequire(process.env.PW_ROOT || '/opt/node22/lib/node_modules/'
 try { ({ chromium } = req('playwright')); } catch { ({ chromium } = await import('playwright-core')); }
 const [url, ...args] = process.argv.slice(2); const get = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const gpu = process.env.GPU === '1';
-const b = await chromium.launch(gpu ? { executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] }
+const b = await chromium.launch(gpu ? { executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11', ...(process.env.HIGH_GPU === '1' ? ['--force_high_performance_gpu'] : [])] }
   : { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = [];
 p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errs.push(m.text()); });
