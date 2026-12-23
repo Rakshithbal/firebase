@@ -143,3 +143,11 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Code: `kit3d/y06/` (full.js from y04's with the terrace kit; chapters ch0–ch7). The damp stain only reads from inside the room (env.free low camera) — the slab hides it from above.
 - PC kit for Y06: `bnb\bnb-kit-y06` (node_modules lives here now).
 - Next: Y07 (script approved).
+
+## 24 Dec — PAUSED mid-Y07 (10 construction mistakes) — resume here
+- Done: Y07 draft VO + mix (`y07/`, `kit3d/y07/audio_full.m4a`, `kit3d/y07/timing.json`, 6:06, sections 0–10, ids L*, S1_*…S10_*).
+- Done: site kit `kit3d/kit/site.js` + demo `kit3d/demo/site.html/js` (buildSite(W): pit, soil, drawings, sleeve, footings(+shrink), plinth, dpc, damp, steel, columns, formwork, slab, curing,
+  walls, services, chase, stackedBaths/misalignedBaths, plaster, tiles/tilesLift/paintBubble/floorPool, upper, house, timelapse(u); objects under S.root use local (x, z, −y)).
+  Camera keys and coords: see the kit header / demo. Sheets were in the old session scratchpad (gone).
+- Next steps: write `kit3d/y07/full.js` (copy y06/full.js pattern: tile + city/garden + kit; env.S = site; per-frame S.reset(); chapters ch0–ch10 with a 0/10 counter),
+  `chapters/README.md`, then 11 chapter agents → PC review → 4-agent PC render → `bnb\Y07_full_v1.mp4`. Then Y08–Y10.
