@@ -1,5 +1,7 @@
 # Free voice trials for Hindi and Kannada (S01 lines: T01-B + F01)
 
+All trials are spoken phrase by phrase with pauses (comma 0.2 s, colon 0.3 s, full stop 0.4 s, plus a 0.25 s beat before the punchline), by `build/paced_tts.py`.
+
 | File | Voice | Licence | Commercial use |
 |---|---|---|---|
 | HI_kokoro_hm_omega.mp3 | Kokoro hm_omega (male) | Apache 2.0 | Yes |
