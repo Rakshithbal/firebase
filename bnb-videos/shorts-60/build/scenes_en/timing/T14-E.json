@@ -1,0 +1,135 @@
+{
+ "id": "T14-E",
+ "lang": "en",
+ "total": 10.933,
+ "fps": 30,
+ "w": 1080,
+ "h": 1920,
+ "scenes": [
+  {
+   "id": "T14-E",
+   "start": 0,
+   "dur": 10.933,
+   "vo_start": 0.15,
+   "vo_dur": 10.329,
+   "text": "Check the terrace while it's dry: parapet walls, around pipes, where water stands. Chalk-mark cracks, photograph them, show your engineer before the rains.",
+   "words": [
+    {
+     "w": "Check",
+     "s": 0.15,
+     "e": 0.469
+    },
+    {
+     "w": "the",
+     "s": 0.469,
+     "e": 0.682
+    },
+    {
+     "w": "terrace",
+     "s": 0.682,
+     "e": 1.107
+    },
+    {
+     "w": "while",
+     "s": 1.107,
+     "e": 1.426
+    },
+    {
+     "w": "it's",
+     "s": 1.426,
+     "e": 1.639
+    },
+    {
+     "w": "dry:",
+     "s": 1.639,
+     "e": 1.851
+    },
+    {
+     "w": "parapet",
+     "s": 2.031,
+     "e": 2.613
+    },
+    {
+     "w": "walls,",
+     "s": 2.613,
+     "e": 3.049
+    },
+    {
+     "w": "around",
+     "s": 3.169,
+     "e": 3.671
+    },
+    {
+     "w": "pipes,",
+     "s": 3.671,
+     "e": 4.102
+    },
+    {
+     "w": "where",
+     "s": 4.222,
+     "e": 4.593
+    },
+    {
+     "w": "water",
+     "s": 4.593,
+     "e": 4.964
+    },
+    {
+     "w": "stands.",
+     "s": 4.964,
+     "e": 5.398
+    },
+    {
+     "w": "Chalk-mark",
+     "s": 5.788,
+     "e": 6.479
+    },
+    {
+     "w": "cracks,",
+     "s": 6.479,
+     "e": 6.962
+    },
+    {
+     "w": "photograph",
+     "s": 7.082,
+     "e": 7.853
+    },
+    {
+     "w": "them,",
+     "s": 7.853,
+     "e": 8.203
+    },
+    {
+     "w": "show",
+     "s": 8.323,
+     "e": 8.623
+    },
+    {
+     "w": "your",
+     "s": 8.623,
+     "e": 8.922
+    },
+    {
+     "w": "engineer",
+     "s": 8.922,
+     "e": 9.461
+    },
+    {
+     "w": "before",
+     "s": 9.461,
+     "e": 9.88
+    },
+    {
+     "w": "the",
+     "s": 9.88,
+     "e": 10.119
+    },
+    {
+     "w": "rains.",
+     "s": 10.119,
+     "e": 10.479
+    }
+   ]
+  }
+ ]
+}

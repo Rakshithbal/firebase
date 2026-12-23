@@ -36,6 +36,10 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'T11-B': [(A.s_scribble, .1, .4), (A.s_pop, 'everyones', .5)], 'T11-C': [(A.s_scribble, 'too', .4), (A.s_scribble, ('too', 1), .4), (A.s_crack, 'back', .4), (A.s_stamp, 'complaint', .8)],
  'T11-E': [(A.s_scribble, 'set', .5), (A.s_tick, 'sink', .6), (A.s_tick, 'gas', .6), (A.s_tick, 'switch', .6), (A.s_pop, 'everyone', .5)],
  'T14-B': [(A.s_scribble, .1, .4), (A.s_click, 'summer', .4), (A.s_click, 'who', .6)],
+ 'T14-C': [(A.s_whoosh, 'monsoon', .5), *[(lambda: A.s_drop(1200, 2000), 1.6 + k * .55, .45) for k in range(6)], (lambda: A.s_chime(79, .6), 'concert', .4)],
+ 'T14-E': [(A.s_scribble, .1, .4), (A.s_scribble, 'chalkmark', .6), (A.s_lens, 'photograph', .7), (A.s_pop, 'engineer', .5)],
+ 'T04-B': [(A.s_scribble, .1, .4), (A.s_scribble, 'neighbour', .4)], 'T04-C': [(A.s_whoosh, 'underground', .5), (A.s_pop, 'nobody', .5), (A.s_pop, 'not', .6), (A.s_drop, 'house', .5)],
+ 'T04-E': [(A.s_scribble, .1, .4), (A.s_paper, 'soil', .6), (A.s_pop, 'engineer', .5), (A.s_scribble, 'foundation', .5)],
  'T13-B': [(A.s_paper, .3, .6), (A.s_pop, 'pay', .5)], 'T13-C': [(A.s_whoosh, .2, .6), (A.s_swish, .6, .4), (A.s_drop, 'work', .4)],
  'T13-E': [(A.s_paper, 'what', .5), (A.s_paper, 'how', .5), (A.s_paper, 'if', .5), (A.s_scribble, 'keep', .5)],
 }

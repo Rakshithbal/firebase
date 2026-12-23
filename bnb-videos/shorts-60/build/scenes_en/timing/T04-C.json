@@ -1,0 +1,75 @@
+{
+ "id": "T04-C",
+ "lang": "en",
+ "total": 5.633,
+ "fps": 30,
+ "w": 1080,
+ "h": 1920,
+ "scenes": [
+  {
+   "id": "T04-C",
+   "start": 0,
+   "dur": 5.633,
+   "vo_start": 0.15,
+   "vo_dur": 5.011,
+   "text": "Meanwhile, underground: nobody knows what's down there. Not even the house.",
+   "words": [
+    {
+     "w": "Meanwhile,",
+     "s": 0.15,
+     "e": 0.823
+    },
+    {
+     "w": "underground:",
+     "s": 0.823,
+     "e": 1.631
+    },
+    {
+     "w": "nobody",
+     "s": 1.811,
+     "e": 2.231
+    },
+    {
+     "w": "knows",
+     "s": 2.231,
+     "e": 2.591
+    },
+    {
+     "w": "what's",
+     "s": 2.591,
+     "e": 2.951
+    },
+    {
+     "w": "down",
+     "s": 2.951,
+     "e": 3.251
+    },
+    {
+     "w": "there.",
+     "s": 3.251,
+     "e": 3.612
+    },
+    {
+     "w": "Not",
+     "s": 4.002,
+     "e": 4.246
+    },
+    {
+     "w": "even",
+     "s": 4.246,
+     "e": 4.551
+    },
+    {
+     "w": "the",
+     "s": 4.551,
+     "e": 4.795
+    },
+    {
+     "w": "house.",
+     "s": 4.795,
+     "e": 5.161
+    }
+   ]
+  }
+ ]
+}
