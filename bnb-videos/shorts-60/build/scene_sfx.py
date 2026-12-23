@@ -32,6 +32,10 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'T02-B': [(A.s_scribble, .1, .4), (A.s_click, 'water', .8)], 'T02-C': [(A.s_scribble, 'sun', .4), (A.s_crack, 'cracks', .6), (A.s_drop, 'thirsty', .5)],
  'T02-E': [(A.s_scribble, .1, .4), (A.s_scribble, 'ask', .5), (A.s_pop, 'who', .6)],
  'T06-B': [(A.s_scribble, .1, .4), (A.s_swish, 'paint', .5)], 'T06-C': [(A.s_stamp, 'knock', .5), (A.s_stamp, ('knock', 1), .5), (A.s_scribble, 'hollow', .5)],
+ 'T06-E': [(A.s_click, 'tap', .7), (lambda: A.s_click(1400), 'solid', .6), (A.s_stamp, 'hollow', .4), (A.s_scribble, 'chalkmark', .6)],
+ 'T11-B': [(A.s_scribble, .1, .4), (A.s_pop, 'everyones', .5)], 'T11-C': [(A.s_scribble, 'too', .4), (A.s_scribble, ('too', 1), .4), (A.s_crack, 'back', .4), (A.s_stamp, 'complaint', .8)],
+ 'T11-E': [(A.s_scribble, 'set', .5), (A.s_tick, 'sink', .6), (A.s_tick, 'gas', .6), (A.s_tick, 'switch', .6), (A.s_pop, 'everyone', .5)],
+ 'T14-B': [(A.s_scribble, .1, .4), (A.s_click, 'summer', .4), (A.s_click, 'who', .6)],
  'T13-B': [(A.s_paper, .3, .6), (A.s_pop, 'pay', .5)], 'T13-C': [(A.s_whoosh, .2, .6), (A.s_swish, .6, .4), (A.s_drop, 'work', .4)],
  'T13-E': [(A.s_paper, 'what', .5), (A.s_paper, 'how', .5), (A.s_paper, 'if', .5), (A.s_scribble, 'keep', .5)],
 }

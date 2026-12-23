@@ -1,0 +1,70 @@
+{
+ "id": "T11-B",
+ "lang": "en",
+ "total": 5.667,
+ "fps": 30,
+ "w": 1080,
+ "h": 1920,
+ "scenes": [
+  {
+   "id": "T11-B",
+   "start": 0,
+   "dur": 5.667,
+   "vo_start": 0.15,
+   "vo_dur": 5.048,
+   "text": "Kitchen platform? Just the usual height. Everyone's the same, right?",
+   "words": [
+    {
+     "w": "Kitchen",
+     "s": 0.15,
+     "e": 0.698
+    },
+    {
+     "w": "platform?",
+     "s": 0.698,
+     "e": 1.315
+    },
+    {
+     "w": "Just",
+     "s": 1.555,
+     "e": 1.86
+    },
+    {
+     "w": "the",
+     "s": 1.86,
+     "e": 2.103
+    },
+    {
+     "w": "usual",
+     "s": 2.103,
+     "e": 2.469
+    },
+    {
+     "w": "height.",
+     "s": 2.469,
+     "e": 2.895
+    },
+    {
+     "w": "Everyone's",
+     "s": 3.285,
+     "e": 3.901
+    },
+    {
+     "w": "the",
+     "s": 3.901,
+     "e": 4.148
+    },
+    {
+     "w": "same,",
+     "s": 4.148,
+     "e": 4.456
+    },
+    {
+     "w": "right?",
+     "s": 4.576,
+     "e": 5.198
+    }
+   ]
+  }
+ ]
+}

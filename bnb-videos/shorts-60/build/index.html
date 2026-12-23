@@ -311,6 +311,52 @@ Object.assign(SCENES, {
     hw('dhum dhum!',700,1390,64,NB.ink,prog(u,h+0.3,h+0.8)); },
 });
 
+// ---------- notebook batch 2b ----------
+function counter(x,y,w,h,p,top=NB.ink,seed=200){ mkRect(x,y,w,h,NB.ink,8,p,seed); mk([[x-20,y],[x+w+20,y]],top,14,prog(p,.3,.8),seed+1);
+  for(let i=1;i<3;i++) mk([[x+w*i/3,y+20],[x+w*i/3,y+h]],NB.ink,5,prog(p,.5,1),seed+1+i); }
+function slipper(x,y,k,rot=0){ at(x,y,k,rot,()=>{ ctx.beginPath(); ctx.ellipse(0,0,70,26,0,0,7); ctx.fillStyle='#4a6a8a'; ctx.fill(); mk([[-30,-20],[0,-34],[30,-20]],'#2e4a66',8,1,301); }); }
+function wave(x,y,w,amp,freq,color,p,seed){ const pts=[]; for(let i=0;i<=60;i++){ const t=i/60; pts.push([x+t*w,y+Math.sin(t*Math.PI*2*freq)*amp*Math.sin(t*Math.PI)]); } mk(pts,color,6,p,seed); }
+function person(x,y,h,p,seed=400){ mkCirc(x,y-h+45,40,NB.ink,6,p,seed); mk([[x-55,y],[x-60,y-h+170],[x-35,y-h+95],[x+35,y-h+95],[x+60,y-h+170],[x+55,y]],NB.ink,6,prog(p,.3,1),seed+1); }
+Object.assign(STYLE,{'T06-E':'nb','T11-B':'nb','T11-C':'nb','T11-E':'nb','T14-B':'nb'});
+Object.assign(SCENES, {
+  'T06-E'(u,d){ hwHead(ONX('T06-E')[0],u,0.1,320,92);
+    rr(160,470,760,420,6,'#efe7d6'); mkRect(160,470,760,420,NB.ink,7,prog(u,0.1,0.6),501);
+    const tp=cue('T06-E','tap'), kk=Math.abs(Math.sin(clamp(prog(u,tp,tp+1.2))*Math.PI*4));
+    at(330+kk*14,690,1,0,()=>{ circ(0,0,38,'#c9a227'); circ(0,0,28,'#e0bb3c'); hand(60,90,0.8,-0.9,1); });
+    const so=cue('T06-E','solid'), ho=cue('T06-E','hollow');
+    hw('solid',260,1010,54,NB.ink,prog(u,so,so+0.3),{align:'left'}); wave(430,990,420,14,6,NB.ink,prog(u,so,so+0.6),511); hw('dull',870,1010,46,NB.ink,prog(u,so+0.4,so+0.7),{align:'left'});
+    hw('hollow',260,1170,54,NB.ink,prog(u,ho,ho+0.3),{align:'left'}); wave(430,1150,420,60,3,NB.ink,prog(u,ho,ho+0.6),512); hw('drum',870,1170,46,NB.ink,prog(u,ho+0.4,ho+0.7),{align:'left'});
+    const ch=cue('T06-E','chalkmark'); mkCirc(700,680,110,C.orange,10,prog(u,ch,ch+0.6),521);
+    const ak=cue('T06-E','ask'); tape(880,1340,0.8,{look:[-1,-0.5]}); if(u>ak) hw('how will you fix it?',560,1350,48,NB.ink,prog(u,ak,ak+0.6)); },
+  'T11-B'(u,d){ hwHead(ONX('T11-B')[0].replace(/"/g,'“').replace(/“$/,'”'),u,cue('T11-B','usual'),330,104);
+    counter(190,640,700,320,prog(u,0.1,0.8),C.orange,601); mkRect(260,540,180,100,NB.ink,6,prog(u,0.4,0.9),610); mkCirc(350,530,30,NB.ink,5,prog(u,0.5,0.9),611);
+    hand(lerp(1250,880,eo(prog(u,0.3,0.9))),760,0.9,1.9,-1);
+    const ev=cue('T11-B','everyones'); for(let i=0;i<3;i++) person(300+i*240,1480,lerp(300,440,i/2)+1e-3,prog(u,ev+i*0.15,ev+0.6+i*0.15),620+i*5); },
+  'T11-C'(u,d){ const t1=cue('T11-C','too'), t2=cue('T11-C','too',1), cp=cue('T11-C','complaint');
+    mk([[540,480],[540,1460]],'rgba(27,28,32,.35)',4,prog(u,0.05,0.5),700);
+    hw('too high',300,560,60,NB.ink,prog(u,t1,t1+0.4)); counter(110,700,380,560,prog(u,t1-0.2,t1+0.4),NB.ink,710);
+    brick(300,1380,1.0,{look:[0,-1],sweat:prog(u,t1+0.5,t1+1.5)}); const tt=Math.sin(u*10)*6; slipper(260,1300+tt,0.8,-0.5); slipper(340,1300-tt,0.8,-0.5);
+    hw('too low',780,560,60,NB.ink,prog(u,t2,t2+0.4)); counter(590,1150,240,110,prog(u,t2-0.2,t2+0.4),NB.ink,720);
+    { const q=prog(u,t2+0.2,t2+0.9); mk([[930,1450],[930,1220]],NB.ink,7,q,730); mk([[880,1450],[900,1220]],NB.ink,7,q,731); mk([[915,1220],[880,1120],[810,1060]],NB.ink,8,prog(q,.3,1),732); mkCirc(770,1040,36,NB.ink,6,prog(q,.5,1),733); mk([[850,1090],[800,1150]],NB.ink,6,prog(q,.6,1),734); }
+    hw('creak!',880,1000,46,NB.ink,prog(u,t2+0.8,t2+1.1));
+    const ps=pop(prog(u,cp-0.1,cp+0.3)); if(ps>0) at(780,860,lerp(1.8,1,clamp(ps)),-0.15,()=>{ rr(-190,-56,380,112,12,null,C.orange,8); txt('COMPLAINT!',0,22,58,C.orange,{font:'Kalam',weight:700}); });
+    hwHead(ONX('T11-C')[0].replace(/"/g,''),u,cp,330,80); },
+  'T11-E'(u,d){ hwHead(ONX('T11-E')[0],u,0.1,320,66);
+    counter(150,980,520,300,prog(u,0.1,0.7),NB.ink,801); person(830,1420,560,prog(u,0.2,0.8),810);
+    const sh=cue('T11-E','set'), wh=cue('T11-E','whoever'); mk([[100,980],[960,980]],C.orange,8,prog(u,sh,wh+0.3),820);
+    tape(960,1100,0.7,{look:[-1,-1],blade:0});
+    const mkPt=(lab,x,w)=>{ const c=cue('T11-E',w), p=prog(u,c,c+0.4); mk([[x-26,760],[x+26,812]],NB.ink,8,p,830+x); mk([[x+26,760],[x-26,812]],NB.ink,8,prog(p,.4,1),831+x); hw(lab,x,880,46,NB.ink,prog(u,c+0.2,c+0.6)); };
+    mkPt('sink',230,'sink'); mkPt('gas',410,'gas'); mkPt('switch',590,'switch');
+    const ev=cue('T11-E','everyone'); for(let i=0;i<3;i++){ const q=pop(prog(u,ev+i*0.15,ev+0.4+i*0.15)); if(q>0) at(230+i*180,1420,q,0,()=>{ i===0?brick(0,0,0.7,{look:[0,-1]}):i===1?bag(0,0,0.55,{look:[0,-1]}):tape(0,0,0.55,{look:[0,-1]}); }); } },
+  'T14-B'(u,d){ hwHead(ONX('T14-B')[0].replace(/"/g,'“').replace(/“$/,'”'),u,cue('T14-B','tiny'),330,104);
+    const p=prog(u,0.05,0.7); mk([[120,1280],[300,820],[780,820],[960,1280],[120,1280]],NB.ink,8,p,901); mk([[300,820],[300,760],[780,760],[780,820]],NB.ink,8,prog(p,.5,1),902);
+    hatchMk(130,1230,820,40,'rgba(27,28,32,.2)',18,p);
+    const s=cue('T14-B','summer'); const sp=prog(u,s-0.2,s+0.5); mkCirc(860,560,70,NB.ink,7,sp,910); for(let i=0;i<8;i++){ const a=i*Math.PI/4+u*.4; mk([[860+Math.cos(a)*88,560+Math.sin(a)*88],[860+Math.cos(a)*120,560+Math.sin(a)*120]],NB.ink,6,prog(sp,.4,1),911+i); }
+    mk([[470,1000],[500,1040],[488,1075],[520,1120],[512,1150]],C.orange,6,prog(u,0.6,1.2),920);
+    const tapT=Math.abs(Math.sin(u*7))*prog(u,1.0,1.4)*(1-prog(u,cue('T14-B','who'),cue('T14-B','who')+0.2)); slipper(600,1090-tapT*30,1.2,0.3);
+    const w=cue('T14-B','who'); brick(260,1460,1.0,{look:[1,-1],sweat:prog(u,w,w+1)}); },
+});
+
 function renderAt(t){ const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start; const st=(typeof STYLE!=='undefined'&&STYLE[s.id])||'cast'; if(st==='nb') nbGround(); else ground();
   ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur); SCENES[s.id](u,s.dur); ctx.restore();
   if(s.id[0]!=='G') caption(s,t); if(st==='nb'){ ctx.save(); ctx.filter='invert(1) brightness(0.25)'; mark(); ctx.restore(); } else mark(); }
