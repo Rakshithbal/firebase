@@ -43,6 +43,10 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'T05-B': [(A.s_scribble, .1, .4), (A.s_scribble, 'stairs', .7)], 'T05-C': [(A.s_scribble, 'ready', .4), (A.s_whoosh, 'ladder', .5), (lambda: A.s_chime(76, .6), 'circus', .5)],
  'T05-E': [(A.s_scribble, 'stair', .6), (A.s_tick, 'columns', .6), (A.s_scribble, 'foundation', .5), (A.s_pop, 'engineer', .5)],
  'T08-B': [(A.s_scribble, .1, .4), (A.s_paper, 'rain', .4), (A.s_pop, 'start', .6)], 'T08-C': [(A.s_whoosh, 'pit', .5), (A.s_drop, 'swimming', .6), (A.s_drop, 'pool', .5), (A.s_drop, 'swim', .5)],
+ 'T08-E': [(A.s_tick, 'protect', .6), (A.s_tick, 'keep', .6), (A.s_whoosh, 'cover', .5), (A.s_tick, 'stages', .6)],
+ 'T15-B': [(A.s_paper, .1, .5), (A.s_paper, .35, .5), (A.s_scribble, 'lower', .6)], 'T15-C': [(A.s_whoosh, .05, .5), (A.s_pop, 'plastering', .6), (A.s_pop, 'plumbing', .6), (A.s_pop, 'wiring', .6), (A.s_drop, 'small', .5)],
+ 'T15-E': [(A.s_scribble, 'drawing', .5), (A.s_paper, 'list', .5), (A.s_tick, 'line', .6), (A.s_tick, ('line', 1), .6)],
+ 'T09-B': [(A.s_paper, .1, .5), (A.s_pop, 'cousin', .5), (A.s_pop, 'thumbsup', .7), (A.s_stamp, 'same', .5)],
  'T13-B': [(A.s_paper, .3, .6), (A.s_pop, 'pay', .5)], 'T13-C': [(A.s_whoosh, .2, .6), (A.s_swish, .6, .4), (A.s_drop, 'work', .4)],
  'T13-E': [(A.s_paper, 'what', .5), (A.s_paper, 'how', .5), (A.s_paper, 'if', .5), (A.s_scribble, 'keep', .5)],
 }
