@@ -107,3 +107,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - `bnb\Y01_full_v2.mp4` on the PC: 4:38.9, 1080p, audio, 290 MB. All review fixes in (overlaps, room zooms, corridor/passage, real doors, readable cards, low neighbours, centred close).
 - Frames deleted, server stopped. PC kit: `bnb\bnb-kit-v2`.
 - PC allows max 4 concurrent commands from this session: use ≤4 render agents (≈0.3 s/frame each in parallel).
+
+## 23 Dec — Y02 v1 DONE (30x40 G+1 duplex)
+- `bnb\Y02_full_v1.mp4` on the PC: 5:31, 1080p, draft Kokoro voice + mix, 314 MB. Frames deleted, server stopped.
+- Sources: `bnb-videos/y02/` (lines.json, make_vo.py, make_audio.py, timing.json), `kit3d/y02/` (full.js framework where every part incl. the opening is a chapter module ch0–ch7, chapters/README.md, audio_full.m4a, full_pc_encode.sh), plan `kit3d/plans/30x40_duplex_y02.json` (bedrooms + lounge upstairs, stacked toilet).
+- Kit: `buildCity(W, {pw, pd})` / `buildGarden(W, {pw, pd})` now scale to any plot size.
+- PC kit for Y02: `bnb\bnb-kit-y02` (node_modules lives here now).
+- Workflow that worked: 8 chapter agents in parallel (cloud stills) → PC review sheet (still every 2 s, ~1 min) → 1 fix agent → 4 PC render agents (≈0.3 s/frame each) → encode.
