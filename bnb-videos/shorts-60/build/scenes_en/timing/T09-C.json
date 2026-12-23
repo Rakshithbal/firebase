@@ -1,0 +1,80 @@
+{
+ "id": "T09-C",
+ "lang": "en",
+ "total": 5.4,
+ "fps": 30,
+ "w": 1080,
+ "h": 1920,
+ "scenes": [
+  {
+   "id": "T09-C",
+   "start": 0,
+   "dur": 5.4,
+   "vo_start": 0.15,
+   "vo_dur": 4.787,
+   "text": "The thumbs-up has visited the site. It checked nothing, and approved everything.",
+   "words": [
+    {
+     "w": "The",
+     "s": 0.15,
+     "e": 0.371
+    },
+    {
+     "w": "thumbs-up",
+     "s": 0.371,
+     "e": 0.867
+    },
+    {
+     "w": "has",
+     "s": 0.867,
+     "e": 1.087
+    },
+    {
+     "w": "visited",
+     "s": 1.087,
+     "e": 1.528
+    },
+    {
+     "w": "the",
+     "s": 1.528,
+     "e": 1.749
+    },
+    {
+     "w": "site.",
+     "s": 1.749,
+     "e": 2.025
+    },
+    {
+     "w": "It",
+     "s": 2.415,
+     "e": 2.579
+    },
+    {
+     "w": "checked",
+     "s": 2.579,
+     "e": 3.019
+    },
+    {
+     "w": "nothing,",
+     "s": 3.019,
+     "e": 3.459
+    },
+    {
+     "w": "and",
+     "s": 3.579,
+     "e": 3.805
+    },
+    {
+     "w": "approved",
+     "s": 3.805,
+     "e": 4.315
+    },
+    {
+     "w": "everything.",
+     "s": 4.315,
+     "e": 4.937
+    }
+   ]
+  }
+ ]
+}
