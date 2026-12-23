@@ -91,3 +91,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - PC render: `bnb\bnb-kit` (sparse clone of this branch, kit3d only; node_modules copied from render-test). Start `python -m http.server 8790` in `bnb-kit/bnb-videos`, then `sh y01/build_tile20w_pc.sh` in kit3d → `y01/out/Y01_opening_v3_LOCKED_pc.mp4`. 0.49 s/frame on the Intel iGPU (Chrome did not pick the RTX 3050 Ti; forcing it should be faster).
 - Final file on the PC: `bnb\Y01_opening_v3_LOCKED.mp4`. Audio `kit3d/y01/audio_0_20.m4a` (draft Kokoro voice; re-voice with Ruhaan later).
 - Next: full Y01 (chapters 1–6) in this style, rendered on the PC.
+
+## 23 Dec — Full Y01 v1 rendered (PC)
+- `kit3d/y01/full.js` + `full.html`: locked opening + `y01/chapters/ch1..ch6.js` (built by six parallel agents; contract in `chapters/README.md`).
+- PC: `bnb\bnb-kit-new` (fresh sparse clone; node_modules from render-test). `GPU=1 HIGH_GPU=1` makes Chrome use the RTX 3050 Ti: 0.24–0.28 s/frame. Render in ≤60 s chunks (PC commands time out at 10 min), frames to `pc_full_frames`, then `sh y01/full_pc_encode.sh`. Frames take ~32 GB: delete after encoding.
+- Output: `bnb\Y01_full_v1.mp4` (4:38.9, 1080p, 297 MB, draft Kokoro voice).
+- Known small issues: near neighbour large in some ch3/ch4 shots; "Plan now" panel small (~196 s); closing title card left of centre; ch1 ghost car barely visible.
+- Pitch note: in setCam a LOWER pitch = more top-down.
