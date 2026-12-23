@@ -98,3 +98,7 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Output: `bnb\Y01_full_v1.mp4` (4:38.9, 1080p, 297 MB, draft Kokoro voice).
 - Known small issues: near neighbour large in some ch3/ch4 shots; "Plan now" panel small (~196 s); closing title card left of centre; ch1 ghost car barely visible.
 - Pitch note: in setCam a LOWER pitch = more top-down.
+
+## 23 Dec — PAUSED: Y01 v2 full render (resume here)
+- All review fixes committed (4f78941). PC kit: `bnb\bnb-kit-v2` (ch5/ch6 updated by curl). Frames: `bnb-kit-v2/bnb-videos/kit3d/pc_full_frames` (partial or empty).
+- Resume: start `python -m http.server 8790` in bnb-kit-v2/bnb-videos; render missing frames 0–279 s in ≤31 s pieces with `GPU=1 HIGH_GPU=1 node render.mjs http://127.0.0.1:8790/kit3d/y01/full.html --from A --to B --frames pc_full_frames` (3 parallel agents ≈ 0.27 s/frame each); check 0..8369 complete; `sh y01/full_pc_encode.sh`; copy to `bnb\Y01_full_v2.mp4`; delete frames; stop server.
