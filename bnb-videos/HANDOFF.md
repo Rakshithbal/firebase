@@ -121,3 +121,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Fix found in review: GTAO pass left a dark speck on open ground in ch6 framings (even with the scene hidden) → ch6 fades AO to 0 in its window.
 - PC kit for Y03: `bnb\bnb-kit-y03` (node_modules lives here now).
 - Next: Y04 (script approved). User may send fixes after watching Y01 v2 / Y02 v1 / Y03 v1. Re-voice with ElevenLabs Ruhaan later.
+
+## 23 Dec — Y04 v1 DONE (modern front elevation ideas)
+- `bnb\Y04_full_v1.mp4` on the PC: 5:41, 1080p, draft Kokoro voice + mix, 381 MB. Frames deleted, server stopped.
+- New kit: `kit3d/kit/elevation.js` (closed G+1 house; chajjas, fins, cladding, jaali, balcony, parapetDrip, clutter, streaks, panelLift, paint, night lights; sunArc, rain, runoff).
+- Code: `kit3d/y04/` (full.js: features off before ch3, on after; env.sun/night/rain; sun light leans toward the road so facade shadows read). Chapters ch0–ch8.
+- PC kit for Y04: `bnb\bnb-kit-y04` (node_modules lives here now).
+- Next: Y05 (script approved).
