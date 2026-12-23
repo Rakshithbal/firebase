@@ -85,7 +85,7 @@ export default function (env) {
       const lift = smooth(U.prog(t, B.lift, B.lift + 1.4));
       env.upper.group.position.y = env.upperY0 + lift * 34 * env.FT; env.upper.group.visible = lift < 0.98;
       setGround(t);
-      env.setCity(0.3 + 0.7 * (1 - smooth(U.prog(t, from, from + 1.2))));
+      env.setCity(0.3);
       // family flow loop (one open space)
       const fl = U.prog(t, B.flow - 0.3, B.flow + 1.6) * (1 - U.prog(t, B.bedroom - 0.8, B.bedroom - 0.3));
       flow.set(fl, 0.9 + 0.5 * Math.sin(t * 4));

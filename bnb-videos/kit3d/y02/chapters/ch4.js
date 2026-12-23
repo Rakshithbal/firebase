@@ -57,7 +57,7 @@ export default function (env) {
   const inWin = (t) => t >= from && t < to;
   function update(t) {
     const on = inWin(t); G.visible = on; if (!on) { entry.set(0); upper.group.position.z = 0; return; }
-    env.setCity(1 - 0.7 * smooth(U.prog(t, from, from + 1.2)) * (1 - smooth(U.prog(t, to - 0.8, to + 0.4))));
+    env.setCity(0.3);
     // first floor: floats high while we look at the ground floor (centre-vs-side, stair close-up), floats a little for the entry path
     const high = Math.max(smooth(U.prog(t, s2 - 0.4, s2 + 0.6)) * (1 - smooth(U.prog(t, s4 - 0.2, s4 + 0.7))), smooth(U.prog(t, s5 - 0.3, s5 + 0.7)) * (1 - smooth(U.prog(t, s8 + 0.2, s8 + 1.2))));
     const low = smooth(U.prog(t, s4 - 0.2, s4 + 0.7)) * (1 - smooth(U.prog(t, s5 - 0.3, s5 + 0.7)));

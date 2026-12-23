@@ -90,7 +90,7 @@ let DIM = 0;
 function sceneAt(t) {
   panelSpec = null; cityOverride = null; env.free = null; DIM = 0;
   // defaults each frame (chapters override in update): everything built, tile in place, upper storey seated, doors resting nearly closed
-  city.set(t); garden.set(t); city.group.scale.y = 1;
+  city.set(t); garden.set(t); city.group.scale.y = t < 33 ? 1 : 0.3;   // after the opening the street rests low, so chapter changes never pop it up
   tileRoot.visible = true; tileRoot.position.set(0, 1.6 * FT, 0); tileRoot.rotation.set(0, 0, 0); tileRoot.scale.setScalar(1);
   house.ground.doors.forEach((d, i) => (d.open = i === 0 ? 0.35 : 0.06)); (upper.doors || []).forEach((d) => (d.open = 0.06));
   house.buildIn(1000, { slab: [0, 0.1], shell: [0, 0.1], rooms: [0, 0, 0, 0, 0, 0], door: [0, 0.1], window: [0, 0.1], landscape: [0, 0.1] });

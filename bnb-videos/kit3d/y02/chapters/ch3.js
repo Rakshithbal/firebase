@@ -95,8 +95,8 @@ export default function (env) {
     H(t7 - 0.4, { s: 12.9, yaw: -1.08, pitch: 0.96, tx: 1200, ty: 640 }),
     H(tLounge + 0.7, { s: 20, yaw: -1.1, pitch: 0.82, tx: 1150, ty: 760 }),   // the lounge at the top of the stairs
     H(t8 - 0.2, { s: 20.5, yaw: -1.12, pitch: 0.82, tx: 1150, ty: 760 }),
-    H(tBal + 0.6, { s: 16.5, yaw: -0.62, pitch: 0.98, tx: 1180, ty: 640 }),    // front view: balcony over the entrance
-    H(to - 0.2, { s: 17, yaw: -0.58, pitch: 0.98, tx: 1180, ty: 640 }),
+    H(tBal + 0.6, { s: 22, yaw: -0.62, pitch: 0.98, tx: 1330, ty: 520 }),    // front view: balcony over the entrance
+    H(to - 0.2, { s: 22.5, yaw: -0.58, pitch: 0.98, tx: 1330, ty: 520 }),
   ];
   return { from, to, keys, update, draw, words: ['quiet', 'bedrooms', 'window', 'stack', 'bathrooms', 'pipes', 'lounge', 'balcony'] };
 }

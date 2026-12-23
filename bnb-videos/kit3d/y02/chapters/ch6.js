@@ -38,7 +38,7 @@ export default function (env) {
   // camera: house right, card left; slow small pushes per question, then back
   const M = { s: 14.6, yaw: -1.05, pitch: 0.88, tx: 1290, ty: 600 }, Mb = { s: 14.9, yaw: -1.08, pitch: 0.88, tx: 1290, ty: 600 };
   const P1 = { s: 15.6, yaw: -1.02, pitch: 0.94, tx: 1290, ty: 560 }, P1b = { s: 15.9, yaw: -1.04, pitch: 0.94, tx: 1290, ty: 560 };   // foundation: a little higher view of the base
-  const P2 = { s: 17, yaw: -1.38, pitch: 0.8, tx: 1330, ty: 560 }, P2b = { s: 17.4, yaw: -1.4, pitch: 0.8, tx: 1330, ty: 560 };    // pipe: back-right corner
+  const P2 = { s: 14.5, yaw: -1.3, pitch: 0.68, tx: 1300, ty: 700 }, P2b = { s: 14.9, yaw: -1.32, pitch: 0.68, tx: 1300, ty: 700 };    // pipe: higher view, first floor lifted so the pipe shows in the gap    // pipe: back-right corner
   const P3 = { s: 16.5, yaw: -0.92, pitch: 0.86, tx: 1330, ty: 640 }, P3b = { s: 16.9, yaw: -0.94, pitch: 0.86, tx: 1330, ty: 640 };   // side stair, front-right
   const P4 = { s: 16.5, yaw: -1.3, pitch: 0.76, tx: 1340, ty: 560 }, P4b = { s: 16.9, yaw: -1.32, pitch: 0.76, tx: 1340, ty: 560 };  // back-right room, both window walls
   const P5 = { s: 13.4, yaw: -1.08, pitch: 0.9, tx: 1290, ty: 680 }, P5b = { s: 13.7, yaw: -1.1, pitch: 0.9, tx: 1290, ty: 680 };     // pull out for the roof ghost
@@ -55,6 +55,7 @@ export default function (env) {
       const q1 = win(t, T.q1, T.q2), q2 = win(t, T.q2, T.q3), q3 = win(t, T.q3, T.q4), q4 = win(t, T.q4, T.q5), q5 = win(t, T.q5, T.g1 + 0.6);
       plinth.forEach((m) => { m.visible = q1 > 0.01; m.scale.set(1, Math.max(0.001, q1), 1); }); plinthMat.emissiveIntensity = 0.4 + 0.5 * U.bump(t, T.q1 + 0.9, 0.5);
       cols.set(q1 > 0 ? smooth(U.prog(t, T.q1 + 0.6, T.q1 + 1.8)) * (1 - U.prog(t, T.q2 - 0.2, T.q2 + 0.3)) : 0);
+      if (q2 > 0) env.upper.group.position.y = env.upperY0 + 10 * env.FT * smooth(U.prog(t, T.q2, T.q2 + 1.0)) * (1 - smooth(U.prog(t, T.q3 - 0.6, T.q3 + 0.4)));   // lift the first floor so the pipe reads through both
       pipe.set(q2 > 0 ? smooth(U.prog(t, T.q2 + 0.4, T.q2 + 2.2)) * (q2 > 0.02 ? 1 : 0) : 0, 0.35 + 0.4 * U.bump(t, T.q2 + 2.6, 0.6));
       stairCore.visible = q3 > 0.01; stairCore.scale.set(1, Math.max(0.001, q3), 1); stairCore.position.y = W(0, 0, 0).y + 7.5 * env.FT * Math.max(0.001, q3);
       climb.set(q3 > 0 ? smooth(U.prog(t, T.q3 + 0.9, T.q3 + 2.2)) * (q3 > 0.02 ? 1 : 0) : 0);

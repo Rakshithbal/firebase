@@ -38,8 +38,8 @@ export default function (env) {
   const A = { s: 15, yaw: -0.78, pitch: 0.8, tx: 1180, ty: 600 }, A2 = { s: 15.4, yaw: -0.8, pitch: 0.8, tx: 1180, ty: 600 };            // whole house, single floor
   const Bc = { s: 18.5, yaw: -0.82, pitch: 0.74, tx: 1200, ty: 610 }, Bc2 = { s: 19, yaw: -0.85, pitch: 0.74, tx: 1200, ty: 610 };    // crowding, closer and higher
   const Lw = { s: 12.5, yaw: -0.9, pitch: 0.88, tx: 1180, ty: 760 }, Lw2 = { s: 12.8, yaw: -0.92, pitch: 0.88, tx: 1180, ty: 760 };  // the split: both floors in view
-  const G = { s: 19.5, yaw: -0.92, pitch: 0.84, tx: 1210, ty: 560 }, G2 = { s: 20, yaw: -0.94, pitch: 0.84, tx: 1210, ty: 560 };      // shared below (ground floor)
-  const Up = { s: 19.5, yaw: -0.95, pitch: 0.84, tx: 1210, ty: 900 }, Up2 = { s: 20, yaw: -0.97, pitch: 0.84, tx: 1210, ty: 900 };    // private above (lifted floor)
+  const G = { s: 15, yaw: -0.92, pitch: 0.86, tx: 1210, ty: 720 }, G2 = { s: 15.4, yaw: -0.94, pitch: 0.86, tx: 1210, ty: 720 };      // shared below (ground floor)
+  const Up = { s: 15.4, yaw: -0.95, pitch: 0.86, tx: 1210, ty: 820 }, Up2 = { s: 15.8, yaw: -0.97, pitch: 0.86, tx: 1210, ty: 820 };    // private above (lifted floor)
   const H = { s: 13.5, yaw: -0.97, pitch: 0.86, tx: 1180, ty: 720 }, H2 = { s: 14, yaw: -1.0, pitch: 0.86, tx: 1180, ty: 700 };       // light + air, whole lifted house
   const S = { s: 16, yaw: -1.0, pitch: 0.84, tx: 1180, ty: 600 }, S2 = { s: 16.4, yaw: -1.02, pitch: 0.84, tx: 1180, ty: 600 };       // settled house
   const Cw = { s: 13.5, yaw: -1.02, pitch: 0.86, tx: 1180, ty: 740 }, Cw2 = { s: 14.2, yaw: -1.08, pitch: 0.86, tx: 1180, ty: 730 };   // columns
@@ -51,7 +51,7 @@ export default function (env) {
     const on = inWin(t);
     crowd.forEach(([g]) => (g.visible = false)); cols.g.visible = false;
     if (!on) return;
-    env.setCity(1 - 0.7 * smooth(U.prog(t, from, from + 1.2)) * (1 - smooth(U.prog(t, to - 0.8, to))));
+    env.setCity(1 - 0.7 * smooth(U.prog(t, from, from + 1.2)));
     // single floor until "Going up one floor"
     const showUpper = t >= P.up - 0.05;
     upper.group.visible = showUpper;
@@ -75,7 +75,7 @@ export default function (env) {
     [P.priv - 0.2, P.light - 0.3, 'private above', 'SLEEP · REST', '#FFD9C2'],
     [P.light - 0.3, P.bigger, 'more light, more air', 'FEWER ROOMS PER FLOOR', INK],
     [P.bigger, P.decide + 0.3, 'feels bigger', 'THAN ITS PLOT', INK],
-    [P.decide + 0.3, P.ask, 'decide the floors', 'BEFORE ANY DRAWING · ASK YOUR ENGINEER', '#FFB37E'],
+    [P.decide + 0.3, P.ask, 'decide the floors', 'BEFORE ANY DRAWING · ASK AN ENGINEER', '#FFB37E'],
     [P.ask, P.carry, 'design for them', 'FOUNDATION + COLUMNS', '#FFB37E'],
     [P.carry, to, '✗  built for one floor', "CAN'T SIMPLY CARRY TWO LATER", '#FF8A7A'],
   ];
