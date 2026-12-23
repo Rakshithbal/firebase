@@ -81,7 +81,7 @@ export default function (env) {
     from, to, keys,
     words: ['parents', 'child', 'grandmother', 'passage', 'living', 'kitchen', 'window', 'toilet', 'loft', 'light', 'privacy', 'wasted'],
     update(t) {
-      const on = inWin(t);
+      const on = inWin(t); if (on) env.stage.setAO(1 - U.prog(t, from, from + 1.5) * (1 - U.prog(t, to - 1.5, to)));   // the AO pass leaves a dark speck on the open ground in this chapter's framings
       if (!on) { passGlow.set(0); pools.forEach((m) => (m.visible = false)); air.forEach((a) => a.set(0)); loft.visible = false; return; }
       const k = sink(t);
       [0, 2].forEach((i) => { const r = env.tileRoots[i]; r.position.y -= k * 4 * env.FT; r.scale.set(1, Math.max(0.001, 1 - k), 1); r.visible = k < 0.95; });   // flatten into the ground in place
