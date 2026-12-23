@@ -94,9 +94,9 @@ function sceneAt(t) {
   roWall.wall.set(t, 0); roDrip.drip.set(t, 0); arc.sun.setAlpha(0); stage.setAO(1);
   CH.forEach((c) => c.update && c.update(t));
   // light: sun along its arc, rain dims, night fades the world to dusk-dark
-  const dir = arc.sun.set(sunU); const target = WL(15, 5, 11.5);
+  const dir = arc.sun.set(sunU).add(new THREE.Vector3(0, 0.15, 0.55)).normalize(); const target = WL(15, 5, 11.5);   // light leans toward the road so the front face is lit and sunshade/fin/jaali shadows read on it
   stage.sun.position.copy(target).addScaledVector(dir, 90); stage.sun.target.position.copy(target); stage.sun.target.updateMatrixWorld();
-  rn.set(t, rainA); stage.sun.intensity = sun0 * (1 - 0.4 * rainA) * (1 - 0.97 * nightN); stage.hemi.intensity = hemi0 * (1 - 0.15 * rainA) * (1 - 0.8 * nightN);
+  rn.set(t, rainA); stage.sun.intensity = 1.25 * sun0 * (1 - 0.4 * rainA) * (1 - 0.97 * nightN); stage.hemi.intensity = 0.8 * hemi0 * (1 - 0.15 * rainA) * (1 - 0.8 * nightN);
   stage.scene.background = nightN > 0.01 ? NIGHT.clone().lerp(DAYBG, 1 - nightN) : bg0; stage.scene.fog.color.copy(fog0).lerp(NIGHT, nightN);
   if (cityOverride != null) city.group.scale.y = Math.max(0.001, cityOverride);
   if (env.free) stage.setFree(env.free); else stage.setCam(rig(t));

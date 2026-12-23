@@ -18,7 +18,7 @@ export default function (env) {
   // camera: wide establishing → slow push with a small orbit → title framing (house high, card below)
   const A = { s: 19, yaw: -0.2, pitch: 1.1, tx: 960, ty: 600 }, A2 = { s: 20.5, yaw: -0.28, pitch: 1.1, tx: 960, ty: 600 };
   const B = { s: 25, yaw: -0.42, pitch: 1.12, tx: 960, ty: 640 }, B2 = { s: 26.5, yaw: -0.5, pitch: 1.12, tx: 960, ty: 640 };
-  const C = { s: 20, yaw: -0.55, pitch: 1.12, tx: 960, ty: 430 }, C2 = { s: 21, yaw: -0.5, pitch: 1.12, tx: 960, ty: 430 };
+  const C = { s: 15.5, yaw: -0.55, pitch: 1.12, tx: 960, ty: 360 }, C2 = { s: 16.3, yaw: -0.5, pitch: 1.12, tx: 960, ty: 360 };
   const keys = [HOLD(0, A), HOLD(L2 - 0.3, A2), HOLD(L3 + 0.6, B), HOLD(L4 - 0.6, B2), HOLD(L4 + 0.8, C), HOLD(to + 0.2, C2)];
 
   function update(t) {
@@ -44,7 +44,7 @@ export default function (env) {
     const da = U.prog(t, tModern, tModern + 0.3) * (1 - U.prog(t, L4 - 0.5, L4 - 0.1));
     if (da > 0) { env.card(70, 300, 520, 150, da); ctx.save(); ctx.globalAlpha *= da; O.text('LOOKS GOOD', 110, 345, 26, '#FFB37E', 800, 'left', 1, 'Inter', 6);
       O.text('day one', 110, 405, 52, INK, 700, 'left', 1, 'Cormorant'); const tb = U.prog(t, tTen - 0.1, tTen + 0.3);
-      if (tb > 0) { ctx.globalAlpha *= tb; O.text('→ and in ten years', 280, 405, 40, '#FFD9C2', 700, 'left', 1, 'Cormorant'); } ctx.restore(); }
+      if (tb > 0) { ctx.globalAlpha *= tb; O.text('→ and in ten years', 300, 405, 40, '#FFD9C2', 700, 'left', 1, 'Cormorant'); } ctx.restore(); }
     // title + agenda chips
     const ta = U.prog(t, TITLE, TITLE + 0.3) * (1 - U.prog(t, TOUT, to + 0.2));
     if (ta > 0) { ctx.save(); ctx.globalAlpha *= ta; env.card(410, 712, 1100, 180, 1); env.slam('Front Elevation Ideas', 960, 805, 120, t, TITLE + 0.05);
