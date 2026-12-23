@@ -19,8 +19,8 @@ export default function (env) {
   const TEAL = '#2FA39A', RED = '#D93A2B', BLUE = '#3B7FC4';
 
   // ---- floor glow plates on the house (just above the floors, as in Y02)
-  const glowMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
-  function plate(x0, y0, x1, y1, z, color) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - 0.5, 0.05, y1 - y0 - 0.5), glowMat(color));
+  const glowMat = (c) => new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: 0, roughness: 0.6, emissive: new THREE.Color(c), emissiveIntensity: 0.55, depthWrite: false });
+  function plate(x0, y0, x1, y1, z, color) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - 0.5, 0.12, y1 - y0 - 0.5), glowMat(color));
     m.position.copy(W((x0 + x1) / 2, (y0 + y1) / 2, z)); m.renderOrder = 3; m.visible = false; env.house.root.add(m); return m; }
   const pooja = plate(24, 4, 29, 9, 0.72, BRAND.orange);
   const daylight = plate(25.2, 4.6, 28.6, 7.2, 0.78, '#FFF0C8');          // soft daylight patch by the pooja window
@@ -41,9 +41,8 @@ export default function (env) {
 
   // ---- camera helper: put plan point P at screen (X, Y) for a held framing (rig target = world origin = plot centre on the ground)
   const cam = new THREE.PerspectiveCamera(16, 1920 / 1080, 20, 4000);
-  function at(P, X, Y, s, yaw, pitch) { const el = Math.PI / 2 - pitch, d = 1080 / (s * 2 * Math.tan(THREE.MathUtils.degToRad(8)));
-    cam.position.set(d * Math.cos(el) * -Math.sin(yaw), d * Math.sin(el), d * Math.cos(el) * Math.cos(yaw)); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-    const p = WL(...P).project(cam), px = (p.x + 1) * 960, py = (1 - p.y) * 540; return { s, yaw, pitch, tx: 960 + (X - px), ty: 540 + (Y - py) }; }
+  // framing via the real stage camera (same method as ch1's aim, verified on stills)
+  function at(P, X, Y, s, yaw, pitch) { env.stage.setCam({ s, yaw, pitch, tx: 960, ty: 540 }); env.stage.camera.updateMatrixWorld(true); const p = env.stage.project(WL(...P)); return { s, yaw, pitch, tx: 960 + (X - p[0]), ty: 540 + (Y - p[1]) }; }
   const WHOLE = { s: 14.2, yaw: -0.8, pitch: 0.86, tx: 1180, ty: 600 }, WHOLE2 = { s: 14.8, yaw: -0.84, pitch: 0.86, tx: 1180, ty: 600 };
   const POOJA = at([26.5, 6.5, 0], 1250, 600, 34, -0.72, 0.8), POOJA2 = at([26.5, 6.5, 0], 1250, 600, 36, -0.78, 0.8);
   const STAIR = at([8, 16, 0], 1230, 600, 26, -0.95, 0.78), STAIR2 = at([9, 15, 0], 1230, 600, 27.5, -1.0, 0.78);
