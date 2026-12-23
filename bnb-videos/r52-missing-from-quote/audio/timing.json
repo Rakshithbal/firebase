@@ -1,0 +1,47 @@
+{
+ "total_duration": 25.16,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.368,
+   "vo": "What's missing from this quote? Often, the things no one thinks to write."
+  },
+  {
+   "id": 2,
+   "start": 4.718,
+   "end": 6.659,
+   "vo": "Curing. Who does it, and for how long?"
+  },
+  {
+   "id": 3,
+   "start": 7.059,
+   "end": 10.308,
+   "vo": "Scaffolding. Who provides it, and is it in the price?"
+  },
+  {
+   "id": 4,
+   "start": 10.758,
+   "end": 13.583,
+   "vo": "Debris removal. Who clears the site, and when?"
+  },
+  {
+   "id": 5,
+   "start": 13.883,
+   "end": 16.929,
+   "vo": "Water and electricity for the site. Who pays?"
+  },
+  {
+   "id": 6,
+   "start": 17.429,
+   "end": 20.451,
+   "vo": "Ask about each one, and get the answers written in."
+  },
+  {
+   "id": 7,
+   "start": 20.801,
+   "end": 22.356,
+   "vo": "Save this before you sign."
+  }
+ ]
+}
