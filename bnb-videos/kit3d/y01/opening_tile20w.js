@@ -113,7 +113,7 @@ const tmp = document.createElement('canvas'); tmp.width = 1920; tmp.height = 108
 let DIM = 0;
 function sceneAt(t) {
   // tile drops in from above and settles with a small overshoot
-  city.set(t); garden.set(t); const dr = U.prog(t, 0.55, 1.25); tileRoot.visible = dr > 0.001; tileRoot.position.y = (1 - U.backOut(dr)) * 14 * FT + 1.6 * FT;   // hero tile floats a little above the neighbours tileRoot.scale.setScalar(U.lerp(0.85, 1, U.easeOut(dr)) * (1 - 0.06 * U.bump(t, K.too + 0.25, 0.45)));
+  city.set(t); garden.set(t); city.group.scale.y = Math.max(0.001, 1 - smooth(U.prog(t, K.L5 + 0.2, K.L5 + 1.5)));   // neighbours sink away for the title: the hero house ends alone const dr = U.prog(t, 0.55, 1.25); tileRoot.visible = dr > 0.001; tileRoot.position.y = (1 - U.backOut(dr)) * 14 * FT + 1.6 * FT;   // hero tile floats a little above the neighbours tileRoot.scale.setScalar(U.lerp(0.85, 1, U.easeOut(dr)) * (1 - 0.06 * U.bump(t, K.too + 0.25, 0.45)));
   house.buildIn(t, { slab: [0.9, 1.4], shell: [K.L3, K.L3 + 0.55], rooms: K.rooms, door: [PORTAL[0] - 0.4, PORTAL[0]], window: [K.window - 0.05, K.window + 0.45], landscape: [1.1, 1.7] });
   house.trees.forEach((tr, i) => (tr.g.rotation.z = Math.sin(t * 1.4 + i * 1.7) * 0.025));
   DIM = Math.max(...KEYW.map((k) => U.bump(t, k + 0.2, 0.34))); stage.sun.intensity = sun0 * (1 - 0.3 * DIM); stage.hemi.intensity = hemi0 * (1 - 0.3 * DIM);
@@ -155,7 +155,7 @@ window.renderAt = function (t) {
   // placement list
   const lo = 1 - U.prog(t, K.L5 - 0.3, K.L5);
   const card = (x, y, w, h, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(74,32,12,0.88)'; ctx.strokeStyle = 'rgba(255,222,190,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y, w, h, 28); ctx.fill(); ctx.stroke(); ctx.restore(); };
-  if (lo > 0 && t > BACK[1] - 0.05) card(140, 245, 640, 430, lo * U.easeOut(U.prog(t, BACK[1] - 0.05, BACK[1] + 0.3)));
+  if (lo > 0 && t > BACK[1] - 0.05) card(140, 245, 640, 490, lo * U.easeOut(U.prog(t, BACK[1] - 0.05, BACK[1] + 0.3)));
   if (lo > 0 && t > BACK[1] - 0.05) { ctx.save(); ctx.globalAlpha = lo; slam('placement.', 200, 340, 110, t, BACK[1], INK, 'Cormorant', 'left'); ctx.restore();
     [['Walls', K.wall], ['Doors', K.door], ['Windows', K.window]].forEach(([s, tt], i) => { const a = U.prog(t, tt - 0.05, tt + 0.12); if (a <= 0) return; const y = 480 + i * 92, hot = U.bump(t, tt + 0.2, 0.45);
       ctx.save(); ctx.globalAlpha = a * lo; ctx.fillStyle = hot > 0.2 ? BRAND.orange : INK; ctx.beginPath(); ctx.arc(250, y, 12 + hot * 7, 0, 7); ctx.fill(); ctx.restore();
