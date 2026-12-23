@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;src:url(../../r60-40x60-plot/fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(../../r60-40x60-plot/fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(../../r60-40x60-plot/fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// BNB Shorts-60 scene library (English sample S01). Pure renderAt(t). Each scene is a function of local time u (s) and its length d.
+// Every scene starts and ends on the same plain navy ground, so any order cuts cleanly. One orange (#EF4B06) idea per scene.
+// Cast (no human faces): Brick, Cement Bag, Tape Measure; the owner is hands only. No numbers, prices or brands on screen.
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(), document.fonts.load('700 100px Fraunces'),
+  document.fonts.load('600 50px Inter'), document.fonts.load('800 50px Inter'), document.fonts.load('600 28px Plex')]);
+
+const C = { bg:'#0b2139', bg2:'#10294a', grid:'rgba(238,243,250,0.05)', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.72)', chalk3:'rgba(238,243,250,0.38)',
+  orange:'#EF4B06', brick:'#c0563c', brickDk:'#8f3b28', mortar:'#d9cdb8', bag:'#a9b0b8', bagDk:'#7d858e', bagLbl:'#e3e6ea',
+  tape:'#f2c230', tapeDk:'#c99b17', skin:'#d6a27c', skinDk:'#b9835f', sleeve:'#5f7896', plaster:'#cfc6b4', plasterDk:'#b4aa95', paper:'#f4efe4', ink:'#1b2533' };
+const ctx = document.getElementById('c').getContext('2d');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), prog=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const SC = id => T.scenes.find(s=>s.id===id);
+// time of a spoken word, local to its scene (estimated from the line's length)
+function cue(id, word, nth=0){ const s=SC(id); let k=0; for(const w of s.words){ if(w.w.toLowerCase().replace(/[^a-z]/g,'')===word){ if(k===nth) return w.s-s.start; k++; } } throw new Error('cue '+word+' not in '+id); }
+
+// ---------- primitives ----------
+function rr(x,y,w,h,r,fill,stroke,lw=4){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();} }
+function circ(x,y,r,fill){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=fill; ctx.fill(); }
+function ln(pts,color,w=6,p=1){ if(p<=0) return; ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath();
+  let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(d); tot+=d;}
+  let rem=tot*clamp(p); ctx.moveTo(...pts[0]); for(let i=1;i<pts.length&&rem>0;i++){ const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore(); }
+function txt(s,x,y,size,color,{font='Inter',weight=800,align='center',alpha=1,ls=0,maxW=980}={}){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=`${weight} ${size}px ${font}`;
+  ctx.letterSpacing=ls+'px'; let w=ctx.measureText(s).width; if(w>maxW){ size*=maxW/w; ctx.font=`${weight} ${size}px ${font}`; }
+  ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.fillText(s,x,y); ctx.restore(); }
+function pop(p){ return p<=0?0:back(clamp(p)); }
+function at(x,y,k,rot,f){ ctx.save(); ctx.translate(x,y); if(rot) ctx.rotate(rot); if(k!==1) ctx.scale(k,k); f(); ctx.restore(); }
+function eyes(x,y,r,look=[0,0],blink=0){ for(const dx of [-r*1.25,r*1.25]){ circ(x+dx,y,r,'#fff');
+  if(blink>0.5){ ln([[x+dx-r*0.8,y],[x+dx+r*0.8,y]],C.ink,r*0.35); } else circ(x+dx+look[0]*r*0.35,y+look[1]*r*0.35,r*0.5,C.ink); } }
+
+// ---------- cast ----------
+function brick(x,y,k=1,o={}){ at(x,y,k,o.rot||0,()=>{
+  if(o.arms!==false){ const wv=o.wave||0; ln([[-86,10],[-128,-10-wv*40]],C.brickDk,9); ln([[86,10],[128+ (o.armR||0)*10,-10-(o.waveR||0)*40]],C.brickDk,9); }
+  rr(-90,-48,180,96,14,C.brick); rr(-90,24,180,24,10,C.brickDk); rr(-74,-34,40,10,5,'rgba(255,255,255,0.16)');
+  eyes(0,-8,15,o.look||[0,0],o.blink||0);
+  if(o.sweat){ const s=o.sweat; ctx.save(); ctx.globalAlpha=clamp(s*2); ctx.fillStyle='#9fd0ff';
+    ctx.beginPath(); const yy=-60+((s*80)%40); ctx.moveTo(98,yy-18); ctx.quadraticCurveTo(110,yy,98,yy+8); ctx.quadraticCurveTo(86,yy,98,yy-18); ctx.fill(); ctx.restore(); }
+  if(o.glasses){ ctx.save(); ctx.globalAlpha=o.glasses; rr(-48,-24,40,24,8,C.ink); rr(8,-24,40,24,8,C.ink); ln([[-8,-14],[8,-14]],C.ink,5); ctx.restore(); }
+}); }
+function bag(x,y,k=1,o={}){ at(x,y,k,o.rot||0,()=>{
+  ctx.beginPath(); ctx.moveTo(-95,-120); ctx.lineTo(95,-120); ctx.quadraticCurveTo(118,0,104,118); ctx.quadraticCurveTo(0,132,-104,118); ctx.quadraticCurveTo(-118,0,-95,-120); ctx.closePath();
+  ctx.fillStyle=C.bag; ctx.fill(); ctx.fillStyle=C.bagDk; ctx.fillRect(-95,-128,190,16);
+  for(let i=-80;i<=80;i+=20){ ln([[i,-128],[i+6,-112]],C.bagDk,4); }
+  rr(-78,-62,156,96,10,C.bagLbl); txt('CEMENT',0,18,30,C.bagDk,{font:'Plex',weight:600,ls:4});
+  eyes(0,-28,14,o.look||[0,0],o.blink||0);
+  if(o.arms){ ln([[-100,20],[-150,o.armL??-20]],C.bagDk,9); ln([[100,20],[150,o.armR??-20]],C.bagDk,9); }
+}); }
+function tape(x,y,k=1,o={}){ at(x,y,k,o.rot||0,()=>{
+  const L=o.blade||0;   // blade length (px) out of the right side
+  if(L>0){ rr(52,40,L,30,4,o.bladeColor||C.tape); for(let i=70;i<52+L;i+=22) ln([[i,40],[i,i%110<22?62:54]],C.ink,3); rr(48+L,30,14,50,3,C.ink); }
+  rr(-70,-70,140,140,30,C.tape); rr(-70,40,140,30,14,C.tapeDk); circ(0,0,34,C.tapeDk); circ(0,0,16,C.tape);
+  eyes(0,-38,11,o.look||[0,0],o.blink||0);
+}); }
+function hand(x,y,k=1,rot=0,flip=1){ at(x,y,k,rot,()=>{ ctx.scale(flip,1);
+  rr(-48,40,96,200,18,C.sleeve); rr(-56,30,112,30,10,'#4b6280');
+  rr(-46,-70,92,110,34,C.skin); rr(-66,-30,40,26,13,C.skinDk);   // palm + thumb
+  for(let i=0;i<3;i++) ln([[-24+i*24,-66],[-24+i*24,-40]],C.skinDk,4);
+}); }
+function envelope(x,y,w,h,fill,k=1,rot=0){ at(x,y,k,rot,()=>{ rr(-w/2,-h/2,w,h,8,fill); ln([[-w/2+6,-h/2+6],[0,h*0.08],[w/2-6,-h/2+6]],'rgba(0,0,0,0.25)',5); }); }
+function wall(x,y,cols,rows,bw,bh){ for(let r=0;r<rows;r++){ const off=(r%2)*bw/2; for(let c=-1;c<cols;c++){ const bx=x+c*bw+off; if(bx+bw<x-1||bx>x+cols*bw-bw/2+1) continue;
+  const x0=Math.max(x,bx), x1=Math.min(x+cols*bw,bx+bw); if(x1-x0<8) continue; rr(x0+3,y+r*bh+3,x1-x0-6,bh-6,4,C.brick); } }
+}
+
+// ---------- frame furniture ----------
+function ground(){ ctx.fillStyle=C.bg; ctx.fillRect(0,0,1080,1920); ctx.strokeStyle=C.grid; ctx.lineWidth=2; ctx.beginPath();
+  for(let x=0;x<=1080;x+=90){ctx.moveTo(x,0);ctx.lineTo(x,1920);} for(let y=0;y<=1920;y+=90){ctx.moveTo(0,y);ctx.lineTo(1080,y);} ctx.stroke(); }
+function mark(){ ctx.save(); ctx.globalAlpha=0.9; const h=74, w=h*IMG_MARK.width/IMG_MARK.height; ctx.drawImage(IMG_MARK,1080-60-w,70,w,h); ctx.restore(); }
+// caption in the lower band: words light up as they are spoken
+function caption(s, t){ if(t<s.vo_start-0.05||t>s.vo_start+s.vo_dur+0.35) return; const size=s.text.length>90?40:46; ctx.save(); ctx.font=`700 ${size}px Inter`;
+  const words=s.words, sp=ctx.measureText(' ').width, lines=[[]]; let lw=0;
+  for(const w of words){ const ww=ctx.measureText(w.w).width; if(lw+ww>940&&lines[lines.length-1].length){lines.push([]);lw=0;} lines[lines.length-1].push([w,ww]); lw+=ww+sp; }
+  const y0=1640-(lines.length-1)*30; const pad=26;
+  lines.forEach((L,i)=>{ const tw=L.reduce((a,[,ww])=>a+ww+sp,-sp); let x=540-tw/2; const y=y0+i*(size+16);
+    ctx.fillStyle='rgba(6,22,42,0.72)'; ctx.beginPath(); ctx.roundRect(x-pad,y-48,tw+pad*2,64,14); ctx.fill();
+    for(const [w,ww] of L){ ctx.fillStyle = t>=w.s ? C.chalk : C.chalk3; ctx.textAlign='left'; ctx.fillText(w.w,x,y); x+=ww+sp; } });
+  ctx.restore(); }
+// big on-screen line (top zone)
+function head(s,u,a,y=380,size=96,color=C.chalk,{out=null}={}){ const p=pop(prog(u,a,a+0.35)); if(p<=0) return; const o=out?1-prog(u,out,out+0.2):1;
+  ctx.save(); ctx.globalAlpha=o; at(540,y,lerp(0.6,1,p),0,()=>txt(s,0,0,size,color,{font:'Fraunces',weight:700})); ctx.restore(); }
+function kicker(s,u,a,y=250){ txt(s,540,y,30,C.chalk2,{font:'Plex',weight:600,ls:6,alpha:clamp(prog(u,a,a+0.3))}); }
+// every scene fades in/out from the plain ground in its first/last 0.18 s
+function sceneAlpha(u,d){ return Math.min(clamp(u/0.18), clamp((d-u)/0.18)); }
+
+// ---------- scenes (u = local time, d = scene length) ----------
+const ON = { // on-screen text, English (swapped per language later)
+  A01:['COSTLY MISTAKE','LOADING…'], 'T01-B':['PAY TODAY?'], 'T01-C':['CASE CLOSED.','LITERALLY.','MISSING'], D01:['WAIT.'],
+  'T01-E':['BEFORE EVERY PAYMENT','CHECK','MATCH','NOTE','PAY'], F01:['BREAKING','CHECKING: FREE.','FIXING: NOT.'], G01:['SAVE · SHARE','General guidance for education only.','Confirm details with your engineer.'] };
+const SCENES = {
+  A01(u,d){ head(ON.A01[0],u,0.1,420,104);
+    const p=eo(prog(u,0.3,2.9)); rr(190,560,700,56,28,null,C.chalk3,4); rr(198,568,Math.max(40,684*p),40,20,C.orange);
+    txt(ON.A01[1],540,690,34,C.chalk2,{font:'Plex',weight:600,ls:6});
+    const pk=eo(prog(u,0.6,1.1)), sh=Math.sin(u*40)*3*prog(u,1.6,1.8);
+    brick(1080+120-lerp(0,330,pk)+sh,1120,1.6,{look:[-1,0],sweat:prog(u,1.8,3.3),wave:0,rot:-0.12}); },
+  'T01-B'(u,d){ head(ON['T01-B'][0],u,cue('T01-B','pay'),400,110);
+    ctx.save(); ctx.beginPath(); ctx.rect(110,560,860,620); ctx.clip(); wall(110,560,6,8,150,78); ctx.restore();
+    const ph=eo(prog(u,0.1,0.6)); const bob=Math.sin(u*5)*6;
+    hand(400,lerp(1900,1330,ph)+bob,1.3,0.15,1); hand(680,lerp(1900,1330,ph)+bob,1.3,-0.15,-1);
+    const pe=pop(prog(u,cue('T01-B','pay')-0.15,cue('T01-B','pay')+0.25)); envelope(540,lerp(1500,1210,ph),300,190,C.orange,lerp(0.9,1.05,pe),Math.sin(u*3)*0.04); },
+  'T01-C'(u,d){ const pl=eio(prog(u,cue('T01-C','plaster')-0.1,cue('T01-C','everything')+0.2));
+    ctx.save(); ctx.beginPath(); ctx.rect(110,560,860,620); ctx.clip(); wall(110,560,6,8,150,78);
+    const by=lerp(900,1500,prog(u,cue('T01-C','plaster')+0.3,cue('T01-C','everything')+0.2)); brick(540,880,1.2,{wave:Math.abs(Math.sin(u*9)),look:[0,-1]});
+    rr(110,560,860,620*pl,0,C.plaster); for(let i=0;i<6;i++) ln([[140,560+620*pl-20-i*90],[940,560+620*pl-34-i*90]],C.plasterDk,3,pl>0.05?1:0);
+    ctx.restore(); rr(110,560,860,620,10,null,C.chalk3,4);
+    const q=cue('T01-C','whats'); head(ON['T01-C'][0],u,q-0.2,330,92); head(ON['T01-C'][1],u,q,440,74,C.chalk2);
+    const pb=eo(prog(u,q-0.1,q+0.4)); bag(lerp(-200,250,pb),1330,1.15,{look:[1,0],arms:true,armR:-60});
+    const pp=pop(prog(u,q+0.1,q+0.5)); if(pp>0) at(560,1250,lerp(0.5,1,pp),0.06,()=>{ rr(-140,-170,280,260,8,C.paper); rr(-140,-170,280,58,8,C.orange);
+      txt(ON['T01-C'][2],0,-128,40,'#fff',{font:'Inter',weight:800,ls:4}); ctx.save(); ctx.beginPath(); ctx.rect(-110,-96,220,160); ctx.clip(); wall(-110,-96,4,4,60,40); ctx.restore(); txt('?',0,40,96,C.ink,{font:'Fraunces',weight:700}); }); },
+  D01(u,d){ const p=eo(prog(u,0,0.25)); ctx.save(); ctx.fillStyle='rgba(0,0,0,0.25)'; ctx.fillRect(0,0,1080,1920); ctx.restore();
+    tape(lerp(-200,200,p),960,1.6,{blade:lerp(0,520,eo(prog(u,0.1,0.35))),bladeColor:C.orange,look:[1,0]});
+    head(ON.D01[0],u,0.05,620,170); },
+  'T01-E'(u,d){ kicker(ON['T01-E'][0],u,0.1,330);
+    rr(170,420,740,880,26,C.paper); const rows=[[ON['T01-E'][1],'walk'],[ON['T01-E'][2],'match'],[ON['T01-E'][3],'note'],[ON['T01-E'][4],'pay']];
+    rows.forEach(([lab,w],i)=>{ const y=560+i*195, tc=cue('T01-E',w), pi=prog(u,0.15+i*0.08,0.5+i*0.08);
+      ctx.save(); ctx.globalAlpha=eo(pi); rr(240,y-60,110,110,18,null,'#9aa6b5',5); txt(lab,400,y+22,62,C.ink,{align:'left'}); ctx.restore();
+      const pc=prog(u,tc,tc+0.3); ln([[262,y-6],[288,y+26],[334,y-40]], i===0?C.orange:C.ink, 12, pc);
+      if(i<3 && u>tc) ln([[400,y+52],[400+lerp(0,200,eo(pc)),y+52]],'rgba(27,37,51,0.18)',6); });
+    const ps=pop(prog(u,cue('T01-E','pay')+0.1,cue('T01-E','pay')+0.4)); if(ps>0) at(760,1170,lerp(1.8,1,clamp(ps)),-0.18,()=>{ rr(-130,-56,260,112,14,null,C.ink,8); txt('PAID ✓',0,22,58,C.ink); });
+    tape(900,1360,0.9,{look:[-1,-1],blade:0}); },
+  F01(u,d){ const p=eo(prog(u,0,0.35)); bag(540,lerp(1300,960,p),1.3,{blink:(u%2.2>2.05)?1:0,look:[0,0]});
+    rr(130,1080,820,240,18,'#173a63'); rr(130,1080,820,24,10,'#22507f');
+    rr(130,1040,820,80,10,C.bg2); rr(130,1040,260,80,10,C.orange); txt(ON.F01[0],260,1095,36,'#fff',{font:'Plex',weight:600,ls:4});
+    const f1=cue('F01','checking'), f2=cue('F01','fixing'); head(ON.F01[1],u,f1,420,92); head(ON.F01[2],u,f2,540,92,C.chalk2);
+    for(let i=0;i<3;i++){ rr(560+i*8,1150+i*10,300,10,4,'rgba(255,255,255,0.12)'); } },
+  G01(u,d){ const p=eo(prog(u,0.1,0.6)); ctx.save(); ctx.globalAlpha=p; const w=560, h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.drawImage(IMG_LOGO,540-w/2,700-h/2,w,h); ctx.restore();
+    txt(ON.G01[0],540,1000,52,C.chalk,{font:'Plex',weight:600,ls:8,alpha:clamp(prog(u,0.5,0.9))});
+    const pc=eo(prog(u,0.6,1.2)); brick(330,lerp(1500,1290,pc),0.8,{wave:Math.abs(Math.sin(u*6)),look:[0.5,-1]}); bag(540,lerp(1550,1270,pc),0.62,{look:[0,-1]}); tape(750,lerp(1520,1290,pc),0.62,{look:[-0.5,-1]});
+    txt(ON.G01[1],540,1790,30,C.chalk2,{weight:500,alpha:p}); txt(ON.G01[2],540,1834,30,C.chalk2,{weight:500,alpha:p}); }
+};
+function renderAt(t){ ground(); const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start;
+  ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur); SCENES[s.id](u,s.dur); ctx.restore();
+  if(s.id!=='G01') caption(s,t); mark(); }
+</script></body></html>
