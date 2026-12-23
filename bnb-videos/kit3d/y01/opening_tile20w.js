@@ -28,7 +28,7 @@ const K = { L2: tl.start('L2'), L3: tl.start('L3'), L4: tl.start('L4'), L5: tl.s
   too: tl.word('L2', 'too'), wall: tl.word('L4', 'wall'), door: tl.word('L4', 'door'), window: tl.word('L4', 'window'), work: tl.word('L5', 'work'), mistakes: tl.word('L5', 'mistakes') };
 K.rooms = [0, 1, 2, 3, 4, 5].map((i) => K.L3 + 0.1 + i * 0.1);
 const PORTAL = [K.rooms[5] + 0.25, K.rooms[5] + 0.65];   // diamond opens in the tile and swallows the view
-const BACK = [K.wall - 0.55, K.wall + 0.5], END = BACK[1];   // walk-through runs from the portal until it cranes back out over the house
+const BACK = [K.wall - 0.55, K.wall + 0.85], END = BACK[1];   // walk-through runs from the portal until it cranes back out over the house
 const KEYW = [K.hundred, K.too, K.wall, K.door, K.window, K.L5 + 0.5];
 const smooth = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));
 
@@ -76,8 +76,8 @@ const A = { s: 8.0, yaw: -0.60, pitch: 0.98, tx: 960, ty: 560 }, A2 = { s: 8.5, 
 const B = { s: 17, yaw: -0.70, pitch: 0.95, tx: 960, ty: 640 }, B2 = { s: 18.2, yaw: -0.74, pitch: 0.95, tx: 960, ty: 640 };      // the plot + panel
 const C = { s: 25, yaw: -0.84, pitch: 0.94, tx: 1000, ty: 600 }, C2 = { s: 25.6, yaw: -0.86, pitch: 0.94, tx: 1000, ty: 600 };    // the house
 const D = { s: 27, yaw: -1.30, pitch: 0.86, tx: 1250, ty: 600 }, D2 = { s: 28, yaw: -1.38, pitch: 0.86, tx: 1250, ty: 600 };    // placement: house right, list left
-const E = { s: 24, yaw: -1.15, pitch: 1.06, tx: 960, ty: 350 }, E2 = { s: 25, yaw: -0.8, pitch: 1.04, tx: 960, ty: 350 };       // title: slow orbit above the block
-const rig = camSpline([HOLD(0, A), HOLD(1.6, A2), HOLD(2.7, B), HOLD(6.0, B2), HOLD(6.8, C), HOLD(PORTAL[0], C2), HOLD(BACK[1], D), HOLD(K.L5 + 0.1, D2), HOLD(K.L5 + 1.3, E), HOLD(K.L5 + 6.5, E2), HOLD(30, E2)]);
+const E = { s: 25, yaw: -1.28, pitch: 1.0, tx: 960, ty: 360 }, E2 = { s: 25.5, yaw: -0.95, pitch: 1.02, tx: 960, ty: 355 };       // title: slow orbit above the block
+const rig = camSpline([HOLD(0, A), HOLD(1.6, A2), HOLD(2.7, B), HOLD(6.0, B2), HOLD(6.8, C), HOLD(PORTAL[0], C2), HOLD(BACK[1], D), HOLD(K.L5 - 0.3, D2), HOLD(K.L5 + 1.6, E), HOLD(K.L5 + 6.5, E2), HOLD(30, E2)]);
 const fovFor = (pos) => { const d = pos.length(); return 16 + 44 * smooth((85 - d) / 55); };
 const O3 = new THREE.Vector3(0, 0, 0);
 const LIFT = new THREE.Vector3(0, 1.6 * FT, 0), WL = (x, y, z) => W(x, y, z).add(LIFT);   // the hero tile is lifted
@@ -134,7 +134,7 @@ window.renderAt = function (t) {
   const inPortal = t >= PORTAL[0] && t < PORTAL[1];
   sceneAt(t - 1 / 60); const p0 = stage.camera.position.clone(); sceneAt(t); const moved = p0.distanceTo(stage.camera.position);
   const n = !inPortal && moved > 0.35 ? 6 : 1;
-  for (let i = 0; i < n; i++) { if (i) sceneAt(t - i / 360); const img = stage.render(); axc.globalAlpha = 1 / (i + 1); axc.drawImage(img, 0, 0); }
+  for (let i = 0; i < n; i++) { if (i) sceneAt(t - i / 540); const img = stage.render(); axc.globalAlpha = 1 / (i + 1); axc.drawImage(img, 0, 0); }
   axc.globalAlpha = 1; if (n > 1) sceneAt(t);
   if (inPortal) { // render the walk-through start and show it inside a growing diamond centred on the front door
     const u = smooth(U.prog(t, PORTAL[0], PORTAL[1])); const c = stage.project(W(5.5, 3, 1.6)); const R = U.lerp(0, 2600, Math.pow(u, 1.6));
