@@ -1,0 +1,367 @@
+[
+{
+"id": "L1",
+"sec": 0,
+"text": "Most house problems don't come from bad luck."
+},
+{
+"id": "L2",
+"sec": 0,
+"text": "Cracks, leaks, damp walls, broken budgets: they usually come from the same ten mistakes, made again and again on site after site."
+},
+{
+"id": "L3",
+"sec": 0,
+"text": "The good news is that every one of them can be avoided, if you know what to watch for."
+},
+{
+"id": "L4",
+"sec": 0,
+"text": "Here they are, in the order you'd meet them while building, and exactly how to avoid each one."
+},
+{
+"id": "S1_1",
+"sec": 1,
+"text": "Mistake one: skipping the soil test."
+},
+{
+"id": "S1_2",
+"sec": 1,
+"text": "Everything you build sits on the soil, and the foundation design depends on what that soil can carry."
+},
+{
+"id": "S1_3",
+"sec": 1,
+"text": "Two plots on the same street can be very different underneath."
+},
+{
+"id": "S1_4",
+"sec": 1,
+"text": "Ask your engineer whether your plot needs a soil test, and if it does, get it done before the foundation is designed, then follow what it says."
+},
+{
+"id": "S1_5",
+"sec": 1,
+"text": "Mistake two: starting without approved drawings."
+},
+{
+"id": "S1_6",
+"sec": 1,
+"text": "Build without an approved plan, and you risk problems with loans, with the local authority, and when you sell."
+},
+{
+"id": "S1_7",
+"sec": 1,
+"text": "Get the plan approved first, and make sure the structural drawings, with sizes of footings, columns, beams and steel, are actually on site and followed."
+},
+{
+"id": "S1_8",
+"sec": 1,
+"text": "A drawing locked in someone's office doesn't help the mason."
+},
+{
+"id": "S2_1",
+"sec": 2,
+"text": "Mistake three: changing the foundation on site to save money."
+},
+{
+"id": "S2_2",
+"sec": 2,
+"text": "It happens more than you'd think: footings made a little smaller, a little shallower, or with less steel, because \"it's enough\"."
+},
+{
+"id": "S2_3",
+"sec": 2,
+"text": "Footings are designed for the loads of your house."
+},
+{
+"id": "S2_4",
+"sec": 2,
+"text": "Never change them without your engineer's written approval."
+},
+{
+"id": "S2_5",
+"sec": 2,
+"text": "Mistake four: no proper protection against damp at plinth level."
+},
+{
+"id": "S2_6",
+"sec": 2,
+"text": "Moisture from the ground can climb up into the walls."
+},
+{
+"id": "S2_7",
+"sec": 2,
+"text": "Once it's inside, it shows as peeling paint, salt marks and musty rooms, and it's very hard to fix later."
+},
+{
+"id": "S2_8",
+"sec": 2,
+"text": "Ask your engineer what damp protection your plinth needs, and make sure it's done before the walls go up."
+},
+{
+"id": "S3_1",
+"sec": 3,
+"text": "Mistake five: not checking the steel before the slab is poured."
+},
+{
+"id": "S3_2",
+"sec": 3,
+"text": "Once concrete covers it, you can never see it again."
+},
+{
+"id": "S3_3",
+"sec": 3,
+"text": "So before the concrete arrives, check the steel against the drawing: the number of bars, their size, the spacing, and the cover blocks that keep steel away from the formwork."
+},
+{
+"id": "S3_4",
+"sec": 3,
+"text": "Better still, have your engineer inspect it and sign off."
+},
+{
+"id": "S3_5",
+"sec": 3,
+"text": "Mistake six: poor curing."
+},
+{
+"id": "S3_6",
+"sec": 3,
+"text": "Concrete doesn't get strong by drying out; it gets strong by staying wet while it sets."
+},
+{
+"id": "S3_7",
+"sec": 3,
+"text": "If it's left in the sun without water, it can end up weaker and more likely to crack."
+},
+{
+"id": "S3_8",
+"sec": 3,
+"text": "Ask your engineer how long to cure each part, and make sure someone is actually doing it every day, not just on the first."
+},
+{
+"id": "S4_1",
+"sec": 4,
+"text": "Mistake seven: no plan for pipes and wires."
+},
+{
+"id": "S4_2",
+"sec": 4,
+"text": "If plumbing and electrical routes aren't marked before plastering, walls get broken later to run them, again and again."
+},
+{
+"id": "S4_3",
+"sec": 4,
+"text": "Decide where every switch, light, socket, tap and drain goes, and run the conduits and pipes before the plaster."
+},
+{
+"id": "S4_4",
+"sec": 4,
+"text": "Mistake eight: bathrooms placed on different sides of each floor."
+},
+{
+"id": "S4_5",
+"sec": 4,
+"text": "Pipes then have to cross the house, with long horizontal runs that block easily and leak at the joints."
+},
+{
+"id": "S4_6",
+"sec": 4,
+"text": "Stack bathrooms and kitchens above each other, so pipes drop straight down."
+},
+{
+"id": "S5_1",
+"sec": 5,
+"text": "Mistake nine: rushing the finishes."
+},
+{
+"id": "S5_2",
+"sec": 5,
+"text": "Plastering over walls that are still wet."
+},
+{
+"id": "S5_3",
+"sec": 5,
+"text": "Tiling a bathroom without checking the slope to the drain."
+},
+{
+"id": "S5_4",
+"sec": 5,
+"text": "Painting before the plaster has dried."
+},
+{
+"id": "S5_5",
+"sec": 5,
+"text": "Each shortcut saves a few days, and each one shows up later as cracks, damp patches, loose tiles or standing water."
+},
+{
+"id": "S5_6",
+"sec": 5,
+"text": "Give every stage the time it needs."
+},
+{
+"id": "S6_1",
+"sec": 6,
+"text": "And mistake ten: paying big advances."
+},
+{
+"id": "S6_2",
+"sec": 6,
+"text": "When too much money is paid before work is done, you lose control of the project."
+},
+{
+"id": "S6_3",
+"sec": 6,
+"text": "Tie every payment to a completed and checked stage."
+},
+{
+"id": "S6_4",
+"sec": 6,
+"text": "Put the payment schedule in a written agreement, and keep every receipt."
+},
+{
+"id": "S6_5",
+"sec": 6,
+"text": "Before you sign, ask your advocate or CA to review the contract."
+},
+{
+"id": "S7_1",
+"sec": 7,
+"text": "Here's a simple routine that prevents most of these ten."
+},
+{
+"id": "S7_2",
+"sec": 7,
+"text": "Keep the approved and structural drawings on site, in a plastic sleeve, where the mason can see them."
+},
+{
+"id": "S7_3",
+"sec": 7,
+"text": "Before every concrete pour, call your engineer to check the steel and the formwork."
+},
+{
+"id": "S7_4",
+"sec": 7,
+"text": "Take dated photos of every stage, especially of what will be hidden later, like steel, pipes and waterproofing."
+},
+{
+"id": "S7_5",
+"sec": 7,
+"text": "Keep a notebook of what was done each day and what was paid."
+},
+{
+"id": "S7_6",
+"sec": 7,
+"text": "And never release a payment for a stage until it's been checked."
+},
+{
+"id": "S7_7",
+"sec": 7,
+"text": "It takes a few minutes a day, and it protects the biggest investment most families ever make."
+},
+{
+"id": "S8_1",
+"sec": 8,
+"text": "Here's the same list as ten quick checks you can do yourself."
+},
+{
+"id": "S8_2",
+"sec": 8,
+"text": "Before you start: do we have a soil test report, if the engineer asked for one?"
+},
+{
+"id": "S8_3",
+"sec": 8,
+"text": "Are the approved and structural drawings on site?"
+},
+{
+"id": "S8_4",
+"sec": 8,
+"text": "At the foundation: do the footings match the drawing in size and depth?"
+},
+{
+"id": "S8_5",
+"sec": 8,
+"text": "Is the plinth damp protection done before the walls?"
+},
+{
+"id": "S8_6",
+"sec": 8,
+"text": "At the structure: has the engineer checked the steel before the pour?"
+},
+{
+"id": "S8_7",
+"sec": 8,
+"text": "Is someone curing the slab and columns every day?"
+},
+{
+"id": "S8_8",
+"sec": 8,
+"text": "For services: are pipe and wire routes marked before plastering?"
+},
+{
+"id": "S8_9",
+"sec": 8,
+"text": "Are the bathrooms stacked?"
+},
+{
+"id": "S8_10",
+"sec": 8,
+"text": "At finishing: are walls dry before paint?"
+},
+{
+"id": "S8_11",
+"sec": 8,
+"text": "Do bathroom floors slope to the drain?"
+},
+{
+"id": "S8_12",
+"sec": 8,
+"text": "For payments: is every payment linked to a checked stage?"
+},
+{
+"id": "S8_13",
+"sec": 8,
+"text": "Ten questions, and each one takes a minute to ask."
+},
+{
+"id": "S9_1",
+"sec": 9,
+"text": "And if you discover one of these mistakes after it's happened?"
+},
+{
+"id": "S9_2",
+"sec": 9,
+"text": "Don't hide it, and don't let work carry on over it."
+},
+{
+"id": "S9_3",
+"sec": 9,
+"text": "Stop that part of the work."
+},
+{
+"id": "S9_4",
+"sec": 9,
+"text": "Take dated photos."
+},
+{
+"id": "S9_5",
+"sec": 9,
+"text": "Call your engineer, explain what happened, and ask for a written fix before the next stage starts."
+},
+{
+"id": "S9_6",
+"sec": 9,
+"text": "Some mistakes are easy to correct early and almost impossible later, once they're buried under concrete or plaster."
+},
+{
+"id": "S9_7",
+"sec": 9,
+"text": "Fixing it now is always cheaper than fixing it after."
+},
+{
+"id": "S10_1",
+"sec": 10,
+"text": "Ten mistakes, and all of them avoidable with one simple habit: check before you pour, and check before you pay."
+}
+]
