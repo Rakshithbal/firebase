@@ -94,7 +94,7 @@ function sceneAt(t) {
   tileRoot.visible = true; tileRoot.position.set(0, 1.6 * FT, 0); tileRoot.rotation.set(0, 0, 0); tileRoot.scale.setScalar(1);
   house.ground.doors.forEach((d, i) => (d.open = i === 0 ? 0.35 : 0.06)); (upper.doors || []).forEach((d) => (d.open = 0.06));
   house.buildIn(1000, { slab: [0, 0.1], shell: [0, 0.1], rooms: [0, 0, 0, 0, 0, 0], door: [0, 0.1], window: [0, 0.1], landscape: [0, 0.1] });
-  upper.group.position.y = upperY0; upper.group.visible = true;
+  upper.group.position.set(0, upperY0, 0); upper.group.visible = true; upper.group.scale.set(1, 1, 1);
   house.trees.forEach((tr, i) => (tr.g.rotation.z = Math.sin(t * 1.4 + i * 1.7) * 0.025));
   house.glowWalls(0); house.glowWindows(0); house.ground.doorMaterial.emissiveIntensity = 0.25; stage.setAO(1);
   stage.sun.intensity = sun0; stage.hemi.intensity = hemi0;
