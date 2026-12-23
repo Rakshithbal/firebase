@@ -1,0 +1,47 @@
+{
+ "total_duration": 31.81,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.747,
+   "vo": "\"Lump sum.\" Two words that can hide the most in a quote."
+  },
+  {
+   "id": 2,
+   "start": 4.097,
+   "end": 7.404,
+   "vo": "A lump-sum line gives one number for a lot of work."
+  },
+  {
+   "id": 3,
+   "start": 7.804,
+   "end": 11.998,
+   "vo": "You can't see what's included, so you can't compare it, or check it later."
+  },
+  {
+   "id": 4,
+   "start": 12.448,
+   "end": 18.197,
+   "vo": "Ask your contractor to break big lines into parts: materials, labour and quantities."
+  },
+  {
+   "id": 5,
+   "start": 18.497,
+   "end": 22.28,
+   "vo": "Especially for plastering, plumbing, electricals and finishing."
+  },
+  {
+   "id": 6,
+   "start": 22.78,
+   "end": 26.592,
+   "vo": "It's not about distrust. It's about knowing what you're paying for."
+  },
+  {
+   "id": 7,
+   "start": 26.942,
+   "end": 29.011,
+   "vo": "Save this before you compare quotes."
+  }
+ ]
+}

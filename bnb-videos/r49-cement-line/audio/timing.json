@@ -1,0 +1,47 @@
+{
+ "total_duration": 32.4,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.577,
+   "vo": "One line in your quote decides your cement bill. Here's how to read it."
+  },
+  {
+   "id": 2,
+   "start": 4.927,
+   "end": 9.337,
+   "vo": "This is a sample quote, made for illustration. Look at the cement line."
+  },
+  {
+   "id": 3,
+   "start": 9.737,
+   "end": 13.966,
+   "vo": "If it only says \"cement, as required\", there's nothing to check later."
+  },
+  {
+   "id": 4,
+   "start": 14.416,
+   "end": 18.634,
+   "vo": "A clear line says the type of cement, which work it's for, and the quantity."
+  },
+  {
+   "id": 5,
+   "start": 18.934,
+   "end": 24.241,
+   "vo": "Ask your contractor to fill in all three, and to explain how the quantity was worked out."
+  },
+  {
+   "id": 6,
+   "start": 24.741,
+   "end": 27.389,
+   "vo": "Then your engineer can check it against the drawing."
+  },
+  {
+   "id": 7,
+   "start": 27.739,
+   "end": 29.598,
+   "vo": "Save this before you sign a quote."
+  }
+ ]
+}

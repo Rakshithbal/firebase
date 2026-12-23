@@ -1,0 +1,47 @@
+{
+ "total_duration": 33.62,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.716,
+   "vo": "Is the steel in your quote close to what your drawing needs? You can ask."
+  },
+  {
+   "id": 2,
+   "start": 5.066,
+   "end": 10.106,
+   "vo": "Steel is usually quoted by weight. The drawing shows the bars that are needed."
+  },
+  {
+   "id": 3,
+   "start": 10.506,
+   "end": 15.552,
+   "vo": "Your engineer can work out an estimate from the drawing, called a bar bending schedule."
+  },
+  {
+   "id": 4,
+   "start": 16.002,
+   "end": 19.0,
+   "vo": "Ask for it, and compare it with the quantity in the quote."
+  },
+  {
+   "id": 5,
+   "start": 19.3,
+   "end": 25.67,
+   "vo": "A big gap either way is worth a question. Too little can be a safety problem. Too much is your money."
+  },
+  {
+   "id": 6,
+   "start": 26.17,
+   "end": 28.548,
+   "vo": "Then check deliveries against what's billed."
+  },
+  {
+   "id": 7,
+   "start": 28.898,
+   "end": 30.816,
+   "vo": "Save this before you order steel."
+  }
+ ]
+}
