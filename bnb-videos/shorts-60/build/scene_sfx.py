@@ -51,6 +51,10 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'T09-E': [(A.s_paper, 'photos', .5), (A.s_paper, 'inside', .5), (A.s_pop, 'stages', .5), (A.s_pop, 'person', .5)],
  'T10-B': [(A.s_paper, .2, .5), (A.s_pop, 'approval', .4), (A.s_scribble, 'start', .4)], 'T10-C': [(A.s_pop, 'loan', .5), (A.s_click, 'napkin', .6), (A.s_stamp, 'napkin', .8), (A.s_swish, 'wiping', .5)],
  'T10-E': [(A.s_paper, .05, .5), (A.s_stamp, 'approved', .9), (A.s_scribble, 'build', .5), (A.s_pop, 'change', .5), (A.s_pop, 'engineer', .5)],
+ 'T12-B': [(A.s_paper, .1, .5), (A.s_paper, .3, .5), (A.s_pop, 'same', .5)], 'T12-C': [(A.s_lens, 'inside', .5), (A.s_crack, 'wrong', .4), (A.s_drop, 'sulk', .5)],
+ 'T12-E': [(A.s_paper, 'plywood', .5), (A.s_paper, 'block', .5), (A.s_scribble, 'carpenter', .5), (A.s_scribble, 'quote', .5)],
+ 'T16-B': [(A.s_paper, .4, .5), (A.s_paper, .7, .5), (A.s_click, 'somewhere', .5)], 'T16-C': [(A.s_whoosh, 'years', .6), (A.s_paper, 'need', .5), (A.s_pop, 'offers', .6), (A.s_drop, 'chilli', .5)],
+ 'T16-E': [(A.s_paper, .1, .5), *[(A.s_tick, w, .5) for w in ('approved', 'completion', 'property', 'khata', 'tax', 'bills', 'warranties')], (A.s_pop, 'digital', .5)],
  'T13-B': [(A.s_paper, .3, .6), (A.s_pop, 'pay', .5)], 'T13-C': [(A.s_whoosh, .2, .6), (A.s_swish, .6, .4), (A.s_drop, 'work', .4)],
  'T13-E': [(A.s_paper, 'what', .5), (A.s_paper, 'how', .5), (A.s_paper, 'if', .5), (A.s_scribble, 'keep', .5)],
 }

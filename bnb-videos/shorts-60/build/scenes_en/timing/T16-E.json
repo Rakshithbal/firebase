@@ -1,0 +1,115 @@
+{
+ "id": "T16-E",
+ "lang": "en",
+ "total": 10.4,
+ "fps": 30,
+ "w": 1080,
+ "h": 1920,
+ "scenes": [
+  {
+   "id": "T16-E",
+   "start": 0,
+   "dur": 10.4,
+   "vo_start": 0.15,
+   "vo_dur": 9.77,
+   "text": "Keep one file: approved plan, completion papers, property papers, khata, tax receipts, bills and warranties. Plus a digital copy.",
+   "words": [
+    {
+     "w": "Keep",
+     "s": 0.15,
+     "e": 0.526
+    },
+    {
+     "w": "one",
+     "s": 0.526,
+     "e": 0.826
+    },
+    {
+     "w": "file:",
+     "s": 0.826,
+     "e": 1.202
+    },
+    {
+     "w": "approved",
+     "s": 1.382,
+     "e": 2.045
+    },
+    {
+     "w": "plan,",
+     "s": 2.045,
+     "e": 2.413
+    },
+    {
+     "w": "completion",
+     "s": 2.533,
+     "e": 3.312
+    },
+    {
+     "w": "papers,",
+     "s": 3.312,
+     "e": 3.808
+    },
+    {
+     "w": "property",
+     "s": 3.928,
+     "e": 4.565
+    },
+    {
+     "w": "papers,",
+     "s": 4.565,
+     "e": 5.06
+    },
+    {
+     "w": "khata,",
+     "s": 5.181,
+     "e": 5.602
+    },
+    {
+     "w": "tax",
+     "s": 5.602,
+     "e": 5.883
+    },
+    {
+     "w": "receipts,",
+     "s": 5.883,
+     "e": 6.515
+    },
+    {
+     "w": "bills",
+     "s": 6.635,
+     "e": 7.03
+    },
+    {
+     "w": "and",
+     "s": 7.03,
+     "e": 7.294
+    },
+    {
+     "w": "warranties.",
+     "s": 7.294,
+     "e": 8.018
+    },
+    {
+     "w": "Plus",
+     "s": 8.408,
+     "e": 8.786
+    },
+    {
+     "w": "a",
+     "s": 8.786,
+     "e": 8.937
+    },
+    {
+     "w": "digital",
+     "s": 8.937,
+     "e": 9.542
+    },
+    {
+     "w": "copy.",
+     "s": 9.542,
+     "e": 9.92
+    }
+   ]
+  }
+ ]
+}
