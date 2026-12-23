@@ -10,6 +10,7 @@ const backOut = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1,
 const M = (color, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0 }, extra));
 
 export function buildGarden(W, opt = {}) {
+  const DX = (opt.pw || 20) - 20, DY = (opt.pd || 30) - 30;   // hero plot size beyond 20 × 30
   const group = new THREE.Group(), items = [], trees = [];
   const mats = { grass: M('#8DB86A'), path: M('#EFE6D6', { roughness: 0.7 }), leaf: M('#5E9E4A'), leaf2: M('#7DB45A'), hedge: M('#4F8C40'),
     trunk: M('#8A6446'), soil: M('#7A5A40'), flower: M('#F2500A', { roughness: 0.45 }), bench: M('#9A7656'), metal: M('#4A4744', { roughness: 0.4, metalness: 0.4 }),
@@ -19,7 +20,7 @@ export function buildGarden(W, opt = {}) {
   const item = (g, a, b, mode = 'all') => { g.visible = false; group.add(g); const it = { g, a, b, mode }; items.push(it); return it; };
 
   // ---- 1. back garden tile
-  const x0 = -30.6, x1 = 50.6, y0 = 34.2, y1 = 47, TH = 2.4, gw = x1 - x0, gd = y1 - y0, gc = W((x0 + x1) / 2, (y0 + y1) / 2, 0);
+  const x0 = -30.6, x1 = 50.6 + DX, y0 = 34.2 + DY, y1 = 47 + DY, TH = 2.4, gw = x1 - x0, gd = y1 - y0, gc = W((x0 + x1) / 2, (y0 + y1) / 2, 0);
   const tileG = new THREE.Group(); tileG.position.copy(gc);
   tileG.add(mesh(new RoundedBoxGeometry(gw, TH, gd, 5, 1.4), mats.grass, new THREE.Vector3(0, -TH / 2, 0)));
   // curved footpath: flat ribbon along a gentle S-curve across the tile
@@ -38,25 +39,25 @@ export function buildGarden(W, opt = {}) {
     const lm = i % 2 ? mats.leaf : mats.leaf2; g.add(mesh(new THREE.IcosahedronGeometry(r, i % 3 === 0 ? 0 : 1), lm, new THREE.Vector3(0, th + r * 0.8, 0)));
     if (h > 9) g.add(mesh(new THREE.IcosahedronGeometry(r * 0.62, 0), lm, new THREE.Vector3(r * 0.45, th + r * 1.55, r * 0.2)));
     trees.push(g); return g; }
-  [[-24, 41.5, 11], [-12, 44, 8], [-1, 39.2, 12], [13, 44.5, 7.5], [27, 39.5, 10], [38, 44, 9], [46, 39.8, 7]].forEach(([x, y, h], i) => item(tree(x, y, h, i), 0.5 + i * 0.1, 0.9 + i * 0.1));
+  [[-24, 41.5, 11], [-12, 44, 8], [-1, 39.2, 12], [13, 44.5, 7.5], [27, 39.5, 10], [38, 44, 9], [46, 39.8, 7]].forEach(([x, y, h], i) => item(tree(x > 20 ? x + DX : x, y + DY, h, i), 0.5 + i * 0.1, 0.9 + i * 0.1));
   // hedge rows (rounded boxes)
-  [[-29, 46, -17, 46], [4, 35.4, 20, 35.4], [30, 46, 44, 46]].forEach(([a, b, c, d], i) => { const len = Math.hypot(c - a, d - b), g = new THREE.Group(); g.position.copy(W((a + c) / 2, (b + d) / 2, 0));
+  [[-29, 46 + DY, -17, 46 + DY], [4, 35.4 + DY, 20 + DX, 35.4 + DY], [30 + DX, 46 + DY, 44 + DX, 46 + DY]].forEach(([a, b, c, d], i) => { const len = Math.hypot(c - a, d - b), g = new THREE.Group(); g.position.copy(W((a + c) / 2, (b + d) / 2, 0));
     g.add(mesh(new RoundedBoxGeometry(len, 1.8, 1.6, 3, 0.6), mats.hedge, new THREE.Vector3(0, 0.9, 0))); g.rotation.y = Math.atan2(-(d - b), c - a); item(g, 0.7 + i * 0.12, 1.05 + i * 0.12); });
   // flower beds with small orange clusters
-  [[-6, 43.5], [32, 36.6]].forEach(([x, y], i) => { const g = new THREE.Group(); g.position.copy(W(x, y, 0));
+  [[-6, 43.5 + DY], [32 + DX, 36.6 + DY]].forEach(([x, y], i) => { const g = new THREE.Group(); g.position.copy(W(x, y, 0));
     g.add(mesh(new RoundedBoxGeometry(6, 0.7, 2.6, 3, 0.3), mats.soil, new THREE.Vector3(0, 0.35, 0)));
     for (let k = 0; k < 7; k++) { const fx = -2.3 + k * 0.77, fz = (k % 2 ? 0.5 : -0.5); g.add(mesh(new THREE.IcosahedronGeometry(0.42, 0), k % 3 === 1 ? mats.leaf2 : mats.flower, new THREE.Vector3(fx, 1.0, fz))); }
     item(g, 0.9 + i * 0.15, 1.25 + i * 0.05); });
   // bench beside the path
-  { const g = new THREE.Group(); g.position.copy(W(19, 39.6, 0)); g.add(mesh(new RoundedBoxGeometry(4.4, 0.35, 1.4, 2, 0.12), mats.bench, new THREE.Vector3(0, 1.4, 0)));
+  { const g = new THREE.Group(); g.position.copy(W(19 + DX, 39.6 + DY, 0)); g.add(mesh(new RoundedBoxGeometry(4.4, 0.35, 1.4, 2, 0.12), mats.bench, new THREE.Vector3(0, 1.4, 0)));
     g.add(mesh(new RoundedBoxGeometry(4.4, 1.0, 0.25, 2, 0.1), mats.bench, new THREE.Vector3(0, 2.1, -0.6))); [-1.8, 1.8].forEach((x) => g.add(mesh(new THREE.BoxGeometry(0.25, 1.4, 1.2), mats.metal, new THREE.Vector3(x, 0.7, 0))));
     item(g, 1.0, 1.3); }
 
   // ---- 2. street trees in planters along the sidewalk
-  [-24, -9, 29, 44].forEach((x, i) => { const g = new THREE.Group(); g.position.copy(W(x, -4.2, 0)); g.add(mesh(new RoundedBoxGeometry(2.6, 0.9, 2.6, 2, 0.2), mats.planter, new THREE.Vector3(0, 0.45, 0)));
+  [-24, -9, 29 + DX, 44 + DX].forEach((x, i) => { const g = new THREE.Group(); g.position.copy(W(x, -4.2, 0)); g.add(mesh(new RoundedBoxGeometry(2.6, 0.9, 2.6, 2, 0.2), mats.planter, new THREE.Vector3(0, 0.45, 0)));
     const t = tree(0, 0, 8 + (i % 2) * 1.5, i + 3); t.position.set(0, 0.8, 0); g.add(t); item(g, 0.7 + i * 0.12, 1.0 + i * 0.1); });
   // ---- 3. street lamps
-  [-2, 26, 52].forEach((x, i) => { const g = new THREE.Group(); g.position.copy(W(x, -4.4, 0)); g.add(mesh(new THREE.CylinderGeometry(0.16, 0.22, 11, 8), mats.metal, new THREE.Vector3(0, 5.5, 0)));
+  [-2, 26 + DX, 52 + DX].forEach((x, i) => { const g = new THREE.Group(); g.position.copy(W(x, -4.4, 0)); g.add(mesh(new THREE.CylinderGeometry(0.16, 0.22, 11, 8), mats.metal, new THREE.Vector3(0, 5.5, 0)));
     g.add(mesh(new THREE.BoxGeometry(0.2, 0.2, 1.6), mats.metal, new THREE.Vector3(0, 10.9, 0.8))); g.add(mesh(new RoundedBoxGeometry(1.3, 0.55, 1.3, 2, 0.18), mats.lamp, new THREE.Vector3(0, 10.65, 1.6)));
     item(g, 0.8 + i * 0.15, 1.15 + i * 0.1, 'y'); });
 
