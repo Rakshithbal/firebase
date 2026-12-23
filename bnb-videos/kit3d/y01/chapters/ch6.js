@@ -15,8 +15,8 @@ export default function (env) {
   ];
   // camera: push out to a wide hero framing (house high, clear of the title card), slow orbit, then slide the house right for the checklist
   const keys = [
-    HOLD(from + 1.0, { s: 22, yaw: -1.2, pitch: 0.98, tx: 960, ty: 380 }),
-    HOLD(tTitleOut - 0.2, { s: 22.5, yaw: -1.02, pitch: 0.98, tx: 960, ty: 380 }),
+    HOLD(from + 1.0, { s: 21, yaw: -1.2, pitch: 0.98, tx: 960, ty: 360 }),
+    HOLD(tTitleOut - 0.2, { s: 21.5, yaw: -1.02, pitch: 0.98, tx: 960, ty: 360 }),
     HOLD(tList + 0.9, { s: 23, yaw: -0.88, pitch: 0.96, tx: 1270, ty: 470 }),
     HOLD(to + 0.5, { s: 23.6, yaw: -0.6, pitch: 0.96, tx: 1270, ty: 470 }),
   ];

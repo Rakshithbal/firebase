@@ -131,8 +131,8 @@ function sceneAt(t) {
   city.set(t); garden.set(t); city.group.scale.y = Math.max(0.001, cityLevel(t));   // neighbours sink away for the title: the hero house ends alone
   const dr = U.prog(t, 0.55, 1.25); tileRoot.visible = dr > 0.001; tileRoot.position.y = (1 - U.backOut(dr)) * 14 * FT + 1.6 * FT;   // hero tile floats a little above the neighbours
   tileRoot.scale.setScalar(U.lerp(0.85, 1, U.easeOut(dr)) * (1 - 0.06 * U.bump(t, K.too + 0.25, 0.45)));
+  house.ground.doors.forEach((d, i) => (d.open = t < BACK[1] + 0.2 ? WALK_DOORS(i) : (i === 0 ? 0.35 : 0.06)));
   house.buildIn(t, { slab: [0.9, 1.4], shell: [K.L3, K.L3 + 0.55], rooms: K.rooms, door: [PORTAL[0] - 0.4, PORTAL[0]], window: [K.window - 0.05, K.window + 0.45], landscape: [1.1, 1.7] });
-  house.ground.doors.forEach((d, i) => (d.open = t < BACK[1] + 0.2 ? WALK_DOORS(i) : 0.75));
   house.trees.forEach((tr, i) => (tr.g.rotation.z = Math.sin(t * 1.4 + i * 1.7) * 0.025));
   DIM = Math.max(...KEYW.map((k) => U.bump(t, k + 0.2, 0.34))); stage.sun.intensity = sun0 * (1 - 0.3 * DIM); stage.hemi.intensity = hemi0 * (1 - 0.3 * DIM);
   house.glowWalls(3.2 * U.bump(t, K.wall + 0.15, 0.34)); house.glowWindows(1.4 * U.bump(t, K.window + 0.25, 0.36));
