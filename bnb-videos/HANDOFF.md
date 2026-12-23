@@ -84,3 +84,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 
 ## Look decided (22 Dec): vivid
 - All ten videos (Y01–Y10) use the kit's **vivid** look: warm sand→terracotta gradient, stronger shadows, glowing BNB orange, teal second accent only for water / pipes / "correct" ticks. It is now the kit default (`createStage({ look: 'vivid' })`). Comparison: `kit3d/demo/palette_golden_vs_vivid.jpg`.
+
+## 23 Dec — Y01 opening style LOCKED: warm tile v3
+- Scene: `kit3d/y01/opening_tile20w.js` (page `tile20w.html`). Look `sand` (warm one-colour world, `monoSkin`), city block `kit/city.js` + garden `kit/garden.js` (mirrored, neighbours low-contrast), warm natural interior, hero tile lifted 1.6 ft with orange→red light strip, dark glass panel/cards.
+- Camera rules (from the reference isometric explainer): held framings joined by slow pushes; objects move while the camera rests; diamond "portal" into a walk-through with held beats (doorway, corner, passage, bed), crane up and back out; neighbours sink away for the title.
+- PC render: `bnb\bnb-kit` (sparse clone of this branch, kit3d only; node_modules copied from render-test). Start `python -m http.server 8790` in `bnb-kit/bnb-videos`, then `sh y01/build_tile20w_pc.sh` in kit3d → `y01/out/Y01_opening_v3_LOCKED_pc.mp4`. 0.49 s/frame on the Intel iGPU (Chrome did not pick the RTX 3050 Ti; forcing it should be faster).
+- Final file on the PC: `bnb\Y01_opening_v3_LOCKED.mp4`. Audio `kit3d/y01/audio_0_20.m4a` (draft Kokoro voice; re-voice with Ruhaan later).
+- Next: full Y01 (chapters 1–6) in this style, rendered on the PC.
