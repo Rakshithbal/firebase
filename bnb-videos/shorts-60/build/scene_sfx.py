@@ -29,14 +29,20 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'T03-E': [(A.s_scribble, 'item', .4), (A.s_scribble, 'included', .4), (A.s_scribble, 'sign', .6)],
  'T07-B': [(A.s_whoosh, .1, .5), (A.s_pop, 'buy', .4)], 'T07-C': [(A.s_whoosh, .2, .6), (A.s_crack, .9, .5), (A.s_pop, 'nobody', .6), (A.s_pop, 'remembers', .6)],
  'T07-E': [(A.s_tick, 'buys', .7), (A.s_tick, 'grade', .7), (A.s_tick, 'checks', .7)],
+ 'T02-B': [(A.s_scribble, .1, .4), (A.s_click, 'water', .8)], 'T02-C': [(A.s_scribble, 'sun', .4), (A.s_crack, 'cracks', .6), (A.s_drop, 'thirsty', .5)],
+ 'T02-E': [(A.s_scribble, .1, .4), (A.s_scribble, 'ask', .5), (A.s_pop, 'who', .6)],
+ 'T06-B': [(A.s_scribble, .1, .4), (A.s_swish, 'paint', .5)], 'T06-C': [(A.s_stamp, 'knock', .5), (A.s_stamp, ('knock', 1), .5), (A.s_scribble, 'hollow', .5)],
  'T13-B': [(A.s_paper, .3, .6), (A.s_pop, 'pay', .5)], 'T13-C': [(A.s_whoosh, .2, .6), (A.s_swish, .6, .4), (A.s_drop, 'work', .4)],
  'T13-E': [(A.s_paper, 'what', .5), (A.s_paper, 'how', .5), (A.s_paper, 'if', .5), (A.s_scribble, 'keep', .5)],
 }
 for sid in sys.argv[2:]:
     T = json.load(open(f'{D}/timing/{sid}.json')); sc = T['scenes'][0]; N = int(round(T['total'] * SR)); sfx = np.zeros((N, 2))
     def cue(w):
+        w, n = (w, 0) if isinstance(w, str) else w; k = 0
         for x in sc['words']:
-            if re.sub(r'[^a-z]', '', x['w'].lower()) == w: return x['s']
+            if re.sub(r'[^a-z]', '', x['w'].lower()) == w:
+                if k == n: return x['s']
+                k += 1
         raise KeyError((sid, w))
     for f, at, g in S.get(sid, []):
         x = f(); t = at if isinstance(at, (int, float)) else cue(at); s = int(round(t * SR))
