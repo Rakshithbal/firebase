@@ -42,14 +42,21 @@ export default function (env) {
   const ov = env.ov;
   const arrows = [ov.arrow([-7, 12, 9], [0.8, 12, 1.2], '#FFC76A', 0.22), ov.arrow([27, 18, 9], [19.2, 18, 1.2], '#FFC76A', 0.22), ov.arrow([10, 38, 9], [10, 29.2, 1.2], '#FFC76A', 0.22)];
   // ---- gate (two posts + rails), scooter, ghost car in the front strip
-  const gate = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: '#6E5A4A', roughness: 0.6 });
-    const post = (x) => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.6, 5, 0.6), m); p.position.copy(W(x, 0.4, 2.5)); p.castShadow = true; gate.add(p); };
-    post(5); post(15); for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.22, 0.22), m); r.position.copy(W(10, 0.4, 1.2 + k * 1.3)); r.castShadow = true; gate.add(r); }
-    for (let x = 6; x <= 14; x += 1) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.4, 0.12), m); b.position.copy(W(x, 0.4, 2.3)); gate.add(b); } }
+  const gate = new THREE.Group(), leaves = []; { const pm = new THREE.MeshStandardMaterial({ color: '#5E4A3C', roughness: 0.55 }), lm = new THREE.MeshStandardMaterial({ color: '#8A6E58', roughness: 0.5 }), im = new THREE.MeshStandardMaterial({ color: '#C9A887', roughness: 0.6 });
+    const post = (x) => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.0, 5.6, 1.0), pm); p.position.copy(W(x, 0.2, 2.8)); p.castShadow = true; gate.add(p);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.35, 1.3), pm); cap.position.copy(W(x, 0.2, 5.75)); gate.add(cap); };
+    post(3.9); post(16.1);
+    const leaf = (hx, dir) => { const g = new THREE.Group(), L = 5.5; g.position.copy(W(hx, 0.2, 0.3));
+      const box = (w, h, d, x, y, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(dir * x, y, 0); b.castShadow = true; g.add(b); };
+      box(L, 0.35, 0.35, L / 2, 0.3, lm); box(L, 0.35, 0.35, L / 2, 3.9, lm); box(0.35, 3.95, 0.35, 0.2, 2.1, lm); box(0.35, 3.95, 0.35, L - 0.2, 2.1, lm);
+      box(L - 0.7, 2.9, 0.16, L / 2, 2.1, im); gate.add(g); leaves.push({ g, dir }); };
+    leaf(4.4, 1); leaf(15.6, -1); }
   root.add(gate); env.mono(gate); gate.visible = false;
-  const scooter = env.makeFurniture({ type: 'scooter' }); scooter.position.copy(W(16.6, 2.6, 0)); scooter.rotation.y = 0.25; root.add(scooter); env.mono(scooter); scooter.visible = false;
-  const car = env.makeFurniture({ type: 'car' }); car.position.copy(W(8.5, 2.7, 0)); car.rotation.y = Math.PI / 2; root.add(car);
-  car.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0; o.material.depthWrite = false; o.castShadow = false; } }); car.visible = false;
+  const scooter = env.makeFurniture({ type: 'scooter' }); scooter.position.copy(W(17.6, 2.9, 0)); scooter.rotation.y = 0.25; root.add(scooter); env.mono(scooter); scooter.visible = false;
+  const car = env.makeFurniture({ type: 'car' }); car.position.copy(W(9.6, 2.9, 0.02)); car.rotation.y = Math.PI / 2; root.add(car);
+  const carEdge = new THREE.LineBasicMaterial({ color: BRAND.orange, transparent: true, opacity: 0, toneMapped: false });
+  car.traverse((o) => { if (o.isMesh) { o.material = new THREE.MeshStandardMaterial({ color: '#F6A877', transparent: true, opacity: 0, roughness: 0.5, emissive: new THREE.Color(BRAND.orange), emissiveIntensity: 0.45, depthWrite: false }); o.castShadow = false;
+    o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), carEdge)); } }); car.visible = false;
   const popIn = (obj, t0, sc = 1) => { const p = U.prog(t, t0, t0 + 0.45); obj.visible = p > 0.01; obj.scale.setScalar(Math.max(0.001, U.backOut(p)) * sc); };
   let t = 0;
 
@@ -78,8 +85,10 @@ export default function (env) {
       const fa = live ? U.prog(tt, B.build - 0.2, B.build + 0.5) * out : 0; fill.visible = fa > 0.01; fill.material.opacity = 0.45 * fa * (0.75 + 0.25 * Math.sin(tt * 3)); fill.material.emissiveIntensity = 0.3 + 0.5 * U.bump(tt, B.smaller + 0.2, 0.5);
       outline(live ? U.easeOut(U.prog(tt, B.mark - 0.1, B.mark + 1.6)) * (out > 0.02 ? 1 : 0) : 0, U.bump(tt, B.mark + 1.6, 0.5));
       arrows.forEach((a, i) => a.set(live ? U.prog(tt, B.light + i * 0.18, B.light + 0.7 + i * 0.18) * (1 - U.prog(tt, B.build - 0.8, B.build - 0.2)) : 0));
-      if (live) { popIn(gate, B.gate - 0.15); popIn(scooter, B.bike - 0.1); const ca = U.prog(tt, B.car - 0.1, B.car + 0.4) * out; car.visible = ca > 0.01;
-        car.traverse((o) => { if (o.isMesh) o.material.opacity = 0.38 * ca; }); if (out < 1) { gate.scale.multiplyScalar(Math.max(0.001, out)); scooter.scale.multiplyScalar(Math.max(0.001, out)); } }
+      if (live) { popIn(gate, B.gate - 0.15); popIn(scooter, B.bike - 0.1, 1.4); const ca = U.prog(tt, B.car - 0.1, B.car + 0.4) * out; car.visible = ca > 0.01;
+        car.traverse((o) => { if (o.isMesh) o.material.opacity = 0.75 * ca; }); carEdge.opacity = ca;
+        const go = smooth(U.prog(tt, B.car - 0.5, B.car + 0.1)); leaves.forEach(({ g, dir }) => (g.rotation.y = -dir * 1.35 * go));   // gate swings open toward the road for the car
+        if (out < 1) { gate.scale.multiplyScalar(Math.max(0.001, out)); scooter.scale.multiplyScalar(Math.max(0.001, out)); } }
       else { gate.visible = scooter.visible = car.visible = false; }
       // glass panel: "the plot shrinks" → "setbacks" → "< 20 × 30" → "mark it first"
       if (live) {
@@ -97,13 +106,14 @@ export default function (env) {
       env.chapterCard(tt, 1, 'Plot and setbacks', from + 0.4);
       const out = 1 - U.prog(tt, to - 0.5, to);
       // "setback" tags on each strip
-      const ta = U.prog(tt, B.setbacks - 0.1, B.setbacks + 0.25) * (1 - U.prog(tt, B.build - 0.6, B.build - 0.1));
-      if (ta > 0) [[10, 2.5], [0.75, 17], [19.25, 17], [10, 29]].forEach(([x, y], i) => { const p = scr(x, y, 0.4); const a = U.clamp(ta * 1.4 - i * 0.12); O.tag('setback', p[0], p[1], 30, '#fff', BRAND.orange, a, U.backOut(a)); });
+      const lEnd = tl.start('S1_4') + (env.T.lines.find((l) => l.id === 'S1_4').end - tl.start('S1_4'));
+      const ta = U.prog(tt, lEnd, lEnd + 0.3) * (1 - U.prog(tt, B.build - 0.6, B.build - 0.1));
+      if (ta > 0) { const p = scr(10, -1.6, 0.4); O.tag('setbacks', p[0], p[1] + 24, 34, '#fff', BRAND.orange, ta, U.backOut(ta)); }
       // light & air / road / neighbour cues
-      const la = U.prog(tt, B.light + 0.2, B.light + 0.5) * (1 - U.prog(tt, B.road - 0.2, B.road + 0.1));
+      const la = U.prog(tt, B.light + 0.1, B.light + 0.4) * (1 - U.prog(tt, B.road - 0.35, B.road - 0.1));
       if (la > 0) { const p = scr(-3, 12, 8); O.tag('light + air', p[0], p[1] - 30, 32, '#4A2410', '#FFE2B8', la, 1); }
-      const ra = U.bump(tt, B.road + 0.35, 0.55); if (ra > 0.02) { const p = scr(10, -3, 0.5); O.tag('off the road', p[0], p[1] + 20, 32, '#fff', '#4A2410', ra, 1); }
-      const na = U.bump(tt, B.neigh + 0.4, 0.55); if (na > 0.02) { const p = scr(19.5, 22, 1); O.tag("off the neighbour's wall", p[0] + 40, p[1], 32, '#fff', '#4A2410', na, 1); }
+      const ra = U.prog(tt, B.road - 0.1, B.road + 0.2) * (1 - U.prog(tt, B.neigh - 0.35, B.neigh - 0.1)); if (ra > 0.02) { const p = scr(10, -3, 0.5); O.tag('off the road', p[0], p[1] + 20, 32, '#fff', '#4A2410', ra, 1); }
+      const na = U.prog(tt, B.neigh - 0.1, B.neigh + 0.2) * (1 - U.prog(tt, lEnd - 0.1, lEnd + 0.2)); if (na > 0.02) { const p = scr(19.5, 22, 1); O.tag("off the neighbour's wall", p[0] + 60, p[1], 32, '#fff', '#4A2410', na, 1); }
       // UI card: how much smaller is set by your local authority (S1_6)
       const ca = U.prog(tt, B.rules - 0.6, B.rules - 0.2) * (1 - U.prog(tt, B.mark - 0.6, B.mark - 0.2));
       if (ca > 0) { env.card(70, 650, 700, 190, ca); ctx.save(); ctx.globalAlpha = ca;

@@ -32,6 +32,7 @@ export default function (env) {
 
   function update(t) {
     const on = live(t), fo = out(t);
+    if (on) env.setCity(0.3);
     // scooter: rolls in on "a bike fits easily", stays to the end of the chapter
     const sp = U.prog(t, t3 - 0.1, t3 + 1.0); scooter.visible = on && sp > 0;
     if (scooter.visible) { const y = U.lerp(-13, 1.4, U.easeOut(sp)); scooter.position.copy(W(3.2, y, lift(y))); scooter.scale.setScalar(Math.max(0.001, fo)); }
@@ -51,12 +52,6 @@ export default function (env) {
     if (on) env.house.glowWindows(1.3 * U.bump(t, tl.word('S4_13', 'light') + 0.2, 0.6));
     // columns rise for the future floor
     cols.set(on ? U.prog(t, t14 + 0.2, t14 + 1.2) * fo : 0);
-    // floating glass panel
-    if (!on) return;
-    if (t > t5 && t < t6 - 0.1) env.panel({ big: 'Fits?', small: 'SETBACK · GATE · CAR', pos: [-6, -8, 2], scale: U.backOut(U.prog(t, t5, t5 + 0.4)) * (1 - U.prog(t, t6 - 0.4, t6 - 0.1)) });
-    else if (t >= t6 - 0.1 && t < t8 - 0.2) env.panel({ big: 'Measure', small: t < t7 ? 'YOUR CAR' : "DON'T GUESS", color: '#FFD9C2', pos: [-6, -8, 2], scale: U.backOut(U.prog(t, t6 - 0.1, t6 + 0.3)) * (1 - U.prog(t, t8 - 0.5, t8 - 0.2)) });
-    else if (t > t9 && t < t10 - 0.1) env.panel({ big: 'Plan now', small: 'STAIRS', pos: [15.5, 8, 21], scale: U.backOut(U.prog(t, t9, t9 + 0.4)) * (1 - U.prog(t, t10 - 0.4, t10 - 0.1)) });
-    else if (t > t15 - 0.1 && t < to) env.panel({ big: 'Day one', small: 'DESIGN FOR THE NEXT FLOOR', pos: [10, 16, 24], scale: U.backOut(U.prog(t, t15 - 0.1, t15 + 0.3)) * fo });
   }
 
   function draw(t) {
@@ -79,6 +74,15 @@ export default function (env) {
     const sw = U.prog(t, t12 + 1.1, t12 + 1.4) * (1 - U.prog(t, t13 - 0.2, t13 + 0.1)); if (sw > 0) { const p = env.scr(15.5, 8, 12); O.tag('✓ along one side wall', p[0], p[1], 38, '#fff', env.DEEP, sw, U.backOut(sw)); }
     const en = U.prog(t, t13 + 1.2, t13 + 1.5) * (1 - U.prog(t, t14 - 0.2, t14 + 0.1)); if (en > 0) { const p = env.scr(16.5, 8.5, 12.4); O.tag('own entry', p[0], p[1] - 20, 38, '#fff', BRAND.orange, en, U.backOut(en)); }
     const cl = U.prog(t, t14 + 1.0, t14 + 1.3) * (1 - U.prog(t, t15 - 0.3, t15)); if (cl > 0) { const p = env.scr(1, 3, 11.5); O.tag('columns', p[0], p[1] - 20, 38, '#fff', env.DEEP, cl, U.backOut(cl)); }
+    // big glass cards in empty screen space (left while the house sits right, right while the stairs sit left)
+    const big = (x, y, title, sub, a, col = env.INK, w = 600) => { if (a <= 0) return; const e = U.easeOut(Math.min(1, a)); ctx.save(); ctx.globalAlpha *= Math.min(1, a); ctx.translate(0, 24 * (1 - e));
+      env.card(x, y, w, 210, 1); O.text(title, x + 46, y + 92, 96, col, 700, 'left', 1, 'Cormorant'); ctx.fillStyle = BRAND.orange; ctx.fillRect(x + 48, y + 138, 90, 4);
+      O.text(sub, x + 48, y + 172, 26, 'rgba(255,236,215,0.9)', 800, 'left', 1, 'Inter', 6); ctx.restore(); };
+    const win = (a0, a1, b0, b1) => U.prog(t, a0, a1) * (1 - U.prog(t, b0, b1));
+    big(70, 300, 'Fits?', 'SETBACK · GATE · CAR', win(t5, t5 + 0.35, t6 - 0.4, t6 - 0.1) * fo);
+    big(70, 300, 'Measure', t < t7 ? 'YOUR CAR' : "DON'T GUESS", win(t6 - 0.1, t6 + 0.25, t8 - 0.5, t8 - 0.2) * fo, '#FFD9C2');
+    big(1250, 130, 'Plan now', 'THE STAIRS', win(t9, t9 + 0.35, t10 - 0.4, t10 - 0.1) * fo);
+    big(70, 300, 'Day one', 'DESIGN FOR THE NEXT FLOOR', win(t15 - 0.1, t15 + 0.3, to - 0.6, to), env.INK, 680);
     env.flash(t, t4 + 1.15, 0.06); env.flash(t, t11 + 0.5, 0.06);
   }
 
@@ -86,7 +90,7 @@ export default function (env) {
   const H = env.HOLD;
   const PARK = { s: 21, yaw: -0.72, pitch: 0.84, tx: 960, ty: 520 }, PARK2 = { s: 21.6, yaw: -0.74, pitch: 0.84, tx: 960, ty: 520 };
   const FRONT = { s: 29, yaw: -0.66, pitch: 0.84, tx: 1260, ty: 430 }, FRONT2 = { s: 29.8, yaw: -0.69, pitch: 0.84, tx: 1260, ty: 430 };
-  const STAIR = { s: 26, yaw: -1.1, pitch: 0.9, tx: 860, ty: 600 }, STAIR2 = { s: 26.8, yaw: -1.14, pitch: 0.9, tx: 860, ty: 600 };
+  const STAIR = { s: 26, yaw: -1.1, pitch: 0.9, tx: 800, ty: 640 }, STAIR2 = { s: 26.8, yaw: -1.14, pitch: 0.9, tx: 800, ty: 640 };
   const GHOST = { s: 18.5, yaw: -1.0, pitch: 0.84, tx: 960, ty: 720 }, GHOST2 = { s: 19.2, yaw: -1.06, pitch: 0.84, tx: 960, ty: 720 };
   const ENTRY = { s: 21, yaw: -1.0, pitch: 0.94, tx: 1000, ty: 680 }, ENTRY2 = { s: 21.6, yaw: -1.04, pitch: 0.94, tx: 1000, ty: 680 };
   const COLS = { s: 19.5, yaw: -0.86, pitch: 0.9, tx: 960, ty: 700 }, COLS2 = { s: 20.2, yaw: -0.82, pitch: 0.9, tx: 960, ty: 700 };

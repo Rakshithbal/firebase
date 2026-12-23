@@ -30,8 +30,7 @@ export default function (env) {
   // toilet door (plan door 3: hinge (13,15), leaf along +y, positive opening swings into the passage towards the kitchen)
   const door = house.ground.doors[3], leaf = door.pv.children[0], baseMat = leaf.material;
   const doorMat = baseMat.clone(); doorMat.emissive = new THREE.Color(ORANGE);
-  const bad = ov.arrow([12.6, 16.3, 2.2], [10.3, 16.3, 2.2], RED, 0.3);
-
+  
   const fadeOut = (t) => 1 - U.prog(t, to - 0.6, to);
   // one text card at a time (dark glass, upper left, clear of the chapter card which leaves first)
   const CARDS = [[P.next, P.share, 'together', 'KITCHEN + BATHROOM', '#FFFFFF'], [P.share, P.less, 'wet wall', 'ONE WALL · ONE DRAIN', '#FFD9C2'], [P.less, P.vent, 'less pipework', 'LESS TO GO WRONG LATER', '#FFB37E'],
@@ -42,17 +41,18 @@ export default function (env) {
   return {
     from, to,
     keys: [
-      env.HOLD(from + 1.0, { s: 27, yaw: -0.95, pitch: 0.86, tx: 960, ty: 590 }),      // the house: kitchen + toilet zones light up
-      env.HOLD(P.next + 0.4, { s: 27.8, yaw: -0.98, pitch: 0.86, tx: 960, ty: 590 }),
-      env.HOLD(P.next + 1.6, { s: 36, yaw: -1.04, pitch: 0.80, tx: 960, ty: 600 }),     // close: the wet wall and pipes
-      env.HOLD(P.vent - 0.6, { s: 36.8, yaw: -1.07, pitch: 0.80, tx: 960, ty: 600 }),
-      env.HOLD(P.vent + 0.6, { s: 29, yaw: -0.92, pitch: 0.84, tx: 960, ty: 600 }),     // a little wider: air leaves on both sides and up
-      env.HOLD(P.rule - 0.3, { s: 29.6, yaw: -0.95, pitch: 0.84, tx: 960, ty: 600 }),
-      env.HOLD(P.rule + 1.0, { s: 50, yaw: -1.15, pitch: 0.62, tx: 820, ty: 560 }),     // close and steeper on the toilet door
-      env.HOLD(to - 0.2, { s: 51, yaw: -1.19, pitch: 0.62, tx: 820, ty: 560 }),
+      env.HOLD(from + 1.0, { s: 26, yaw: -0.95, pitch: 0.86, tx: 1180, ty: 600 }),      // the house: kitchen + toilet zones light up
+      env.HOLD(P.next + 0.4, { s: 26.6, yaw: -0.98, pitch: 0.86, tx: 1200, ty: 600 }),
+      env.HOLD(P.next + 1.6, { s: 33, yaw: -1.04, pitch: 0.80, tx: 1290, ty: 640 }),     // close: the wet wall and pipes
+      env.HOLD(P.vent - 0.6, { s: 33.6, yaw: -1.07, pitch: 0.80, tx: 1290, ty: 640 }),
+      env.HOLD(P.vent + 0.6, { s: 25, yaw: -0.92, pitch: 0.84, tx: 1260, ty: 620 }),     // a little wider: air leaves on both sides and up
+      env.HOLD(P.rule - 0.3, { s: 25.5, yaw: -0.95, pitch: 0.84, tx: 1260, ty: 620 }),
+      env.HOLD(P.rule + 1.0, { s: 48, yaw: -1.15, pitch: 0.62, tx: 1180, ty: 600 }),     // close and steeper on the toilet door
+      env.HOLD(to - 0.2, { s: 49, yaw: -1.19, pitch: 0.62, tx: 1180, ty: 600 }),
     ],
     update(t) {
       const on = inWin(t), fo = fadeOut(t);
+      if (on) env.setCity(1 - 0.7 * smooth(U.prog(t, from, from + 1.2)) + 0.7 * smooth(U.prog(t, to - 0.7, to)));   // near neighbour stays low so the house reads
       // rooms that have pipes
       const z = on ? U.prog(t, P.pipes1 - 0.2, P.pipes1 + 0.4) * (1 - U.prog(t, P.share - 0.3, P.share + 0.3)) : 0; zK.set(z, 0.45); zT.set(z, 0.45);
       // pipes and the wet wall
@@ -72,14 +72,13 @@ export default function (env) {
       if (on && t >= P.rule - 0.5) {
         leaf.material = doorMat;
         const close = U.prog(t, P.rule - 0.3, P.rule + 0.4), swing = U.easeOut(U.prog(t, P.open - 0.1, P.open + 0.6)), turn = smooth(U.prog(t, P.turn + 0.2, P.turn + 1.3));
-        const openAmt = U.lerp(U.lerp(0.75, 0, close), 1.0, swing);                       // closed, then flung open towards the kitchen
+        const openAmt = U.lerp(U.lerp(0.06, 0, close), 1.0, swing);                       // closed, then flung open towards the kitchen
         const final = U.lerp(openAmt, -0.8, turn);                                        // then turned to open into the toilet
         door.pv.rotation.y = door.a0 + Math.PI / 2 * final;
         const red = swing * (1 - turn);
         doorMat.color.set(red > 0.3 ? RED : ORANGE); doorMat.emissive.set(red > 0.3 ? RED : ORANGE);
         doorMat.emissiveIntensity = red > 0.3 ? 0.5 + 0.6 * Math.abs(Math.sin(t * 7)) : 0.25 + 1.4 * U.bump(t, P.turn + 1.0, 0.6);
-        bad.set(on ? U.prog(t, P.kitchen - 0.2, P.kitchen + 0.4) * (1 - turn) : 0);
-      } else { leaf.material = baseMat; bad.set(0); }
+      } else { leaf.material = baseMat; }
     },
     draw(t) {
       env.chapterCard(t, 3, 'Kitchen and bathrooms', from + 0.4); textCard(t);
