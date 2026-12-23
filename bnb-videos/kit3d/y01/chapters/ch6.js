@@ -25,7 +25,7 @@ export default function (env) {
     update(t) {
       if (t < from) return;
       // neighbours sink away so the hero house ends alone, as in the opening's title shot; they stay down under the end card
-      env.setCity(1 - smooth(U.prog(t, from, from + 1.0)));
+      env.setCity(0.05 * (1 - smooth(U.prog(t, from, from + 1.0))));
     },
     draw(t) {
       const fade = 1 - U.prog(t, tOut - 0.3, tOut);

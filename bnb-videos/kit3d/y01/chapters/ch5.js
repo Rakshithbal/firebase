@@ -44,7 +44,7 @@ export default function (env) {
     update(t) {
       const on = inWin(t);
       // neighbours sink while we point at mistakes (they would hide the house from this side), and come back at the end
-      if (on) env.setCity(1 - 0.95 * smooth(U.prog(t, from, from + 1.4)) * (1 - smooth(U.prog(t, to - 1.6, to))));
+      if (on) env.setCity(1 - 0.95 * smooth(U.prog(t, from, from + 1.4)));   // stay low into chapter 6 (it keeps the street down for the close)
       // 1 corridor
       const c = on ? smooth(U.prog(t, T.c1 + 0.1, T.c1 + 0.9)) : 0, cf = smooth(U.prog(t, T.c1 + 1.7, T.c1 + 2.5));
       corrM.visible = c > 0.01 && cf < 0.99; corrM.scale.z = Math.max(0.001, c * (1 - cf));   // draws in along the house, then shrinks away
