@@ -136,3 +136,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Lesson: frame room close-ups with the real stage camera (ch1's `aim`), not a hand-built camera (ch8 fix).
 - PC kit for Y05: `bnb\bnb-kit-y05` (node_modules lives here now).
 - Next: Y06 (script approved).
+
+## 24 Dec — Y06 v1 DONE (leaking terrace)
+- `bnb\Y06_full_v1.mp4` on the PC: 3:02, 1080p, draft Kokoro voice + mix, 171 MB. Frames deleted, server stopped.
+- New kit: `kit3d/kit/terrace.js` (cut-away, stain, seep, outlets block/guard, crack open/seal, parapetJoint, pipe collar, ponding, drainFlow, layers + peel, dust, pots/stands, ceilingCheck).
+- Code: `kit3d/y06/` (full.js from y04's with the terrace kit; chapters ch0–ch7). The damp stain only reads from inside the room (env.free low camera) — the slab hides it from above.
+- PC kit for Y06: `bnb\bnb-kit-y06` (node_modules lives here now).
+- Next: Y07 (script approved).
