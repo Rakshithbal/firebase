@@ -114,3 +114,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Kit: `buildCity(W, {pw, pd})` / `buildGarden(W, {pw, pd})` now scale to any plot size.
 - PC kit for Y02: `bnb\bnb-kit-y02` (node_modules lives here now).
 - Workflow that worked: 8 chapter agents in parallel (cloud stills) → PC review sheet (still every 2 s, ~1 min) → 1 fix agent → 4 PC render agents (≈0.3 s/frame each) → encode.
+
+## 23 Dec — Y03 v1 DONE (2BHK ideas, three 20×30 layouts side by side)
+- `bnb\Y03_full_v1.mp4` on the PC: 5:06, 1080p, draft Kokoro voice + mix, 306 MB. Frames deleted, server stopped.
+- Code: `kit3d/y03/` (full.js = three houses on three tiles at x 0/27/54 ft, camera keys take fx/fy focus; chapters ch0–ch7). Plans: `kit3d/plans/20x30_y03_B.json` (side passage), `20x30_y03_C.json` (open core), README_y03.md.
+- Fix found in review: GTAO pass left a dark speck on open ground in ch6 framings (even with the scene hidden) → ch6 fades AO to 0 in its window.
+- PC kit for Y03: `bnb\bnb-kit-y03` (node_modules lives here now).
+- Next: Y04 (script approved). User may send fixes after watching Y01 v2 / Y02 v1 / Y03 v1. Re-voice with ElevenLabs Ruhaan later.
