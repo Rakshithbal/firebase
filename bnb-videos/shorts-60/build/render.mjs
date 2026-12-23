@@ -8,7 +8,7 @@ const T = JSON.parse(fs.readFileSync(path.join(dir, process.env.TIMING || 'timin
 
 const b64 = f => 'data:image/png;base64,' + fs.readFileSync(path.join(dir, '..', '..', 'brand', f)).toString('base64');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace('__TIMING__', JSON.stringify(T))
-  .replace('__MARK__', b64('bnb_mark_white.png')).replace('__LOGO__', b64('bnb_logo_white.png'));
+  .replace('__ONSCREEN__', fs.readFileSync(path.join(dir, process.env.ONSCREEN || 'onscreen_all_en.json'), 'utf8')).replace('__MARK__', b64('bnb_mark_white.png')).replace('__LOGO__', b64('bnb_logo_white.png'));
 const FR = process.env.FRAMES || 'frames';
 const built = path.join(dir, '_built_' + process.pid + '.html'); fs.writeFileSync(built, html);
 const args = process.argv.slice(2); const get = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };

@@ -99,6 +99,8 @@ function sceneAlpha(u,d){ return Math.min(clamp(u/0.18), clamp((d-u)/0.18)); }
 const ON = { // on-screen text, English (swapped per language later)
   A01:['COSTLY MISTAKE','LOADING…'], 'T01-B':['PAY TODAY?'], 'T01-C':['CASE CLOSED.','LITERALLY.','MISSING'], D01:['WAIT.'],
   'T01-E':['BEFORE EVERY PAYMENT','CHECK','MATCH','NOTE','PAY'], F01:['BREAKING','CHECKING: FREE.','FIXING: NOT.'], G01:['SAVE · SHARE','General guidance for education only.','Confirm details with your engineer.'] };
+window.ONS = __ONSCREEN__;
+function ONX(id){ const v=(ONS[id]||'').trim(); return id==='T07-C' ? v.split(/(?<=")\s+(?=")/).map(x=>x.replace(/"/g,'')) : [v]; }
 const SCENES = {
   A01(u,d){ head(ON.A01[0],u,0.1,420,104);
     const p=eo(prog(u,0.3,2.9)); rr(190,560,700,56,28,null,C.chalk3,4); rr(198,568,Math.max(40,684*p),40,20,C.orange);
@@ -140,7 +142,114 @@ const SCENES = {
     const pc=eo(prog(u,0.6,1.2)); brick(330,lerp(1500,1290,pc),0.8,{wave:Math.abs(Math.sin(u*6)),look:[0.5,-1]}); bag(540,lerp(1550,1270,pc),0.62,{look:[0,-1]}); tape(750,lerp(1520,1290,pc),0.62,{look:[-0.5,-1]});
     txt(ON.G01[1],540,1790,30,C.chalk2,{weight:500,alpha:p}); txt(ON.G01[2],540,1834,30,C.chalk2,{weight:500,alpha:p}); }
 };
+// ---------- batch 1 helpers ----------
+function arrow(x0,y0,x1,y1,color,w=5,p=1){ if(p<=0) return; const x=lerp(x0,x1,clamp(p)), y=lerp(y0,y1,clamp(p)); ln([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=22; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*6,y+Math.sin(a)*6);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function bubble(x,y,w,h,fill,s,{tail=[0,1],size=54,color='#fff',k=1}={}){ at(x,y,k,0,()=>{ rr(-w/2,-h/2,w,h,h*0.35,fill);
+  ctx.beginPath(); ctx.moveTo(tail[0]*w*0.25-26,h/2-4); ctx.lineTo(tail[0]*w*0.25+tail[0]*30,h/2+46); ctx.lineTo(tail[0]*w*0.25+26,h/2-4); ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+  if(s) txt(s,0,size*0.36,size,color,{maxW:w-50}); }); }
+function sign(x,y,s,fill,k=1,rot=0){ at(x,y,k,rot,()=>{ ln([[0,40],[0,170]],'#8a6a48',12); rr(-95,-50,190,100,14,fill); txt(s,0,20,54,fill===C.paper?C.ink:'#fff'); }); }
+function card(x,y,w,h,flip,front,back,backFill=C.orange){ const k=Math.cos(Math.PI*clamp(flip)); at(x,y,1,0,()=>{ ctx.scale(Math.max(0.02,Math.abs(k)),1); rr(-w/2,-h/2,w,h,22, k>=0?C.paper:backFill); (k>=0?front:back)(); }); }
+function cart(x,y,k=1){ at(x,y,k,0,()=>{ ln([[-200,-120],[-160,-120],[-120,60],[150,60]],C.chalk2,10); ctx.beginPath(); ctx.moveTo(-150,-80); ctx.lineTo(190,-80); ctx.lineTo(160,30); ctx.lineTo(-120,30); ctx.closePath(); ctx.fillStyle=C.orange; ctx.fill();
+  for(let i=-110;i<170;i+=45) ln([[i,-80],[i-8,30]],'rgba(0,0,0,0.18)',4); circ(-90,100,26,C.ink); circ(120,100,26,C.ink); circ(-90,100,10,C.chalk3); circ(120,100,10,C.chalk3); }); }
+function truck(x,y,k=1,tilt=0){ at(x,y,k,0,()=>{ rr(80,-120,170,150,18,'#3d6fa3'); rr(110,-95,100,60,8,'#9fd0ff'); at(60,30,1,-tilt,()=>{ rr(-360,-170,360,170,10,'#6f8bab'); for(let i=-330;i<-20;i+=60) ln([[i,-160],[i,-10]],'rgba(0,0,0,0.15)',5); });
+  rr(-320,30,570,30,8,'#2a3f58'); for(const wx of [-240,-120,170]){ circ(wx,70,42,C.ink); circ(wx,70,16,C.chalk3); } }); }
+function bulb(x,y,p){ if(p<=0) return; at(x,y,pop(p),0,()=>{ ctx.save(); ctx.globalAlpha=0.25*clamp(p); circ(0,0,110,C.orange); ctx.restore(); circ(0,0,60,C.orange); rr(-26,50,52,40,8,C.chalk3);
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4; ln([[Math.cos(a)*80,Math.sin(a)*80],[Math.cos(a)*105,Math.sin(a)*105]],C.orange,7,clamp(p*2-1)); } }); }
+function wings(x,y,flap,k=1){ at(x,y,k,0,()=>{ for(const sgn of [-1,1]){ ctx.save(); ctx.scale(sgn,1); ctx.rotate(-0.3+flap*0.6); ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(110,-140,190,-60); ctx.quadraticCurveTo(120,-40,140,0); ctx.quadraticCurveTo(70,10,0,0); ctx.fillStyle='#fff'; ctx.fill(); ctx.restore(); } }); }
+function tumble(x,y,r,rot){ at(x,y,1,rot,()=>{ ctx.strokeStyle='#b99a6b'; ctx.lineWidth=5; for(let i=0;i<7;i++){ ctx.beginPath(); ctx.ellipse(0,0,r,r*0.55,i*0.45,0,7); ctx.stroke(); } }); }
+function receipt(x,y,p){ if(p<=0) return; const h=420*eo(p); ctx.save(); ctx.beginPath(); ctx.rect(x-160,y,320,h); ctx.clip(); rr(x-150,y,300,420,6,'#fff');
+  rr(x-150,y,300,70,6,C.orange); txt('RECEIPT',x,y+48,36,'#fff',{font:'Plex',weight:600,ls:5}); for(let i=0;i<6;i++) rr(x-115,y+110+i*46,i%2?150:230,14,6,'#d9dde3');
+  ctx.restore(); rr(x-190,y-30,380,40,14,'#2a3f58'); }
+
+// ---------- batch 1 scenes ----------
+Object.assign(SCENES, {
+  A02(u,d){ head(ONX('A02')[0],u,0.1,400,104,C.chalk);
+    ctx.save(); ctx.globalAlpha=0.5+0.2*Math.sin(u*7); rr(140,520,800,330,14,'#9fd0ff'); ctx.restore(); rr(140,520,800,330,14,null,C.chalk3,4);
+    rr(330,1050,420,300,60,'#7a2534'); rr(300,1250,480,120,30,'#5e1c28');
+    const cover=prog(u,cue('A02','doesnt')-0.2,cue('A02','doesnt')+0.1);
+    brick(540,1150,1.5,{look:[0,-1],blink:cover>0.5?1:0,wave:cover,waveR:cover});
+    at(735,1210,1,0.1,()=>{ ctx.beginPath(); ctx.moveTo(-55,-70); ctx.lineTo(55,-70); ctx.lineTo(40,70); ctx.lineTo(-40,70); ctx.closePath(); ctx.fillStyle=C.orange; ctx.fill();
+      for(let i=0;i<6;i++) circ(-40+i*16,-78-(i%2)*12,16,'#fff4d6'); }); },
+  A03(u,d){ head(ONX('A03')[0],u,cue('A03','dont')-0.05,400,120);
+    bag(540,1100,1.6,{look:[0,0.2],blink:(u%1.8>1.7)?1:0});
+    const p=eo(prog(u,0.2,0.45)); tape(lerp(-150,90,p),780,1.1,{blade:lerp(0,900,eo(prog(u,0.3,0.6))),bladeColor:C.orange,look:[1,0]}); },
+  A04(u,d){ const f=eio(prog(u,0.15,0.6)); card(540,640,520,380,f,()=>txt('BNB',0,30,90,C.ink,{font:'Fraunces',weight:700}),()=>{ txt('?',0,90,260,'#fff',{font:'Fraunces',weight:700}); });
+    head(ONX('A04')[0],u,0.2,330,96);
+    const s1=pop(prog(u,cue('A04','yes')-0.2,cue('A04','yes')+0.2)), s2=pop(prog(u,cue('A04','no')-0.2,cue('A04','no')+0.2));
+    brick(330,1310,1.2,{look:[0.6,-0.5]}); if(s1>0) sign(330,1110,'YES',C.paper,s1,-0.08);
+    bag(760,1300,1.0,{look:[-0.6,-0.5]}); if(s2>0) sign(760,1080,'NO',C.paper,s2,0.08); },
+  D02(u,d){ ctx.save(); for(let i=0;i<14;i++){ const y=(i*157+u*2600)%1920; ctx.globalAlpha=0.08+0.08*(i%3); ctx.fillStyle='#fff'; ctx.fillRect(0,y,1080,6+(i%4)*4); } ctx.restore();
+    head(ONX('D02')[0],u,0.05,560,140,C.orange); brick(540,1050,1.7,{rot:-u*9,look:[1,0]}); },
+  D03(u,d){ const n=['three','two','one'].map(w=>cue('D03',w)); const k=u<n[1]?3:u<n[2]?2:1; const pr=clamp((u-n[0])/(n[2]+0.5-n[0]));
+    ctx.save(); ctx.lineWidth=26; ctx.lineCap='round'; ctx.strokeStyle=C.chalk3; ctx.beginPath(); ctx.arc(540,720,230,0,7); ctx.stroke();
+    ctx.strokeStyle=C.orange; ctx.beginPath(); ctx.arc(540,720,230,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-pr)); ctx.stroke(); ctx.restore();
+    if(u>=n[0]-0.1) txt(String(k),540,800,240,C.chalk,{font:'Fraunces',weight:700}); else head('THINK…',u,0.05,760,110);
+    brick(540+Math.sin(u*45)*5,1230,1.4,{look:[0,-1],armR:-1}); },
+  F02(u,d){ const t1=cue('F02','nothing'), t2=cue('F02','this'); head(ONX('F02')[0],u,t2,420,88);
+    const walk=eo(prog(u,t2+0.9,d)); const tap=Math.abs(Math.sin(clamp(prog(u,t1-0.2,t1+0.8))*Math.PI*3));
+    brick(540+walk*700,1100,1.8,{look:[0,-1],waveR:tap,glasses:clamp(prog(u,t2+0.3,t2+0.6))});
+    bulb(540+walk*700,800,prog(u,t2-0.1,t2+0.35)); },
+  F03(u,d){ const c1=cue('F03','small'), c2=cue('F03','long'); head(ONX('F03')[0],u,cue('F03','your'),380,84);
+    const sh=eo(prog(u,c1,c1+0.3)), lo=eo(prog(u,c2,c2+0.5)), back=eo(prog(u,cue('F03','choice'),cue('F03','choice')+0.3));
+    const L=back>0?lerp(Math.max(180*sh,1100*lo),0,back):Math.max(180*sh,1100*lo);
+    tape(220,950,1.3,{blade:L/1.3,bladeColor:lo>0.05?C.chalk:C.orange,look:[1,0]});
+    if(sh>0.5&&back<0.5) txt('CHECK',380,860,44,C.orange,{font:'Plex',weight:600,ls:4}); if(lo>0.5&&back<0.5) txt('STORY',900,860,44,C.chalk,{font:'Plex',weight:600,ls:4}); },
+  G02(u,d){ const p=eo(prog(u,0.1,0.6)); ctx.save(); ctx.globalAlpha=p; const w=560, h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.drawImage(IMG_LOGO,540-w/2,700-h/2,w,h); ctx.restore();
+    const pb=pop(prog(u,cue('G02','follow')-0.1,cue('G02','follow')+0.3)); if(pb>0) at(540,1040,pb,0,()=>{ rr(-230,-60,460,120,60,C.orange); txt('FOLLOW BNB',0,18,52,'#fff',{font:'Plex',weight:600,ls:5}); });
+    const pc=eo(prog(u,0.6,1.2)); brick(330,lerp(1500,1300,pc),0.8,{wave:Math.abs(Math.sin(u*6)),look:[0.5,-1]}); bag(540,lerp(1550,1280,pc),0.62,{look:[0,-1]}); tape(750,lerp(1520,1300,pc),0.62,{look:[-0.5,-1]});
+    txt('General guidance for education only.',540,1790,30,C.chalk2,{weight:500,alpha:p}); txt('Confirm details with your engineer.',540,1834,30,C.chalk2,{weight:500,alpha:p}); },
+  // T03 · no written quote
+  'T03-B'(u,d){ const ph=eo(prog(u,0.1,0.6)), shake=Math.sin(u*14)*10*prog(u,0.6,0.8);
+    hand(lerp(-200,370,ph),1150+shake,1.4,-1.35,1); hand(lerp(1280,710,ph),1150+shake,1.4,1.35,-1);
+    const pb=pop(prog(u,cue('T03-B','everythings')-0.1,cue('T03-B','everythings')+0.3)); if(pb>0) bubble(540,700,760,200,C.orange,ONX('T03-B')[0].replace(/"/g,''),{k:pb,size:56}); },
+  'T03-C'(u,d){ const e=cue('T03-C','everything'), x=cue('T03-C','thats'); const sh=lerp(1,0.45,eo(prog(u,e,x)));
+    bubble(540,640,760,200,C.paper,'',{k:1}); txt('EVERYTHING INCLUDED',540,660,56*sh,C.ink,{});
+    ['PLASTERING','WIRING','TILES'].forEach((lab,i)=>{ const p=pop(prog(u,e+0.3+i*0.35,e+0.65+i*0.35)); if(p>0) at(270+i*270,900+(i%2)*90,p,(i-1)*0.08,()=>{ rr(-120,-44,240,88,14,C.chalk); txt(lab,0,-2,32,C.ink,{font:'Plex',weight:600}); rr(-70,22,140,44,10,C.orange); txt('+EXTRA',0,54,28,'#fff',{font:'Plex',weight:600}); }); });
+    head(ONX('T03-C')[0].replace(/"/g,''),u,x,400,96); tape(540,1300,1.4,{look:[0,-1],blink:prog(u,x,x+0.3)>0.5?1:0}); },
+  'T03-E'(u,d){ head(ONX('T03-E')[0],u,0.1,330,72);
+    rr(180,430,720,940,20,C.paper); txt('QUOTE',540,520,44,C.ink,{font:'Plex',weight:600,ls:8});
+    const rows=[['ITEM','item'],['MATERIAL','material'],['INCLUDED ✓','included'],['NOT INCLUDED ✗','whats']];
+    rows.forEach(([lab,w],i)=>{ const tc=cue('T03-E',w), p=eo(prog(u,tc-0.1,tc+0.4)); const y=620+i*130;
+      ctx.save(); ctx.globalAlpha=p; txt(lab,240,y,40,C.ink,{align:'left'}); ln([[560,y-10],[560+lerp(0,280,p),y-10]],'#b9c0ca',8); ctx.restore(); });
+    const sg=cue('T03-E','sign'); ln([[240,1250],[840,1250]],C.orange,6,eo(prog(u,sg-0.4,sg)));
+    const s1=prog(u,sg,sg+0.5), s2=prog(u,sg+0.3,sg+0.8);
+    ln([[260,1230],[290,1180],[320,1240],[350,1190],[390,1235],[420,1200]],C.ink,5,s1); ln([[600,1235],[630,1190],[650,1240],[700,1185],[740,1238],[790,1200]],C.ink,5,s2); },
+  // T07 · buying materials yourself
+  'T07-B'(u,d){ head(ONX('T07-B')[0],u,cue('T07-B','buy'),400,104); const p=eo(prog(u,0.1,0.9)); const x=lerp(-300,520,p), bob=Math.sin(u*10)*4;
+    bag(x+30,1000+bob,0.9,{look:[1,0]}); cart(x,1130,1.3); hand(x-330,1150,1.1,-1.2,1); },
+  'T07-C'(u,d){ const p=eo(prog(u,0.1,0.6)), tilt=0.45*eo(prog(u,0.5,1.0)); truck(lerp(1400,640,p),900,0.9,tilt);
+    for(let i=0;i<14;i++){ const q=prog(u,0.8+i*0.03,1.4+i*0.03); if(q>0) circ(300+((i*53)%180),lerp(880,1010-(i%4)*16,eo(q)),26,i%3?'#8b8f96':'#c0563c'); }
+    const w=cue('T07-C','nobody'), a=pop(prog(u,w-0.3,w)), b=pop(prog(u,w+0.25,w+0.55));
+    if(a>0) bubble(290,470,420,150,C.chalk,ONX('T07-C')[0],{k:a,size:40,color:C.ink,tail:[-1,1]}); if(b>0) bubble(790,590,460,150,C.chalk,ONX('T07-C')[1],{k:b,size:40,color:C.ink,tail:[1,1]});
+    const pp=Math.sin(u*6); arrow(430+pp*90,530,620+pp*90,560,C.chalk2,6,a);
+    bag(540,1340,1.1,{look:[Math.sin(u*6),-0.5],arms:true,armR:-90}); const pc=pop(prog(u,w,w+0.4)); if(pc>0) at(700,1150,pc,0.1,()=>{ rr(-60,-80,120,160,12,C.orange); txt('?',0,40,110,'#fff',{font:'Fraunces',weight:700}); }); },
+  'T07-E'(u,d){ head(ONX('T07-E')[0],u,0.1,330,68);
+    const cols=[['WHO BUYS','buys'],['WHICH TYPE','grade'],['WHO CHECKS','checks']];
+    cols.forEach(([lab,w],i)=>{ const x=230+i*310, tc=cue('T07-E',w), p=eo(prog(u,tc-0.15,tc+0.35)); rr(x-140,460,280,820,20,i===2?C.orange:C.paper);
+      txt(lab,x,540,36,i===2?'#fff':C.ink,{font:'Plex',weight:600,maxW:250}); for(let r=0;r<3;r++){ ctx.save(); ctx.globalAlpha=p; rr(x-100,620+r*170,200,110,14,i===2?'rgba(255,255,255,0.25)':'#e3ded2'); ctx.restore();
+        ln([[x-30,675+r*170],[x-6,700+r*170],[x+40,650+r*170]],i===2?'#fff':C.ink,9,prog(u,tc+r*0.15,tc+0.3+r*0.15)); } });
+    ln([[140,1380],[940,1380]],C.chalk3,4,prog(u,cue('T07-E','write'),cue('T07-E','write')+0.6)); },
+  // T13 · big advance
+  'T13-B'(u,d){ head('“'+ONX('T13-B')[0].replace(/"/g,'')+'”',u,cue('T13-B','he',1),400,92);
+    const p=eo(prog(u,0.1,0.7)), g=eo(prog(u,cue('T13-B','pay')-0.3,cue('T13-B','pay')+0.2));
+    hand(lerp(-100,330,p),1150,1.3,-1.3,1); envelope(lerp(150,560,p)+g*120,1030,320,220,C.orange,1,-0.05);
+    for(let i=0;i<4;i++) rr(lerp(150,560,p)+g*120-150,1030+110+i*-8,300,10,3,'rgba(0,0,0,0.12)');
+    hand(lerp(1300,860,eo(prog(u,cue('T13-B','pay')-0.5,cue('T13-B','pay')))),1060,1.3,1.3,-1); },
+  'T13-C'(u,d){ const f=eo(prog(u,0.2,2.2)); const ex=lerp(380,1250,f), ey=lerp(900,250,f)+Math.sin(u*6)*20;
+    wings(ex,ey-10,Math.sin(u*18),0.9); envelope(ex,ey,240,160,C.orange,1,-0.2*f);
+    ln([[0,1240],[1080,1240]],C.chalk3,4); const tw=prog(u,cue('T13-C','work')-0.5,d); tumble(lerp(-150,1250,tw),1180,58,tw*14);
+    bag(780,1120,1.0,{look:[-0.6,0.3],arms:true,armL:-20,armR:-60}); circ(925,1050,22,'#fff'); ln([[925,1050],[925,1036]],C.ink,4);
+    const w=cue('T13-C','work'); head(ONX('T13-C')[0],u,w,420,80); if(u>w){ rr(240,520,600,44,22,null,C.chalk3,4); rr(248,528,Math.max(30,584*0.12+Math.sin(u*2)*8),28,14,C.chalk2); } },
+  'T13-E'(u,d){ head(ONX('T13-E')[0],u,cue('T13-E','get'),330,80);
+    const qs=[['WHAT FOR?','what'],['HOW ADJUSTED?','how'],['IF WORK STOPS?','if']];
+    qs.forEach(([lab,w],i)=>{ const tc=cue('T13-E',w), f=prog(u,tc-0.15,tc+0.3); const y=520+i*200;
+      if(f>0) card(540,y,640,150,eio(f),()=>{},()=>txt(lab,0,18,52,C.ink,{}),C.paper); });
+    receipt(540,1140,prog(u,cue('T13-E','keep'),cue('T13-E','keep')+0.7)); },
+});
+
 function renderAt(t){ ground(); const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start;
   ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur); SCENES[s.id](u,s.dur); ctx.restore();
-  if(s.id!=='G01') caption(s,t); mark(); }
+  if(s.id[0]!=='G') caption(s,t); mark(); }
 </script></body></html>

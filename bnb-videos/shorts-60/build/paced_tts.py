@@ -15,7 +15,9 @@ def phrases(text):
     out = []
     for m in re.finditer(r'[^,:;.?!।…—]+[,:;.?!।…—]*', text):
         s = m.group().strip()
-        if not s: continue
+        if not re.search(r'\w', s):          # stray quote marks etc.: glue to the previous phrase
+            if out: out[-1][0] += s
+            continue
         tail = re.findall(r'[,:;.?!।…—]+$', s); p = tail[0][-1] if tail else '.'
         core = s if p in '.?!।…' else s.rstrip(',:;—')
         out.append([core, PAUSE.get(p, .2), p in '.?!।…'])
@@ -25,8 +27,10 @@ def phrases(text):
         if merged and len(merged[-1][0].split()) == 1 and not merged[-1][2]:
             merged[-1] = [merged[-1][0] + ', ' + ph[0], ph[1], ph[2]]
         else: merged.append(ph)
+    sc = float(os.environ.get('PAUSE_SCALE', '1'))
+    for ph in merged: ph[1] *= sc
     ends = [i for i, ph in enumerate(merged) if ph[2]]
-    if len(ends) >= 2: merged[ends[-2]][1] += PUNCH_BEAT     # beat before the last sentence
+    if len(ends) >= 2: merged[ends[-2]][1] += PUNCH_BEAT * sc     # beat before the last sentence
     merged[-1][1] = 0.0
     return merged
 
@@ -60,13 +64,15 @@ def _piper(t, voice, speed):
     ch = list(_P['p'].synthesize(t, syn_config=cfg)); return np.concatenate([c.audio_float_array for c in ch]), ch[0].sample_rate
 
 def speak(text, engine, voice, speed=None):
-    speed = speed or {'kokoro': .92, 'syspin': 1.0, 'piper': .91}[engine]
-    f = {'kokoro': _kokoro, 'syspin': _syspin, 'piper': _piper}[engine]; parts = []
+    speed = speed or {'kokoro': float(os.environ.get('KOKORO_SPEED', '.95')), 'syspin': 1.0, 'piper': .91}[engine]
+    f = {'kokoro': _kokoro, 'syspin': _syspin, 'piper': _piper}[engine]; parts = []; spans = []; pos = 0
     for t, pause, _ in phrases(text):
         a, sr = f(t, voice, speed)
         if sr != SR: a = resample_poly(a, SR, sr)
         a = trim(np.asarray(a, dtype=np.float32)); a[:240] *= np.linspace(0, 1, min(240, len(a)))
+        spans.append((t, pos / SR, (pos + len(a)) / SR)); pos += len(a) + int(pause * SR)
         parts += [a, np.zeros(int(pause * SR), np.float32)]
+    speak.spans = spans          # [(phrase, start_s, end_s)] of the last call
     return np.concatenate(parts), SR
 
 if __name__ == '__main__':
