@@ -113,7 +113,9 @@ const tmp = document.createElement('canvas'); tmp.width = 1920; tmp.height = 108
 let DIM = 0;
 function sceneAt(t) {
   // tile drops in from above and settles with a small overshoot
-  city.set(t); garden.set(t); city.group.scale.y = Math.max(0.001, 1 - smooth(U.prog(t, K.L5 + 0.2, K.L5 + 1.5)));   // neighbours sink away for the title: the hero house ends alone const dr = U.prog(t, 0.55, 1.25); tileRoot.visible = dr > 0.001; tileRoot.position.y = (1 - U.backOut(dr)) * 14 * FT + 1.6 * FT;   // hero tile floats a little above the neighbours tileRoot.scale.setScalar(U.lerp(0.85, 1, U.easeOut(dr)) * (1 - 0.06 * U.bump(t, K.too + 0.25, 0.45)));
+  city.set(t); garden.set(t); city.group.scale.y = Math.max(0.001, 1 - smooth(U.prog(t, K.L5 + 0.2, K.L5 + 1.5)));   // neighbours sink away for the title: the hero house ends alone
+  const dr = U.prog(t, 0.55, 1.25); tileRoot.visible = dr > 0.001; tileRoot.position.y = (1 - U.backOut(dr)) * 14 * FT + 1.6 * FT;   // hero tile floats a little above the neighbours
+  tileRoot.scale.setScalar(U.lerp(0.85, 1, U.easeOut(dr)) * (1 - 0.06 * U.bump(t, K.too + 0.25, 0.45)));
   house.buildIn(t, { slab: [0.9, 1.4], shell: [K.L3, K.L3 + 0.55], rooms: K.rooms, door: [PORTAL[0] - 0.4, PORTAL[0]], window: [K.window - 0.05, K.window + 0.45], landscape: [1.1, 1.7] });
   house.trees.forEach((tr, i) => (tr.g.rotation.z = Math.sin(t * 1.4 + i * 1.7) * 0.025));
   DIM = Math.max(...KEYW.map((k) => U.bump(t, k + 0.2, 0.34))); stage.sun.intensity = sun0 * (1 - 0.3 * DIM); stage.hemi.intensity = hemi0 * (1 - 0.3 * DIM);
