@@ -1,7 +1,7 @@
 {
  "id": "D01",
  "lang": "en",
- "total": 2.733,
+ "total": 2.433,
  "fps": 30,
  "w": 1080,
  "h": 1920,
@@ -9,7 +9,7 @@
   {
    "id": "D01",
    "start": 0,
-   "dur": 2.733,
+   "dur": 2.433,
    "vo_start": 0.15,
    "vo_dur": 2.113,
    "text": "Wait. Do this instead.",

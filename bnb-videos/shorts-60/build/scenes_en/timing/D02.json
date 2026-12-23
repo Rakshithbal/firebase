@@ -1,7 +1,7 @@
 {
  "id": "D02",
  "lang": "en",
- "total": 2.933,
+ "total": 2.633,
  "fps": 30,
  "w": 1080,
  "h": 1920,
@@ -9,7 +9,7 @@
   {
    "id": "D02",
    "start": 0,
-   "dur": 2.933,
+   "dur": 2.633,
    "vo_start": 0.15,
    "vo_dur": 2.326,
    "text": "Rewind. How did we get here?",

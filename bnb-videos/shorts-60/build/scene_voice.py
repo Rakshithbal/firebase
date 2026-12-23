@@ -15,7 +15,8 @@ for sid in ids:
     text = lines[sid]; a, sr = speak(text, *ENG); spans = speak.spans
     a = resample_poly(a, 48000, sr).astype(np.float32); vd = len(a) / 48000
     slot = sid[-1] if '-' in sid else sid[0]
-    dur = max(NOM[slot], LEAD + vd + TAIL) if slot != 'G' else max(NOM[slot], LEAD + vd + 1.6)
+    tail = .15 if slot == 'D' else TAIL      # stingers: no dead air at the join
+    dur = max(NOM[slot] if slot != 'D' else 0, LEAD + vd + tail) if slot != 'G' else max(NOM[slot], LEAD + vd + 1.6)
     dur = round(np.ceil(dur * 30) / 30, 3)
     words = []; toks = text.split(); k = 0
     for ph, s0, s1 in spans:

@@ -15,11 +15,13 @@ lines = json.load(open(os.path.join(HERE, f'lines_all_{lang}.json')))
 def ff(*a): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 VENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', '30']
-def badge(src, dst, text, y, w, x=None):
-    bx = f'(iw-{w})/2' if x is None else str(x); tx = '(w-tw)/2' if x is None else f'{x}+({w}-tw)/2'
-    vf = (f"drawbox=x={bx}:y={y}:w={w}:h=96:color=white@0.95:t=fill,"
-          f"drawtext=fontfile='{FONT}':text='{text}':fontsize=64:fontcolor=0x1b2533:x={tx}:y={y}+14")
+def badge(src, dst, text, w):
+    # dark label, white border, top-left corner: readable on navy, cream, blueprint and cork; clear of headlines and captions
+    vf = (f"drawbox=x=76:y=66:w={w}+8:h=104:color=white@0.95:t=fill,drawbox=x=80:y=70:w={w}:h=96:color=0x1b2533@1:t=fill,"
+          f"drawtext=fontfile='{FONT}':text='{text}':fontsize=60:fontcolor=white:x=80+({w}-tw)/2:y=86")
     ff('-i', src, '-vf', vf, *VENC, '-c:a', 'copy', dst)
+def trim_end(src, dst, t=4.0):
+    ff('-i', src, '-t', str(t), '-vf', f'fade=out:st={t-0.25}:d=0.25', '-af', f'afade=out:st={t-0.3}:d=0.3', *VENC, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', dst)
 def music_bed(total, gaps, g_start):
     N = int(round(total * SR)); m = np.zeros((N, 2)); B = 60 / 112
     CH = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]
@@ -68,8 +70,9 @@ for r in rows:
     ids = [x.strip() for x in seq.split('·')]; clips = []
     for x in ids:
         sid = x.rstrip('?*'); src = os.path.join(SC, f'{sid}.mp4')
-        if x.endswith('?'): dst = os.path.join(TMP, f'{sid}_quiz.mp4'); badge(src, dst, 'YES / NO ?', 1430, 420) if not os.path.exists(dst) else None; src = dst
-        elif x.endswith('*'): dst = os.path.join(TMP, f'{sid}_answer.mp4'); badge(src, dst, 'ANSWER', 70, 300, 80) if not os.path.exists(dst) else None; src = dst
+        if x.endswith('?'): dst = os.path.join(TMP, f'{sid}_quiz.mp4'); badge(src, dst, 'YES / NO ?', 400) if not os.path.exists(dst) else None; src = dst
+        elif x.endswith('*'): dst = os.path.join(TMP, f'{sid}_answer.mp4'); badge(src, dst, 'ANSWER', 300) if not os.path.exists(dst) else None; src = dst
+        elif sid.startswith('G') and order != 'CO': dst = os.path.join(TMP, f'{sid}_4s.mp4'); trim_end(src, dst) if not os.path.exists(dst) else None; src = dst
         clips.append((sid, src, dur(src)))
     lst = os.path.join(TMP, f'{S}.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for _, p, _ in clips))
     vid = os.path.join(TMP, f'{S}_v.mp4'); ff('-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid)
@@ -82,5 +85,9 @@ for r in rows:
     name = re.sub(r'[^A-Za-z0-9]+', '_', topic.split(' ', 1)[1]).strip('_').lower()[:32]
     out = os.path.join(OUT, f'{S}_{topic.split()[0]}_{order}_{name}.mp4')
     ff('-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', out, '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    tp = float(re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1])
+    if tp > -1.6:   # AAC can overshoot the -2 dBTP master: pull the audio down just enough
+        fix = out + '.tmp.mp4'; ff('-i', out, '-c:v', 'copy', '-af', f'volume={-1.8 - tp:.2f}dB', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', fix); os.replace(fix, out)
     open(out.replace('.mp4', '_caption.txt'), 'w').write(caption(S, topic, order, ids))
     print(S, order, round(total, 2), os.path.basename(out))

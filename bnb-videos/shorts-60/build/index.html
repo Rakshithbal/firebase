@@ -95,7 +95,7 @@ function head(s,u,a,y=380,size=96,color=C.chalk,{out=null}={}){ const p=pop(prog
   ctx.save(); ctx.globalAlpha=o; at(540,y,lerp(0.6,1,p),0,()=>txt(s,0,0,size,color,{font:'Fraunces',weight:700})); ctx.restore(); }
 function kicker(s,u,a,y=250){ txt(s,540,y,30,C.chalk2,{font:'Plex',weight:600,ls:6,alpha:clamp(prog(u,a,a+0.3))}); }
 // every scene fades in/out from the plain ground in its first/last 0.18 s
-function sceneAlpha(u,d){ return Math.min(clamp(u/0.18), clamp((d-u)/0.18)); }
+function sceneAlpha(u,d,id=''){ const fo=id[0]==='D'?0.3:0.18; return Math.min(clamp(u/0.18), clamp((d-u)/fo)); }
 
 // ---------- scenes (u = local time, d = scene length) ----------
 const ON = { // on-screen text, English (swapped per language later)
@@ -248,7 +248,7 @@ Object.assign(SCENES, {
     const qs=[['WHAT FOR?','what'],['HOW ADJUSTED?','how'],['IF WORK STOPS?','if']];
     qs.forEach(([lab,w],i)=>{ const tc=cue('T13-E',w), f=prog(u,tc-0.15,tc+0.3); const y=520+i*200;
       if(f>0) card(540,y,640,150,eio(f),()=>{},()=>txt(lab,0,18,52,C.ink,{}),C.paper); });
-    receipt(540,1140,prog(u,cue('T13-E','keep'),cue('T13-E','keep')+0.7)); },
+    receipt(540,1010,prog(u,cue('T13-E','keep'),cue('T13-E','keep')+0.7)); },
 });
 
 // ---------- notebook style (engineer's squared pad, felt marker) ----------
@@ -486,7 +486,7 @@ Object.assign(SCENES,{
       if(i===3){ bRect(x+70,y+110,180,170,p,3); for(let r=0;r<3;r++) for(let c=0;c<3;c++) bRect(x+85+c*55,y+150+r*40,40,28,p,2); const hp=pop(p); if(hp>0) at(x+300,y+250,hp*0.7,0,()=>helmet(0,0,1,'#e0bb3c')); }
       check(x+360,y+50,40,C.chalk,6,prog(u,tc+0.2,tc+0.5)); });
     function check(cx,cy,s,col,w,pp){ ln([[cx-s*0.5,cy],[cx-s*0.12,cy+s*0.38],[cx+s*0.55,cy-s*0.42]],col,w,pp); } },
-  'T15-B'(u,d){ bpHead(ONX('T15-B')[0],u,cue('T15-B','easy')-0.3,330,104);
+  'T15-B'(u,d){ { const a=cue('T15-B','easy')-0.3, pp=pop(prog(u,a,a+0.35)); if(pp>0) at(540,360,lerp(0.6,1,pp),0,()=>txt(ONX('T15-B')[0],0,0,96,C.chalk,{font:'Inter',weight:800})); }
     quoteSheet(120,480,400,720,'QUOTE A',prog(u,0.1,0.5)); quoteSheet(560,480,400,720,'QUOTE B',prog(u,0.3,0.7));
     const lw=cue('T15-B','lower'); ctx.save(); ctx.lineWidth=10; ctx.strokeStyle=C.orange; ctx.lineCap='round'; ctx.beginPath(); ctx.ellipse(820,1140,190,62,-0.05,-Math.PI/2,-Math.PI/2+Math.PI*2.1*eo(prog(u,lw,lw+0.6))); if(u>lw) ctx.stroke(); ctx.restore();
     hand(lerp(1250,980,eo(prog(u,lw-0.4,lw))),1260,0.9,0.6,-1); brick(300,1420,0.9,{look:[1,-1],sweat:prog(u,cue('T15-B','easy'),d)}); },
@@ -496,9 +496,9 @@ Object.assign(SCENES,{
     const sm=cue('T15-C','small'); head('“SMALL DETAIL”',u,sm,330,96);
     const sc=eo(prog(u,cue('T15-C','plastering'),sm+0.3)); tape(200,1330,0.8,{blade:sc*600,bladeColor:C.chalk,look:[1,0]}); },
   'T15-E'(u,d){ bpHead(ONX('T15-E')[0],u,cue('T15-E','then'),330,92);
-    const dr=cue('T15-E','drawing'); const pd=prog(u,dr-0.4,dr+0.3); bRect(400,440,280,200,pd,5); bl([[400,540],[540,540],[540,640]],pd,3); bLabel('DRAWING',540,690,24,C.chalk2,'center',pd);
+    const dr=0.6; const pd=prog(u,0.1,0.7); bRect(400,440,280,200,pd,5); bl([[400,540],[540,540],[540,640]],pd,3); bLabel('DRAWING',540,690,24,C.chalk2,'center',pd);
     arrow(480,720,300,820,C.chalk2,5,prog(u,dr,dr+0.4)); arrow(600,720,780,820,C.chalk2,5,prog(u,dr,dr+0.4));
-    const ls=cue('T15-E','list'); quoteSheet(110,840,400,600,'QUOTE A',prog(u,ls-0.2,ls+0.3),4); quoteSheet(570,840,400,600,'QUOTE B',prog(u,ls,ls+0.5),4);
+    const ls=1.0; quoteSheet(110,840,400,600,'QUOTE A',prog(u,ls,ls+0.5),4); quoteSheet(570,840,400,600,'QUOTE B',prog(u,ls+0.3,ls+0.8),4);
     const lb=cue('T15-E','line'); for(let i=0;i<4;i++){ const q=prog(u,lb+i*0.18,lb+0.3+i*0.18); if(q>0){ const yy=940+i*((600-200)/4)+8; ctx.save(); ctx.globalAlpha=q; ctx.setLineDash([10,8]); ln([[480,yy],[600,yy]],C.orange,5); ctx.restore(); } } },
 });
 // ---------- document board style ----------
@@ -598,8 +598,8 @@ Object.assign(SCENES,{
     if(u>pl){ txt('PLYWOOD',300,600,34,C.ink,{font:'SpecialElite',weight:400}); for(let i=0;i<5;i++){ const y=650+i*36; rr(170,y,260,30,3,i%2?'#d9b98f':'#c9a47a'); if(i%2) for(let k=0;k<8;k++) ln([[180+k*32,y+4],[180+k*32,y+26]],'rgba(90,60,30,.35)',2); else ln([[175,y+15],[425,y+15]],'rgba(90,60,30,.35)',2); } }
     if(u>bb){ txt('BLOCK BOARD',780,600,34,C.ink,{font:'SpecialElite',weight:400}); rr(650,650,260,14,3,'#d9b98f'); for(let k=0;k<6;k++) rr(652+k*43,666,40,130,3,k%2?'#b88d5c':'#c9a47a'); rr(650,798,260,14,3,'#d9b98f'); }
     const cp=cue('T12-E','carpenter'), qt=cue('T12-E','quote'); paper(540,1240,520,330,0.01,'#fff',prog(u,cp-0.2,cp+0.3));
-    if(u>cp){ txt('QUOTE',540,1130,36,C.ink,{font:'SpecialElite',weight:400}); ['shutters','shelves','carcass'].forEach((w,i)=>{ const q=prog(u,cp+0.3+i*0.3,cp+0.6+i*0.3); txt(w,370,1200+i*60,40,C.ink,{font:'Kalam',weight:700,align:'left',alpha:q}); ln([[560,1190+i*60],[560+200*q,1190+i*60]],i===0&&u>qt?C.orange:'#9aa6b5',6); }); }
-    const qq=prog(u,qt,qt+0.4); if(qq>0) ln([[300,1360],[780,1360]],C.orange,8,qq); },
+    if(u>cp){ txt('QUOTE',540,1130,36,C.ink,{font:'SpecialElite',weight:400}); ['shutters','shelves','carcass'].forEach((w,i)=>{ const q=prog(u,cp+0.3+i*0.3,cp+0.6+i*0.3); txt(w,370,1200+i*60,40,C.ink,{font:'Kalam',weight:700,align:'left',alpha:q}); ln([[560,1190+i*60],[560+200*q,1190+i*60]],i===0?C.orange:'#9aa6b5',i===0?9:6); }); }
+    },
   'T16-B'(u,d){ dbHead('“SOMEWHERE”',u,cue('T16-B','somewhere'),320,96);
     rr(150,640,780,620,14,'#7a5536'); const p=eo(prog(u,0.1,0.6)); drawer(540,980,700,260,C.orange); drawer(540,1180,700,140,'#8a6440');
     for(let i=0;i<5;i++){ const q=eo(prog(u,0.4+i*0.15,0.8+i*0.15)); at(300+i*120,lerp(500,840,q),1,(i-2)*0.15,()=>{ rr(-50,-70,100,140,3,i%2?'#f4efe4':'#e9eef5'); }); }
@@ -619,6 +619,6 @@ Object.assign(SCENES,{
 });
 
 function renderAt(t){ const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start; const st=(typeof STYLE!=='undefined'&&STYLE[s.id])||'cast'; if(st==='nb') nbGround(); else if(st==='bp') bpGround(); else if(st==='db') dbGround(); else ground();
-  ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur); SCENES[s.id](u,s.dur); ctx.restore();
+  ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur,s.id); SCENES[s.id](u,s.dur); ctx.restore();
   if(s.id[0]!=='G') caption(s,t); if(st==='nb'||st==='db'){ ctx.save(); ctx.filter='invert(1) brightness(0.25)'; mark(); ctx.restore(); } else mark(); }
 </script></body></html>
