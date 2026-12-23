@@ -128,3 +128,11 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Code: `kit3d/y04/` (full.js: features off before ch3, on after; env.sun/night/rain; sun light leans toward the road so facade shadows read). Chapters ch0–ch8.
 - PC kit for Y04: `bnb\bnb-kit-y04` (node_modules lives here now).
 - Next: Y05 (script approved).
+
+## 24 Dec — Y05 v1 DONE (Vaastu basics)
+- `bnb\Y05_full_v1.mp4` on the PC: 5:36, 1080p, draft Kokoro voice + mix, 322 MB. Frames deleted, server stopped.
+- New kit: `kit3d/kit/vaastu.js` (compassRose, zones 3×3, kolam, road sides, sump, overheadTank, beam) + plan `plans/30x40_y05.json` (road = east on y=0; north = +x).
+- Code: `kit3d/y05/` (full.js from y02's single-house framework + Vaastu pieces; chapters ch0–ch9). Tone: traditional guidance, practical first; every direction = [VERIFY] consultant.
+- Lesson: frame room close-ups with the real stage camera (ch1's `aim`), not a hand-built camera (ch8 fix).
+- PC kit for Y05: `bnb\bnb-kit-y05` (node_modules lives here now).
+- Next: Y06 (script approved).
