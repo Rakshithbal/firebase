@@ -174,3 +174,6 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - `bnb\Y10_full_v1.mp4` on the PC: 2:56, 145 MB. Khata kit `kit/khata.js` (plot + pegs, SAMPLE khata docs A/B, stamps, paper stack, padlock); framework `y10/full.js` (Y09's, with the flicker fixes); chapters ch0–ch7.
 - Flicker scan: avg 56 flickering px/frame (old Y09 worst stretch was ~1000).
 - Next: ElevenLabs Ruhaan re-voice for all ten; advocate review of Y10's [VERIFY] list; optional re-render of Y07 with the fixed site kit.
+
+## 25 Dec — Y07 v2 (flicker fixes)
+- `bnb\Y07_full_v2.mp4` on the PC: 6:06, 367 MB, 11,010 frames. Same chapters as v1, re-rendered with the fixed site kit (plaster/glass) and the Y09 renderAt + key sanitiser + shadow bias.
