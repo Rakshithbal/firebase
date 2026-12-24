@@ -177,3 +177,8 @@ Read this first. It replaces the memory of the long cloud session that did this 
 
 ## 25 Dec — Y07 v2 (flicker fixes)
 - `bnb\Y07_full_v2.mp4` on the PC: 6:06, 367 MB, 11,010 frames. Same chapters as v1, re-rendered with the fixed site kit (plaster/glass) and the Y09 renderAt + key sanitiser + shadow bias.
+
+## 25 Dec — M01 (90-min master) status
+- Plan `youtube/M01_plan.md`; scripts `scripts/M01/part_1..9.md` (45 segments, 13,220 words) — written, NOT yet approved.
+- Style NOT final. User wants it "professional, clean and editorial"; decide tomorrow. Proposed mix: warm tile main + document board, manual/teardown, Swiss data, engineer's notebook, editorial blueprint (+ heritage act frames). Lean toward the clean/editorial options (Swiss data, editorial blueprint, R05-v2 editorial) when finalising.
+- Y11–Y20 scripts written, awaiting approval.
