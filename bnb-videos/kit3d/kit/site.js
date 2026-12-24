@@ -167,9 +167,10 @@ export function buildSite(W, opts = {}) {
   const plG2 = riser(GF); root.add(plG2.outer);
   [[X0 - 0.1, X1 + 0.1, 6.5 - WT / 2 - 0.06, 6.5 + WT / 2 + 0.06, OPS_F, 'x'], [X0 - 0.1, X1 + 0.1, 33.5 - WT / 2 - 0.06, 33.5 + WT / 2 + 0.06, [[8, 12, GF + 3, GF + 7]], 'x']].forEach(([a, b, c, d, ops]) => {
     let cur = a; const add = (x0, x1, z0, z1) => { if (x1 - x0 > 0.05 && z1 - z0 > 0.05) plG2.inner.add(boxAt(x0, x1, c, d, z0, z1, plasterM)); };
-    ops.slice().sort((p, q) => p[0] - q[0]).forEach(([oa, ob, zb, zt]) => { add(cur, oa, GF, S1); add(oa, ob, GF, zb); add(oa, ob, zt, S1); cur = ob; }); add(cur, b, GF, S1); });
+    // plaster wraps 0.05 ft into each opening: no shared faces with the brick jambs (that caused flicker)
+    const E = 0.05; ops.slice().sort((p, q) => p[0] - q[0]).map(([oa, ob, zb, zt]) => [oa + E, ob - E, zb + E, zt - E]).forEach(([oa, ob, zb, zt]) => { add(cur, oa, GF, S1); add(oa, ob, GF, zb); add(oa, ob, zt, S1); cur = ob; }); add(cur, b, GF, S1); });
   [[3.5, OPS_S], [26.5, [[24, 28, GF + 3, GF + 7]]]].forEach(([x, ops]) => { let cur = Y0 - 0.1; const add = (y0, y1, z0, z1) => { if (y1 - y0 > 0.05 && z1 - z0 > 0.05) plG2.inner.add(boxAt(x - WT / 2 - 0.06, x + WT / 2 + 0.06, y0, y1, z0, z1, plasterM)); };
-    ops.forEach(([oa, ob, zb, zt]) => { add(cur, oa, GF, S1); add(oa, ob, GF, zb); add(oa, ob, zt, S1); cur = ob; }); add(cur, Y1 + 0.1, GF, S1); });
+    ops.map(([oa, ob, zb, zt]) => [oa + 0.05, ob - 0.05, zb + 0.05, zt - 0.05]).forEach(([oa, ob, zb, zt]) => { add(cur, oa, GF, S1); add(oa, ob, GF, zb); add(oa, ob, zt, S1); cur = ob; }); add(cur, Y1 + 0.1, GF, S1); });
   const plaster = { set(p) { p = clamp(p); vis(plG2.outer, p); plG2.outer.scale.y = Math.max(0.001, easeOut(p)); } };
   // open-top bathroom mock-up (front-left of the plot, low walls) for the finishing mistakes
   const mock = new THREE.Group(); root.add(mock); const MX0 = 7.5, MX1 = 13.0, MY0 = 0.6, MY1 = 5.0, MZ = 0.25;
@@ -198,7 +199,7 @@ export function buildSite(W, opts = {}) {
   wallX(upG.inner, X0, X1, 6.5, FF, S2, OPS_U); wallX(upG.inner, X0, X1, 33.5, FF, S2, [[8, 12, FF + 3, FF + 7]]); wallY(upG.inner, Y0, Y1, 3.5, FF, S2, [[11, 15, FF + 3, FF + 7]]); wallY(upG.inner, Y0, Y1, 26.5, FF, S2, [[24, 28, FF + 3, FF + 7]]);
   upG.inner.add(boxAt(X0, X1, Y0, Y1, S2, S2T, concM));
   const upper = { z: [FF, S2T], set(p) { p = clamp(p); vis(upG.outer, p); upG.outer.scale.y = Math.max(0.001, easeOut(p)); } };
-  const houseG = new THREE.Group(); root.add(houseG); const paintM = std('#F4EBDD', { roughness: 0.88 }), frameM = std('#3E2C22', { roughness: 0.6 }), glassM = std('#9FB8BE', { roughness: 0.08, metalness: 0.2 });
+  const houseG = new THREE.Group(); root.add(houseG); const paintM = std('#F4EBDD', { roughness: 0.88 }), frameM = std('#3E2C22', { roughness: 0.6 }), glassM = std('#9FB8BE', { roughness: 0.08, metalness: 0.2 }); glassM.polygonOffset = true; glassM.polygonOffsetFactor = -2; glassM.polygonOffsetUnits = -2;
   const skin = (x0, x1, y0, y1, z0, z1) => houseG.add(boxAt(x0, x1, y0, y1, z0, z1, paintM));
   [[GF, S1, OPS_F], [FF, S2, OPS_U]].forEach(([z0, z1, ops]) => { let cur = X0 - 0.12; ops.forEach(([a, b, zb, zt]) => { skin(cur, a, 6.5 - WT / 2 - 0.12, 6.5 - WT / 2 - 0.04, z0, z1); skin(a, b, 6.5 - WT / 2 - 0.12, 6.5 - WT / 2 - 0.04, z0, zb); skin(a, b, 6.5 - WT / 2 - 0.12, 6.5 - WT / 2 - 0.04, zt, z1); cur = b;
     houseG.add(boxAt(a, b, 6.5 - WT / 2 - 0.1, 6.5 - WT / 2 + 0.1, zb, zt, frameM)); houseG.add(boxAt(a + 0.2, b - 0.2, 6.5 - WT / 2 - 0.16, 6.5 - WT / 2 - 0.1, zb + 0.2, zt - 0.2, glassM)); }); skin(cur, X1 + 0.12, 6.5 - WT / 2 - 0.12, 6.5 - WT / 2 - 0.04, z0, z1); });

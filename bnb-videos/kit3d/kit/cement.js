@@ -53,8 +53,8 @@ function bagMesh(type, { upright = false } = {}) {
   const g = new THREE.Group(); const sack = std(BAG_COL[type], { roughness: 0.95 });
   const W = upright ? 1.4 : 2.2, H = upright ? 2.2 : 0.48, D = upright ? 0.5 : 1.25;
   const body = new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 4, Math.min(W, H, D) * 0.42), sack); body.castShadow = body.receiveShadow = true; body.position.y = H / 2; g.add(body);
-  const lab = new THREE.Mesh(new THREE.PlaneGeometry(upright ? 1.12 : 1.5, upright ? 1.5 : 0.95), new THREE.MeshStandardMaterial({ map: labelTex(type), roughness: 0.8 }));
-  if (upright) { lab.position.set(0, H * 0.52, D / 2 + 0.012); } else { lab.rotation.x = -Math.PI / 2; lab.rotation.z = Math.PI / 2 * 0; lab.position.set(0, H + 0.012, 0); }
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(upright ? 1.12 : 1.5, upright ? 1.5 : 0.95), new THREE.MeshStandardMaterial({ map: labelTex(type), roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+  if (upright) { lab.position.set(0, H * 0.52, D / 2 + 0.03); } else { lab.rotation.x = -Math.PI / 2; lab.rotation.z = Math.PI / 2 * 0; lab.position.set(0, H + 0.03, 0); }
   g.add(lab); g.userData = { body, sack, lab, W, H, D }; return g;
 }
 
