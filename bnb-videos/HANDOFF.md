@@ -169,3 +169,8 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - `bnb\Y09_full_v2.mp4` on the PC: 5:01, 319 MB. Fixes: plaster wraps into window openings + glass/bag labels polygonOffset (z-fighting); every frame = jittered
   sub-frames (3 static, 8 with full-frame shutter when moving) so bricks/labels don't strobe; min 1.2 s camera glides; firmer shadow bias.
 - Carry these into Y10 (framework: copy y09/full.js renderAt + key sanitiser). Y07 uses the same site kit and may show the window flicker — re-render if the user wants.
+
+## 25 Dec — Y10 v1 DONE (all ten long videos drafted)
+- `bnb\Y10_full_v1.mp4` on the PC: 2:56, 145 MB. Khata kit `kit/khata.js` (plot + pegs, SAMPLE khata docs A/B, stamps, paper stack, padlock); framework `y10/full.js` (Y09's, with the flicker fixes); chapters ch0–ch7.
+- Flicker scan: avg 56 flickering px/frame (old Y09 worst stretch was ~1000).
+- Next: ElevenLabs Ruhaan re-voice for all ten; advocate review of Y10's [VERIFY] list; optional re-render of Y07 with the fixed site kit.
