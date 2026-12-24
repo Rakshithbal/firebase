@@ -1,0 +1,212 @@
+[
+{
+"id": "L1",
+"sec": 0,
+"text": "\"How much will my house cost?\""
+},
+{
+"id": "L2",
+"sec": 0,
+"text": "It's the first question everyone asks, and the hardest one to answer."
+},
+{
+"id": "L3",
+"sec": 0,
+"text": "Prices depend on size, floors, city and finishes, and they change over time."
+},
+{
+"id": "L4",
+"sec": 0,
+"text": "Our cost calculator gives you a starting estimate in about a minute."
+},
+{
+"id": "L5",
+"sec": 0,
+"text": "Here's how to use it, how to read the result, and how to use it against the quotes your contractors give you."
+},
+{
+"id": "S1_1",
+"sec": 1,
+"text": "The calculator gives you a rough construction estimate from a few simple inputs."
+},
+{
+"id": "S1_2",
+"sec": 1,
+"text": "Think of it as a planning tool, not a quote."
+},
+{
+"id": "S1_3",
+"sec": 1,
+"text": "It's useful in two moments: at the start, to set a realistic budget range before you meet anyone, and later, to sense-check the numbers contractors give you."
+},
+{
+"id": "S1_4",
+"sec": 1,
+"text": "A real quote still needs a drawing and a clear specification."
+},
+{
+"id": "S2_1",
+"sec": 2,
+"text": "You'll enter a few things."
+},
+{
+"id": "S2_2",
+"sec": 2,
+"text": "The built-up area, which is the area you'll actually construct, not the plot size."
+},
+{
+"id": "S2_3",
+"sec": 2,
+"text": "The number of floors."
+},
+{
+"id": "S2_4",
+"sec": 2,
+"text": "Your city, because costs vary from place to place."
+},
+{
+"id": "S2_5",
+"sec": 2,
+"text": "And the finish level, from basic to premium, which covers things like flooring, fittings and paint."
+},
+{
+"id": "S2_6",
+"sec": 2,
+"text": "Watch how each one changes the result."
+},
+{
+"id": "S2_7",
+"sec": 2,
+"text": "Add a floor, and the estimate rises."
+},
+{
+"id": "S2_8",
+"sec": 2,
+"text": "Increase the area, and it rises again."
+},
+{
+"id": "S2_9",
+"sec": 2,
+"text": "Move from basic to premium finishes, and it jumps once more."
+},
+{
+"id": "S3_1",
+"sec": 3,
+"text": "Don't just look at the total."
+},
+{
+"id": "S3_2",
+"sec": 3,
+"text": "The result usually splits into parts: the structure, the finishes, the services like plumbing and electrical, and sometimes labour."
+},
+{
+"id": "S3_3",
+"sec": 3,
+"text": "That split tells you where your money goes."
+},
+{
+"id": "S3_4",
+"sec": 3,
+"text": "It also helps you spot a quote where one part looks unusually high or unusually low."
+},
+{
+"id": "S4_1",
+"sec": 4,
+"text": "Estimates like this usually leave things out."
+},
+{
+"id": "S4_2",
+"sec": 4,
+"text": "The plot itself."
+},
+{
+"id": "S4_3",
+"sec": 4,
+"text": "Approval fees."
+},
+{
+"id": "S4_4",
+"sec": 4,
+"text": "The compound wall."
+},
+{
+"id": "S4_5",
+"sec": 4,
+"text": "A borewell or sump."
+},
+{
+"id": "S4_6",
+"sec": 4,
+"text": "Interiors and furniture."
+},
+{
+"id": "S4_7",
+"sec": 4,
+"text": "Check the calculator's notes for what's included, and add the rest separately, so your budget doesn't surprise you halfway through."
+},
+{
+"id": "S5_1",
+"sec": 5,
+"text": "When contractor quotes arrive, compare them item by item, for the same scope, the same finishes and the same specifications."
+},
+{
+"id": "S5_2",
+"sec": 5,
+"text": "A quote that's much lower than the others usually leaves something out, or uses cheaper materials."
+},
+{
+"id": "S5_3",
+"sec": 5,
+"text": "Ask what's missing before you're tempted."
+},
+{
+"id": "S6_1",
+"sec": 6,
+"text": "Here's how a family might use it."
+},
+{
+"id": "S6_2",
+"sec": 6,
+"text": "They enter their built-up area, two floors, their city, and a standard finish."
+},
+{
+"id": "S6_3",
+"sec": 6,
+"text": "The calculator gives them a range."
+},
+{
+"id": "S6_4",
+"sec": 6,
+"text": "They then add the items it doesn't cover: the compound wall, a sump, and a basic set of interiors."
+},
+{
+"id": "S6_5",
+"sec": 6,
+"text": "Now they have a realistic budget to talk to a bank and to contractors."
+},
+{
+"id": "S6_6",
+"sec": 6,
+"text": "When three quotes arrive, they line them up against the same list."
+},
+{
+"id": "S6_7",
+"sec": 6,
+"text": "One is much cheaper, but it turns out to exclude plastering on the compound wall and the electrical fittings."
+},
+{
+"id": "S6_8",
+"sec": 6,
+"text": "Now the comparison is fair."
+},
+{
+"id": "S7_1",
+"sec": 7,
+"text": "Use the calculator to plan, quotes to price, and your engineer to check the scope."
+},
+{
+"id": "S7_2",
+"sec": 7,
+"text": "The link is in the description."
+}
+]

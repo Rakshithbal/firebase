@@ -1,0 +1,10 @@
+frames/
+_built_*.html
+stills/
+final_mix.wav
+build.log
+fp/
+fr/
+stills_p/
+fp_*/
+*.log
