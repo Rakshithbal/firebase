@@ -114,8 +114,8 @@ window.renderAt = function (t) {
   sceneAt(t - 1 / 60); const p0 = stage.camera.position.clone(); sceneAt(t); const moved = p0.distanceTo(stage.camera.position);
   // every frame is an average of sub-frames with sub-pixel jitter (anti-aliasing: no shimmer on bricks, labels, thin edges); fast moves get more sub-frames
   // spread over a half-frame shutter (motion blur). Always >= 3 samples, so frames never alternate between sharp and blurred.
-  const n = moved > 0.35 ? 6 : 3, JIT = [[0, 0], [0.5, 0.25], [-0.25, 0.5], [0.25, -0.5], [-0.5, -0.25], [0.35, 0.35]], cam = stage.camera;
-  for (let i = 0; i < n; i++) { if (i) sceneAt(t - i * (1 / 60) / n); cam.setViewOffset(1920, 1080, JIT[i][0], JIT[i][1], 1920, 1080); cam.updateProjectionMatrix();
+  const n = moved > 0.02 ? 8 : 3, JIT = [[0, 0], [0.5, 0.25], [-0.25, 0.5], [0.25, -0.5], [-0.5, -0.25], [0.35, 0.35], [-0.35, 0.1], [0.1, -0.35]], cam = stage.camera;
+  for (let i = 0; i < n; i++) { if (i) sceneAt(t - i * (1 / 30) / n);   // full-frame shutter: repetitive textures (bricks, labels) blur instead of strobing cam.setViewOffset(1920, 1080, JIT[i][0], JIT[i][1], 1920, 1080); cam.updateProjectionMatrix();
     const img = stage.render(); axc.globalAlpha = 1 / (i + 1); axc.drawImage(img, 0, 0); }
   cam.clearViewOffset(); cam.updateProjectionMatrix(); axc.globalAlpha = 1; sceneAt(t);
   O.base(acc);
