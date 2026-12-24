@@ -157,3 +157,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - [VERIFY]: BNB team to check inputs/outputs/inclusions against the live calculator.
 - PC kit for Y08: `bnb\bnb-kit-y08` (node_modules lives here now).
 - Next: Y09 (script approved), then Y10.
+
+## 24 Dec — Y09 (cement by type) PAUSED at render — resume here
+- All 10 chapters built, reviewed on the PC (clean, no brands/numbers), pushed. PC kit: `bnb\bnb-kit-y09` (node_modules here), frames in `kit3d/pc_full_frames`.
+- Rendered: 0–50, 76–126, 152–202, 228–277 s. MISSING (approval prompts timed out, user away): 50–76, 126–152, 202–228, 277–301.5 s.
+- To finish: start the server if needed (`python -m http.server 8790 --bind 127.0.0.1` from `bnb-kit-y09\bnb-videos`), render the 4 missing ranges with
+  `GPU=1 HIGH_GPU=1 node render.mjs http://127.0.0.1:8790/kit3d/y09/full.html --from A --to B --frames pc_full_frames`, check 9045 frames, encode (y09/full_pc_encode.sh
+  pattern) → `bnb\Y09_full_v1.mp4`, delete frames, stop server. Then Y10.
