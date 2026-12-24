@@ -144,10 +144,9 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - PC kit for Y06: `bnb\bnb-kit-y06` (node_modules lives here now).
 - Next: Y07 (script approved).
 
-## 24 Dec — PAUSED mid-Y07 (10 construction mistakes) — resume here
-- Done: Y07 draft VO + mix (`y07/`, `kit3d/y07/audio_full.m4a`, `kit3d/y07/timing.json`, 6:06, sections 0–10, ids L*, S1_*…S10_*).
-- Done: site kit `kit3d/kit/site.js` + demo `kit3d/demo/site.html/js` (buildSite(W): pit, soil, drawings, sleeve, footings(+shrink), plinth, dpc, damp, steel, columns, formwork, slab, curing,
-  walls, services, chase, stackedBaths/misalignedBaths, plaster, tiles/tilesLift/paintBubble/floorPool, upper, house, timelapse(u); objects under S.root use local (x, z, −y)).
-  Camera keys and coords: see the kit header / demo. Sheets were in the old session scratchpad (gone).
-- Next steps: write `kit3d/y07/full.js` (copy y06/full.js pattern: tile + city/garden + kit; env.S = site; per-frame S.reset(); chapters ch0–ch10 with a 0/10 counter),
-  `chapters/README.md`, then 11 chapter agents → PC review → 4-agent PC render → `bnb\Y07_full_v1.mp4`. Then Y08–Y10.
+## 24 Dec — Y07 v1 DONE (10 construction mistakes)
+- `bnb\Y07_full_v1.mp4` on the PC: 6:06, 1080p, draft Kokoro voice + mix, 372 MB. Frames deleted, server stopped.
+- Kit: `kit3d/kit/site.js` (construction stages + mistake pieces, timelapse(u)). Code: `kit3d/y07/` (full.js: default site progress per chapter, env.counter(n) "MISTAKES n/10"; chapters ch0–ch10).
+- Lessons: define env helpers BEFORE chapters load (a chapter reading one at creation is silently dropped); site.js sleeve faces −x (frame it from yaw ≈ +1.0).
+- PC kit for Y07: `bnb\bnb-kit-y07` (node_modules lives here now).
+- Next: Y08 (script approved), then Y09, Y10.
