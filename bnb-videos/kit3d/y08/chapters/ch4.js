@@ -47,7 +47,8 @@ export default (env) => {
     ITEMS.forEach((it, i) => it.pieces.forEach((p, j) => {
       const t0 = j && it.at2 ? it.at2 : it.at; const nx = ITEMS[i + 1] ? ITEMS[i + 1].at + 0.9 : 1e9;   // each tag yields to the next item
       const a = P(t, t0 + 0.25, t0 + 0.55) * (1 - P(t, nx, nx + 0.4)) * tagA; if (a <= 0.01) return;
-      const q = p === 'plotTag' ? env.scr(28.5, 1.0, 0.5) : env.scr(...M[p].pos);   // the plot outline's front corner stays in frame during the glide const lab = j === 0 ? it.label.toLowerCase() : p;
+      const q = p === 'plotTag' ? env.scr(28.5, 1.0, 0.5) : env.scr(...M[p].pos);
+      const lab = j === 0 ? it.label.toLowerCase() : p;   // the plot tag sits on the outline's front corner, which stays in frame during the glide
       O.tag(lab + ' · add separately', q[0] + 20, q[1] - 50 - j * 40, 26, '#fff', BRAND.orange, a, U.backOut(Math.min(1, a)));
       env.ring(q, t, t0 + 0.2, BRAND.orange, 10, 90);
     }));
