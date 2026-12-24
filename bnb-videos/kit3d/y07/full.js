@@ -71,6 +71,10 @@ const env = { THREE, U, BRAND, stage, W, WL, FT, LIFT, PW, PD, tl, T, O, ctx, ci
   ring, slam, flash, card, chapterCard, scr: (x, y, z = 0) => stage.project(WL(x, y, z)),
   panel: (spec) => { panelSpec = spec; }, setCity: (v) => { cityOverride = v; }, mono: (obj, pal) => monoSkin(obj, pal || WARM2),
   night: (n) => { nightN = n; }, rain: (a) => { rainA = a; } };
+// default site progress over the video (chapters override inside their windows): each chapter's stage is reached as it starts
+const STAGE_AT = [[0, 0], [tl.start('S1_1'), 0.02], [tl.start('S2_1'), 0.12], [tl.start('S3_1'), 0.3], [tl.start('S4_1'), 0.6], [tl.start('S5_1'), 0.7], [tl.start('S6_1'), 0.9], [tl.start('S7_1'), 1]];
+function siteProgress(t) { for (let i = STAGE_AT.length - 1; i >= 0; i--) if (t >= STAGE_AT[i][0]) { const [t0, p0] = STAGE_AT[i], nx = STAGE_AT[i + 1]; if (!nx) return p0; return p0 + (nx[1] - p0) * smooth(U.prog(t, nx[0] - 2.5, nx[0])); } return 0; }
+env.siteProgress = siteProgress;
 const CH = (await Promise.all([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => import(`./chapters/ch${n}.js`).then((m) => m.default(env)).catch((e) => { console.warn('chapter', n, e); return null; })))).filter(Boolean);
 const DEF = { s: 30, yaw: -0.55, pitch: 0.9, tx: 960, ty: 600, fx: 15, fy: 18, fz: 6 };   // fx/fy/fz = camera focus in plan feet (15,18,6 = middle of the site)
 const keys = CH.flatMap((c) => c.keys || []).map((k) => Object.assign({}, DEF, k)).sort((a, b) => a.t - b.t);
@@ -78,14 +82,10 @@ const rig0 = camSpline(keys.length ? [...keys, HOLD(1000, Object.assign({}, keys
 const rig = (t) => { const k = rig0(t); k.target = WL(k.fx, k.fy, k.fz); return k; };
 env.rig = rig;
 
-// default site progress over the video (chapters override inside their windows): each chapter's stage is reached as it starts
-const STAGE_AT = [[0, 0], [tl.start('S1_1'), 0.02], [tl.start('S2_1'), 0.12], [tl.start('S3_1'), 0.3], [tl.start('S4_1'), 0.5], [tl.start('S5_1'), 0.7], [tl.start('S6_1'), 0.9], [tl.start('S7_1'), 1]];
-function siteProgress(t) { for (let i = STAGE_AT.length - 1; i >= 0; i--) if (t >= STAGE_AT[i][0]) { const [t0, p0] = STAGE_AT[i], nx = STAGE_AT[i + 1]; if (!nx) return p0; return p0 + (nx[1] - p0) * smooth(U.prog(t, nx[0] - 2.5, nx[0])); } return 0; }
-env.siteProgress = siteProgress;
 // the mistake counter (top-right under the BNB mark): chapters call env.counter(n, alpha)
-function drawCounter(t) { if (!counterSpec || counterSpec.a <= 0.01) return; const { n, a } = counterSpec; ctx.save(); ctx.globalAlpha = a; card(1630, 110, 230, 92, 1);
-  O.text(String(Math.floor(n)), 1700, 160, 64, BRAND.orange, 700, 'center', 1, 'Cormorant'); O.text('/ 10', 1790, 162, 34, INK, 700, 'center', 1, 'Cormorant');
-  O.text('MISTAKES', 1745, 120, 16, '#FFB37E', 800, 'center', 1, 'Inter', 4); ctx.restore(); }
+function drawCounter(t) { if (!counterSpec || counterSpec.a <= 0.01) return; const { n, a } = counterSpec; ctx.save(); ctx.globalAlpha = a; card(1630, 150, 230, 100, 1);
+  O.text(String(Math.floor(n)), 1700, 210, 64, BRAND.orange, 700, 'center', 1, 'Cormorant'); O.text('/ 10', 1790, 212, 34, INK, 700, 'center', 1, 'Cormorant');
+  O.text('MISTAKES', 1745, 170, 16, '#FFB37E', 800, 'center', 1, 'Inter', 4); ctx.restore(); }
 const acc = document.createElement('canvas'); acc.width = 1920; acc.height = 1080; const axc = acc.getContext('2d');
 function sceneAt(t) {
   panelSpec = null; cityOverride = null; env.free = null; nightN = 0; rainA = 0; counterSpec = null;
