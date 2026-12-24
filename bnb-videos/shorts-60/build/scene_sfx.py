@@ -55,6 +55,9 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'T12-E': [(A.s_paper, 'plywood', .5), (A.s_paper, 'block', .5), (A.s_scribble, 'carpenter', .5), (A.s_scribble, 'quote', .5)],
  'T16-B': [(A.s_paper, .4, .5), (A.s_paper, .7, .5), (A.s_click, 'somewhere', .5)], 'T16-C': [(A.s_whoosh, 'years', .6), (A.s_paper, 'need', .5), (A.s_pop, 'offers', .6), (A.s_drop, 'chilli', .5)],
  'T16-E': [(A.s_paper, .1, .5), *[(A.s_tick, w, .5) for w in ('approved', 'completion', 'property', 'khata', 'tax', 'bills', 'warranties')], (A.s_pop, 'digital', .5)],
+ 'T17-B': [(lambda: A.s_chime(88, .5), 'shiny', .4), (A.s_paper, 'pay', .6)], 'T17-C': [(A.s_drop, 'ignores', .5), (A.s_drop, 'parks', .5), (A.s_pop, ('drain', 1), .5), (lambda: A.s_chime(60, .9), 'lonely', .4)],
+ 'T17-E': [(A.s_whoosh, 'pour', .6), (A.s_drop, 'run', .5), (A.s_click, 'tap', .6), (A.s_tick, 'joints', .6)],
+ 'A05': [(A.s_whoosh, 'big', .6), (A.s_stamp, 'drama', .5)], 'F04': [(A.s_click, 'once', .8), (lambda: A.s_chime(84, .7), 'once', .5)],
  'T13-B': [(A.s_paper, .3, .6), (A.s_pop, 'pay', .5)], 'T13-C': [(A.s_whoosh, .2, .6), (A.s_swish, .6, .4), (A.s_drop, 'work', .4)],
  'T13-E': [(A.s_paper, 'what', .5), (A.s_paper, 'how', .5), (A.s_paper, 'if', .5), (A.s_scribble, 'keep', .5)],
 }

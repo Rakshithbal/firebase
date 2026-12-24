@@ -618,6 +618,43 @@ Object.assign(SCENES,{
     const dg=cue('T16-E','digital'); const pd=pop(prog(u,dg-0.1,dg+0.3)); if(pd>0) at(880,1150,pd*0.45,0.06,()=>phone(0,0,1,0,()=>{ rr(-110,-200,220,280,10,'#f4f6f9'); for(let i=0;i<5;i++) rr(-90,-170+i*50,180,30,6,'#d9dee6'); txt('COPY',0,140,48,C.ink,{font:'SpecialElite',weight:400}); })); },
 });
 
+// ---------- T17 bathroom slope + A05 + F04 (cast cartoon) ----------
+const FL={x:140,y:520,w:800,h:820,n:6};
+function floor(p=1){ const t=FL.w/FL.n; ctx.save(); ctx.globalAlpha=clamp(p*1.5); rr(FL.x-14,FL.y-14,FL.w+28,FL.h+28,14,'#5f7896');
+  for(let r=0;r<Math.ceil(FL.h/t);r++) for(let c=0;c<FL.n;c++){ const x=FL.x+c*t, y=FL.y+r*t, hh=Math.min(t,FL.y+FL.h-y); rr(x+3,y+3,t-6,hh-6,6,(r+c)%2?'#e8eef4':'#dfe7ef'); } ctx.restore(); }
+function trap(x,y,r,color,face=false,sad=0){ circ(x,y,r,color); for(let i=-2;i<=2;i++) ln([[x-r*0.6,y+i*r*0.25],[x+r*0.6,y+i*r*0.25]],'rgba(0,0,0,.25)',4);
+  if(face){ eyes(x,y-r*0.25,r*0.18,[0,0.5]); ln([[x-r*0.3,y+r*0.45],[x,y+r*0.3-sad*4],[x+r*0.3,y+r*0.45]],C.ink,5); } }
+function sparkle(x,y,s,a){ ctx.save(); ctx.globalAlpha=a; ctx.fillStyle='#fff'; ctx.beginPath(); for(let i=0;i<8;i++){ const ang=i*Math.PI/4, rr_=i%2?s*0.25:s; ctx.lineTo(x+Math.cos(ang)*rr_,y+Math.sin(ang)*rr_); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+function bucket(x,y,k,rot){ at(x,y,k,rot,()=>{ ctx.beginPath(); ctx.moveTo(-80,-90); ctx.lineTo(80,-90); ctx.lineTo(60,90); ctx.lineTo(-60,90); ctx.closePath(); ctx.fillStyle='#7fa3c8'; ctx.fill(); rr(-86,-100,172,20,8,'#5f86ae'); ln([[-80,-95],[0,-170],[80,-95]],'#3e5c7c',6); }); }
+function boat(x,y,k,rot){ at(x,y,k,rot,()=>{ ctx.beginPath(); ctx.moveTo(-90,0); ctx.lineTo(90,0); ctx.lineTo(60,40); ctx.lineTo(-60,40); ctx.closePath(); ctx.fillStyle='#fff'; ctx.fill(); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-90); ctx.lineTo(60,-10); ctx.closePath(); ctx.fillStyle='#f4efe4'; ctx.fill(); }); }
+Object.assign(SCENES,{
+  'T17-B'(u,d){ head(ONX('T17-B')[0],u,cue('T17-B','shiny'),400,110); floor(prog(u,0.05,0.4)); trap(740,1140,46,'#9aa6b5');
+    for(let i=0;i<7;i++){ const ph=(u*1.3+i*0.37)%1; sparkle(220+((i*197)%640),600+((i*311)%640),30*Math.sin(ph*Math.PI)+4,Math.sin(ph*Math.PI)*prog(u,0.3,0.6)); }
+    const pa=cue('T17-B','pay'), ph=eo(prog(u,pa-0.5,pa)); hand(lerp(-150,360,ph),1480,1.2,-0.4,1); const pe=pop(prog(u,pa-0.2,pa+0.25)); if(pe>0) envelope(lerp(80,480,ph),1300,260,170,C.orange,lerp(0.9,1.05,pe),-0.08);
+    hand(lerp(1230,900,eo(prog(u,pa,pa+0.5))),1350,1.1,1.2,-1); },
+  'T17-C'(u,d){ floor(prog(u,0.05,0.4)); const ig=cue('T17-C','ignores'), pk=cue('T17-C','parks'), dr=cue('T17-C','drain',1), lo=cue('T17-C','lonely');
+    const pr=eo(prog(u,ig-0.3,pk+0.4)); ctx.save(); ctx.globalAlpha=0.6; ctx.fillStyle='#7fb3e6'; ctx.beginPath(); ctx.ellipse(270,650,220*pr+1,170*pr+1,0.3,0,7); ctx.fill(); ctx.restore();
+    for(let i=0;i<3;i++){ const t=(u*0.8+i/3)%1; ctx.save(); ctx.globalAlpha=pr*(1-t); ctx.strokeStyle='#cfe3ff'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(270,650,(80+140*t)*pr+1,(60+100*t)*pr+1,0.3,0,7); ctx.stroke(); ctx.restore(); }
+    if(pr>0.5){ const bob=Math.sin(u*3)*8; boat(280,640+bob,0.9,Math.sin(u*2)*0.1); brick(280,590+bob,0.6,{look:[1,0.3],wave:Math.abs(Math.sin(u*4))}); }
+    trap(780,1180,56,C.orange,true,prog(u,dr,lo)); if(u>lo) hw('…',860,1120,60,C.chalk,1);
+    const bs=eo(prog(u,dr-0.4,dr+0.2)); bag(lerp(1250,880,bs),1470,0.8,{look:[-1,-0.5],arms:true,armR:-80}); if(bs>0.3) at(lerp(1300,960,bs),1330,1,-0.08,()=>{ ln([[0,40],[0,140]],'#8a6a48',10); rr(-110,-40,220,80,10,C.paper); txt('DRAIN →',0,14,40,C.ink,{font:'Inter',weight:800}); });
+    head(ONX('T17-C')[0],u,pk,400,96); },
+  'T17-E'(u,d){ head(ONX('T17-E')[0],u,0.1,400,84); floor(1); trap(760,1160,46,'#9aa6b5');
+    const po=cue('T17-E','pour'); const tilt=eo(prog(u,po-0.2,po+0.4)); bucket(300,640,0.9,-tilt*1.2);
+    const ru=cue('T17-E','run'); const fp=prog(u,ru-0.3,ru+0.8); ctx.save(); ctx.setLineDash([26,18]); ctx.lineDashOffset=-u*80; ln([[360,720],[480,860],[600,980],[740,1130]],C.orange,14,fp); ctx.restore(); if(fp>0.9) arrow(690,1080,740,1130,C.orange,8,1);
+    const ta=cue('T17-E','tap'); const tk=Math.abs(Math.sin(clamp(prog(u,ta,ta+1.0))*Math.PI*4)); if(u>ta-0.3) at(420+tk*10,1220,1,0,()=>{ circ(0,0,30,'#c9a227'); circ(0,0,22,'#e0bb3c'); });
+    const jo=cue('T17-E','joints'); [[640,1040],[880,1040],[640,1280],[880,1280]].forEach(([x,y],i)=>{ ln([[x-18,y],[x-4,y+16],[x+22,y-18]],'#2e7d32',8,prog(u,jo+i*0.15,jo+0.4+i*0.15)); }); },
+  A05(u,d){ head(ONX('A05')[0],u,cue('A05','big')-0.1,400,88); const g=eo(prog(u,cue('A05','big')-0.2,cue('A05','drama')+0.2));
+    const bx=lerp(160,620,eo(prog(u,0.1,d))), r=lerp(22,200,g); ln([[0,1300],[1080,1300]],C.chalk3,4);
+    at(bx,1300-r,1,u*3,()=>{ circ(0,0,r,g>0.15?C.orange:'#9aa6b5'); ln([[-r*0.4,-r*0.2],[r*0.1,r*0.3]],'rgba(0,0,0,.2)',Math.max(3,r*0.06)); });
+    txt(g<0.5?'TODAY':'LATER',bx,1300-2*r-30,g<0.5?36:52,C.chalk,{font:'Plex',weight:600,ls:4});
+    const run=eo(prog(u,cue('A05','drama')-0.3,d)); brick(lerp(860,1250,run),1250+Math.abs(Math.sin(u*14))*-14*run,1.0,{look:[-1,0],sweat:g}); },
+  F04(u,d){ head(ONX('F04')[0],u,cue('F04','brag')-0.1,400,86); const h=cue('F04','once'); const hp=eo(prog(u,h-0.5,h));
+    brick(lerp(150,420,hp),1120,1.3,{look:[1,-0.5],waveR:hp}); bag(lerp(930,690,hp),1110,1.0,{look:[-1,-0.5],arms:true,armL:-120*hp-20});
+    const sp=pop(prog(u,h,h+0.3))*(1-prog(u,h+0.8,h+1.2)*0.6); if(sp>0) at(555,930,sp,u*2,()=>{ ctx.fillStyle=C.orange; ctx.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5, rr_=i%2?30:80; ctx.lineTo(Math.cos(a)*rr_,Math.sin(a)*rr_); } ctx.closePath(); ctx.fill(); });
+    tape(540,1450,0.9,{look:[0,-1+Math.abs(Math.sin(u*5))*0.6]}); },
+});
+
 function renderAt(t){ const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start; const st=(typeof STYLE!=='undefined'&&STYLE[s.id])||'cast'; if(st==='nb') nbGround(); else if(st==='bp') bpGround(); else if(st==='db') dbGround(); else ground();
   ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur,s.id); SCENES[s.id](u,s.dur); ctx.restore();
   if(s.id[0]!=='G') caption(s,t); if(st==='nb'||st==='db'){ ctx.save(); ctx.filter='invert(1) brightness(0.25)'; mark(); ctx.restore(); } else mark(); }

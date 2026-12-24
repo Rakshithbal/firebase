@@ -58,5 +58,10 @@
  "T15-E": "Don't compare totals. Give every contractor the same drawing and the same list of work and materials. Then compare line by line.",
  "T16-B": "House is done. Papers? Somewhere in that drawer.",
  "T16-C": "Years later, you need one paper. The drawer offers a sweet-shop bill and a dried chilli.",
- "T16-E": "Keep one file: approved plan, completion papers, property papers, khata, tax receipts, bills and warranties. Plus a digital copy."
+ "T16-E": "Keep one file: approved plan, completion papers, property papers, khata, tax receipts, bills and warranties. Plus a digital copy.",
+ "T17-B": "New tiles, so shiny. Let's pay the tiler and move in.",
+ "T17-C": "First bath. The water ignores the drain and parks in the corner. The drain stays dry. Lonely.",
+ "T17-E": "Before you pay, pour one bucket of water. It should run to the floor trap, not sit in a corner. Tap the tiles, and check the joints near the trap.",
+ "A05": "Small mistake today. Big drama later.",
+ "F04": "Check it once. Brag about it forever."
 }
