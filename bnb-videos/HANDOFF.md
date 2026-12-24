@@ -164,3 +164,8 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Code: `kit3d/y09/` (chapters ch0–ch9). Every use/grade/storage/curing line = [VERIFY] engineer / IS codes.
 - PC kit for Y09: `bnb\bnb-kit-y09` (node_modules lives here now).
 - Next: Y10 (script approved) — the last of the ten.
+
+## 25 Dec — Y09 v2 (flicker fixed)
+- `bnb\Y09_full_v2.mp4` on the PC: 5:01, 319 MB. Fixes: plaster wraps into window openings + glass/bag labels polygonOffset (z-fighting); every frame = jittered
+  sub-frames (3 static, 8 with full-frame shutter when moving) so bricks/labels don't strobe; min 1.2 s camera glides; firmer shadow bias.
+- Carry these into Y10 (framework: copy y09/full.js renderAt + key sanitiser). Y07 uses the same site kit and may show the window flicker — re-render if the user wants.
