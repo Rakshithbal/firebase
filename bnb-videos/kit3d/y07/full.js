@@ -11,6 +11,7 @@ import { buildSite } from '../kit/site.js';
 
 const T = await (await fetch('timing.json')).json();
 const stage = createStage({ look: 'sand' });
+stage.sun.shadow.bias = -0.0008; stage.sun.shadow.normalBias = 0.05;   // firmer bias: no shadow streaks crawling on the ground
 const O = createOverlay(document.getElementById('c')); const ctx = O.ctx; const mark = document.getElementById('mark');
 const tl = timeline(T);
 const PW = 30, PD = 40, FT = 1; const W = (x, y, z = 0) => new THREE.Vector3(x - PW / 2, z, PD / 2 - y);
@@ -78,6 +79,12 @@ env.siteProgress = siteProgress;
 const CH = (await Promise.all([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => import(`./chapters/ch${n}.js`).then((m) => m.default(env)).catch((e) => { console.warn('chapter', n, e); return null; })))).filter(Boolean);
 const DEF = { s: 30, yaw: -0.55, pitch: 0.9, tx: 960, ty: 600, fx: 15, fy: 18, fz: 6 };   // fx/fy/fz = camera focus in plan feet (15,18,6 = middle of the site)
 const keys = CH.flatMap((c) => c.keys || []).map((k) => Object.assign({}, DEF, k)).sort((a, b) => a.t - b.t);
+// no camera whips: any two framings that differ get at least a 1.2 s glide (move the later key back in time when there is room, else the earlier one forward)
+for (let i = 1; i < keys.length; i++) { const A = keys[i - 1], B = keys[i];
+  const chg = Math.abs(Math.log(B.s / A.s)) + Math.abs(B.yaw - A.yaw) + Math.abs(B.pitch - A.pitch) + Math.hypot(B.fx - A.fx, B.fy - A.fy, B.fz - A.fz) / 10 + Math.hypot(B.tx - A.tx, B.ty - A.ty) / 400;
+  if (chg < 0.08 || B.t - A.t >= 1.2) continue; const nx = keys[i + 1];
+  if (!nx || nx.t - (A.t + 1.2) >= 0.3) B.t = A.t + 1.2; else { const pv = keys[i - 2]; A.t = Math.max(pv ? pv.t + 0.3 : 0, B.t - 1.2); } }
+window.__keys = keys;
 const rig0 = camSpline(keys.length ? [...keys, HOLD(1000, Object.assign({}, keys[keys.length - 1], { t: 1000 }))] : [HOLD(0, DEF), HOLD(1000, DEF)]);
 const rig = (t) => { const k = rig0(t); k.target = WL(k.fx, k.fy, k.fz); return k; };
 env.rig = rig;
@@ -105,9 +112,12 @@ function sceneAt(t) {
 }
 window.renderAt = function (t) {
   sceneAt(t - 1 / 60); const p0 = stage.camera.position.clone(); sceneAt(t); const moved = p0.distanceTo(stage.camera.position);
-  const n = moved > 0.35 ? 6 : 1;
-  for (let i = 0; i < n; i++) { if (i) sceneAt(t - i / 540); const img = stage.render(); axc.globalAlpha = 1 / (i + 1); axc.drawImage(img, 0, 0); }
-  axc.globalAlpha = 1; if (n > 1) sceneAt(t);
+  // every frame is an average of sub-frames with sub-pixel jitter (anti-aliasing: no shimmer on bricks, labels, thin edges); fast moves get more sub-frames
+  // spread over a half-frame shutter (motion blur). Always >= 3 samples, so frames never alternate between sharp and blurred.
+  const n = moved > 0.02 ? 8 : 3, JIT = [[0, 0], [0.5, 0.25], [-0.25, 0.5], [0.25, -0.5], [-0.5, -0.25], [0.35, 0.35], [-0.35, 0.1], [0.1, -0.35]], cam = stage.camera;
+  for (let i = 0; i < n; i++) { if (i) sceneAt(t - i * (1 / 30) / n);   // full-frame shutter: repetitive textures (bricks, labels) blur instead of strobing cam.setViewOffset(1920, 1080, JIT[i][0], JIT[i][1], 1920, 1080); cam.updateProjectionMatrix();
+    const img = stage.render(); axc.globalAlpha = 1 / (i + 1); axc.drawImage(img, 0, 0); }
+  cam.clearViewOffset(); cam.updateProjectionMatrix(); axc.globalAlpha = 1; sceneAt(t);
   O.base(acc);
   CH.forEach((c) => { if (t >= c.from - 0.4 && t < c.to + 0.4 && c.draw) { ctx.save(); c.draw(t); ctx.restore(); } });
   drawCounter(t);
