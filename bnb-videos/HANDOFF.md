@@ -150,3 +150,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Lessons: define env helpers BEFORE chapters load (a chapter reading one at creation is silently dropped); site.js sleeve faces −x (frame it from yaw ≈ +1.0).
 - PC kit for Y07: `bnb\bnb-kit-y07` (node_modules lives here now).
 - Next: Y08 (script approved), then Y09, Y10.
+
+## 24 Dec — Y08 v1 DONE (cost calculator explained)
+- `bnb\Y08_full_v1.mp4` on the PC: 3:06, 1080p, draft Kokoro voice + mix, 144 MB. Frames deleted, server stopped.
+- Kit: `kit3d/kit/massing.js` (setArea/setFloors/setFinish, split bands, ghost, add-ons). Code: `kit3d/y08/` (chapters ch0–ch7). No real rates on screen; "demo values" labels; link pill buynbuild.blog/cost-calculator in ch7.
+- [VERIFY]: BNB team to check inputs/outputs/inclusions against the live calculator.
+- PC kit for Y08: `bnb\bnb-kit-y08` (node_modules lives here now).
+- Next: Y09 (script approved), then Y10.
