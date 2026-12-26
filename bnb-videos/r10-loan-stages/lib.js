@@ -14,7 +14,7 @@ window.P = {
   concrete: '#9AA7B4',
   concreteDark: '#6E7B88',
   ink: '#1C4673',
-  font: '"Inter", "Inter Display", sans-serif',
+  font: '"Inter", "Inter Display", "NotoDeva", sans-serif',
 };
 window.SCENES = [];
 window.L = {
@@ -30,6 +30,8 @@ window.L = {
   // first (or n-th) word matching text in a line (case-insensitive, punctuation ignored)
   wordTime: (T, lineId, word, n = 0) => {
     const l = T.lines.find((x) => x.id === lineId); let k = 0;
+    const cu = T.cue && T.cue[lineId] && ((n && T.cue[lineId][word + '#' + n]) || T.cue[lineId][word]);  // Hindi build: English cue word -> Hindi word
+    if (cu) { const st = (x) => x.replace(/[\u0964,?]/g, ''); const hs = l.words.filter((w) => st(w.w) === st(cu[0])); if (hs.length) return hs[Math.min(cu[1] || 0, hs.length - 1)].s; }
     for (const w of l.words) if (w.w.toLowerCase().replace(/\W/g, '') === word.toLowerCase()) { if (k === n) return w.s; k++; }
     return l.start;
   },
