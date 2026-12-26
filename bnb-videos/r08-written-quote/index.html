@@ -33,7 +33,7 @@ function build() {
     line(tn + .4, .2, [585, 955], [905, 635], { col: OR, w: 15 });
   });
   // ---- p2 · L02: feels quicker: handshake + a number said on the phone (orange) -> work begins
-  scene(3.9, () => {
+  scene(TW(3.9), () => {
     Wr(4.12, 'Feels quicker…', 150, 360, { size: 74, cps: 20 });
     [[0, 0], [12, 30], [-6, 60]].forEach(([dx, dy], i) => line(4.95 + i * .06, .1, [700 + dx, 300 + dy], [790 + dx, 300 + dy], { w: 5 }));
     handshake(wt('L02', 'handshake') - .15, .85, 360, 640, .85);
@@ -48,7 +48,7 @@ function build() {
     Wr(tw + .2, 'work begins', 740, 1210, { size: 46, cps: 26 });
   });
   // ---- p3 · L03: the bill arrives; the number on it is not the number on the phone (orange =/=); material not what you thought
-  scene(8.66, () => {
+  scene(TW(8.66), () => {
     const tb = wt('L03', 'bill');
     sheet(tb - .2, .5, 240, 330, 480, 650);
     Wr(tb + .1, 'Bill', 285, 425, { size: 70 });
@@ -73,7 +73,7 @@ function build() {
     Wr(wt('L03', 'thought'), '?', 830, 1215, { size: 120 });
   });
   // ---- p4 · L04: without paper: two memories, orange "vs"
-  scene(14.27, () => {
+  scene(TW(14.27), () => {
     Wr(14.5, 'Without paper…', 150, 360, { size: 74, cps: 20 });
     const tp = wt('L04', 'paper');
     [[[440, 1000], [660, 1000]], [[660, 1000], [660, 1290]], [[660, 1290], [440, 1290]], [[440, 1290], [440, 1000]]].forEach((s, i) => dashed(tp + i * .15, .18, s[0], s[1], { n: 5, w: 5 }));
@@ -89,7 +89,7 @@ function build() {
     Wr(tt - .25, 'theirs', 720, 890, { size: 46, cps: 24 });
   });
   // ---- p5 · L05: THE SLAM: a quote sheet, stamped IN WRITING
-  scene(17.54, () => {
+  scene(TW(17.54), () => {
     Wr(17.8, 'Before work starts:', 150, 360, { size: 74, cps: 20 });
     const ta = wt('L05', 'ask');
     sheet(ta - .25, .45, 270, 470, 540, 720);
@@ -98,7 +98,7 @@ function build() {
     stamp(wt('L05', 'written'), 'IN WRITING', 540, 860, { size: 150, rot: -.1 });
   });
   // ---- p6 · L06: what goes in it: line items tick on; payments tied to stages (orange ties)
-  scene(20.58, () => {
+  scene(TW(20.58), () => {
     sheet(20.65, .45, 150, 262, 790, 1062);
     Wr(20.8, 'Quote', 200, 352, { size: 72 });
     S(21.15, 21.35, [[200, 372], [330, 376], [395, 370]], { w: 6, quiet: true });
@@ -118,7 +118,7 @@ function build() {
       S(tt + .1 + i * .16, tt + .2 + i * .16, L.arcPts(x + 105, 1066, 16, 16, 0, 6.3, 14), { col: OR, w: 7, smooth: false, quiet: true }); });
   });
   // ---- p7 · L07: read it, ask about anything missing, keep a signed copy (orange tick on your copy)
-  scene(27.92, () => {
+  scene(TW(27.92), () => {
     Wr(wt('L07', 'read'), 'Read.', 150, 360, { size: 74 });
     Wr(wt('L07', 'ask'), 'Ask.', 380, 360, { size: 74 });
     Wr(wt('L07', 'keep') - .1, 'Keep a signed copy.', 150, 455, { size: 60, cps: 20 });
@@ -141,7 +141,7 @@ function build() {
     tick(tc + .05, 805, 1130, 2.4, { col: OR });
   });
   // ---- p8 · L08: send this: orange paper plane to a house about to be built
-  scene(32.0, () => {
+  scene(TW(32.0), () => {
     Wr(32.2, 'Send this', 150, 380, { size: 80 });
     dashed(32.3, .35, [190, 900], [480, 700], { n: 6, w: 5 });
     plane(wt('L08', 'this'), .35, 580, 650, 1.15, { col: OR, w: 9 });
