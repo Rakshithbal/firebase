@@ -13,7 +13,7 @@ window.P = {
   bad: '#FF5A5A',       // crack
   concrete: '#9AA7B4',  // concrete fill
   concreteDark: '#6E7B88',
-  font: '"Inter", "Inter Display", sans-serif',
+  font: '"Inter", "Inter Display", "NotoDeva", sans-serif',
 };
 window.SCENES = [];
 window.L = {
@@ -31,7 +31,7 @@ window.L = {
   // scene cut before a line: midpoint of the breath between the previous line's end and this line's start
   cut: (T, lineId) => { const i = T.lines.findIndex((x) => x.id === lineId); return +((T.lines[i - 1].end + T.lines[i].start) / 2).toFixed(3); },
   // find first word matching text in a line (case-insensitive, punctuation ignored)
-  wordTime: (T, lineId, word) => { const l = T.lines.find((x) => x.id === lineId); const w = l.words.find((x) => x.w.toLowerCase().replace(/\W/g, '') === word.toLowerCase()); return w ? w.s : l.start; },
+  wordTime: (T, lineId, word) => { const l = T.lines.find((x) => x.id === lineId); const cu = T.cue && T.cue[lineId] && T.cue[lineId][word]; if (cu) { const st = (x) => x.replace(/[\u0964,?]/g, ''); const hs = l.words.filter((w) => st(w.w) === st(cu[0])); if (hs.length) return hs[Math.min(cu[1] || 0, hs.length - 1)].s; }  /* Hindi build: English cue word -> Hindi word */ const w = l.words.find((x) => x.w.toLowerCase().replace(/\W/g, '') === word.toLowerCase()); return w ? w.s : l.start; },
   text: (ctx, s, x, y, size, color = P.line, weight = 800, align = 'center', alpha = 1) => {
     ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = color; ctx.font = `${weight} ${size}px ${P.font}`;
     ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore();

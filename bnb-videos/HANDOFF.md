@@ -16,7 +16,7 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - **Style inventory**: `STYLE_INVENTORY.md`.
 
 ## Open
-1. **13 Hindi reels left**: R05, R07, R08, R09, R10, R12, R13, R15, R16, R17, R18, R19, R20. Blocked on ElevenLabs credits: the free plan resets 27 Dec, and the Creator plan is needed for commercial use anyway. Voice: Ruhaan `iae6jJUCSBOtTkBXKD65`, model `eleven_v4`. Hindi text is already in each reel's `lines_hi.json`.
+1. ~~13 Hindi reels left~~ **DONE 26 Dec**: all 21 Hindi reels exist (`out/*_ruhaan_hi.mp4`). New per-engine Hindi builds: `r05-curing-v2/build_hi.sh` (HyperFrames, `tools/gen_hi.py`), `r10/r15/r20 build_hi.sh` (loan-lens/blueprint lib.js cue lookups), `r09/r16/r17 build_hi.sh`, `r12-encumbrance/build.sh` + swap (scene.py uses exact Hindi cue times). Cue maps: `cue_hi.json` per reel. AAC can overshoot true peak: R10/R13/R20 builds add a gentle alimiter.
 2. **Build the 30 new reels R22–R60** from the scripts file.
 3. **YouTube: 60 long videos Y01–Y60 + 120 Shorts** (list in `BUYNBUILD_Reels_and_YouTube_Master.xlsx`, sheets "YouTube (60)" and "YouTube Shorts (120)"). None made yet. Agreed so far:
    - Start with **Y01 "20x30 house plan — best layout ideas"**, then go in order.
