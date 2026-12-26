@@ -37,8 +37,8 @@ function build() {
     Wr(wt('L01', 'quotes') - .1, '?', 800, 880, { size: 190, col: OR, cps: 6 });
   });
   // ---- p2 · L02: not the same house: three different houses on three quotes; orange =/=
-  scene(4.65, () => {
-    Wr(4.85, 'Usually…', 150, 350, { size: 74 });
+  scene(TW(4.65), () => {
+    Wr(TW(4.85), 'Usually…', 150, 350, { size: 74 });
     const xs = [150, 425, 700], tq = wt('L02', 'quotes');
     xs.forEach((x, i) => { sheet(tq - .5 + i * .12, .3, x, 450, 230, 600); Wr(tq - .35 + i * .12, 'Quote ' + 'ABC'[i], x + 24, 520, { size: 44, cps: 26 }); });
     const th = tq + .1;
@@ -52,9 +52,9 @@ function build() {
       line(t0 + .2, .1, [x + 16, y - 44], [x - 16, y + 46], { col: OR, w: 11, quiet: true }); });
   });
   // ---- p3 · L03: one includes materials, the other only labour (orange: the row that is missing)
-  scene(7.88, () => {
-    sheet(8.0, .35, 170, 330, 340, 680); sheet(8.15, .35, 570, 330, 340, 680);
-    Wr(8.1, 'Quote A', 210, 420, { size: 54 }); Wr(8.3, 'Quote B', 610, 420, { size: 54 });
+  scene(TW(7.88), () => {
+    sheet(TW(8.0), .35, 170, 330, 340, 680); sheet(TW(8.15), .35, 570, 330, 340, 680);
+    Wr(TW(8.1), 'Quote A', 210, 420, { size: 54 }); Wr(TW(8.3), 'Quote B', 610, 420, { size: 54 });
     const row = (x, y, label, tw, tk) => { cbox(tw - .1, x + 30, y - 32, 34); Wr(tw, label, x + 82, y, { size: 48, cps: 22 }); if (tk) tick(tk, x + 50, y - 16); };
     const ti = wt('L03', 'include');
     row(170, 540, 'Labour', ti - .2, ti + .2); row(170, 640, 'Materials', wt('L03', 'materials') - .2, wt('L03', 'materials') + .25);
@@ -67,9 +67,9 @@ function build() {
     Wr(wt('L03', 'labour') + .05, 'not included', 680, 760, { size: 38, col: OR, cps: 34 });
   });
   // ---- p4 · L04: three quotes, row by row; mismatches highlighted orange (steel / cement type; missing plastering, plumbing, electricals)
-  scene(11.48, () => {
+  scene(TW(11.48), () => {
     const xs = [150, 415, 680], SW = 250;
-    xs.forEach((x, i) => { sheet(11.62 + i * .14, .3, x, 300, SW, 900); Wr(11.75 + i * .14, 'Quote ' + 'ABC'[i], x + 22, 375, { size: 44, cps: 26 }); });
+    xs.forEach((x, i) => { sheet(TW(11.62) + i * .14, .3, x, 300, SW, 900); Wr(TW(11.75) + i * .14, 'Quote ' + 'ABC'[i], x + 22, 375, { size: 44, cps: 26 }); });
     const rows = [
       { y: 490, label: 'Steel', w: 'steel', amp: [1, 2.2, 1], hl: true },
       { y: 650, label: 'Cement', w: 'cement', amp: [1, 1, 2.2], hl: true },
@@ -90,10 +90,10 @@ function build() {
     });
   });
   // ---- p5 · L05: THE SLAM: totals crossed out, LINE BY LINE
-  scene(18.40, () => {
+  scene(TW(18.40), () => {
     Wr(wt('L05', "don't") - .1, 'Don’t compare totals.', 150, 355, { size: 66, cps: 22 });
     const xs = [160, 420, 680];
-    xs.forEach((x, i) => { sheet(18.6 + i * .1, .25, x, 450, 240, 280); Wr(18.75 + i * .1, 'Total', x + 24, 560, { size: 44, cps: 26 }); squig(18.95 + i * .1, .2, x + 30, 640, [100, 170, 130][i], { w: 6, quiet: true }); });
+    xs.forEach((x, i) => { sheet(TW(18.6) + i * .1, .25, x, 450, 240, 280); Wr(TW(18.75) + i * .1, 'Total', x + 24, 560, { size: 44, cps: 26 }); squig(TW(18.95) + i * .1, .2, x + 30, 640, [100, 170, 130][i], { w: 6, quiet: true }); });
     const tt = wt('L05', 'totals');
     xs.forEach((x, i) => line(tt + i * .1, .12, [x + 18, 655], [x + 222, 585], { w: 9, kind: 'cross' }));
     stamp(wt('L05', 'line'), 'LINE BY LINE', 540, 940, { size: 150, rot: -.08 });
@@ -101,7 +101,7 @@ function build() {
       [300, 540, 780].forEach((x, i) => tick(wt('L05', 'line') + .6 + k * .08 + i * .03, x, y - 20, .7, { quiet: true })); });
   });
   // ---- p6 · L06: same list, same drawing: an aligned table (orange: one drawing feeds every column)
-  scene(21.84, () => {
+  scene(TW(21.84), () => {
     Wr(wt('L06', 'ask') - .05, 'Ask each contractor', 150, 350, { size: 60, cps: 24 });
     const cxs = [545, 715, 885], top = 690, rh = 110;
     cxs.forEach((x, i) => { hat(wt('L06', 'contractor') + i * .1, .25, x, 600, .55); Wr(wt('L06', 'contractor') + .2 + i * .1, 'ABC'[i], x, 670, { size: 48, align: 'center', cps: 20 }); });
@@ -117,21 +117,21 @@ function build() {
     cxs.forEach((x, i) => arrow(tdw + .05 + i * .12, .2, [[765 + (i - 1) * 50, 548], [x, 575]], { col: OR, w: 8, head: 18 }));
   });
   // ---- p7 · L07: aligned, the real difference stands out (orange: that one row)
-  scene(27.51, () => {
-    sheet(27.6, .3, 160, 420, 340, 640); sheet(27.7, .3, 560, 420, 340, 640);
-    Wr(27.72, 'Quote A', 196, 500, { size: 48, cps: 26 }); Wr(27.82, 'Quote B', 596, 500, { size: 48, cps: 26 });
+  scene(TW(27.51), () => {
+    sheet(TW(27.6), .3, 160, 420, 340, 640); sheet(TW(27.7), .3, 560, 420, 340, 640);
+    Wr(TW(27.72), 'Quote A', 196, 500, { size: 48, cps: 26 }); Wr(TW(27.82), 'Quote B', 596, 500, { size: 48, cps: 26 });
     ['Work', 'Materials', 'Grade / type', 'Item'].forEach((lb, k) => { const y = 600 + k * 120;
-      [160, 560].forEach((x, i) => { Wr(27.85 + k * .07 + i * .03, lb, x + 30, y, { size: 40, cps: 40 });
-        squig(28.0 + k * .07 + i * .03, .12, x + 34, y + 44, 200, { w: 4, amp: (k === 2 && i === 1) ? 2.4 : 1, quiet: true }); }); });
+      [160, 560].forEach((x, i) => { Wr(TW(27.85) + k * .07 + i * .03, lb, x + 30, y, { size: 40, cps: 40 });
+        squig(TW(28.0) + k * .07 + i * .03, .12, x + 34, y + 44, 200, { w: 4, amp: (k === 2 && i === 1) ? 2.4 : 1, quiet: true }); }); });
     const td = wt('L07', 'difference');
     hl(td, .35, 170, 885, 720, 50);
     S(td + .35, td + .6, [[925, 830], [945, 836], [946, 930], [925, 936]], { col: OR, w: 9, smooth: false });
     bulb(wt('L07', 'make') - .1, .4, 540, 320, .85);
   });
   // ---- p8 · L08: got a question? comment it (orange: the comment box)
-  scene(29.87, () => {
+  scene(TW(29.87), () => {
     const tq = wt('L08', 'question');
-    bubble(30.1, .45, 410, 610, 250, 170, [290, 820]);
+    bubble(TW(30.1), .45, 410, 610, 250, 170, [290, 820]);
     Wr(tq - .1, '?', 410, 680, { size: 200, align: 'center', cps: 8 });
     const tc = wt('L08', 'comment');
     S(tc - .1, tc + .35, [[190, 980], [890, 978], [902, 990], [900, 1084], [888, 1094], [192, 1096], [180, 1084], [178, 992], [192, 980]], { col: OR, w: 9, smooth: false });
