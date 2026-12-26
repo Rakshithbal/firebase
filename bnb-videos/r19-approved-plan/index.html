@@ -1,5 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
 @font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
 @font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
 @font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
@@ -19,13 +23,13 @@ window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
 window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
 window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
   document.fonts.load('560 104px Fraunces'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
-  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+  document.fonts.load('500 44px Inter'), document.fonts.load('500 44px NotoDeva', '\u0915'), document.fonts.load('700 44px NotoDeva', '\u0915'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
 
 const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
   chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
   paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
   cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
-const SERIF = 'Fraunces', SANS = 'Inter', MONO = 'Plex';
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
 const ctx = document.getElementById('c').getContext('2d');
 const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const prog = (t,a,b)=>clamp((t-a)/(b-a));
@@ -34,7 +38,8 @@ const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const lerp = (a,b,x)=>a+(b-a)*x;
 const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
 const LINE = id => T.lines.find(l=>l.id===id);
-function W(id, word, nth=0){ const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
 const LW = { hair:1.5, std:3, heavy:5 };
 
 // ---------- primitives ----------
@@ -344,7 +349,7 @@ function chrome(t){
 // captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
 const CH=(()=>{ const out=[];
   const BRK={L01:['approved','build'],L04:['sizes,'],L05:['architect'],L06:['guidance.']};   // explicit breaks after these words
-  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (BRK[l.id]||[]).includes(w.w) || (cur.length>=4 && /[,.:?]$/.test(w.w)) || cur.length>=11){ out.push(cur); cur=[]; } }); }
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (BRK[l.id]||[]).includes(w.w) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || (cur.length>=11 && l.words.length-1-i>1)){ out.push(cur); cur=[]; } }); }
   return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
 function captions(t){
   const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
