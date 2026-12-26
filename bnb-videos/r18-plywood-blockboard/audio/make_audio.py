@@ -23,6 +23,11 @@ rng = np.random.default_rng(1818)
 
 
 def W(lid, word, nth=0):
+    cu = TIM.get('cue', {}).get(lid, {}).get(word)  # HINDI_CUE
+    if cu:
+        st = lambda x: x.replace('\u0964', '').replace(',', '').replace('?', '')
+        hs = [w['s'] for w in LN[lid]['words'] if st(w['w']) == st(cu[0])]
+        return hs[min(cu[1] if len(cu) > 1 else 0, len(hs) - 1)]
     k = 0
     for w in LN[lid]['words']:
         if re.sub(r"[^a-z']", '', w['w'].lower()) == word:

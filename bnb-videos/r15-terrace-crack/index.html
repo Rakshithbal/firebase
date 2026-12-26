@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="lib.js"></script>
 <script>window.T = __TIMING__; window.T0 = __TIMING0__; window.BRAND = __BRAND__;
@@ -7,6 +8,7 @@
   window.RT = (x) => { for (let i=0;i<A.length-1;i++){ const [a0,b0]=A[i],[a1,b1]=A[i+1]; if (x<=a1) return a1===a0?b1:b0+(x-a0)*(b1-b0)/(a1-a0); } return x-T0.total+T.total; };
   if (BRAND) { window.IMG_MARK=new Image(); IMG_MARK.src='__MARK__'; window.IMG_LOGO=new Image(); IMG_LOGO.src='__LOGO__';
     window.BRAND_READY=Promise.all([IMG_MARK.decode(),IMG_LOGO.decode()]); } else window.BRAND_READY=Promise.resolve();
+  window.BRAND_READY = Promise.all([window.BRAND_READY, document.fonts.load('800 58px NotoDeva', '\u0915')]);
 })();</script>
 <script src="scenes/common.js"></script>
 <script src="scenes/s1.js"></script><script src="scenes/s2.js"></script><script src="scenes/s3.js"></script><script src="scenes/s4.js"></script>
@@ -33,7 +35,11 @@ function captions(t){
   const line = T.lines.find(l => t >= l.start-0.05 && t <= l.end+0.15); if(!line) return;
   // chunk words into groups of <=4 that break at punctuation
   const chunks=[]; let cur=[];
-  line.words.forEach((w,i)=>{ cur.push(w); if(cur.length>=4 || /[.,?]$/.test(w.w) || i===line.words.length-1){ chunks.push(cur); cur=[]; }});
+  line.words.forEach((w,i)=>{ cur.push(w); if(cur.length>=4 || /[.,?\u0964]$/.test(w.w) || i===line.words.length-1){ chunks.push(cur); cur=[]; }});
+  if (T.lang === 'hi') { // Hindi: never leave a one-word chunk; fold it into its neighbour (max 6 words)
+    for (let i = chunks.length - 1; i >= 0; i--) if (chunks[i].length === 1 && chunks.length > 1) {
+      if (i > 0 && chunks[i - 1].length < 6) { chunks[i - 1].push(...chunks[i]); chunks.splice(i, 1); }
+      else if (i + 1 < chunks.length) { chunks[i + 1].unshift(...chunks[i]); chunks.splice(i, 1); } } }
   const ch = chunks.find(c => t < c[c.length-1].e+0.08) || chunks[chunks.length-1];
   ctx.save(); ctx.font = `800 58px ${P.font}`; ctx.textBaseline='middle';
   const parts = ch.map(w=>w.w); const sp = 18; const widths = parts.map(p=>ctx.measureText(p).width);
