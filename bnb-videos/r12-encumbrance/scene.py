@@ -381,6 +381,13 @@ class Tag(Item):
 
 def build_film(doc):
     L, E, W = doc.L, doc.E, doc.W
+    _tim = __import__("json").loads((__import__("pathlib").Path(__file__).parent / "timing_michael.json").read_text())
+    if _tim.get("cue"):  # Hindi build: exact Hindi word times through the cue map (English word -> Hindi word)
+        _st = lambda x: x.replace("\u0964", "").replace(",", "").replace("?", "")
+        def W(i, word, nth=0):
+            cu = _tim["cue"][f"L{i:02d}"].get(f"{word}#{nth}" if nth else word) or _tim["cue"][f"L{i:02d}"][word]
+            hs = [w["s"] for w in _tim["lines"][i - 1]["words"] if _st(w["w"]) == _st(cu[0])]
+            return hs[min(cu[1] if len(cu) > 1 else 0, len(hs) - 1)]
     look = dict(LOOKS["wall"]); look["board"] = "cork.png"; look["vignette"] = 0.55; look["dim"] = (8, 5, 3)
     film = Film(doc.duration, fps=30, look=look)
     film.fade_in, film.fade_out = 0.0, 0.0
