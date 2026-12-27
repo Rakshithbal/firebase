@@ -27,8 +27,8 @@ W = white model · P = paper pop-up book · B = low poly + brick toy · A = asse
 | S04 | Title documents | P |
 | S05 | Khata A vs B | S |
 | **Part 2** | | |
-| S06 | Encumbrance, advocate check | P |
-| S07 | Land use, conversion | W |
+| S06 | Encumbrance (claims tagged on the plot) | W |
+| S07 | Land use, conversion (zoning pops up) | P |
 | S08 | Soil test, survey | M |
 | S09 | Budget | D |
 | S10 | Home loan in stages | S |
