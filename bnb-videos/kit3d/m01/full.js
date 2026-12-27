@@ -83,6 +83,8 @@ S.floor.material.color.set(PP.edge); S.fog(60, 240);
 const main = document.getElementById('c'); const O = createOverlay(main); const ctx = O.ctx;
 const acc = document.createElement('canvas'); acc.width = W; acc.height = H; const axc = acc.getContext('2d');
 const scratch = document.createElement('canvas'); scratch.width = W; scratch.height = H; const OS = createOverlay(scratch), sctx = scratch.getContext('2d');
+// M01 labels: 24 px callouts (18 px sub-lines), navy halo instead of the paper-palette cream halo (read as doubled text on navy)
+for (const o of [O, OS]) { o.halo = 'rgba(14,36,64,0.88)'; o.labelSize = 24; o.subSize = 18; }
 
 // ---------------- the world: one long navy table, stations 01–45 ----------------
 const SP = 24, TW = 30;                                   // station spacing along +X, table width (z −15 … +15); 1 unit ≈ model scale of buildline.js

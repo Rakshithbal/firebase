@@ -314,7 +314,7 @@ export function createOverlay(canvas) {
     const g = ctx.createLinearGradient(0, 0, 760, 0); g.addColorStop(0, 'rgba(242,239,233,0.55)'); g.addColorStop(0.7, 'rgba(242,239,233,0.25)'); g.addColorStop(1, 'rgba(242,239,233,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 760, H); };
   O.text = (s, x, y, { f = font(500, 16, FONT.mono), color = PAL.ink, align = 'left', spacing = 0, halo = 0, base = 'alphabetic', alpha = 1 } = {}) => {
     ctx.save(); ctx.globalAlpha = alpha; ctx.font = f; ctx.letterSpacing = spacing + 'px'; ctx.textAlign = align; ctx.textBaseline = base;
-    if (halo) { ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(242,239,233,0.92)'; ctx.lineWidth = halo; ctx.strokeText(s, x, y); }
+    if (halo) { ctx.lineJoin = 'round'; ctx.strokeStyle = O.halo || 'rgba(242,239,233,0.92)'; ctx.lineWidth = halo; ctx.strokeText(s, x, y); }
     ctx.fillStyle = color; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w; };
   O.measure = (s, f, spacing = 0) => { ctx.save(); ctx.font = f; ctx.letterSpacing = spacing + 'px'; const w = ctx.measureText(s).width; ctx.restore(); return w; };
   // headline: Inter 800, tight, sentence case; *word* = orange. Greedy wrap to maxW.
@@ -358,11 +358,11 @@ export function createOverlay(canvas) {
     const dir = side ?? (to[0] >= p[0] ? 1 : -1); ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(to[0], to[1]); ctx.lineTo(to[0] + dir * 26, to[1]); ctx.stroke();
     ctx.beginPath(); ctx.arc(p[0], p[1], 4.2, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(242,239,233,0.9)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
-    let tx = to[0] + dir * 36; const f = font(500, 16, FONT.mono);
+    let tx = to[0] + dir * 36; const f = font(500, O.labelSize || 16, FONT.mono);
     if (num != null) { const cx = tx + dir * 14; ctx.save(); ctx.beginPath(); ctx.arc(cx, to[1], 14, 0, 7); if (hot) { ctx.fillStyle = PAL.orange; ctx.fill(); } else { ctx.fillStyle = PAL.paper; ctx.fill(); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.4; ctx.stroke(); } ctx.restore();
       O.text(String(num), cx, to[1] + 0.5, { f: font(600, 15, FONT.mono), align: 'center', base: 'middle', color: hot ? '#FFFFFF' : PAL.ink }); tx += dir * 38; }
     O.text(text, tx, to[1] + 0.5, { f, spacing: 1.9, align: dir > 0 ? 'left' : 'right', base: 'middle', halo: 6, color });
-    if (sub) O.text(sub, tx, to[1] + 22, { f: font(500, 12, FONT.mono), spacing: 1.6, align: dir > 0 ? 'left' : 'right', base: 'middle', halo: 5, color: 'rgba(20,20,20,0.55)' });
+    if (sub) O.text(sub, tx, to[1] + (O.labelSize ? O.labelSize + 8 : 22), { f: font(500, O.subSize || 12, FONT.mono), spacing: 1.6, align: dir > 0 ? 'left' : 'right', base: 'middle', halo: 5, color: 'rgba(20,20,20,0.55)' });
   };
   O.mark = (img) => { const h = 46, w = h * img.naturalWidth / img.naturalHeight; ctx.drawImage(img, W - GRID.m - w, 52, w, h); };
   O.grain = () => { if (!O._g) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), id = x.createImageData(256, 256); let r = 17;
