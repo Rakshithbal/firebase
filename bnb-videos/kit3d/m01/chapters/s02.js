@@ -230,11 +230,11 @@ export default function (env) {
     // front row
     const frOut = ease(prog(t, tFrontOut, 0.8)); fr.visible = t >= tShape - 0.3 && frOut < 0.999 && !after;
     if (fr.visible) {
-      fr.scale.set(1, Math.max(0.001, 1 - frOut), 1);
+      const frHide = vis(t, at('S02_29') - 0.4, at('S02_30') - 0.1, 0.5, 0.6); fr.scale.set(1, Math.max(0.001, (1 - frOut) * (1 - frHide)), 1);
       pop(rect, t, tRect - 0.15, 0.5, 0.8); { const o = vis(t, tRect, tOdd, 0.3, 0.4); setOp(rectO, o); setOp(rectC, 1 - o); }
       const rIn = 1 - ease(prog(t, tDir - 0.6, 0.6));
       rooms.forEach((o, i) => { pop(o, t, tRoom + i * 0.16, 0.45, 0.7); o.scale.set(1, Math.max(0.001, rIn), 1); o.visible = o.visible && rIn > 0.01; });
-      const sink = 1 - ease(prog(t, at('S02_30') - 0.1, 0.6));
+      const sink = 1 - ease(prog(t, at('S02_29') - 0.4, 0.5));
       pop(narrow, t, tNarrow - 0.15, 0.5, 0.8); pop(irr, t, tOdd - 0.1, 0.5, 0.8);
       [narrow, irr].forEach((g) => { g.scale.set(Math.max(0.001, sink), Math.max(0.001, sink), Math.max(0.001, sink)); g.visible = g.visible && sink > 0.01; });
       nRooms.forEach((o, i) => pop(o, t, tNarrow + 0.4 + i * 0.14, 0.45, 0.7));
@@ -296,10 +296,10 @@ export default function (env) {
       L(W3(cpx, 1.1, RZ0 + 0.1), { dx: 60, dy: -90 }, 'LIGHT + AIR · TWO SIDES', { side: 1 }, vis(t, at('S02_29', 'light') + 0.3, tDir, 0.3, 0.4));
       env.chip('OPEN-SPACE RULES ON BOTH ROADS?', 1180, 300, { a: vis(t, tRules - 0.1, tDir, 0.3, 0.4), size: 17 }); }
     // direction
-    { const a = vis(t, tEntr + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = entr.getWorldPosition(V(0, 0, 0)); L(p, { dx: 60, dy: 110 }, 'ENTRANCE', { side: 1, color: COL.orange }, a); } }
-    { const a = vis(t, tPark + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = park.children[1].getWorldPosition(V(0, 0, 0)); L(p, { dx: -60, dy: 110 }, 'PARKING', { side: -1 }, a); } }
-    { const a = vis(t, tLiving + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = living.getWorldPosition(V(0, 0, 0)).add(V(0, 0.3, 0)); L(p, { dx: 70, dy: -100 }, 'LIVING ROOM', { side: 1 }, a); } }
-    { const a = vis(t, tVaastu - 0.1, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(W3(NX + 0.3, 0.01, FZ)); env.ring(q, t, tVaastu, COL.label, 20, 120); L(q, { dx: 80, dy: -120 }, 'VAASTU? THINK ABOUT IT NOW', { side: 1 }, a); } }
+    { const a = vis(t, tEntr + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = entr.getWorldPosition(V(0, 0, 0)); L(p, { dx: 90, dy: -150 }, 'ENTRANCE', { side: 1, color: COL.orange }, a); } }
+    { const a = vis(t, tPark + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = park.children[1].getWorldPosition(V(0, 0, 0)); L(p, { dx: -70, dy: -120 }, 'PARKING', { side: -1 }, a); } }
+    { const a = vis(t, tLiving + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = living.getWorldPosition(V(0, 0, 0)).add(V(0, 0.3, 0)); L(p, { dx: 60, dy: -130 }, 'LIVING ROOM', { side: 1 }, a); } }
+    { const a = vis(t, tVaastu - 0.1, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(W3(NX + 0.3, 0.01, FZ)); env.ring(q, t, tVaastu, COL.label, 20, 120); L(q, { dx: -40, dy: -150 }, 'VAASTU? THINK ABOUT IT NOW', { side: -1 }, a); } }
     // bridge
     { const a = vis(t, tBridge + 0.6, to, 0.3, 0.3); L(plotTop(), { dx: 90, dy: -110 }, 'HOW MUCH HOUSE FITS?', { side: 1, color: COL.orange }, a); }
   }
@@ -322,11 +322,11 @@ export default function (env) {
       KT(tPublic - 0.4, { dx: 1.2, fy: 0.4, fz: -2.4, yaw: -24, pitch: 37, dist: 21, tx: 1220, ty: 610 }),
       KT(at('S02_21'), { dx: 0.4, fy: 0.4, fz: -3.0, yaw: -24, pitch: 40, dist: 20, tx: 1230, ty: 620 }),
       KT(at('S02_23'), { dx: -3.0, fy: 0.4, fz: -2.9, yaw: -20, pitch: 36, dist: 24, tx: 1170, ty: 600 }),
-      KT(tShape, { dx: 1.4, fy: 0.2, fz: 2.5, yaw: -18, pitch: 50, dist: 18, tx: 1220, ty: 600 }),
-      KT(tOdd, { dx: 1.6, fy: 0.2, fz: 2.5, yaw: -18, pitch: 50, dist: 19, tx: 1220, ty: 600 }),
+      KT(tShape, { dx: 1.4, fy: 0.2, fz: 2.9, yaw: -18, pitch: 50, dist: 18, tx: 1220, ty: 600 }),
+      KT(tOdd, { dx: 1.6, fy: 0.2, fz: 2.9, yaw: -18, pitch: 50, dist: 19, tx: 1220, ty: 600 }),
       KT(at('S02_29'), { dx: 4.6, fy: 0.5, fz: -2.6, yaw: -24, pitch: 38, dist: 19, tx: 1220, ty: 620 }),
-      KT(at('S02_30'), { dx: 0.1, fy: 0.2, fz: 2.4, yaw: -16, pitch: 54, dist: 15.5, tx: 1220, ty: 600 }),
-      KT(at('S02_33'), { dx: 0.2, fy: 0.2, fz: 2.4, yaw: -16, pitch: 53, dist: 15, tx: 1220, ty: 600 }),
+      KT(at('S02_30'), { dx: 0.2, fy: 0.2, fz: 3.1, yaw: -16, pitch: 54, dist: 15.5, tx: 1220, ty: 540 }),
+      KT(at('S02_33'), { dx: 0.3, fy: 0.2, fz: 3.1, yaw: -16, pitch: 53, dist: 15, tx: 1220, ty: 540 }),
       KT(at('S02_34'), { dx: 0.0, fy: 0.8, fz: -2.3, yaw: -24, pitch: 30, dist: 20, tx: 1180, ty: 600 }),
       KT(Math.max(at('S02_34') + 1.4, tl.end('S02_34') + 0.3), { dx: 0.0, fy: 0.8, fz: -2.3, yaw: -24, pitch: 29.5, dist: 19, tx: 1180, ty: 600 }),
     ],
