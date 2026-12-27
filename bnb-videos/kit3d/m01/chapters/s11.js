@@ -253,7 +253,7 @@ export default function (env) {
     { const a = vis(t, at('S11_21', 'memory'), at('S11_22'), 0.25, 0.4); if (a > 0) { const q = env.proj(H3(-0.9, 1.1, AT + 0.08)); env.cross(q[0], q[1], 16, a, COL.red, 4); call(q, [1480, 400], 'BUILDS FROM MEMORY', { side: 1, color: COL.red }, a); } }
     // one firm, two jobs; whose name? (orange: the name on each drawing)
     { const a = vis(t, at('S11_22', 'firm') + 0.6, at('S11_23') + 0.6, 0.3, 0.4); if (a > 0) { const p = env.proj(V(X - 3.9, 2.2, -4.5)); chip('ONE FIRM · TWO JOBS', p[0], p[1] - 40, { a }); } }
-    { const a = vis(t, at('S11_24', 'name'), at('S11_25'), 0.3, 0.4); if (a > 0) [PL(0.5, 0.5), V(X + PA.x, 0.02, 2.2), V(X + HX, 0.02, 2.25)].forEach((p) => { const q = env.proj(p); chip('WHOSE NAME?', q[0], q[1] - 20, { a, kind: 'orange' }); }); }
+    { const a = vis(t, at('S11_24', 'name'), at('S11_25'), 0.3, 0.4); if (a > 0) [PL(0.5, 0.5), V(X + PA.x, 0.02, 2.2), V(X + HX, 0.02, 2.25)].forEach((p) => { const q = env.proj(p); if (q[1] > 860) return; chip('WHOSE NAME?', q[0], q[1] - 20, { a, kind: 'orange' }); }); }
     { const a = vis(t, at('S11_24'), at('S11_25'), 0.3, 0.4); if (a > 0) { const p = env.proj(V(X + 6.8, 2.2, -2.6)); chip('WHO IS RESPONSIBLE?', p[0], p[1] - 30, { a }); } }
     // mistake: "I've built many houses, no drawing needed" (red), columns red; your plot / soil / plan are new; fix (teal)
     { const a = vis(t, tMis, at('S11_26') + 0.4, 0.3, 0.4); if (a > 0) { const q = env.proj(H3(-1.2, SL + 0.3, 0)); chip('“I’VE BUILT MANY HOUSES”', q[0], q[1] - 90, { a, kind: 'red' });
@@ -262,9 +262,9 @@ export default function (env) {
     [['plot', 'YOUR PLOT', H3(-2.3, 0.5, 1.2), { dx: -60, dy: -160 }], ['soil', 'YOUR SOIL', H3(1.6, 0.25, 1.92), { dx: 120, dy: 60 }], ['plan', 'YOUR PLAN', PL(0.5, 0.5), { dx: -40, dy: -150 }]]
       .forEach(([w, s, p, d]) => call(p, d, s, { side: d.dx < 0 ? -1 : 1 }, vis(t, at('S11_27', w) + 0.1, tFix, 0.3, 0.4)));
     { const a = vis(t, tFix, at('S11_29'), 0.3, 0.4); if (a > 0) { const q = env.proj(H3(1.8, 1.1, 1.3)); env.ring(q, t, tFix, COL.teal, 10, 70); env.tick(q[0], q[1] - 30, 20, ease(prog(t, tFix, 0.45)) * a, COL.teal, 5);
-      call(q, [1500, 330], 'ITS OWN STRUCTURAL DESIGN', { side: 1, color: COL.teal }, a); } }
+      call(q, [1160, 300], 'ITS OWN STRUCTURAL DESIGN', { side: 1, color: COL.teal }, a); } }
     // three names (printed card) + who may sign (teal: local authority)
-    { const a = vis(t, at('S11_29', 'hand'), at('S11_31'), 0.3, 0.4); if (a > 0) { const q = env.proj(V(X + NC.x + NC.w * 0.2, 0.02, NC.z - NC.h / 2)); chip('BEFORE YOU SIGN', q[0], q[1] - 40, { a }); } }
+    { const a = vis(t, at('S11_29', 'hand'), at('S11_30', 'local'), 0.3, 0.3); if (a > 0) { const q = env.proj(V(X + NC.x + NC.w * 0.2, 0.02, NC.z - NC.h / 2)); chip('BEFORE YOU SIGN', q[0], q[1] - 40, { a }); } }
     { const a = vis(t, at('S11_30', 'local'), at('S11_31') + 0.4, 0.3, 0.4); if (a > 0) { chip('WHO MAY SIGN APPROVAL DRAWINGS?', 1240, 300, { a, kind: 'teal' }); chip('→ ASK YOUR LOCAL AUTHORITY', 1240, 360, { a: a * ease(prog(t, at('S11_30', 'local') + 0.3, 0.35)), kind: 'teal' }); } }
     // bridge: the plan is next
     { const a = vis(t, at('S11_31', 'plan') + 0.2, to + 0.3, 0.3, 0.4); call(PL(0.5, 0.0), { dx: 140, dy: -110 }, 'NEXT: THE PLAN', { side: 1, color: COL.orange }, a); }
@@ -294,8 +294,9 @@ export default function (env) {
       K(at('S11_25'), n, { dx: HX - 0.5, fy: 0.9, fz: ZH + 0.5, yaw: -24, pitch: 25, dist: 19.5, tx: 1170, ty: 610 }),
       K(at('S11_27'), n, { dx: -2.6, fy: 0.6, fz: -2.6, yaw: -21, pitch: 32, dist: 28, tx: 1190, ty: 610 }),
       K(at('S11_28'), n, { dx: HX - 0.3, fy: 0.9, fz: ZH + 0.5, yaw: -23, pitch: 25, dist: 18.5, tx: 1170, ty: 610 }),
-      K(at('S11_29'), n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 58, dist: 14.6, tx: 1230, ty: 560 }),
-      K(at('S11_30') + 1.0, n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 57, dist: 14.2, tx: 1230, ty: 570 }),
+      K(at('S11_29') - 1.3, n, { dx: HX - 0.3, fy: 0.9, fz: ZH + 0.5, yaw: -23, pitch: 25, dist: 18.2, tx: 1170, ty: 610 }),
+      K(at('S11_29'), n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 63, dist: 14.6, tx: 1230, ty: 580 }),
+      K(at('S11_30') + 1.0, n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 62, dist: 14.2, tx: 1230, ty: 590 }),
       K(at('S11_31'), n, { dx: PA.x + 0.3, fy: 0.2, fz: -2.4, yaw: -19, pitch: 44, dist: 18.5, tx: 1180, ty: 600 }),
       K(Math.max(at('S11_31') + 1.4, tl.end('S11_31') + 0.2), n, { dx: PA.x + 0.3, fy: 0.2, fz: -2.4, yaw: -19, pitch: 43, dist: 18, tx: 1180, ty: 600 }),
     ],

@@ -126,8 +126,8 @@ export default function (env) {
   // ---------- PRINT: ground vs documents card (in front of the section) ----------
   const CMP = { x: -5.6, z: 2.85, w: 3.3, h: 2.15 };
   const cmpCard = printPlane(CMP.w, CMP.h, (x, w, h) => { x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, w, h); x.fillStyle = ink(0.85); x.font = `600 ${Math.round(h * 0.07)}px Plex`; x.fillText('GROUND VS DOCUMENTS', w * 0.05, h * 0.12);
-    x.strokeStyle = ink(0.85); x.lineWidth = 4; x.beginPath(); x.moveTo(w * 0.62, h * 0.9); x.lineTo(w * 0.7, h * 0.9); x.stroke(); x.fillStyle = ink(0.7); x.font = `500 ${Math.round(h * 0.048)}px Plex`; x.fillText('GROUND', w * 0.72, h * 0.915);
-    x.lineWidth = 2.5; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(w * 0.62, h * 0.82); x.lineTo(w * 0.7, h * 0.82); x.stroke(); x.setLineDash([]); x.fillText('DOCUMENTS', w * 0.72, h * 0.835);
+    x.strokeStyle = ink(0.85); x.lineWidth = 4; x.beginPath(); x.moveTo(w * 0.72, h * 0.2); x.lineTo(w * 0.8, h * 0.2); x.stroke(); x.fillStyle = ink(0.7); x.font = `500 ${Math.round(h * 0.048)}px Plex`; x.fillText('GROUND', w * 0.82, h * 0.215);
+    x.lineWidth = 2.5; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(w * 0.72, h * 0.29); x.lineTo(w * 0.8, h * 0.29); x.stroke(); x.setLineDash([]); x.fillText('DOCUMENTS', w * 0.82, h * 0.305);
     x.fillStyle = ink(0.5); x.font = `500 ${Math.round(h * 0.036)}px Plex`; x.fillText('SAMPLE · NOT A REAL DOCUMENT', w * 0.05, h * 0.95); }, { px: 220, y: 0.004 });
   cmpCard.position.set(CMP.x, 0.004, CMP.z); cmpCard.material.opacity = 0; root.add(cmpCard);
   const GO = { x0: CMP.x - 1.15, x1: CMP.x + 0.55, z0: CMP.z - 0.55, z1: CMP.z + 0.45 };     // ground outline
@@ -263,6 +263,7 @@ export default function (env) {
       K(at('S08_5'), 8, { dx: SEC + 0.3, fy: 1.2, fz: -1.4, yaw: -12, pitch: 16, dist: 18, tx: 1190, ty: 560 }),
       K(at('S08_9'), 8, { dx: SEC + 0.2, fy: 1.4, fz: -1.4, yaw: -12, pitch: 16, dist: 16.5, tx: 1190, ty: 560 }),
       K(at('S08_10') + 1.5, 8, { dx: SEC + 0.2, fy: 1.3, fz: -1.4, yaw: -13, pitch: 17, dist: 16, tx: 1190, ty: 560 }),
+      K(at('S08_11') - 0.1, 8, { dx: SEC + 0.2, fy: 1.3, fz: -1.4, yaw: -13, pitch: 17, dist: 16, tx: 1190, ty: 560 }),   // hold on the fix
       K(at('S08_11'), 8, { dx: PLX - 0.6, fy: 0.3, fz: -1.4, yaw: -22, pitch: 32, dist: 21, tx: 1190, ty: 540 }),
       K(at('S08_13', 'samples') + 0.6, 8, { dx: PLX - 0.2, fy: 0.2, fz: 0.4, yaw: -20, pitch: 38, dist: 20, tx: 1190, ty: 540 }),
       K(at('S08_14', 'report'), 8, { dx: REP.x - 0.3, fy: 0.0, fz: REP.z - 0.6, yaw: -14, pitch: 50, dist: 15, tx: 1200, ty: 560 }),

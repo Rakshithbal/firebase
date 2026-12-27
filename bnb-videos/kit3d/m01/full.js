@@ -212,7 +212,7 @@ function headline(src, x, y, size, t, t0, aOut) {
 function wrapLines(s, f, maxW) { ctx.save(); ctx.font = f; const out = []; let line = ''; for (const w of s.split(' ')) { const tt = line ? line + ' ' + w : w; if (ctx.measureText(tt).width > maxW && line) { out.push(line); line = w; } else line = tt; } if (line) out.push(line); ctx.restore(); return out; }
 function chrome(t, c) {
   const x = GRID.m, inA = (at, d = 0.45) => ease(prog(t, c.from + at, d)), out = 1 - ease(prog(t, c.to - 0.45, 0.4)); if (out <= 0) return;
-  { const a = inA(0, 0.6) * out; const g = ctx.createLinearGradient(0, 0, 900, 0); g.addColorStop(0, `rgba(11,29,53,${0.72 * a})`); g.addColorStop(0.62, `rgba(11,29,53,${0.32 * a})`); g.addColorStop(1, 'rgba(11,29,53,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 900, H); }
+  { const a = inA(0, 0.6) * out; const g = ctx.createLinearGradient(0, 0, 980, 0); g.addColorStop(0, `rgba(11,29,53,${0.88 * a})`); g.addColorStop(0.6, `rgba(11,29,53,${0.55 * a})`); g.addColorStop(1, 'rgba(11,29,53,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 980, H); }
   let a = inA(0.1) * out; txt(c.rail || RAIL, x, 78 + 8 * (1 - a), { f: mono(500, 15), spacing: 2.6, color: COL.label, alpha: a });
   a = inA(0.2) * out; const nw = txt(pad(c.n) + '/', x - 4, 196 + 8 * (1 - a), { f: mono(600, 92), spacing: -3, alpha: a });
   a = inA(0.28) * out; (c.titleLines || SEG[c.n - 1].lines).forEach((s, i) => txt(s, x + nw + 18, 158 + i * 26 + 8 * (1 - a), { f: mono(500, 19), spacing: 2.4, alpha: a }));

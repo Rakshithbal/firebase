@@ -34,7 +34,7 @@ export default function (env) {
   // printed text, left-aligned at (x, z), shrunk to fit maxW
   const ptxt = (s, size, color, x, z, { align = 'left', spacing = 0.06, weight = 600, maxW = 0, y = 0.006, parent = root } = {}) => {
     const p = printText(s, { size, weight, align, spacing, color }); const k = maxW && p.userData.w > maxW ? maxW / p.userData.w : 1; p.scale.setScalar(k);
-    p.position.set(align === 'left' ? x + (p.userData.w * k) / 2 : x, y, z); parent.add(p); return p; };
+    p.position.set(align === 'left' ? x + (p.userData.w * k) / 2 : x, y, z); p.renderOrder = 3; parent.add(p); return p; };
 
   // ---------- times ----------
   const tStruct = at('S16_2', 'structure'), tCem = at('S16_3', 'cement'), tSteel = at('S16_3', 'steel'), tHire = at('S16_4', 'hire'), tPeople = at('S16_4', 'people');
@@ -97,14 +97,14 @@ export default function (env) {
 
   // ---------- the comparison chart (PRINT), in front of the track ----------
   const CW = 4.7, CX0 = -7.4, colX = (i) => CX0 + CW * i;                    // columns: 0 labour · 1 full · 2 mixed
-  const RZ = [1.0, 2.1, 3.1, 4.1, 5.1, 6.1];                                  // header + 4 rows
+  const RZ = [1.0, 2.05, 3.0, 3.95, 4.9, 5.85];                                  // header + 4 rows
   const gridPlane = (c0, c1) => { const x0 = colX(c0), x1 = colX(c1), z0 = RZ[0], z1 = RZ[5];
     const p = printPlane(x1 - x0, z1 - z0, (x, w, h) => { const U = (xx) => ((xx - x0) / (x1 - x0)) * w, Vv = (zz) => ((zz - z0) / (z1 - z0)) * h;
       x.strokeStyle = 'rgba(143,179,218,0.8)'; x.lineWidth = 3; x.strokeRect(3, 3, w - 6, h - 6);
       x.lineWidth = 4; x.strokeStyle = 'rgba(238,243,250,0.55)'; x.beginPath(); x.moveTo(3, Vv(RZ[1])); x.lineTo(w - 3, Vv(RZ[1])); x.stroke();
       x.lineWidth = 2; x.strokeStyle = 'rgba(143,179,218,0.45)'; for (let r = 2; r < 5; r++) { x.beginPath(); x.moveTo(3, Vv(RZ[r])); x.lineTo(w - 3, Vv(RZ[r])); x.stroke(); }
       for (let c = c0 + 1; c < c1; c++) { x.lineWidth = 3; x.strokeStyle = 'rgba(143,179,218,0.8)'; x.beginPath(); x.moveTo(U(colX(c)), 3); x.lineTo(U(colX(c)), h - 3); x.stroke(); } }, { px: 90, y: 0.004 });
-    p.position.set((x0 + x1) / 2, 0.004, (z0 + z1) / 2); root.add(p); return p; };
+    p.position.set((x0 + x1) / 2, 0.004, (z0 + z1) / 2); p.renderOrder = -1; root.add(p); return p; };
   const gridA = gridPlane(0, 2), gridB = gridPlane(2, 3); gridB.position.y = 0.0042;
   // a cell = main line (chalk, optional orange/teal copy) + sub line (label blue)
   const cell = (c, r, main, sub, { hot = false, color = PAL.ink } = {}) => { const g = new THREE.Group(); root.add(g); const x0 = colX(c) + 0.25, z0 = RZ[r], maxW = CW - 0.5;
@@ -139,7 +139,7 @@ export default function (env) {
   // ---------- three questions (PRINT) on a dark card + the agreement (UNFOLD), behind the line on the right ----------
   const QX0 = 4.6, QX1 = 10.1, QZ0 = -4.5, QZ1 = -0.95;
   const qcard = printPlane(QX1 - QX0, QZ1 - QZ0, (x, w, h) => { x.fillStyle = 'rgba(7,20,38,0.72)'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(143,179,218,0.7)'; x.lineWidth = 3; x.strokeRect(3, 3, w - 6, h - 6); }, { px: 90, y: 0.004 });
-  qcard.position.set((QX0 + QX1) / 2, 0.004, (QZ0 + QZ1) / 2); root.add(qcard);
+  qcard.position.set((QX0 + QX1) / 2, 0.004, (QZ0 + QZ1) / 2); qcard.renderOrder = -2; root.add(qcard);
   const qTitle = ptxt('ASK YOURSELF', 0.3, PP.label, QX0 + 0.3, QZ0 + 0.42, { spacing: 0.16, weight: 500 });
   const QS = ['1  HOW OFTEN CAN I BE ON SITE?', '2  WHO WILL CHECK MATERIALS?', "3  DO I TRUST THEIR PAST WORK?"];
   const qLines = QS.map((s, i) => { const z = QZ0 + 1.0 + i * 0.6; const maxW = QX1 - QX0 - 0.5; return { c: ptxt(s, 0.3, PAL.ink, QX0 + 0.3, z, { spacing: 0.02, maxW }), o: ptxt(s, 0.3, PP.orange, QX0 + 0.3, z, { spacing: 0.02, maxW, y: 0.0068 }) }; });
@@ -201,7 +201,7 @@ export default function (env) {
       [['CEMENT', tCem], ['STEEL', tSteel]].forEach(([s, t0], i) => { const x = q[0] + 60 + i * 170, y = q[1] - 150; const b = a * ease(prog(t, t0, 0.3)); const cw = env.chip(s, x, y, { a: b, size: 18 });
         const k = ease(prog(t, at('S16_3', 'not') + 0.2 + i * 0.1, 0.35)) * (t > at('S16_3', 'not') ? 1 : 0); if (b > 0) { ctx.save(); ctx.globalAlpha = b; ctx.strokeStyle = COL.chalk; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x - 6 + (cw + 12) * Math.max(k, ease(prog(t, tPeople - 0.6, 0.35))), y); ctx.stroke(); ctx.restore(); } }); } }
     // who builds (the orange idea)
-    L(W3(PADS.contr + 0.75, 0.42, ZP - 0.55), { dx: 70, dy: -140 }, 'WHO BUILDS IT', { side: 1, color: COL.orange, sub: 'HOW YOU HIRE THE PEOPLE' }, vis(t, tPeople, tTwo + 0.2, 0.3, 0.35));
+    L(W3(PADS.contr + 0.75, 0.42, ZP - 0.55), { dx: -90, dy: -110 }, 'WHO BUILDS IT', { side: -1, color: COL.orange, sub: 'HOW YOU HIRE THE PEOPLE' }, vis(t, tPeople, tTwo + 0.2, 0.3, 0.35));
     // materials ride to the owner / to the contractor
     const mp = (moves, off) => { const [x, z, y] = posAt(t, moves); return W3(x + off, 0.55 + y, z); };
     L(mp(movesA, OFF.A), { dx: -60, dy: -130 }, 'MATERIALS', { side: -1, sub: 'YOU BUY THEM' }, vis(t, tBuy + DUR - 0.2, tMasons + 0.8, 0.3, 0.35));
@@ -233,28 +233,28 @@ export default function (env) {
       KS(tStruct, { dx: -0.8, fy: 0.5, fz: 0.6, yaw: -22, pitch: 35, dist: 29, tx: 1200, ty: 560 }),
       KS(at('S16_3'), { dx: 0.2, fy: 0.5, fz: -1.4, yaw: -24, pitch: 29, dist: 21, tx: 1190, ty: 600 }),
       KS(at('S16_4') + 0.9, { dx: 0.4, fy: 0.5, fz: -1.4, yaw: -24, pitch: 29, dist: 20, tx: 1190, ty: 600 }),
-      KS(tTwo, { dx: -2.6, fy: 0.2, fz: 2.4, yaw: -18, pitch: 50, dist: 27, tx: 1220, ty: 540 }),
-      KS(tLab, { dx: -4.4, fy: 0.3, fz: 1.0, yaw: -20, pitch: 44, dist: 23, tx: 1200, ty: 560 }),
-      KS(at('S16_8') + 0.8, { dx: -3.0, fy: 0.3, fz: 1.0, yaw: -20, pitch: 43, dist: 25, tx: 1200, ty: 560 }),
-      KS(tFull, { dx: -1.2, fy: 0.3, fz: 1.0, yaw: -20, pitch: 43, dist: 26, tx: 1210, ty: 560 }),
-      KS(at('S16_11') + 0.6, { dx: -1.0, fy: 0.3, fz: 1.4, yaw: -19, pitch: 45, dist: 25, tx: 1210, ty: 560 }),
-      KS(tNeither, { dx: -2.6, fy: 0.1, fz: 3.1, yaw: -16, pitch: 54, dist: 26, tx: 1230, ty: 540 }),
-      KS(at('S16_13') + 0.6, { dx: -2.6, fy: 0.1, fz: 3.1, yaw: -16, pitch: 54, dist: 25.5, tx: 1230, ty: 540 }),
-      KS(at('S16_14'), { dx: -5.0, fy: 0.2, fz: 1.6, yaw: -20, pitch: 46, dist: 21, tx: 1200, ty: 580 }),
-      KS(at('S16_17') + 0.4, { dx: -5.0, fy: 0.2, fz: 1.8, yaw: -20, pitch: 47, dist: 20.5, tx: 1200, ty: 580 }),
+      KS(tTwo, { dx: -2.4, fy: 0.2, fz: 3.2, yaw: -16, pitch: 54, dist: 27, tx: 1230, ty: 480 }),
+      KS(tLab, { dx: -4.2, fy: 0.3, fz: 1.6, yaw: -18, pitch: 48, dist: 23, tx: 1200, ty: 470 }),
+      KS(at('S16_8') + 0.8, { dx: -3.0, fy: 0.3, fz: 1.6, yaw: -18, pitch: 48, dist: 25, tx: 1200, ty: 470 }),
+      KS(tFull, { dx: -1.2, fy: 0.3, fz: 1.6, yaw: -18, pitch: 48, dist: 26, tx: 1210, ty: 470 }),
+      KS(at('S16_11') + 0.6, { dx: -1.0, fy: 0.3, fz: 2.0, yaw: -18, pitch: 49, dist: 25, tx: 1210, ty: 470 }),
+      KS(tNeither, { dx: -2.6, fy: 0.1, fz: 3.4, yaw: -16, pitch: 56, dist: 26, tx: 1230, ty: 480 }),
+      KS(at('S16_13') + 0.6, { dx: -2.6, fy: 0.1, fz: 3.4, yaw: -16, pitch: 56, dist: 25.5, tx: 1230, ty: 480 }),
+      KS(at('S16_14'), { dx: -5.0, fy: 0.2, fz: 2.4, yaw: -18, pitch: 50, dist: 21, tx: 1200, ty: 490 }),
+      KS(at('S16_17') + 0.4, { dx: -5.0, fy: 0.2, fz: 2.5, yaw: -18, pitch: 50, dist: 20.5, tx: 1200, ty: 490 }),
       KS(at('S16_18'), { dx: -5.2, fy: 0.5, fz: -1.6, yaw: -24, pitch: 31, dist: 18, tx: 1150, ty: 620 }),
       KS(at('S16_19') + 1.2, { dx: -5.2, fy: 0.5, fz: -1.6, yaw: -24, pitch: 31, dist: 17.5, tx: 1150, ty: 620 }),
-      KS(at('S16_20'), { dx: -0.2, fy: 0.2, fz: 2.4, yaw: -18, pitch: 48, dist: 21, tx: 1180, ty: 560 }),
-      KS(at('S16_21') + 0.6, { dx: -0.2, fy: 0.2, fz: 2.4, yaw: -18, pitch: 48, dist: 20.5, tx: 1180, ty: 560 }),
-      KS(at('S16_22'), { dx: PADS.contr + 0.3, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14.5, tx: 1150, ty: 620 }),
-      KS(at('S16_24') + 1.0, { dx: PADS.contr + 0.3, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14, tx: 1150, ty: 620 }),
-      KS(at('S16_25'), { dx: 1.2, fy: 0.2, fz: 2.2, yaw: -16, pitch: 50, dist: 29, tx: 1220, ty: 540 }),
-      KS(tOwnerBuys, { dx: 1.6, fy: 0.2, fz: 2.4, yaw: -16, pitch: 50, dist: 25, tx: 1240, ty: 550 }),
-      KS(at('S16_27') + 1.0, { dx: 1.6, fy: 0.2, fz: 2.6, yaw: -16, pitch: 51, dist: 24.5, tx: 1240, ty: 550 }),
-      KS(tQ, { dx: (QX0 + QX1) / 2 + 0.6, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15.5, tx: 1250, ty: 540 }),
-      KS(at('S16_31') + 1.0, { dx: (QX0 + QX1) / 2 + 0.6, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15, tx: 1250, ty: 540 }),
-      KS(at('S16_32'), { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 17.5, tx: 1230, ty: 560 }),
-      KS(at('S16_33') + 1.2, { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 17, tx: 1230, ty: 560 }),
+      KS(at('S16_20'), { dx: -0.2, fy: 0.2, fz: 3.0, yaw: -17, pitch: 51, dist: 21, tx: 1180, ty: 490 }),
+      KS(at('S16_21') + 0.6, { dx: -0.2, fy: 0.2, fz: 3.0, yaw: -17, pitch: 51, dist: 20.5, tx: 1180, ty: 490 }),
+      KS(at('S16_22'), { dx: PADS.contr + 0.1, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14.5, tx: 1200, ty: 600 }),
+      KS(at('S16_24') + 1.0, { dx: PADS.contr + 0.1, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14, tx: 1200, ty: 600 }),
+      KS(at('S16_25'), { dx: 0.4, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 30, tx: 1230, ty: 480 }),
+      KS(tOwnerBuys, { dx: 1.6, fy: 0.2, fz: 3.0, yaw: -15, pitch: 53, dist: 25, tx: 1240, ty: 480 }),
+      KS(at('S16_27') + 1.0, { dx: 1.6, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 24.5, tx: 1240, ty: 480 }),
+      KS(tQ, { dx: (QX0 + QX1) / 2 + 0.4, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15.5, tx: 1330, ty: 540 }),
+      KS(at('S16_31') + 1.0, { dx: (QX0 + QX1) / 2 + 0.4, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15, tx: 1330, ty: 540 }),
+      KS(at('S16_32'), { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 17.5, tx: 1300, ty: 560 }),
+      KS(at('S16_33') + 1.2, { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 17, tx: 1300, ty: 560 }),
       KS(tNext, { dx: 1.5, fy: 0.5, fz: 0.4, yaw: -22, pitch: 36, dist: 38, tx: 1210, ty: 550 }),
       KS(Math.max(tNext + 1.4, to - 0.2), { dx: 2.0, fy: 0.5, fz: 0.4, yaw: -22, pitch: 35, dist: 40, tx: 1210, ty: 550 }),
     ],

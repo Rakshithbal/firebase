@@ -185,19 +185,19 @@ export default function (env) {
   function draw(t) {
     if (t < from - 0.2 || t > to + 0.3) return;
     // S19_1–4: the question and "either can work"
-    lab(W3(-9.0, 1.0, ZB), 40, -150, 'SOURCE · YOU CHOOSE', 'label', vis(t, T.source, T.paying, 0.3, 0.35));
+    lab(W3(-9.0, 1.0, ZB), 40, -150, 'SOURCE · YOU CHOOSE', 'label', vis(t, T.source, T.bills + 0.1, 0.3, 0.3));
     { const a = vis(t, T.either, T.buy, 0.3, 0.35); env.chip('EITHER CAN WORK', 1180, 250, { kind: 'chalk', a, size: 24 }); }
     // S19_5–7: owner buys — bills, grades known
-    lab(sheetPoint(bill, 0.5, 1.0, 0.02), -60, -110, 'YOU SEE THE BILLS', 'label', vis(t, T.bills + 0.3, T.paying + 0.4, 0.3, 0.35));
+    lab(sheetPoint(bill, 0.5, 1.0, 0.02), -30, -190, 'YOU SEE THE BILLS', 'label', vis(t, T.bills + 0.3, T.paying + 0.4, 0.3, 0.35));
     lab(cartTop(0, t), 40, -130, 'CEMENT GRADE · KNOWN', 'label', vis(t, T.grade + 0.2, T.paying + 0.4, 0.3, 0.35));
     lab(cartTop(1, t, 0.25), -40, -170, 'STEEL GRADE · KNOWN', 'label', vis(t, T.steel + 0.1, T.paying + 0.4, 0.3, 0.35));
     // S19_8–11: buying is not just paying (three tasks)
     [[T.qty, 'WORK OUT QUANTITIES'], [T.order, 'ORDER AT THE RIGHT TIME'], [T.check, 'CHECK DELIVERY AGAINST BILL']].forEach(([t0, s], i) =>
       env.chip(s, 1180, 238 + i * 56, { kind: 'label', a: vis(t, t0, tStore + 0.2, 0.3, 0.4), size: 22 }));
     // S19_12–13: storage mistakes (red) → fixes (teal)
-    { const p = W3(STO - 1.15, 0.45, ZB); lab(p, -40, -150, 'BAGS ON BARE GROUND · RAIN', 'red', vis(t, tStore + 0.3, T.plat + 0.5, 0.3, 0.3));
+    { const p = W3(STO - 1.15, 0.45, ZB); lab(p, 70, -170, 'BAGS ON BARE GROUND · RAIN', 'red', vis(t, tStore + 0.3, T.plat + 0.5, 0.3, 0.3));
       { const a = vis(t, tStore + 0.5, T.plat + 0.4, 0.3, 0.3); if (a > 0) { const q = env.proj(p); env.cross(q[0], q[1] - 40, 16, a, COL.red); } }
-      lab(W3(STO - 1.15, 0.85, ZB), -40, -160, 'RAISED · COVERED · DRY', 'teal', vis(t, T.rain + 0.2, T.s14 + 0.2, 0.3, 0.35));
+      lab(W3(STO - 1.15, 0.85, ZB), 70, -170, 'RAISED · COVERED · DRY', 'teal', vis(t, T.rain + 0.2, T.s14 + 0.2, 0.3, 0.35));
       { const a = vis(t, T.rain + 0.4, T.s14 + 0.2, 0.3, 0.35); if (a > 0) { const q = env.proj(W3(STO - 1.15, 0.85, ZB)); env.tick(q[0], q[1] - 34, 18, ease(prog(t, T.rain + 0.4, 0.45)) * a, COL.teal); } } }
     { const p = W3(STO + 1.1, 0.1, ZB); lab(p, 60, -120, 'STEEL ON WET SOIL', 'red', vis(t, T.s13, T.soff + 0.5, 0.3, 0.3));
       lab(W3(STO + 1.1, 0.25, ZB), 60, -120, 'ON TIMBER BLOCKS', 'teal', vis(t, T.soil, T.s15, 0.3, 0.35)); }
@@ -206,7 +206,9 @@ export default function (env) {
     // S19_15–17: contractor buys — the quote names type · grade · qty (the orange idea, one column at a time)
     lab(sheetPoint(quote, 0.5, 1.0, 0.02), -40, -100, 'QUOTE · SAMPLE', 'label', vis(t, T.quote + 0.2, T.type, 0.3, 0.3));
     [[T.type, 1, 'TYPE'], [T.cgrade, 2, 'GRADE'], [T.cqty, 3, 'QTY']].forEach(([t0, c, s], i) => { const a = vis(t, t0, T.s18, 0.25, 0.4); if (a <= 0) return;
-      const q = env.proj(sheetPoint(quote, QCOL[c] + 0.06, 0.78, 0.03)); env.ring(q, t, t0, COL.orange, 10, 60); env.chip(s, q[0], q[1] - 70 - i * 6, { kind: 'orange', a, align: 'center', size: 22 }); });
+      const q = env.proj(sheetPoint(quote, QCOL[c] + 0.06, 0.78, 0.03)), top = env.proj(sheetPoint(quote, 0.5, 1.0, 0.03)); const e = [top[0] + (i - 1) * 175, top[1] - 90];
+      env.ring(q, t, t0, COL.orange, 10, 60); ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = COL.orange; ctx.fillStyle = COL.orange; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(e[0], e[1] + 22); ctx.stroke(); ctx.beginPath(); ctx.arc(q[0], q[1], 4.5, 0, 7); ctx.fill(); ctx.restore();
+      env.chip(s, e[0], e[1], { kind: 'orange', a, align: 'center', size: 22 }); });
     { const a = vis(t, T.arrived, T.s18, 0.3, 0.35); lab(cartTop(1, t, 0.3), 30, -150, 'CHECK WHAT ARRIVED', 'teal', a);
       if (a > 0) [0, 1, 2].forEach((i) => { const q = env.proj(cartTop(i, t, 0.5)); env.tick(q[0], q[1] - 20, 14, ease(prog(t, T.arrived + 0.3 + i * 0.2, 0.45)) * a, COL.teal); }); }
     // S19_18–20: split

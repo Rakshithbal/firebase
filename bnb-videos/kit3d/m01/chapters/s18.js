@@ -135,7 +135,7 @@ export default function (env) {
     foot.forEach((o, i) => pop(o, tt, tStage[0] + i * 0.06, 0.45, 0.6)); pop(plinth, tt, tStage[1], 0.5, 0.5); pop(slabG, tt, tStage[2], 0.55, 0.9);
     { const u = prog(tt, tStage[3], 0.7); wallsG.visible = u > 0; wallsG.scale.set(1, Math.max(0.001, easeOut(u)), 1); }
     { const a = on ? ease(prog(t, T.sched, 0.6)) : 0; setOp(bar, a); setOp(pLbl, a); barLbl.forEach((l, i) => setOp(l, a * (0.35 + 0.65 * ease(prog(t, tStage[i], 0.4))))); }
-    fills.forEach((g, i) => { const u = ease(prog(tt, tRel + 0.5 + i * 0.6, 0.45)); g.visible = u > 0.001; g.scale.set(Math.max(0.001, u), 1, 1); });
+    fills.forEach((g, i) => { const u = ease(prog(tt, tRel + 0.6 + i * 0.6, 0.45)); g.visible = u > 0.001; g.scale.set(Math.max(0.001, u), 1, 1); });
     // red bar: fills before the work, then goes (mistake overlays are gone well before `to`)
     { const a = vis(t, tRed - 0.4, tRedEnd + 0.6, 0.4, 0.5); setOp(rbar, a); setOp(rLbl, a); const u = ease(prog(t, tRed, 1.0)); rfill.visible = a > 0.01 && u > 0.001; rfill.scale.set(Math.max(0.001, u), 1, 1); redMat.opacity = a; redMat.transparent = true; }
     // advance sheet, labour + materials, the written note
@@ -161,7 +161,7 @@ export default function (env) {
     PARTS.forEach(([s], i) => L(sheetPoint(parts[i], 0.5, 1.0, 0.05), { dx: 50, dy: -105 }, s, { side: 1, num: i + 1, sub: sub[i] }, vis(t, tPart[i] + 0.5, tPartEnd[i], 0.3, 0.35)));
     L(sheetPoint(quote, 0.85, 0.8, 0.04), { dx: 90, dy: 40 }, 'FINAL AGREED QUOTE', { side: 1, sub: 'ATTACHED' }, vis(t, T.quote + 0.5, tPartEnd[0], 0.3, 0.35));
     // payment schedule: teal ticks on each stage on "checked", in order
-    { const a = vis(t, tChk - 0.2, at('S18_15') + 0.4, 0.2, 0.4); if (a > 0) for (let i = 0; i < 4; i++) { const q = env.proj(V(X + bx(i) + BW / 2, 0.05, BZ)); const t0 = tRel + 0.2 + i * 0.6;
+    { const a = vis(t, tRel, at('S18_15') + 0.4, 0.2, 0.4); if (a > 0) for (let i = 0; i < 4; i++) { const q = env.proj(V(X + bx(i) + BW / 2, 0.05, BZ)); const t0 = tRel + 0.2 + i * 0.6;
       env.ring(q, t, t0, COL.teal, 8, 46); env.tick(q[0], q[1] - 34, 18, ease(prog(t, t0, 0.4)) * a, COL.teal, 4); } }
     L(V(X + P.house + 1.5, Y1 * 0.6, ZB + 1.2), { dx: 90, dy: -120 }, 'STAGE COMPLETE + CHECKED', { side: 1, color: COL.teal, sub: 'THEN THAT PAYMENT' }, vis(t, tChk + 0.2, at('S18_15'), 0.3, 0.35));
     // changes: before (teal) not after (red)
@@ -180,7 +180,7 @@ export default function (env) {
     { const a = vis(t, tRed + 0.6, tRedEnd + 0.4, 0.3, 0.4); if (a > 0) { const p0 = env.proj(V(X + bx(1) + 0.3, 0.04, RZ)), k = ease(prog(t, tRed + 0.9, 0.4));
       ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = COL.red; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.beginPath(); const pts = [[0, -26], [10, -10], [-6, 2], [12, 16], [2, 30]];
       pts.forEach(([dx, dy], i) => { const xx = p0[0] + dx * k, yy = p0[1] + dy * k; i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.stroke(); ctx.restore();
-      L(V(X + bx(3) + BW * 0.6, 0.05, RZ), { dx: 80, dy: 70 }, 'PAID BEFORE THE WORK', { side: 1, color: COL.red, sub: 'NO CHECKS · CONTROL LOST' }, a); } }
+      L(V(X + bx(3) + BW * 0.6, 0.05, RZ), { dx: 90, dy: -110 }, 'PAID BEFORE THE WORK', { side: 1, color: COL.red, sub: 'NO CHECKS · CONTROL LOST' }, a); } }
     // don't answer with a number (red), then the two questions (orange, one at a time)
     { const q = env.proj(sheetPoint(adv, 0.5, 0.55, 0.05)); const a0 = vis(t, T.number, T.forQ + 0.2, 0.3, 0.3);
       const w0 = env.chip('A NUMBER', q[0] + 110, q[1] - 120, { kind: 'red', a: a0, size: 24 }); env.cross(q[0] + 110 + w0 / 2, q[1] - 120, 16, a0 * ease(prog(t, T.number + 0.25, 0.3)));
@@ -198,7 +198,7 @@ export default function (env) {
   }
 
   const wideK = (t, o = {}) => K(t, N, Object.assign({ dx: 0.6, fy: 0.6, fz: -0.6, yaw: -22, pitch: 32, dist: 40, tx: 1200, ty: 580 }, o));
-  const doc1 = (t, dx, o = {}) => K(t, N, Object.assign({ dx, fy: 0.9, fz: ZB + 0.5, yaw: -26, pitch: 25, dist: 17.5, tx: 1180, ty: 620 }, o));
+  const doc1 = (t, dx, o = {}) => K(t, N, Object.assign({ dx, fy: 0.9, fz: ZB + 0.5, yaw: -26, pitch: 25, dist: 17.5, tx: 1180, ty: 570 }, o));
   return {
     from, to, update, draw,
     verbs: ['UNFOLD', 'SNAP', 'PRINT'],
@@ -211,12 +211,12 @@ export default function (env) {
       doc1(T.quote + 0.4, P.parts[0] + 0.35, { dist: 16.5 }),
       doc1(tPart[1] - 0.2, P.parts[1]),
       doc1(tPart[2] - 0.2, P.parts[2]),
-      doc1(T.sched + 0.2, P.house - 0.2, { fy: 0.5, fz: ZB + 1.4, pitch: 33, dist: 20, ty: 600 }),
-      doc1(tRel, P.house - 0.2, { fy: 0.4, fz: ZB + 1.6, pitch: 38, dist: 18.5, ty: 600 }),
+      doc1(T.sched + 0.2, P.house - 0.2, { fy: 0.5, fz: BZ - 1.8, pitch: 34, dist: 20, ty: 550 }),
+      doc1(tRel - 0.3, P.house - 0.2, { fy: 0.4, fz: BZ - 1.2, pitch: 40, dist: 18.5, ty: 540 }),
       doc1(tPart[3] - 0.2, P.parts[3]),
       doc1(T.more, P.agree + 1.3, { dist: 21, pitch: 27 }),
       doc1(T.adv - 0.2, P.adv, { dist: 19 }),
-      doc1(T.size - 0.4, P.house - 0.3, { fy: 0.3, fz: ZB + 2.3, pitch: 40, dist: 19.5, ty: 590 }),
+      doc1(T.size - 0.4, P.house - 0.3, { fy: 0.3, fz: RZ - 0.9, pitch: 44, dist: 18.5, tx: 1200, ty: 520 }),
       doc1(tRedEnd + 0.1, P.adv - 0.2, { dist: 18 }),
       doc1(T.write + 0.6, P.adv - 0.1, { dist: 17.5 }),
       doc1(T.bank - 0.3, (P.adv + P.file) / 2 + 0.3, { fy: 0.5, fz: ZB + 1.0, pitch: 31, dist: 18.5 }),

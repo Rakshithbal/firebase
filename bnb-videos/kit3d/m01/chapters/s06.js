@@ -97,7 +97,7 @@ export default function (env) {
   const rowQuad = (i, inset = 0) => { const v0 = 1 - (RY[i] + RH / 2) + inset, v1 = 1 - (RY[i] - RH / 2) - inset; return [[0.07, v0], [0.93, v0], [0.93, v1], [0.07, v1]].map(([u, v]) => env.proj(sheetPoint(ec, u, v, 0.03))); };
 
   // ghost cards: what may not appear (rise through the table beside the certificate)
-  const ghosts = [['COURT CASE · PENDING', -1.15, 1.55, 'court'], ['UNREGISTERED AGREEMENT', -2.05, 1.05, 'unregistered']].map(([s, z, ph, w]) => {
+  const ghosts = [['COURT CASE · PENDING', -1.15, 0.95, 'court'], ['UNREGISTERED AGREEMENT', -2.05, 1.8, 'unregistered']].map(([s, z, ph, w]) => {
     const tg = mkTag(s, 1.95, 0.42, ph, ghostMat, true); tg.g.position.set(GH.x, 0, z); root.add(tg.g); return Object.assign(tg, { t0: at('S06_17', w) }); });
 
   // period bracket printed in front: base line with plain ticks (no numbers), TODAY at the right; the bracket grows back in time (orange, then calm)
