@@ -23,7 +23,7 @@ export const PALETTES = {
   B: { name: 'B · Navy studio',
     paper: '#0E2440', paper2: '#0B1D35', edge: '#091A2F', grid: 'rgba(143,179,218,0.10)', gridMajor: 'rgba(143,179,218,0.22)', fog: '#0E2440',
     ink: '#EEF3FA', label: '#8FB3DA',
-    model: '#F4EDE2', core: '#BDB3A4', concrete: '#B0AAA1', concreteLt: '#C8C3BB', brick: '#9C4630', brickBack: '#7E3826', aac: '#D8D6D1', mortar: '#D2CBBF', screed: '#BFBAB2',
+    model: '#F4EDE2', core: '#BDB3A4', concrete: '#B0AAA1', concreteLt: '#C8C3BB', brick: '#86392C', brickBack: '#6B2C22', aac: '#D8D6D1', mortar: '#D2CBBF', screed: '#BFBAB2',
     soil: '#8A5F35', soilDark: '#5C3D20', grass: '#77A957', timber: '#B07B45', steel: '#6A4434', tree: '#7DAE60', treeWarm: '#6A9A50', water: '#4FC3F7', tile: '#C3D0D8', tileLine: 'rgba(255,255,255,0.7)',
     orange: '#EF4B06', orangeGlow: 0.6, budget: ['concrete', 'water', 'timber'],
     light: { hemiSky: '#C9DAEE', hemiGround: '#14304F', hemiI: 1.0, key: '#FFF4E6', keyI: 2.4, keyDir: [-0.55, 1, 0.42], fill: '#8FB3DA', fillI: 0.25, rim: '#9CC4F0', rimI: 2.4, exposure: 1.0, env: 0.1,
