@@ -231,9 +231,9 @@ export default function (env) {
       K(at('S05_25'), N, { dx: 10.2, fy: 0.0, fz: -2.4, yaw: -14, pitch: 52, dist: 13, tx: 1230, ty: 540 }),
       K(tAdv, N, { dx: 3.6, fy: 0.5, fz: 2.6, yaw: -20, pitch: 33, dist: 17.5, tx: 1180, ty: 610 }),
       K(at('S05_28') + 1.0, N, { dx: 3.8, fy: 0.5, fz: 2.6, yaw: -20, pitch: 32, dist: 17, tx: 1180, ty: 610 }),
-      K(tSet, N, { dx: 8.6, fy: 0.3, fz: 1.6, yaw: -22, pitch: 36, dist: 19, tx: 1180, ty: 540 }),
-      K(tEnc, N, { dx: 11.0, fy: 0.4, fz: -0.6, yaw: -24, pitch: 29, dist: 20, tx: 1160, ty: 590 }),
-      K(Math.max(tEnc + 1.3, tl.end('S05_30') + 0.3), N, { dx: 11.3, fy: 0.4, fz: -0.6, yaw: -24, pitch: 29, dist: 19.5, tx: 1160, ty: 590 }),
+      K(tSet, N, { dx: 8.6, fy: 0.3, fz: 1.6, yaw: -22, pitch: 36, dist: 19, tx: 1180, ty: 480 }),
+      K(tEnc, N, { dx: 11.0, fy: 0.4, fz: -0.6, yaw: -24, pitch: 29, dist: 20, tx: 1160, ty: 520 }),
+      K(Math.max(tEnc + 1.3, tl.end('S05_30') + 0.3), N, { dx: 11.3, fy: 0.4, fz: -0.6, yaw: -24, pitch: 29, dist: 19.5, tx: 1160, ty: 520 }),
     ],
     heads: [
       [from, 'A-khata or *B-khata*?', 'It sounds like paperwork. It can affect your loan, plan and sale.'],
