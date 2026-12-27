@@ -122,7 +122,8 @@ export default function (env) {
   const clip = unfoldSheet({ w: 0.7, h: 0.92, angle: 0, base: 0.32, px: 220, draw: sampleDoc('INSPECTION') }); clip.position.set(HX - 2.55, 0, -1.75); root.add(clip);
 
   // ---------- four questions (PRINT) on a dark card behind the line ----------
-  const QX0 = 4.3, QX1 = 11.4, QZ0 = -4.35, QZ1 = -0.95;
+  // card pushed 2 units up the line (was 4.3 … 11.4) so the house stays out of the text column in the questions shot
+  const QX0 = 6.3, QX1 = 13.4, QZ0 = -4.35, QZ1 = -0.95;
   const qcard = printPlane(QX1 - QX0, QZ1 - QZ0, (x, w, h) => { x.fillStyle = 'rgba(7,20,38,0.72)'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(143,179,218,0.7)'; x.lineWidth = 3; x.strokeRect(3, 3, w - 6, h - 6); }, { px: 90, y: 0.004 });
   qcard.position.set((QX0 + QX1) / 2, 0.004, (QZ0 + QZ1) / 2); root.add(qcard);
   const qTitle = ptxt('QUESTIONS FOR YOUR BANK', 0.28, PP.label, QX0 + 0.3, QZ0 + 0.45, 'left', 0.14, 500);
@@ -151,8 +152,9 @@ export default function (env) {
     // own contribution: orange stack lands first in its own column; calm once the next idea comes
     { const u = prog(t, tOwn, 0.55); own.visible = u > 0; own.position.y = 0.9 * (1 - easeOut(u)); setMat(ownMs, t < at('S10_19') ? M.orange : moneyMat); }
     // chart print: grid wipes in on "stage-wise", row labels, headers per stage
-    { const u = ease(prog(t, tSW - 0.5, 0.9)); setOp(grid, u * 0.999); grid.scale.set(Math.max(0.001, u), 1, 1); grid.position.x = CXa + (CXb - CXa) * u / 2;
-      setOp(foot2, u * 0.95); setOp(rowA, ease(prog(t, tSW, 0.6))); setOp(rowB, ease(prog(t, tBills - 0.4, 0.6))); }
+    // while the camera is close on the bank's checks (S10_6–11) the chart lies under the caption band: dim its prints there
+    { const u = ease(prog(t, tSW - 0.5, 0.9)), dim = 1 - vis(t, at('S10_6'), at('S10_12'), 0.6, 0.8); setOp(grid, u * (0.25 + 0.75 * dim) * 0.999); grid.scale.set(Math.max(0.001, u), 1, 1); grid.position.x = CXa + (CXb - CXa) * u / 2;
+      setOp(foot2, u * 0.95 * dim); setOp(rowA, ease(prog(t, tSW, 0.6)) * dim); setOp(rowB, ease(prog(t, tBills - 0.4, 0.6))); }
     heads.forEach((g, i) => setOp(g, ease(prog(t, i === 0 ? tOwn : tStage[i], 0.5))));
     { let k = 0; for (let i = 1; i <= 4; i++) if (t >= tStage[i]) k = i; const a = k ? vis(t, tStage[1], at('S10_14'), 0.3, 0.4) : 0;
       setOp(cellHot, done ? 0 : a); cellHot.position.set(colC(Math.max(1, k)), 0.007, ZA); }
@@ -181,7 +183,7 @@ export default function (env) {
     // one big amount / in parts
     L(W3(HX + 0.3, 4.6, ZH), { dx: 90, dy: -60 }, 'ONE BIG AMOUNT?', { side: 1 }, vis(t, tBig + 0.6, tParts, 0.3, 0.3));
     L(W3(HX + 2.1, 3.4, ZH), { dx: 80, dy: -70 }, 'IN PARTS', { side: 1, sub: 'AS THE BUILDING GOES UP' }, vis(t, tParts + 0.6, tSW + 0.3, 0.3, 0.3));
-    L(W3(colC(4) + RX, 0.5, ZA), { dx: 70, dy: -110 }, 'STAGE-WISE RELEASE', { side: 1, sub: 'DEMO BLOCKS · NO AMOUNTS' }, vis(t, tSW + 1.2, at('S10_5') + 0.6, 0.3, 0.4));
+    L(W3(colC(4) + RX, 0.5, ZA), { dx: -60, dy: -110 }, 'STAGE-WISE RELEASE', { side: -1, sub: 'DEMO BLOCKS · NO AMOUNTS' }, vis(t, tSW + 1.2, at('S10_5') + 0.6, 0.3, 0.4));
     // you: income, repayment history, other loans (teal ticks as each is named)
     { const a = vis(t, at('S10_6', 'checks') + 0.3, at('S10_8') + 0.2, 0.3, 0.35); if (a > 0) { const q = env.proj(sheetPoint(appl, 0.5, 1.0, 0.02));
       L(q, { dx: 40, dy: -150 }, 'YOU', { side: 1, sub: 'THE APPLICANT' }, a);
@@ -201,7 +203,7 @@ export default function (env) {
       env.chip('HOW MUCH?', q[0] + 40, q[1] - 200, { a: a * ease(prog(t, at('S10_17'), 0.35)), size: 17 }); env.chip('WHEN?', q[0] + 230, q[1] - 200, { a: a * ease(prog(t, at('S10_17', 'when'), 0.35)), size: 17 });
       env.chip('ASK YOUR BANK', q[0] + 40, q[1] - 152, { kind: 'teal', a: a * ease(prog(t, at('S10_18'), 0.35)), size: 17 }); } }
     // match bills to releases
-    { const q = env.proj(W3(colC(4) + RX, 0.05, 3.4)); L(q, { dx: 80, dy: -170 }, 'MATCH BILLS TO RELEASES', { side: 1 }, vis(t, tMatch + 0.4, tSlabBill, 0.3, 0.35)); }
+    { const q = env.proj(W3(colC(4) + RX, 0.05, 3.4)); L(q, { dx: -60, dy: -190 }, 'MATCH BILLS TO RELEASES', { side: -1 }, vis(t, tMatch + 0.4, tSlabBill, 0.3, 0.35)); }
     // cash gap (red) → bridge (teal)
     { const a = vis(t, tGap + 0.3, at('S10_23'), 0.3, 0.4); if (a > 0) { const q = env.proj(W3((GX0 + GX1) / 2, 0.02, 2.2)); L(q, { dx: 70, dy: -250 }, 'CASH GAP', { side: 1, color: COL.red, sub: 'BILL BEFORE RELEASE' }, a * (1 - 0.6 * ease(prog(t, tBridge + 0.4, 0.5)))); } }
     { const a = vis(t, tBridge + 0.35, at('S10_23'), 0.3, 0.4); if (a > 0) { const q = env.proj(W3((GX0 + GX1) / 2, 0.15, ZB + 0.3)); L(q, { dx: -60, dy: 70 - 300 }, 'PLAN YOUR BRIDGE', { side: -1, color: COL.teal }, a); } }
@@ -218,18 +220,19 @@ export default function (env) {
       KS(at('S10_2'), { dx: -0.3, fy: 1.2, fz: -0.6, yaw: -24, pitch: 27, dist: 28.5, tx: 1200, ty: 560 }),
       KS(tParts, { dx: -1.3, fy: 0.6, fz: 1.0, yaw: -20, pitch: 38, dist: 33, tx: 1220, ty: 520 }),
       KS(at('S10_5'), { dx: -1.3, fy: 0.6, fz: 1.1, yaw: -20, pitch: 38, dist: 32, tx: 1220, ty: 520 }),
-      KS(at('S10_6'), { dx: -7.0, fy: 0.6, fz: -1.6, yaw: -24, pitch: 27, dist: 16.5, tx: 1180, ty: 620 }),
-      KS(at('S10_9'), { dx: -6.6, fy: 0.6, fz: -1.6, yaw: -24, pitch: 27, dist: 16.5, tx: 1180, ty: 620 }),
-      KS(at('S10_11'), { dx: -6.4, fy: 0.5, fz: -1.4, yaw: -24, pitch: 29, dist: 16, tx: 1180, ty: 620 }),
+      KS(at('S10_6'), { dx: -7.0, fy: 0.6, fz: -1.6, yaw: -24, pitch: 32, dist: 16.5, tx: 1180, ty: 650 }),
+      KS(at('S10_9'), { dx: -6.6, fy: 0.6, fz: -1.6, yaw: -24, pitch: 32, dist: 16.5, tx: 1180, ty: 650 }),
+      KS(at('S10_11'), { dx: -6.4, fy: 0.5, fz: -1.4, yaw: -24, pitch: 33, dist: 16, tx: 1180, ty: 650 }),
       KS(at('S10_12'), { dx: -1.2, fy: 0.5, fz: 0.6, yaw: -20, pitch: 42, dist: 29, tx: 1230, ty: 540 }),
       KS(at('S10_14'), { dx: -1.0, fy: 0.5, fz: 0.8, yaw: -20, pitch: 43, dist: 28, tx: 1230, ty: 540 }),
-      KS(tOwn, { dx: -4.6, fy: 0.3, fz: 1.8, yaw: -20, pitch: 46, dist: 21, tx: 1200, ty: 600 }),
-      KS(at('S10_18') + 0.6, { dx: -4.4, fy: 0.3, fz: 1.8, yaw: -20, pitch: 46, dist: 20.5, tx: 1200, ty: 600 }),
+      KS(tOwn, { dx: -4.6, fy: 0.3, fz: 1.8, yaw: -20, pitch: 46, dist: 21, tx: 1200, ty: 560 }),
+      KS(at('S10_18') + 0.6, { dx: -4.4, fy: 0.3, fz: 1.8, yaw: -20, pitch: 46, dist: 20.5, tx: 1200, ty: 560 }),
       KS(at('S10_19'), { dx: -1.4, fy: 0.2, fz: 2.6, yaw: -18, pitch: 50, dist: 29.5, tx: 1240, ty: 520 }),
       KS(tSlabBill, { dx: -0.6, fy: 0.2, fz: 2.9, yaw: -16, pitch: 52, dist: 25, tx: 1290, ty: 540 }),
-      KS(at('S10_22') + 0.4, { dx: -0.5, fy: 0.2, fz: 2.9, yaw: -16, pitch: 52, dist: 24.5, tx: 1290, ty: 540 }),
-      KS(tQ, { dx: 7.85, fy: 0.1, fz: -2.65, yaw: -12, pitch: 58, dist: 15.5, tx: 1270, ty: 540 }),
-      KS(at('S10_27') + 0.8, { dx: 7.85, fy: 0.1, fz: -2.65, yaw: -12, pitch: 58, dist: 15, tx: 1270, ty: 540 }),
+      KS(at('S10_22') - 0.2, { dx: -0.5, fy: 0.2, fz: 2.9, yaw: -16, pitch: 52, dist: 24.5, tx: 1290, ty: 540 }),
+      KS(tQ, { dx: 9.85, fy: 0.1, fz: -2.65, yaw: -6, pitch: 58, dist: 15.5, tx: 1250, ty: 540 }),
+      KS(Math.max(at('S10_27') + 0.8, at('S10_30') - 0.3), {   // hold on the questions card through 'get the answers in writing'
+       dx: 9.85, fy: 0.1, fz: -2.65, yaw: -6, pitch: 58, dist: 15, tx: 1250, ty: 540 }),
       KS(at('S10_30'), { dx: 0.0, fy: 0.6, fz: 0.2, yaw: -22, pitch: 36, dist: 38, tx: 1220, ty: 540 }),
       KS(Math.max(at('S10_30') + 1.4, to - 0.2), { dx: 0.2, fy: 0.6, fz: 0.2, yaw: -22, pitch: 35, dist: 40, tx: 1220, ty: 540 }),
     ],
@@ -242,7 +245,7 @@ export default function (env) {
       [at('S10_15'), 'Your own money *first*.', 'Own contribution, or margin. How much and when depends on your bank and your loan.'],
       [at('S10_19'), 'Match bills to *releases*.', 'Line up your contractor’s payment schedule with the bank’s stages.'],
       [at('S10_21'), 'Plan for the cash *gap*.', 'If a bill comes before the release, you need cash to bridge it.'],
-      [at('S10_23'), 'Ask your bank *early*.'],
+      [at('S10_23'), 'Ask your bank *questions* early.'],
       [at('S10_28'), 'Get it in *writing*.', 'Rules and terms differ from bank to bank.'],
       [at('S10_30'), 'Next: the *team*.', 'The people who turn the plan into a house.'],
     ],

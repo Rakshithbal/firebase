@@ -126,8 +126,8 @@ export default function (env) {
   // ---------- PRINT: ground vs documents card (in front of the section) ----------
   const CMP = { x: -5.6, z: 2.85, w: 3.3, h: 2.15 };
   const cmpCard = printPlane(CMP.w, CMP.h, (x, w, h) => { x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, w, h); x.fillStyle = ink(0.85); x.font = `600 ${Math.round(h * 0.07)}px Plex`; x.fillText('GROUND VS DOCUMENTS', w * 0.05, h * 0.12);
-    x.strokeStyle = ink(0.85); x.lineWidth = 4; x.beginPath(); x.moveTo(w * 0.72, h * 0.2); x.lineTo(w * 0.8, h * 0.2); x.stroke(); x.fillStyle = ink(0.7); x.font = `500 ${Math.round(h * 0.048)}px Plex`; x.fillText('GROUND', w * 0.82, h * 0.215);
-    x.lineWidth = 2.5; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(w * 0.72, h * 0.29); x.lineTo(w * 0.8, h * 0.29); x.stroke(); x.setLineDash([]); x.fillText('DOCUMENTS', w * 0.82, h * 0.305);
+    x.strokeStyle = ink(0.85); x.lineWidth = 4; x.beginPath(); x.moveTo(w * 0.6, h * 0.2); x.lineTo(w * 0.68, h * 0.2); x.stroke(); x.fillStyle = ink(0.7); x.font = `500 ${Math.round(h * 0.048)}px Plex`; x.fillText('GROUND', w * 0.7, h * 0.215);
+    x.lineWidth = 2.5; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(w * 0.6, h * 0.29); x.lineTo(w * 0.68, h * 0.29); x.stroke(); x.setLineDash([]); x.fillText('DOCUMENTS', w * 0.7, h * 0.305);
     x.fillStyle = ink(0.5); x.font = `500 ${Math.round(h * 0.036)}px Plex`; x.fillText('SAMPLE · NOT A REAL DOCUMENT', w * 0.05, h * 0.95); }, { px: 220, y: 0.004 });
   cmpCard.position.set(CMP.x, 0.004, CMP.z); cmpCard.material.opacity = 0; root.add(cmpCard);
   const GO = { x0: CMP.x - 1.15, x1: CMP.x + 0.55, z0: CMP.z - 0.55, z1: CMP.z + 0.45 };     // ground outline
@@ -214,9 +214,9 @@ export default function (env) {
     L(W3(-3.2, G1 + 0.05, -2.2), { dx: 50, dy: -120 }, 'WHAT IS THE SOIL LIKE?', { side: 1 }, vis(t, at('S08_3') - 0.1, at('S08_5'), 0.3, 0.35));
     L(W3(5.4, GY + 0.05, -2.6), { dx: 40, dy: -130 }, 'EXACTLY WHAT LAND?', { side: 1 }, vis(t, at('S08_4', 'land'), at('S08_5'), 0.3, 0.35));
     // layers
-    L(W3(-2.6, F1 * 0.5, ZC), { dx: 80, dy: 40 }, 'FIRM · STEADY', { side: 1, sub: 'EXAMPLE LAYER' }, vis(t, at('S08_7', 'firm'), at('S08_11'), 0.3, 0.4));
-    L(W3(-2.4, (F1 + L1) / 2, ZC), { dx: 90, dy: -20 }, 'LOOSE', { side: 1, sub: 'EXAMPLE LAYER' }, vis(t, at('S08_8', 'loose'), at('S08_11'), 0.3, 0.4));
-    L(W3(-2.3, (L1 + E1) / 2, ZC), { dx: 100, dy: -80 }, 'BLACK COTTON SOIL', { side: 1, sub: 'EXPANSIVE · EXAMPLE' }, vis(t, at('S08_9', 'black'), at('S08_11'), 0.3, 0.4));
+    L(W3(-2.6, F1 * 0.5, ZC), { dx: 30, dy: 40 }, 'FIRM · STEADY', { side: 1, sub: 'EXAMPLE LAYER' }, vis(t, at('S08_7', 'firm'), at('S08_11'), 0.3, 0.4));
+    L(W3(-2.4, (F1 + L1) / 2, ZC), { dx: 35, dy: -20 }, 'LOOSE', { side: 1, sub: 'EXAMPLE LAYER' }, vis(t, at('S08_8', 'loose'), at('S08_11'), 0.3, 0.4));
+    L(W3(-2.3, (L1 + E1) / 2, ZC), { dx: 40, dy: -80 }, 'BLACK COTTON SOIL', { side: 1, sub: 'EXPANSIVE · EXAMPLE' }, vis(t, at('S08_9', 'black'), at('S08_11'), 0.3, 0.4));
     { const q = env.proj(W3(-8.0, G1 + 0.9, ZC)); const a1 = vis(t, tSwell, tShrink, 0.3, 0.3), a2 = vis(t, tShrink, at('S08_10') + 0.4, 0.3, 0.3);
       env.chip('SWELLS WHEN WET', q[0], q[1] - 30, { a: a1, align: 'center', size: 16 }); env.chip('SHRINKS WHEN DRY', q[0], q[1] - 30, { a: a2, align: 'center', size: 16 }); }
     // crack (red) → fix (teal)
@@ -247,7 +247,7 @@ export default function (env) {
         L(q, { dx: 70, dy: -70 }, 'FIND OUT WHY', { side: 1, color: COL.teal, sub: 'BEFORE THE DRAWINGS BEGIN' }, ta); } }
     // base: report + survey drawing
     L(W3(REP.x, 0.02, REP.z - REP.h / 2), { dx: 60, dy: -90 }, 'SOIL REPORT', { side: 1 }, vis(t, at('S08_30', 'soil'), tW[0], 0.3, 0.35));
-    L(W3(CMP.x, 0.02, CMP.z - CMP.h / 2), { dx: -40, dy: -90 }, 'SURVEY DRAWING', { side: -1 }, vis(t, at('S08_30', 'survey'), tW[0], 0.3, 0.35));
+    L(W3(CMP.x, 0.02, CMP.z - CMP.h / 2), { dx: 60, dy: -80 }, 'SURVEY DRAWING', { side: 1 }, vis(t, at('S08_30', 'survey'), tW[0], 0.3, 0.35));
     // confirm with your engineer (teal)
     L(W3(-3.4, G1, -2.0), { dx: 60, dy: -110 }, 'CONFIRM WITH YOUR ENGINEER', { side: 1, color: COL.teal }, vis(t, at('S08_34', 'confirm') - 0.1, end, 0.3, 0.4));
   }
@@ -260,10 +260,10 @@ export default function (env) {
       K(from, 8, { dx: SEC, fy: 1.3, fz: -1.6, yaw: -18, pitch: 22, dist: 21, tx: 1190, ty: 560 }),
       K(at('S08_2', 'foundation'), 8, { dx: SEC, fy: 1.3, fz: -1.6, yaw: -18, pitch: 21.5, dist: 20, tx: 1190, ty: 560 }),
       K(at('S08_4'), 8, { dx: -0.6, fy: 0.9, fz: -1.6, yaw: -20, pitch: 28, dist: 33, tx: 1190, ty: 560 }),
-      K(at('S08_5'), 8, { dx: SEC + 0.3, fy: 1.2, fz: -1.4, yaw: -12, pitch: 16, dist: 18, tx: 1190, ty: 560 }),
-      K(at('S08_9'), 8, { dx: SEC + 0.2, fy: 1.4, fz: -1.4, yaw: -12, pitch: 16, dist: 16.5, tx: 1190, ty: 560 }),
-      K(at('S08_10') + 1.5, 8, { dx: SEC + 0.2, fy: 1.3, fz: -1.4, yaw: -13, pitch: 17, dist: 16, tx: 1190, ty: 560 }),
-      K(at('S08_11') - 0.1, 8, { dx: SEC + 0.2, fy: 1.3, fz: -1.4, yaw: -13, pitch: 17, dist: 16, tx: 1190, ty: 560 }),   // hold on the fix
+      K(at('S08_5'), 8, { dx: SEC + 0.3, fy: 1.2, fz: -1.4, yaw: -12, pitch: 16, dist: 19.5, tx: 1150, ty: 560 }),
+      K(at('S08_9'), 8, { dx: SEC + 0.2, fy: 1.4, fz: -1.4, yaw: -12, pitch: 16, dist: 18, tx: 1150, ty: 560 }),
+      K(at('S08_10') + 1.5, 8, { dx: SEC + 0.2, fy: 1.3, fz: -1.4, yaw: -13, pitch: 17, dist: 17.5, tx: 1150, ty: 560 }),
+      K(at('S08_11') - 0.1, 8, { dx: SEC + 0.2, fy: 1.3, fz: -1.4, yaw: -13, pitch: 17, dist: 17.5, tx: 1150, ty: 560 }),   // hold on the fix
       K(at('S08_11'), 8, { dx: PLX - 0.6, fy: 0.3, fz: -1.4, yaw: -22, pitch: 32, dist: 21, tx: 1190, ty: 540 }),
       K(at('S08_13', 'samples') + 0.6, 8, { dx: PLX - 0.2, fy: 0.2, fz: 0.4, yaw: -20, pitch: 38, dist: 20, tx: 1190, ty: 540 }),
       K(at('S08_14', 'report'), 8, { dx: REP.x - 0.3, fy: 0.0, fz: REP.z - 0.6, yaw: -14, pitch: 50, dist: 15, tx: 1200, ty: 560 }),
@@ -275,8 +275,8 @@ export default function (env) {
       K(tNear[0] - 0.2, 8, { dx: PLX, fy: 0.3, fz: -3.0, yaw: -22, pitch: 36, dist: 22, tx: 1190, ty: 560 }),
       K(tCmp, 8, { dx: CMP.x + 0.2, fy: 0.0, fz: CMP.z - 0.2, yaw: -14, pitch: 54, dist: 13.5, tx: 1190, ty: 540 }),
       K(tWhy + 0.8, 8, { dx: CMP.x + 0.2, fy: 0.0, fz: CMP.z - 0.2, yaw: -14, pitch: 54, dist: 13, tx: 1190, ty: 540 }),
-      K(at('S08_30'), 8, { dx: -0.5, fy: 0.0, fz: 2.0, yaw: -12, pitch: 48, dist: 30, tx: 1190, ty: 500 }),
-      K(at('S08_33') + 0.5, 8, { dx: -0.5, fy: 0.0, fz: 2.0, yaw: -12, pitch: 47, dist: 29, tx: 1190, ty: 500 }),
+      K(at('S08_30'), 8, { dx: -0.5, fy: 0.0, fz: 2.0, yaw: -12, pitch: 48, dist: 34, tx: 1260, ty: 545 }),
+      K(at('S08_33') + 0.5, 8, { dx: -0.5, fy: 0.0, fz: 2.0, yaw: -12, pitch: 47, dist: 33, tx: 1260, ty: 545 }),
       K(at('S08_35'), 8, { dx: 0.0, fy: 0.6, fz: -0.6, yaw: -20, pitch: 32, dist: 38, tx: 1190, ty: 560 }),
       K(Math.max(at('S08_35') + 1.3, to - 0.3), 8, { dx: 0.4, fy: 0.6, fz: -0.6, yaw: -21, pitch: 31, dist: 37, tx: 1190, ty: 560 }),
     ],

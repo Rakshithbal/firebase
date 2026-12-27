@@ -265,7 +265,7 @@ export default function (env) {
     const fitEnd = at('S03_21');
     lab(W3(1.07, fy(2) + 0.6, -5.4), { dx: 110, dy: -100 }, 'STAIRCASE', { side: 1, sub: 'A FIXED PIECE OF EVERY FLOOR' }, vis(t, T.stair + 0.3, T.park + 0.6, 0.3, 0.35));
     lab(W3(1.4, TY, -2.0), { dx: 150, dy: 60 }, 'PARKING PATH', { side: 1, sub: 'CLEAR FROM THE GATE' }, vis(t, T.park + 0.3, T.sump + 0.4, 0.3, 0.35));
-    [[T.sump, W3(-1.45, TY + 0.05, -2.15), 'SUMP', { dx: -80, dy: 90 }, -1], [T.septic, W3(-0.55, TY + 0.05, -2.2), 'SEPTIC TANK', { dx: -20, dy: 150 }, -1], [T.drain, W3(0.2, 0.05, -1.4), 'DRAIN CONNECTION', { dx: 90, dy: 120 }, 1]]
+    [[T.sump, W3(-1.45, TY + 0.05, -2.15), 'SUMP', { dx: -90, dy: 110 }, -1], [T.septic, W3(-0.55, TY + 0.05, -2.2), 'SEPTIC TANK', { dx: 40, dy: 150 }, 1], [T.drain, W3(0.2, 0.05, -1.4), 'DRAIN CONNECTION', { dx: 160, dy: 60 }, 1]]
       .forEach(([t0, p, s, d, side]) => { env.ring(p, t, t0, COL.orange, 8, 60); lab(p, d, s, { side }, vis(t, t0 + 0.2, T.corr, 0.3, 0.35)); });
     { const r = vis(t, T.corr + 0.2, fitEnd, 0.3, 0.4), k = ease(prog(t, T.rooms + 0.2, 0.6)); const q = env.proj(W3(0, GY, -4.4));
       env.cross(q[0], q[1], 18, r * (1 - k) * ease(prog(t, T.eats, 0.4)), COL.red, 5);
@@ -274,7 +274,7 @@ export default function (env) {
     // the one-page sketch
     { const skEnd = T.ahead; const a0 = vis(t, T.sketch + 0.9, skEnd, 0.3, 0.4);
       env.ring(skPt(0.5, 0.45), t, T.sketch + 1.1, COL.orange, 20, 160);
-      lab(skPt(0.06, 0.12), { dx: -30, dy: -70 }, 'ONE-PAGE SKETCH', { color: COL.orange, side: -1, sub: 'FROM YOUR ENGINEER' }, a0);
+      lab(skPt(0.06, 0.12), { dx: 0, dy: -70 }, 'ONE-PAGE SKETCH', { color: COL.orange, side: -1, sub: 'FROM YOUR ENGINEER' }, a0);
       const L = [[T.skPlot, skPt(sk.px0, 0.32), 'PLOT', { dx: -90, dy: 0 }, -1], [T.skSet, skPt(0.72, sk.py1 - sk.sf / 2), 'SETBACKS', { dx: 130, dy: 100 }, 1],
         [T.skBuild, skPt(0.66, 0.42), 'BUILDABLE AREA', { dx: 200, dy: -40 }, 1], [T.skFloors, skPt(0.62, 0.52), 'FLOORS ALLOWED', { dx: 290, dy: 20 }, 1]];
       L.forEach(([t0, p, s, d, side]) => lab(p, d, s, { side }, vis(t, t0 + 0.1, skEnd, 0.3, 0.35)));
@@ -307,6 +307,7 @@ export default function (env) {
       K(at('S03_14'), 3, { dx: 0.8, fy: 0.9, fz: -3.6, yaw: -25, pitch: 32, dist: 25, tx: 1180, ty: 620 }),
       K(T.fit, 3, { dx: 0.2, fy: 0.5, fz: -3.8, yaw: -24, pitch: 44, dist: 20, tx: 1180, ty: 610 }),
       K(T.park, 3, { dx: 0.5, fy: 0.3, fz: -3.2, yaw: -24, pitch: 46, dist: 18.5, tx: 1180, ty: 600 }),
+      K(T.sump - 0.3, 3, { dx: 0.5, fy: 0.3, fz: -3.2, yaw: -24, pitch: 46, dist: 18.5, tx: 1180, ty: 500 }),
       K(at('S03_19'), 3, { dx: 0.0, fy: 0.4, fz: -4.1, yaw: -20, pitch: 54, dist: 17, tx: 1180, ty: 600 }),
       K(T.sketch, 3, { dx: 0.4, fy: 0.0, fz: 2.3, yaw: -16, pitch: 60, dist: 16.5, tx: 1190, ty: 570 }),
       K(T.advance, 3, { dx: 0.4, fy: 0.0, fz: 2.4, yaw: -16, pitch: 61, dist: 16.0, tx: 1190, ty: 570 }),

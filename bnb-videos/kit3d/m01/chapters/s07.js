@@ -141,9 +141,9 @@ export default function (env) {
     { const a = ease(prog(tt, tAg - 0.1, 0.7)); op(farmTile, a * 0.95); op(farmTxt, a); }
     // B · conversion order
     grow(conv, prog(tt, tConv - 0.3, 0.35)); setAngle(conv, 82 * ease(prog(tt, tConv, 0.9)));
-    convTab.material = t < tMP ? M.orange : calm;
+    convTab.material = t < at('S07_13') ? M.orange : calm;   // calm once 'stuck' takes the headline orange
     op(change, ease(prog(tt, tChange, 0.7)) * 0.95);
-    stuck.forEach((c, i) => { const t0 = at('S07_13', i ? 'loans' : 'plan'); const out = done ? 1 : ease(prog(t, at('S07_14') + 0.2, 0.6)); c.visible = on && t >= t0 - 0.2 && out < 0.999;
+    stuck.forEach((c, i) => { const t0 = at('S07_13', i ? 'loans' : 'plan'); const out = done ? 1 : ease(prog(t, at('S07_14') - 0.1, 0.45)); c.visible = on && t >= t0 - 0.2 && out < 0.999;
       if (!c.visible) return; c.scale.setScalar(Math.max(0.001, easeOut(prog(t, t0 - 0.2, 0.35)) * (1 - out))); setAngle(c, 34 * easeOut(prog(t, t0, 0.5)) - 3 * Math.sin(Math.PI * prog(t, t0 + 0.5, 0.4))); });
     docs.forEach((d, i) => { const t0 = tDocs - 0.5 + i * 0.12; grow(d, prog(tt, t0, 0.35)); setAngle(d, 72 * ease(prog(tt, t0 + 0.1, 0.7))); });
     // C · master plan
@@ -174,7 +174,7 @@ export default function (env) {
       if (a > 0) { const q = env.proj(V(X + P.use, 0.2, -1.55)); env.cross(q[0], q[1], 22, a * ease(prog(t, tAg + 0.2, 0.4)), COL.red, 5); } }
     // B · conversion order
     L(sheetPoint(conv, 0.85, 1.0, 0.02), { dx: 70, dy: -70 }, 'CONVERSION ORDER', { side: 1, sub: 'CHANGES THE PERMITTED USE' }, vis(t, tConv + 0.6, tStuck - 0.3, 0.3, 0.35));
-    stuck.forEach((c, i) => { const t0 = at('S07_13', i ? 'loans' : 'plan'); const a = vis(t, t0 + 0.5, at('S07_14') + 0.2, 0.3, 0.35); if (a <= 0) return;
+    stuck.forEach((c, i) => { const t0 = at('S07_13', i ? 'loans' : 'plan'); const a = vis(t, t0 + 0.5, at('S07_14'), 0.3, 0.3); if (a <= 0) return;
       const q = env.proj(sheetPoint(c, 0.5, 0.9, 0.03)); env.chip('STUCK', q[0], q[1] - 40, { kind: 'red', a, align: 'center', size: 20 }); });
     { const a = vis(t, tSeller + 0.1, tField[0], 0.3, 0.3); if (a > 0) L(sheetPoint(conv, 0.85, 1.0, 0.02), { dx: 70, dy: -70 }, 'ASK THE SELLER · READ IT', { side: 1 }, a); }
     tField.forEach((t0, i) => { const a = vis(t, t0, tMP, 0.25, 0.4); if (a <= 0) return; const q = env.proj(sheetPoint(conv, 0.86, FIELD_V[i], 0.03)); env.ring(q, t, t0, COL.teal, 8, 50); env.tick(q[0], q[1], 16, ease(prog(t, t0, 0.45)) * a, COL.teal, 4); });
@@ -200,7 +200,7 @@ export default function (env) {
     ['SAME SIZE', 'SAME SHAPE', 'SAME ROAD'].forEach((s, i) => { const a = vis(t, tSame[i], tB1, 0.25, 0.4); if (a <= 0) return; const x = 1240, y = 300 + i * 52; env.tick(x - 26, y, 13, ease(prog(t, tSame[i], 0.4)) * a, COL.teal, 4); env.chip(s, x, y, { kind: 'teal', a, size: 20 }); });
     // E · brokers (red), then "check more"
     bub.forEach((s, i) => { const t0 = i ? tB2 : tB1; L(sheetPoint(s, 0.9, 0.75, 0.03), { dx: 60, dy: -80 - i * 30 }, i ? 'NOT A REASON TO SKIP' : 'A PROMISE, NOT A PAPER', { side: 1, color: COL.red }, vis(t, t0 + 0.5, tMore, 0.3, 0.3)); });
-    { const a = vis(t, tSlow, at('S07_30'), 0.3, 0.4); env.chip('SLOW DOWN · CHECK MORE', 1180, 300, { kind: 'teal', a, size: 20 }); }
+    { const a = vis(t, tSlow, at('S07_30'), 0.3, 0.4); env.chip('SLOW DOWN · CHECK MORE', 1180, 240, { kind: 'teal', a, size: 20 }); }
     // F · rules change, advocate, bridge
     { const a = vis(t, at('S07_30') + 0.2, at('S07_33'), 0.3, 0.4); env.chip('THIS PLOT · TODAY', 1180, 300, { kind: 'label', a: a * ease(prog(t, at('S07_31', 'specific'), 0.4)), size: 20 }); }
     L(sheetPoint(conv, 0.5, 1.0, 0.02), { dx: 60, dy: -110 }, 'CONFIRM WITH AN ADVOCATE', { side: 1, color: COL.teal, sub: 'BEFORE YOU PAY' }, vis(t, tAdv - 0.2, at('S07_33'), 0.3, 0.4));

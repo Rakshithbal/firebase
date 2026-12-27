@@ -204,18 +204,18 @@ export default function (env) {
     // A · factors (top-right row, each lit orange as it is named)
     { const F = [['S09_4', 'size', 'SIZE'], ['S09_5', 'floors', 'FLOORS'], ['S09_6', 'city', 'CITY'], ['S09_7', 'soil', 'SOIL'], ['S09_8', 'finishes', 'FINISHES']]; const out = at('S09_11');
       let x = 820; F.forEach(([id, w, s], i) => { const t0 = at(id, w); const a = vis(t, t0 - 0.05, out, 0.3, 0.4); const next = i < 4 ? at(F[i + 1][0], F[i + 1][1]) : at('S09_9');
-        const kind = t >= t0 && t < next ? 'orange' : 'label'; x += env.chip(s, x, 262, { kind, a, size: 24 }) + 14; });
-      const hpt = P3(HX, 1.6, ZL); if (t < out) { env.ring(hpt, t, at('S09_4', 'size'), COL.orange, 20, 130); env.ring(hpt, t, at('S09_5', 'floors'), COL.orange, 20, 130); }
+        const kind = t >= t0 && t < next ? 'chalk' : 'label'; x += env.chip(s, x, 262, { kind, a, size: 24 }) + 14; });
+      const hpt = P3(HX, 1.6, ZL); if (t < out) { env.ring(hpt, t, at('S09_4', 'size'), COL.label, 20, 130); env.ring(hpt, t, at('S09_5', 'floors'), COL.label, 20, 130); }
       env.chip('PRICES CHANGE OVER TIME', 820, 330, { a: vis(t, at('S09_9', 'change'), out, 0.35, 0.4), size: 24 });
       const a1 = vis(t, at('S09_10', 'one'), out, 0.3, 0.4); const w1 = env.chip('ONE NUMBER', 820, 398, { kind: 'red', a: a1, size: 24 }); env.cross(820 + w1 / 2, 398, 20, a1 * ease(prog(t, at('S09_10', 'number'), 0.35)));
       env.chip('THINK ABOUT COST IN PARTS', 820 + w1 + 30, 398, { kind: 'teal', a: vis(t, at('S09_10', 'think'), out + 0.6, 0.35, 0.4), size: 24 }); }
     // B · group names + the item being named
-    GROUPS.forEach((G, i) => { const a = vis(t, G.t + 0.5, at('S09_20'), 0.35, 0.4); if (a <= 0) return; const top = topOf(i, t, lift);
+    GROUPS.forEach((G, i) => { const a = vis(t, G.t + 0.5, i === 2 ? at('S09_20') : at('S09_19'), 0.35, 0.4); if (a <= 0) return; const top = topOf(i, t, lift);
       tag(P3(SXk[i], top + 0.05, ZL), [(i - 1) * 50, -150 - (i % 2) * 52], G.name, 'label', a, 24);
       G.blocks.forEach((q, k) => { const t1 = k < G.blocks.length - 1 ? G.blocks[k + 1].t0 : (i < 2 ? GROUPS[i + 1].t : at('S09_18')); const b = vis(t, q.t0 + 0.2, t1 + 0.15, 0.2, 0.2);
         if (b > 0) tag(P3(SXk[i] + 0.52, lift + q.y, ZL + 0.52), [150, 36], q.name, 'label', b, 22); }); });
     { const a = vis(t, at('S09_18', 'never') + 0.2, at('S09_19'), 0.3, 0.3); tag(P3(SXk[0] + 0.15, lift + 0.7, ZL + 0.62), [-170, 120], 'NEVER CUT CORNERS HERE', 'orange', a, 24);
-      const b = vis(t, at('S09_19', 'choice'), at('S09_20'), 0.3, 0.35); tag(P3(SXk[2] + 0.5, 0.05, ZL + 1.05), [150, 90], 'MOST CHOICE HERE', 'orange', b, 24); }
+      const b = vis(t, at('S09_19', 'choice'), at('S09_20'), 0.3, 0.35); tag(P3(SXk[2] + 0.5, 0.05, ZL + 1.05), [170, -30], 'MOST CHOICE HERE', 'orange', b, 24); }
     // C · the item being named; then "add separately" (teal = the right habit)
     exT.forEach((t0, k) => { const t1 = k < 7 ? exT[k + 1] : at('S09_29'); const a = vis(t, t0 + 0.25, t1 + 0.1, 0.25, 0.25); if (a <= 0) return;
       const p = P3(EX[k % 4], 0.6, EZ[k < 4 ? 0 : 1]); tag(p, [k % 4 < 2 ? -60 : 60, -150], exName[k], 'label', a, 24); });
@@ -228,7 +228,7 @@ export default function (env) {
       env.chip('DECIDED BEFORE YOU START', 820, 262, { kind: 'teal', a: vis(t, at('S09_34', 'before'), out, 0.35, 0.4), size: 24 });
       const a = vis(t, at('S09_34', 'upgrades') - 0.1, out + 0.3, 0.3, 0.4); const w = env.chip('SPEND IT ON UPGRADES', 820, 324, { kind: 'red', a, size: 24 }); env.cross(820 + w / 2, 324, 20, a * ease(prog(t, at('S09_34', 'upgrades') + 0.2, 0.35))); }
     // E · calculator + quotes
-    { const tc = at('S09_36', 'calculator'); tag(sheetPoint(calc, 0.51, 0.28, 0.02), [-80, -170], 'ROUGH STARTING RANGE', 'orange', vis(t, tc + 0.6, tQ, 0.3, 0.35), 24);
+    { const tc = at('S09_36', 'calculator'); tag(sheetPoint(calc, 0.51, 0.28, 0.02), [110, -150], 'ROUGH STARTING RANGE', 'label', vis(t, tc + 0.6, tQ, 0.3, 0.35), 24);
       env.chip('DEMO VALUES · NO REAL RATES', 820, 262, { a: vis(t, tc + 0.4, tFold, 0.35, 0.4), size: 22 });
       quotes.forEach((q, i) => tag(sheetPoint(q, 0.5, 1.0, 0.02), [(i - 1) * 40, -90 - i * 20], ['A', 'B', 'C'][i], 'label', vis(t, tQ + 0.6 + i * 0.18, tLine, 0.3, 0.3), 24));
       env.chip('SAME SCOPE', 820, 324, { a: vis(t, at('S09_37', 'same'), tFold, 0.35, 0.4), size: 24 });
@@ -273,8 +273,8 @@ export default function (env) {
       K(at('S09_38'), 9, { dx: 5.0, fy: 0.6, fz: ZC - 0.3, yaw: -20, pitch: 27, dist: 15, tx: 1200, ty: 640 }),
       K(at('S09_39') + 2.0, 9, { dx: 5.3, fy: 0.6, fz: ZC - 0.3, yaw: -20, pitch: 27, dist: 14.5, tx: 1200, ty: 640 }),
       K(at('S09_40'), 9, { dx: 5.3, fy: 0.6, fz: ZC - 0.3, yaw: -20, pitch: 27, dist: 14.5, tx: 1200, ty: 640 }),
-      K(at('S09_40', 'money'), 9, { dx: -5.0, fy: 0.2, fz: ZT - 0.2, yaw: -20, pitch: 42, dist: 19, tx: 1300, ty: 600 }),
-      K(at('S09_44'), 9, { dx: -4.6, fy: 0.2, fz: ZT - 0.2, yaw: -20, pitch: 42, dist: 18, tx: 1300, ty: 600 }),
+      K(at('S09_41') - 0.1, 9, { dx: -5.0, fy: 0.2, fz: ZT - 0.2, yaw: -20, pitch: 42, dist: 20.5, tx: 1300, ty: 650 }),
+      K(at('S09_44'), 9, { dx: -4.6, fy: 0.2, fz: ZT - 0.2, yaw: -20, pitch: 42, dist: 19.5, tx: 1300, ty: 650 }),
       K(at('S09_45'), 9, { dx: -0.6, fy: 0.5, fz: 0.0, yaw: -20, pitch: 33, dist: 37, tx: 1200, ty: 600 }),
       K(at('S09_46', 'loan'), 9, { dx: -5.0, fy: 0.3, fz: ZT, yaw: -22, pitch: 36, dist: 22, tx: 1300, ty: 600 }),
       K(Math.max(at('S09_46', 'loan') + 1.3, tl.end('S09_46') + 0.2), 9, { dx: -3.0, fy: 0.3, fz: ZT - 0.4, yaw: -22, pitch: 34, dist: 24, tx: 1300, ty: 600 }),
@@ -285,6 +285,7 @@ export default function (env) {
       [at('S09_10'), 'Learn to *think* about cost.', 'Instead of chasing one number.'],
       [at('S09_11'), 'Split the budget into *parts*.', 'Structure, services, finishes.'],
       [at('S09_18'), 'Never cut the *structure*.', 'The finishes are where you have the most choice.'],
+      [at('S09_19'), 'Finishes give you *choice*.', 'The structure is where you never cut corners.'],
       [at('S09_20'), 'What estimates usually leave *out*.', 'Plot, papers, approvals, soil test, wall, water, connections, interiors.'],
       [at('S09_29'), 'Add each one *separately*.', 'So nothing surprises you halfway through.'],
       [at('S09_30'), 'Then keep a *buffer*.', 'Decide it before you start, and don’t spend it on upgrades.'],

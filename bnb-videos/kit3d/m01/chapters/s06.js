@@ -140,10 +140,12 @@ export default function (env) {
     plot.visible = on;
     // tags rise out of the soil; ENCUMBRANCE is orange while it is the idea; all lift away on "clear"
     const cu = ease(prog(t, tClear, 1.1));
-    tags.forEach((g, i) => { const u = prog(t, g.t0, 0.75); g.g.visible = on && u > 0 && cu < 0.999; if (!g.g.visible) return;
+    // the tags sink into the soil while the camera works on the certificate (keeps them out of the text column), and rise again before "clear"
+    const sk = ease(prog(t, at('S06_9'), 0.8)) * (1 - ease(prog(t, at('S06_33') - 1.2, 0.8)));
+    tags.forEach((g, i) => { const u = prog(t, g.t0, 0.75); g.g.visible = on && u > 0 && cu < 0.999 && sk < 0.999; if (!g.g.visible) return;
       const y = 0.18 - (g.top + 0.3) * (1 - easeOut(Math.min(1, u / 0.85))) - (u > 0.85 && u < 1 ? 0.02 * Math.sin(Math.PI * (u - 0.85) / 0.15) : 0);
-      g.g.position.y = y + 2.4 * cu; g.g.scale.setScalar(Math.max(0.001, 1 - cu));
-      if (i === 0) g.body.material = t >= at('S06_5', 'encumbrance') && t < at('S06_10') ? M.orange : slateMat; });
+      g.g.position.y = y - (g.top + 0.3) * sk + 2.4 * cu; g.g.scale.setScalar(Math.max(0.001, 1 - cu));
+      if (i === 0) g.body.material = t >= at('S06_5', 'encumbrance') && t < at('S06_8') ? M.orange : slateMat; });
     // red follow arrow
     op(follow, on ? vis(t, at('S06_8', 'follow'), at('S06_9') + 0.5, 0.5, 0.5) : 0);
     // title documents: standing from the start
@@ -155,7 +157,7 @@ export default function (env) {
       const u = ease(prog(t, tSet + i * 0.15, 1.2)); const a0 = i < 2 ? 72 : 80; setAngle(s, a0 * (1 - Math.min(1, u * 1.6))); s.visible = on; s.scale.setScalar(1);
       s.position.set(lerp(setHome[i].x, PILE.x, u), 0.032 * i * u + 0.06 * Math.sin(Math.PI * u), lerp(setHome[i].z, PILE.z, u)); s.rotation.y = (i - 1) * 0.07 * u; });
     // ghost cards: rise on their words, sink once the papers are read together
-    ghosts.forEach((g) => { const u = prog(t, g.t0, 0.8), d = ease(prog(t, at('S06_21'), 0.8)); g.g.visible = on && u > 0 && d < 0.999; if (!g.g.visible) return;
+    ghosts.forEach((g) => { const u = prog(t, g.t0, 0.8), d = ease(prog(t, at('S06_19'), 0.8)); g.g.visible = on && u > 0 && d < 0.999; if (!g.g.visible) return;
       g.g.position.y = -(g.top + 0.3) * (1 - easeOut(u)) - (g.top + 0.3) * d; });
     // period bracket
     { const a = on ? vis(t, at('S06_19') - 0.2, at('S06_21') + 0.3, 0.5, 0.6) : 0; op(tline, a); const g = ease(prog(t, at('S06_19', 'long'), 1.4));
@@ -189,7 +191,7 @@ export default function (env) {
     // certificate + issuing office
     { const a = vis(t, at('S06_10', 'certificate') + 0.5, at('S06_12'), 0.4, 0.4); if (a > 0) { const p = sheetPoint(ec, 0.5, 1.0, 0.02);
       env.ring(env.proj(p), t, at('S06_10', 'certificate') + 0.4, COL.orange, 12, 80); L(p, { dx: 70, dy: -90 }, 'ENCUMBRANCE CERTIFICATE', { side: 1, hot: true, sub: 'SAMPLE' }, a); } }
-    { const a = vis(t, at('S06_11', 'sub'), at('S06_12') + 0.4, 0.4, 0.4); L(sheetPoint(ec, 0.0, 0.85, 0.02), { dx: -80, dy: -60 }, "SUB-REGISTRAR'S OFFICE", { side: -1, sub: 'GENERALLY ISSUES IT' }, a);
+    { const a = vis(t, at('S06_11', 'sub'), at('S06_12') + 0.4, 0.4, 0.4); L(sheetPoint(ec, 1.0, 0.22, 0.02), { dx: 90, dy: 50 }, "SUB-REGISTRAR'S OFFICE", { side: 1, sub: 'GENERALLY ISSUES IT' }, a);
       L(sheetPoint(ec, 1.0, 0.6, 0.02), { dx: 90, dy: 10 }, 'REGISTERED TRANSACTIONS', { side: 1, sub: 'OVER THE PERIOD YOU ASK FOR' }, vis(t, at('S06_11', 'lists'), at('S06_12') + 0.4, 0.4, 0.4)); }
     // rows light as named (label blue); repaid loan → teal link mortgage → release
     const quad = (pts, fill, stroke, a) => { if (a <= 0.003) return; ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); pts.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath();
@@ -208,10 +210,10 @@ export default function (env) {
     }
     // registered entries only (orange: the idea), ghost cards beside it
     { const a = vis(t, at('S06_15', 'registered'), at('S06_19'), 0.3, 0.4); if (a > 0) { const q = env.proj(sheetPoint(ec, 0.5, 0.62, 0.03)); env.chip('REGISTERED ENTRIES ONLY', q[0], q[1], { kind: 'orange', a, align: 'center', size: 18 }); } }
-    ghosts.forEach((g, i) => { const a = vis(t, g.t0 + 0.6, at('S06_21'), 0.35, 0.4); if (a <= 0) return; L(V(X + GH.x + 0.03 + 1.95, g.top - 0.25, g.g.position.z), { dx: 70, dy: -60 - i * 70 }, i ? 'NOT ON IT' : 'MAY NOT APPEAR', { side: 1, sub: i ? 'NOT REGISTERED' : 'PENDING CASES' }, a); });
+    ghosts.forEach((g, i) => { const a = vis(t, g.t0 + 0.6, at('S06_19'), 0.35, 0.4); if (a <= 0) return; L(V(X + GH.x + 0.03 + 1.95, g.top - 0.25, g.g.position.z), { dx: 70, dy: -60 - i * 70 }, i ? 'NOT ON IT' : 'MAY NOT APPEAR', { side: 1, sub: i ? 'NOT REGISTERED' : 'PENDING CASES' }, a); });
     { const a = vis(t, at('S06_18', 'starting'), at('S06_19'), 0.3, 0.4); env.chip('STARTING POINT', 1180, 250, { kind: 'label', a, size: 18 }); env.chip('NOT THE FINAL ANSWER', 1430, 250, { kind: 'label', a: a * ease(prog(t, at('S06_18', 'final'), 0.4)), size: 18 }); }
     // period: how many years → your advocate (teal)
-    L(P(TX0 + 0.6, 0.02, ZT - 0.42), { dx: -20, dy: -120 }, 'HOW MANY YEARS?', { side: 1, color: COL.teal, sub: 'YOUR ADVOCATE WILL TELL YOU' }, vis(t, at('S06_20', 'advocate'), at('S06_21'), 0.4, 0.4));
+    L(P(TX0 + 0.6, 0.02, ZT - 0.42), { dx: -20, dy: -210 }, 'HOW MANY YEARS?', { side: 1, color: COL.teal, sub: 'YOUR ADVOCATE WILL TELL YOU' }, vis(t, at('S06_20', 'advocate'), at('S06_21'), 0.4, 0.4));
     // read together: checklist (teal ticks on their words)
     { const items = [[at('S06_22', 'chain'), 'OWNER NAMES · ONE CLEAN CHAIN'], [at('S06_23', 'match'), 'SURVEY NO. + AREA · MATCH'], [at('S06_24', 'released'), 'ANY MORTGAGE · RELEASED']];
       const a0 = vis(t, at('S06_21') + 0.3, at('S06_25'), 0.4, 0.4);

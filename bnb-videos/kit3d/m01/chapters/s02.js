@@ -228,7 +228,7 @@ export default function (env) {
     { const o = vis(t, tCorner - 0.1, tDir, 0.3, 0.4); setOp(cornO, o); setOp(cornC, 1 - o); const a = after ? 0 : vis(t, at('S02_29', 'light') - 0.1, tDir + 0.2, 0.3, 0.5);
       reveal(lightA, ease(prog(t, at('S02_29', 'light') - 0.1, 0.8)), a); reveal(lightB, ease(prog(t, at('S02_29', 'two') - 0.2, 0.8)), a); }
     // front row
-    const frOut = ease(prog(t, tFrontOut, 0.8)); fr.visible = t >= tShape - 0.3 && frOut < 0.999 && !after;
+    const frOut = ease(prog(t, tFrontOut, 0.8)); const frGone = vis(t, at('S02_29') - 0.4, at('S02_30') - 0.1, 0.5, 0.6) > 0.98; fr.visible = t >= tShape - 0.3 && frOut < 0.999 && !after && !frGone;
     if (fr.visible) {
       const frHide = vis(t, at('S02_29') - 0.4, at('S02_30') - 0.1, 0.5, 0.6); fr.scale.set(1, Math.max(0.001, (1 - frOut) * (1 - frHide)), 1);
       pop(rect, t, tRect - 0.15, 0.5, 0.8); { const o = vis(t, tRect, tOdd, 0.3, 0.4); setOp(rectO, o); setOp(rectC, 1 - o); }
@@ -268,9 +268,9 @@ export default function (env) {
     // the land
     { const a = vis(t, tLow + 0.6, tCollect, 0.3, 0.3); L(W3(-0.4, plot.position.y + PT, PCZ + 0.5), { dx: -60, dy: 110 }, 'LOWER THAN THE ROAD', { side: -1 }, a); }
     { const a = vis(t, tCollect + 0.3, at('S02_14') + 0.4, 0.3, 0.4); if (a > 0) { const q = env.proj(W3(0, plot.position.y + PT + 0.1, PCZ)); L(q, { dx: -80, dy: 120 }, 'LOW LAND COLLECTS WATER', { side: -1, color: COL.red }, a); } }
-    { const a = vis(t, at('S02_14', 'test'), at('S02_17'), 0.3, 0.4); env.chip('THE TEST: GO BACK AFTER HEAVY RAIN', 1100, 290, { kind: 'teal', a, size: 18 }); }
+    { const a = vis(t, at('S02_14', 'test'), at('S02_17'), 0.3, 0.4); env.chip('THE TEST: GO BACK AFTER HEAVY RAIN', 1100, 196, { kind: 'teal', a, size: 18 }); }
     { const a = vis(t, tGoes + 0.2, at('S02_17'), 0.3, 0.4); L(W3(-1.4, TY + 0.1, PCZ + 0.1), { dx: -40, dy: 120 }, 'WHERE DOES THE WATER GO?', { side: -1 }, a); }
-    { const a = vis(t, at('S02_16', 'neighbours'), tDrain, 0.3, 0.4); env.chip('ASK THE NEIGHBOURS: DOES THE STREET FLOOD?', 1100, 344, { a, size: 16 }); }
+    { const a = vis(t, at('S02_16', 'neighbours'), tDrain, 0.3, 0.4); env.chip('ASK THE NEIGHBOURS: DOES THE STREET FLOOD?', 1100, 250, { a, size: 16 }); }
     [[tDrain, 'OPEN DRAIN', W3(-2.0, TY + 0.03, RZ1 + 0.07), { dx: -40, dy: 130 }, -1], [tNala, 'NALA', W3(8.3, TY + 0.05, -3.0), { dx: 40, dy: -110 }, 1], [tTank, 'TANK', W3(-6.675, TY + 0.12, PCZ), { dx: -30, dy: 110 }, -1]]
       .forEach(([t0, s, p, d, side]) => L(p, d, s, { side }, vis(t, t0 + 0.3, tRoad, 0.3, 0.4)));
     // the road
@@ -293,12 +293,12 @@ export default function (env) {
     { const a = vis(t, tLose + 0.2, at('S02_29'), 0.3, 0.4); L(W3(IX - 0.85, 0.16, FZ - 0.35), { dx: -40, dy: 110 }, 'LOST USABLE SPACE', { side: -1 }, a); }
     // corner plot
     { const a = vis(t, tCorner + 0.2, tDir, 0.3, 0.4); L(W3(cpx + 0.5, TY + 0.06, cpz + 0.45), { dx: 70, dy: 100 }, 'CORNER PLOT', { side: 1, color: COL.orange }, a);
-      L(W3(cpx, 1.1, RZ0 + 0.1), { dx: 60, dy: -90 }, 'LIGHT + AIR · TWO SIDES', { side: 1 }, vis(t, at('S02_29', 'light') + 0.3, tDir, 0.3, 0.4));
+      L(W3(cpx, 1.1, RZ0 + 0.1), { dx: 90, dy: 190 }, 'LIGHT + AIR · TWO SIDES', { side: 1 }, vis(t, at('S02_29', 'light') + 0.3, tDir, 0.3, 0.4));
       env.chip('OPEN-SPACE RULES ON BOTH ROADS?', 1180, 300, { a: vis(t, tRules - 0.1, tDir, 0.3, 0.4), size: 17 }); }
     // direction
     { const a = vis(t, tEntr + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = entr.getWorldPosition(V(0, 0, 0)); L(p, { dx: 90, dy: -150 }, 'ENTRANCE', { side: 1, color: COL.orange }, a); } }
-    { const a = vis(t, tPark + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = park.children[1].getWorldPosition(V(0, 0, 0)); L(p, { dx: -70, dy: -120 }, 'PARKING', { side: -1 }, a); } }
-    { const a = vis(t, tLiving + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = living.getWorldPosition(V(0, 0, 0)).add(V(0, 0.3, 0)); L(p, { dx: 60, dy: -130 }, 'LIVING ROOM', { side: 1 }, a); } }
+    { const a = vis(t, tPark + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = park.children[1].getWorldPosition(V(0, 0, 0)); L(p, { dx: 70, dy: -150 }, 'PARKING', { side: 1 }, a); } }
+    { const a = vis(t, tLiving + 0.25, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const p = living.getWorldPosition(V(0, 0, 0)).add(V(0, 0.3, 0)); L(p, { dx: -60, dy: -110 }, 'LIVING ROOM', { side: -1 }, a); } }
     { const a = vis(t, tVaastu - 0.1, tBridge - 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(W3(NX + 0.3, 0.01, FZ)); env.ring(q, t, tVaastu, COL.label, 20, 120); L(q, { dx: -40, dy: -150 }, 'VAASTU? THINK ABOUT IT NOW', { side: -1 }, a); } }
     // bridge
     { const a = vis(t, tBridge + 0.6, to, 0.3, 0.3); L(plotTop(), { dx: 90, dy: -110 }, 'HOW MUCH HOUSE FITS?', { side: 1, color: COL.orange }, a); }
@@ -324,6 +324,7 @@ export default function (env) {
       KT(at('S02_23'), { dx: -3.0, fy: 0.4, fz: -2.9, yaw: -20, pitch: 36, dist: 24, tx: 1170, ty: 600 }),
       KT(tShape, { dx: 1.4, fy: 0.2, fz: 2.9, yaw: -18, pitch: 50, dist: 18, tx: 1220, ty: 600 }),
       KT(tOdd, { dx: 1.6, fy: 0.2, fz: 2.9, yaw: -18, pitch: 50, dist: 19, tx: 1220, ty: 600 }),
+      KT(at('S02_29') - 1.4, { dx: 1.6, fy: 0.2, fz: 2.9, yaw: -18, pitch: 50, dist: 19, tx: 1220, ty: 600 }),
       KT(at('S02_29'), { dx: 4.6, fy: 0.5, fz: -2.6, yaw: -24, pitch: 38, dist: 19, tx: 1220, ty: 620 }),
       KT(at('S02_30'), { dx: 0.2, fy: 0.2, fz: 3.1, yaw: -16, pitch: 54, dist: 15.5, tx: 1220, ty: 540 }),
       KT(at('S02_33'), { dx: 0.3, fy: 0.2, fz: 3.1, yaw: -16, pitch: 53, dist: 15, tx: 1220, ty: 540 }),

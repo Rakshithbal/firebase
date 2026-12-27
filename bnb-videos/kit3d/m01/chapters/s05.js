@@ -165,7 +165,7 @@ export default function (env) {
     pop(bank, tt, tBank - 0.2, 0.55, 0.8);
     grow(planS, prog(t, tArch - 0.4, 0.35)); setAngle(planS, 74 * ease(prog(t, tArch - 0.1, 0.8)));
     pop(adv, tt, tAdv - 0.15, 0.5, 0.6);
-    { const open = ease(prog(t, tAdvo + 0.2, 0.6)); advBar.material = t >= tAdvo + 0.2 ? tealMat : (done ? calmMat : M.orange); shackle.position.y = 0.34 + 0.12 * open; shackle.rotation.y = open * 1.2; }
+    { const open = ease(prog(t, tAdvo + 0.2, 0.6)); advBar.material = t >= tAdvo + 0.2 ? tealMat : ((done || t >= tBank - 0.2) ? calmMat : M.orange); shackle.position.y = 0.34 + 0.12 * open; shackle.rotation.y = open * 1.2; }
     // 7 · the set rides the track to the advocate
     { const a = ease(prog(t, tSet - 0.2, 0.4)); set.visible = a > 0.01; const u = ease(prog(t, tSet + 0.6, 1.4)); set.position.set(lerp(8.0, 11.1, u), 0.0, 0); set.scale.setScalar(Math.max(0.001, a)); }
     { const a = ease(prog(t, tAdvo - 0.2, 0.5)); setOp(advoT, a); setOp(advoRing, a); advoRing.scale.x = Math.max(0.001, a); }
@@ -188,7 +188,7 @@ export default function (env) {
     // 3 · the chart: ring on the A header, teal "check" on the conversion row
     env.ring(env.proj(P(CX.a, 0.02, CZ.h)), t, T9, COL.orange, 14, 110);
     env.ring(env.proj(P(CX.b, 0.02, RZ[0])), t, at('S05_11', 'gap'), COL.orange, 14, 100);
-    L(P(CX.b + 1.25, 0.02, RZ[4]), { dx: 60, dy: 80 }, 'CHECK THE CURRENT POSITION', { side: 1, color: COL.teal, sub: 'FOR YOUR EXACT PLOT' }, vis(t, at('S05_15', 'check') - 0.1, tEk, 0.3, 0.4));
+    L(P(CX.b + 1.25, 0.02, RZ[4]), { dx: -40, dy: 130 }, 'CHECK THE CURRENT POSITION', { side: 1, color: COL.teal, sub: 'FOR YOUR EXACT PLOT' }, vis(t, at('S05_15', 'check') - 0.1, tEk, 0.3, 0.4));
     // 4 · e-khata fields + old printout
     [['ID', 'PROPERTY ID'], ["owner's", 'OWNER'], ['details', 'PROPERTY DETAILS']].forEach(([w, s], i) => L(sheetPoint(ek, 0.96, EF[i] - 0.02, 0.03), { dx: 110, dy: -70 - i * 34 + i * 10 }, s, { side: 1 }, vis(t, at('S05_19', w) + 0.1, at('S05_20'), 0.3, 0.35)));
     L(sheetPoint(ek, 0.5, 1.0, 0.03), { dx: -50, dy: -90 }, 'e-KHATA', { side: -1, sub: 'DIGITAL RECORD · SAMPLE' }, vis(t, at('S05_18', 'digital'), at('S05_19'), 0.3, 0.35));
@@ -203,7 +203,7 @@ export default function (env) {
     { const a = vis(t, tDiff + 0.2, tAdv, 0.3, 0.4); const q = env.proj(P(CK.e - CK.w / 2, 0.03, ckZ(CF[1]))); L(q, { dx: -60, dy: -150 }, 'STOP AND ASK WHY', { side: -1, color: COL.red, sub: 'IF ANYTHING DIFFERS' }, a); }
     // 6 · two people, one question each
     L(P(0.8, 1.05, 3.3), { dx: 30, dy: -100 }, 'YOUR BANK', { side: 1 }, vis(t, tBank + 0.2, tSet, 0.3, 0.4));
-    { const q = env.proj(P(0.8, 1.05, 3.3)); env.chip('WILL YOU LEND ON THIS PROPERTY?', q[0] + 30, q[1] - 150, { a: vis(t, at('S05_27', 'lend'), tSet, 0.3, 0.4), size: 18 }); }
+    { const q = env.proj(P(0.8, 1.05, 3.3)); env.chip('WILL YOU LEND ON THIS PROPERTY?', q[0] + 30, q[1] - 150, { a: vis(t, at('S05_27', 'lend'), tArch - 0.1, 0.3, 0.4), size: 18 }); }
     L(sheetPoint(planS, 0.5, 1.0, 0.02), { dx: 50, dy: -90 }, 'YOUR ARCHITECT', { side: 1 }, vis(t, tArch + 0.2, tSet, 0.3, 0.4));
     { const q = env.proj(sheetPoint(planS, 0.5, 1.0, 0.02)); env.chip('CAN A PLAN BE APPROVED HERE?', q[0] + 60, q[1] - 140, { a: vis(t, at('S05_28', 'approved'), tSet, 0.3, 0.4), size: 18 }); }
     L(P(6.9, 0.45, 3.15), { dx: 60, dy: -80 }, 'NO ADVANCE YET', { side: 1, sub: 'BEFORE ANY ADVANCE' }, vis(t, tAdv + 0.3, tAdvo, 0.3, 0.3));
@@ -246,7 +246,7 @@ export default function (env) {
       [at('S05_20'), 'Ask for the *current* one.', 'Not an old printout.'],
       [tChk, "Here's the *check*.", 'E-khata next to the sale deed: name, area, details, tax receipts.'],
       [at('S05_25'), 'Differs? *Stop* and ask.'],
-      [at('S05_26'), 'Two people, one *question*.', 'Before any advance: your bank and your architect.'],
+      [at('S05_26'), 'Before any *advance*: two people.', 'One question each: your bank and your architect.'],
       [tSet, 'Then, your *advocate*.', 'Next: the encumbrance check.'],
     ],
     figs: [
