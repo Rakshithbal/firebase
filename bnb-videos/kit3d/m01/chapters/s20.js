@@ -123,7 +123,7 @@ export default function (env) {
   [[sx(R0), sz0, sx(R1), sz0], [sx(R1), sz0, sx(R1), sz1], [sx(R1), sz1, sx(R0), sz1], [sx(R0), sz1, sx(R0), sz0]].forEach(([a, b, c, d]) => rainsHot.add(printLine(a, b, c, d, 0.07, PP.orange, 0.999, 0.007)));
   const fbar = new THREE.Group(); fbar.position.set(sx(0.22), 0, (sz0 + sz1) / 2 - 0.05); root.add(fbar);
   const fbarM = block(SW * 0.26, 0.16, 0.34, M.orange, { r: 0.03, at: V(0, 0.09, 0) }); fbar.add(fbarM);
-  const fLab = printText('FOUNDATION', { size: 0.2, weight: 600, spacing: 0.14, color: PAL.ink }); fLab.position.set(0, 0.006, 0.42); fbar.add(fLab);
+  const fLab = printText('FOUNDATION', { size: 0.2, weight: 600, spacing: 0.14, color: PAL.ink }); fLab.position.set(0, 0.006, -0.42); fbar.add(fLab);
 
   // ---------- the pit, clouds + rain, water, tarp ----------
   const water = span(PX0 + 0.02, PX1 - 0.02, 0, 1, PZ0 + 0.02, PZ1 - 0.02, waterMat, 0.005); root.add(water);
@@ -220,7 +220,7 @@ export default function (env) {
       tag(W3(-2.45, TOP + 0.15, -1.55), 80, -110, 'LOST BAGS ADD UP', 'red', a); } }
     // marking
     tag(W3(HX0, TOP + 0.42, HZ1), -60, -120, 'PEGS + STRING', 'label', vis(t, tStr + 0.3, tSet, 0.3, 0.3));
-    { const a = vis(t, tSet + 0.3, tMis, 0.3, 0.3); tag(W3(1.1, TOP + 0.01, (HZ1 + BZ1) / 2), 90, 90, 'SETBACK', 'orange', a); tag(W3((HX0 + BX0) / 2, TOP + 0.01, ZA), -40, -120, 'SETBACK', 'orange', a); }
+    { const a = vis(t, tSet + 0.3, tMis, 0.3, 0.3); tag(W3(1.1, TOP + 0.01, (HZ1 + BZ1) / 2), 90, 90, 'SETBACK', 'orange', a); tag(W3((HX0 + BX0) / 2 + 1.2, TOP + 0.01, ZA), 40, 110, 'SETBACK', 'orange', a); }
     { const a = vis(t, tMis + 0.5, tFix, 0.3, 0.2); if (a > 0) { const q = env.proj(W3(BX1, TOP + 0.3, -2.6)); env.cross(q[0], q[1], 18, a, COL.red); tag(W3(BX1, TOP + 0.3, -2.6), 60, -130, 'OVER THE BOUNDARY', 'red', a); } }
     { const a = vis(t, tFix + 0.3, at('S20_18') + 0.6, 0.3, 0.4); if (a > 0) { const q = env.proj(W3(HX1, TOP + 0.35, HZ1)); env.tick(q[0], q[1] - 26, 20, a, COL.teal); tag(W3(HX1, TOP + 0.35, HZ1), 70, -120, 'CHECK SETBACKS', 'teal', a); } }
     tag(sheetPoint(dwg, 0.5, 1.0, 0.03), 60, -110, 'DRAWING ON SITE · IN A SLEEVE', 'label', vis(t, tSleeve + 0.5, at('S20_19'), 0.3, 0.4));
@@ -231,7 +231,7 @@ export default function (env) {
     { const a = vis(t, tRush, tProt - 0.2, 0.3, 0.4); if (a > 0) { env.chip("DON'T RUSH TO BEAT THE WEATHER", 1180, 250, { kind: 'red', a, size: 24 }); } }
     { const a = vis(t, tProt + 0.5, at('S20_26'), 0.3, 0.4); if (a > 0) tag(W3(PX1 + 0.1, TOP + 0.05, PZ1), 90, -120, 'COVER OPEN PITS', 'teal', a); env.chip('PITS · STEEL · FRESH CONCRETE → ASK YOUR ENGINEER', 1180, 250, { kind: 'teal', a: a * ease(prog(t, at('S20_25', 'steel'), 0.4)), size: 24 }); }
     // board + kit
-    tag(sheetPoint(bsheet, 0.5, 1.0, 0.03), 60, -100, 'SITE BOARD · IF REQUIRED', 'label', vis(t, tBoard + 0.5, at('S20_29'), 0.3, 0.4));
+    tag(sheetPoint(bsheet, 0.5, 1.0, 0.03), 40, -170, 'SITE BOARD · IF REQUIRED', 'label', vis(t, tBoard + 0.5, at('S20_29'), 0.3, 0.4));
     tag(W3(-2.35, TOP + 0.34, -1.35), 70, -120, 'FIRST-AID KIT', 'label', vis(t, tKit + 0.4, at('S20_29'), 0.3, 0.4));
     // wrap: part 4 complete
     [['contract', 'CONTRACT'], ['money', 'MONEY'], ['site', 'SITE']].forEach(([w, s], i) => { const t0 = at('S20_30', w); const a = vis(t, t0, end(to) + 0.1, 0.3, 0.3); if (a <= 0) return;
@@ -239,31 +239,34 @@ export default function (env) {
     tag(W3(HX0, TOP + 0.32, (HZ0 + HZ1) / 2), -70, -120, 'NEXT · BELOW THE GROUND', 'orange', vis(t, tNext + 0.2, to + 0.1, 0.3, 0.3));
   }
 
+  // camera: each framing holds (slow 0.4-unit push) until 1.3 s before the next move, so the spline glides only between beats
+  const holdKeys = (F) => { const out = []; F.forEach(([t, o], i) => { out.push(K(t, env.n, o)); const nx = F[i + 1];
+    if (nx && nx[0] - t > 2.8) out.push(K(nx[0] - 1.3, env.n, Object.assign({}, o, { dist: o.dist - 0.4 }))); }); return out; };
   const SITE = -2.0;
   return {
     from, to, update, draw,
     verbs: ['SNAP', 'PRINT'],
-    keys: [
-      K(from, env.n, { dx: SITE, fy: 0.6, fz: -2.3, yaw: -24, pitch: 32, dist: 34, tx: 1190, ty: 600 }),
-      K(at('S20_3', 'ready'), env.n, { dx: SITE, fy: 0.6, fz: -2.3, yaw: -25, pitch: 31, dist: 31, tx: 1190, ty: 600 }),
-      K(at('S20_5'), env.n, { dx: -6.4, fy: 1.0, fz: -2.7, yaw: -28, pitch: 26, dist: 18.5, tx: 1180, ty: 600 }),
-      K(at('S20_9'), env.n, { dx: -6.3, fy: 1.0, fz: -2.7, yaw: -28, pitch: 25.5, dist: 17.5, tx: 1180, ty: 600 }),
-      K(at('S20_10'), env.n, { dx: -3.7, fy: 0.9, fz: -2.9, yaw: -28, pitch: 30, dist: 16.5, tx: 1180, ty: 600 }),
-      K(at('S20_13'), env.n, { dx: -3.3, fy: 0.8, fz: -2.6, yaw: -28, pitch: 31, dist: 17, tx: 1180, ty: 600 }),
-      K(at('S20_14'), env.n, { dx: 1.1, fy: 0.6, fz: -2.6, yaw: -26, pitch: 36, dist: 20, tx: 1180, ty: 600 }),
-      K(tSet, env.n, { dx: -1.8, fy: 0.5, fz: -2.6, yaw: -20, pitch: 46, dist: 30, tx: 1180, ty: 600 }),
-      K(tMis, env.n, { dx: 1.8, fy: 0.6, fz: -2.6, yaw: -24, pitch: 38, dist: 21, tx: 1170, ty: 600 }),
-      K(at('S20_18'), env.n, { dx: 3.1, fy: 1.0, fz: -1.6, yaw: -28, pitch: 24, dist: 14.5, tx: 1170, ty: 600 }),
-      K(at('S20_19'), env.n, { dx: -1.4, fy: 0.0, fz: 1.4, yaw: -16, pitch: 50, dist: 22, tx: 1190, ty: 560 }),
-      K(at('S20_21'), env.n, { dx: 1.0, fy: 1.1, fz: -2.6, yaw: -26, pitch: 29, dist: 19, tx: 1180, ty: 620 }),
-      K(at('S20_22'), env.n, { dx: 1.0, fy: 1.0, fz: -2.6, yaw: -26, pitch: 30, dist: 18, tx: 1180, ty: 620 }),
-      K(at('S20_23'), env.n, { dx: -1.4, fy: 0.0, fz: 1.4, yaw: -16, pitch: 50, dist: 22, tx: 1190, ty: 560 }),
-      K(at('S20_25'), env.n, { dx: 1.1, fy: 0.7, fz: -2.6, yaw: -26, pitch: 33, dist: 17.5, tx: 1180, ty: 620 }),
-      K(at('S20_26'), env.n, { dx: -5.0, fy: 0.9, fz: -1.5, yaw: -28, pitch: 26, dist: 17.5, tx: 1180, ty: 610 }),
-      K(at('S20_29'), env.n, { dx: SITE, fy: 0.6, fz: -2.2, yaw: -22, pitch: 34, dist: 35, tx: 1190, ty: 610 }),
-      K(at('S20_31', 'below'), env.n, { dx: 1.0, fy: 0.5, fz: -2.6, yaw: -24, pitch: 40, dist: 22, tx: 1180, ty: 620 }),
-      K(Math.max(at('S20_31', 'below') + 1.4, to - 0.2), env.n, { dx: 1.0, fy: 0.5, fz: -2.6, yaw: -24, pitch: 40.5, dist: 21, tx: 1180, ty: 620 }),
-    ],
+    keys: holdKeys([
+      [from, { dx: SITE, fy: 0.6, fz: -2.3, yaw: -24, pitch: 32, dist: 34, tx: 1190, ty: 600 }],
+      [at('S20_3', 'ready'), { dx: SITE, fy: 0.6, fz: -2.3, yaw: -25, pitch: 31, dist: 31, tx: 1190, ty: 600 }],
+      [at('S20_5'), { dx: -6.4, fy: 1.0, fz: -2.7, yaw: -28, pitch: 26, dist: 18.5, tx: 1180, ty: 600 }],
+      [at('S20_9'), { dx: -6.3, fy: 1.0, fz: -2.7, yaw: -28, pitch: 25.5, dist: 17.5, tx: 1180, ty: 600 }],
+      [at('S20_10'), { dx: -3.7, fy: 0.9, fz: -2.9, yaw: -28, pitch: 30, dist: 16.5, tx: 1180, ty: 600 }],
+      [at('S20_13'), { dx: -3.3, fy: 0.8, fz: -2.6, yaw: -28, pitch: 31, dist: 17, tx: 1180, ty: 600 }],
+      [at('S20_14'), { dx: 1.1, fy: 0.6, fz: -2.6, yaw: -26, pitch: 36, dist: 20, tx: 1180, ty: 600 }],
+      [tSet, { dx: -1.8, fy: 0.5, fz: -2.6, yaw: -20, pitch: 46, dist: 30, tx: 1180, ty: 600 }],
+      [tMis, { dx: 1.8, fy: 0.6, fz: -2.6, yaw: -24, pitch: 38, dist: 21, tx: 1170, ty: 600 }],
+      [at('S20_18'), { dx: 3.1, fy: 1.0, fz: -1.6, yaw: -28, pitch: 24, dist: 14.5, tx: 1170, ty: 600 }],
+      [at('S20_19'), { dx: -1.4, fy: 0.0, fz: 1.4, yaw: -16, pitch: 50, dist: 22, tx: 1190, ty: 560 }],
+      [at('S20_21'), { dx: 1.0, fy: 1.1, fz: -2.6, yaw: -26, pitch: 29, dist: 19, tx: 1180, ty: 620 }],
+      [at('S20_22'), { dx: 1.0, fy: 1.0, fz: -2.6, yaw: -26, pitch: 30, dist: 18, tx: 1180, ty: 620 }],
+      [at('S20_23'), { dx: -1.4, fy: 0.0, fz: 1.4, yaw: -16, pitch: 50, dist: 22, tx: 1190, ty: 560 }],
+      [at('S20_25'), { dx: 1.1, fy: 0.7, fz: -2.6, yaw: -26, pitch: 33, dist: 17.5, tx: 1180, ty: 620 }],
+      [at('S20_26'), { dx: -5.0, fy: 0.9, fz: -1.5, yaw: -28, pitch: 26, dist: 17.5, tx: 1180, ty: 610 }],
+      [at('S20_29'), { dx: SITE, fy: 0.6, fz: -2.2, yaw: -22, pitch: 34, dist: 35, tx: 1190, ty: 610 }],
+      [at('S20_31', 'below'), { dx: 1.0, fy: 0.5, fz: -2.6, yaw: -24, pitch: 40, dist: 22, tx: 1180, ty: 620 }],
+      [Math.max(at('S20_31', 'below') + 1.4, to - 0.2), { dx: 1.0, fy: 0.5, fz: -2.6, yaw: -24, pitch: 40.5, dist: 21, tx: 1180, ty: 620 }],
+    ]),
     heads: [
       [from, 'Get the *site* ready.', 'Before the first spade goes in.'],
       [at('S20_4'), 'Water and *power* first.', 'Steady water for mixing and curing. Ask about a temporary connection, and apply early.'],

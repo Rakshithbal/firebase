@@ -204,10 +204,10 @@ export default function (env) {
     L(W3(PADS.contr + 0.75, 0.42, ZP - 0.55), { dx: -90, dy: -110 }, 'WHO BUILDS IT', { side: -1, color: COL.orange, sub: 'HOW YOU HIRE THE PEOPLE' }, vis(t, tPeople, tTwo + 0.2, 0.3, 0.35));
     // materials ride to the owner / to the contractor
     const mp = (moves, off) => { const [x, z, y] = posAt(t, moves); return W3(x + off, 0.55 + y, z); };
-    L(mp(movesA, OFF.A), { dx: -60, dy: -130 }, 'MATERIALS', { side: -1, sub: 'YOU BUY THEM' }, vis(t, tBuy + DUR - 0.2, tMasons + 0.8, 0.3, 0.35));
-    L(W3(PADS.contr + 0.75, 0.42, ZP - 0.55), { dx: 80, dy: -120 }, 'MASONS · HELPERS · TOOLS', { side: 1, sub: 'THE CONTRACTOR BRINGS' }, vis(t, tMasons + 0.2, tFull, 0.3, 0.35));
-    L(mp(movesA, OFF.A), { dx: 60, dy: -130 }, 'MATERIALS + LABOUR', { side: 1, sub: 'THE CONTRACTOR SUPPLIES BOTH' }, vis(t, tSupp + DUR - 0.2, tStage + 1.2, 0.3, 0.35));
-    L(mp(movesA, OFF.A), { dx: -60, dy: -120 }, 'YOU CHOOSE', { side: -1, sub: 'THE MATERIALS' }, vis(t, tChoose + DUR - 0.3, tBill + 0.8, 0.3, 0.35));
+    L(mp(movesA, OFF.A), { dx: -110, dy: -50 }, 'MATERIALS', { side: -1, sub: 'YOU BUY THEM' }, vis(t, tBuy + DUR - 0.2, tMasons + 0.8, 0.3, 0.35));
+    L(W3(PADS.contr + 0.75, 0.42, ZP - 0.55), { dx: 90, dy: -60 }, 'MASONS · HELPERS · TOOLS', { side: 1, sub: 'THE CONTRACTOR BRINGS' }, vis(t, tMasons + 0.2, tFull, 0.3, 0.35));
+    L(mp(movesA, OFF.A), { dx: -130, dy: -45 }, 'MATERIALS + LABOUR', { side: -1, sub: 'THE CONTRACTOR SUPPLIES BOTH' }, vis(t, tSupp + DUR - 0.2, tStage + 1.2, 0.3, 0.35));
+    L(mp(movesA, OFF.A), { dx: -110, dy: -50 }, 'YOU CHOOSE', { side: -1, sub: 'THE MATERIALS' }, vis(t, tChoose + DUR - 0.3, tBill + 0.8, 0.3, 0.35));
     // what a labour contract asks of you
     { const a = vis(t, tTasks[0] - 0.1, at('S16_20'), 0.3, 0.4); if (a > 0) { const q = env.proj(W3(PADS.owner + 0.6, 0.6, ZP));
       ['ORDER', 'CHECK DELIVERIES', 'STORE SAFELY', 'NOTHING RUNS OUT ON POUR DAY'].forEach((s, i) => env.chip(s, q[0] + 120, q[1] - 250 + i * 46, { a: a * ease(prog(t, tTasks[i], 0.35)), size: 18 }));
@@ -242,13 +242,13 @@ export default function (env) {
       KS(at('S16_13') + 0.6, { dx: -2.6, fy: 0.1, fz: 3.4, yaw: -16, pitch: 56, dist: 25.5, tx: 1230, ty: 480 }),
       KS(at('S16_14'), { dx: -5.0, fy: 0.2, fz: 2.4, yaw: -18, pitch: 50, dist: 21, tx: 1200, ty: 490 }),
       KS(at('S16_17') + 0.4, { dx: -5.0, fy: 0.2, fz: 2.5, yaw: -18, pitch: 50, dist: 20.5, tx: 1200, ty: 490 }),
-      KS(at('S16_18'), { dx: -5.2, fy: 0.5, fz: -1.6, yaw: -24, pitch: 31, dist: 18, tx: 1150, ty: 620 }),
-      KS(at('S16_19') + 1.2, { dx: -5.2, fy: 0.5, fz: -1.6, yaw: -24, pitch: 31, dist: 17.5, tx: 1150, ty: 620 }),
+      KS(at('S16_18'), { dx: -5.2, fy: 0.5, fz: -1.8, yaw: -24, pitch: 30, dist: 15.5, tx: 1150, ty: 600 }),
+      KS(at('S16_19') + 1.2, { dx: -5.2, fy: 0.5, fz: -1.8, yaw: -24, pitch: 30, dist: 15, tx: 1150, ty: 600 }),
       KS(at('S16_20'), { dx: -0.2, fy: 0.2, fz: 3.0, yaw: -17, pitch: 51, dist: 21, tx: 1180, ty: 490 }),
       KS(at('S16_21') + 0.6, { dx: -0.2, fy: 0.2, fz: 3.0, yaw: -17, pitch: 51, dist: 20.5, tx: 1180, ty: 490 }),
       KS(at('S16_22'), { dx: PADS.contr + 0.1, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14.5, tx: 1200, ty: 600 }),
       KS(at('S16_24') + 1.0, { dx: PADS.contr + 0.1, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14, tx: 1200, ty: 600 }),
-      KS(at('S16_25'), { dx: 0.4, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 30, tx: 1230, ty: 480 }),
+      KS(at('S16_25'), { dx: 1.2, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 30, tx: 1290, ty: 480 }),
       KS(tOwnerBuys, { dx: 1.6, fy: 0.2, fz: 3.0, yaw: -15, pitch: 53, dist: 25, tx: 1240, ty: 480 }),
       KS(at('S16_27') + 1.0, { dx: 1.6, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 24.5, tx: 1240, ty: 480 }),
       KS(tQ, { dx: (QX0 + QX1) / 2 + 0.4, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15.5, tx: 1330, ty: 540 }),

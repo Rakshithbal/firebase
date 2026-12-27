@@ -60,7 +60,6 @@ export default function (env) {
         const fill = block(1.0, U, 1.0, RMAT[r], { r: 0.02 }); fill.position.copy(w.position); root.add(fill);
         gaps.push({ w, f, fill, i, r }); }
     });
-    if (P.includes('L')) slot += 1;                     // the lump block takes one slot in the rising order
   });
   // A's lump sum: one tall block over plastering + plumbing, later split into 3 slices per row (materials / labour / quantity)
   const lumpY0 = rowY(4) - U / 2, lumpY1 = rowY(5) + U / 2;
@@ -155,7 +154,7 @@ export default function (env) {
       const u = prog(t, ft, 0.45); gp.fill.visible = u > 0; gp.fill.position.y = rowY(gp.r) + dropY(u, 0.8); });
     // orange: C lower (briefly) · drawings "same" · reading ring · B clearest
     setOp(frameC, vis(t, at('S17_2', 'lower'), at('S17_4'), 0.25, 0.4));
-    setOp(frameB, vis(t, at('S17_36', 'clearest'), to - 0.3, 0.3, 0.3));
+    setOp(frameB, vis(t, at('S17_36', 'clearest'), at('S17_37'), 0.3, 0.4));
     { const a = vis(t, at('S17_9', 'same'), at('S17_11'), 0.3, 0.4), g = ease(prog(t, at('S17_9', 'same'), 0.8)); sameLine.visible = a > 0.01; sameLine.material.opacity = a; sameLine.scale.x = Math.max(0.001, g);
       sameLine.position.x = SXs[0] + DX + (SXs[2] - SXs[0]) * g / 2; sameDots.forEach((d, i) => { d.visible = a > 0.01 && g >= i / 2 - 0.01; d.scale.setScalar(Math.max(0.001, a)); }); }
     { const t0 = at('S17_11', 'line'), t1 = at('S17_13') - 0.2, a = vis(t, t0, t1, 0.25, 0.3); ring.visible = a > 0.02;
@@ -186,15 +185,15 @@ export default function (env) {
     { const a = vis(t, at('S17_6', 'same'), at('S17_8'), 0.3, 0.4); const q = env.proj(W3(SXs[1], rowY(7) + 0.5, ZS)); env.chip('SAME WORK?', q[0], q[1] - 50, { a, align: 'center', size: 24 }); }
     { const a = vis(t, tExpand + 0.7, at('S17_8'), 0.3, 0.4); lab(W3(SXs[2] + 0.5, rowY(6), ZS + 0.5), 110, -70, 'LINES MISSING', 'red', a); }
     // drawings: the fix (teal), the rough idea (red)
-    { const a = vis(t, at('S17_9', 'same') + 0.5, at('S17_11'), 0.3, 0.4); lab(sheetPoint(draws[1], 0.5, 1.0, 0.02), -40, -200, 'SAME DRAWINGS FOR ALL', 'teal', a); }
+    { const a = vis(t, at('S17_9', 'same') + 0.5, at('S17_11'), 0.3, 0.4); lab(sheetPoint(draws[1], 0.5, 1.0, 0.02), 40, -200, 'SAME DRAWINGS FOR ALL', 'teal', a); }
     { const a = vis(t, at('S17_10', 'rough') + 0.2, at('S17_11'), 0.3, 0.4); const q = env.proj(W3(4.9, 0.9, ZS)); env.cross(q[0], q[1], 38, a, COL.red, 6); lab(W3(5.5, 1.3, ZS), 60, -110, 'ROUGH IDEA', 'red', a); }
     // the three things (index chips, the current one filled)
     { const a = vis(t, at('S17_12', 'three'), at('S17_28'), 0.3, 0.4); const cur = t >= at('S17_21') ? 2 : t >= at('S17_18') ? 1 : t >= at('S17_13') ? 0 : -1; let x = 1060;
       ['1 VAGUE', '2 LUMP SUM', '3 MISSING'].forEach((s, i) => { x += env.chip(s, x, 214, { kind: i === cur ? 'chalk' : 'label', fill: i === cur, a: a * ease(prog(t, at('S17_12', 'three') + i * 0.25, 0.35)), size: 22 }) + 14; }); }
     // vague lines (B)
-    { const out = at('S17_17'); lab(W3(SXs[1] - 0.5, rowY(1), ZS + 0.5), -120, 40, '"CEMENT, AS REQUIRED"', 'red', vis(t, at('S17_14') + 0.1, out, 0.3, 0.3));
-      lab(W3(SXs[1] - 0.5, rowY(2), ZS + 0.5), -150, -70, '"STEEL AS PER NEED"', 'red', vis(t, at('S17_15') + 0.1, out, 0.3, 0.3));
-      lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -90, 'NO QUANTITY · CAN\'T CHECK', 'red', vis(t, at('S17_16') + 0.1, out, 0.3, 0.3));
+    { const out = at('S17_17'); lab(W3(SXs[1] + 0.5, rowY(1), ZS + 0.5), 130, 50, '"CEMENT, AS REQUIRED"', 'red', vis(t, at('S17_14') + 0.1, out, 0.3, 0.3));
+      lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -40, '"STEEL AS PER NEED"', 'red', vis(t, at('S17_15') + 0.1, out, 0.3, 0.3));
+      lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -140, 'NO QUANTITY · CAN\'T CHECK', 'red', vis(t, at('S17_16') + 0.1, out, 0.3, 0.3));
       lab(W3(SXs[1] + 0.5, rowY(1), ZS + 0.5), 130, -60, 'TYPE · GRADE · QUANTITY', 'teal', vis(t, tVfix[0] + 0.3, at('S17_18'), 0.3, 0.35));
       lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -150, 'HOW IT WAS WORKED OUT', 'teal', vis(t, at('S17_17', 'worked'), at('S17_18'), 0.3, 0.35)); }
     // lump sums (A)
@@ -205,15 +204,15 @@ export default function (env) {
       lab(W3(SXs[2] + 0.5, rowY(r), ZS + 0.5), 120, dy, s, 'red', vis(t, at(id) + 0.15, at('S17_28'), 0.3, 0.4)); });
     { const a = vis(t, at('S17_27', 'extra'), at('S17_28'), 0.3, 0.4); lab(W3(SXs[2] - 0.5, rowY(7) + U / 2, ZS), -140, -90, 'EXTRA BILL LATER', 'red', a); }
     // the table
-    { const a = vis(t, at('S17_29'), at('S17_31'), 0.3, 0.4); lab(W3(TX0 + 0.3, 0.01, rowZ(0)), 40, -70, 'SAME ITEMS · SAME ORDER', 'label', a); }
+    { const a = vis(t, at('S17_29'), at('S17_31'), 0.3, 0.4); lab(W3(TX0 + 0.3, 0.01, rowZ(0)), 10, -120, 'SAME ITEMS · SAME ORDER', 'label', a); }
     { const a = vis(t, tFill + 0.2, at('S17_32'), 0.3, 0.4); lab(W3(colX(2) + 0.6, 0.01, rowZ(1)), 100, -60, 'CALL · FILL EVERY GAP', 'teal', a); }
     { const a = vis(t, at('S17_32', 'engineer'), at('S17_34'), 0.3, 0.4); lab(sheetPoint(draws[0], 0.5, 1.0, 0.02), 60, -170, 'ENGINEER CHECKS QUANTITIES', 'teal', a); }
     { const a = vis(t, at('S17_33', 'gap'), at('S17_34'), 0.3, 0.4); lab(W3(colX(1), 0.01, rowZ(3)), 200, -60, 'BIG GAP EITHER WAY? ASK', 'label', a); }
     { const a = vis(t, tTot + 0.3, at('S17_35'), 0.3, 0.4); lab(W3(colX(2) + 0.7, 0.01, rowZ(NR - 1)), 90, -40, 'TOTALS · LAST', 'label', a); }
     // lowest is not the goal (struck, label grey — a reminder); the clearest quote (orange)
-    { const t0 = at('S17_35', 'lowest'), a = vis(t, t0, to - 0.4, 0.3, 0.3); if (a > 0) { const x = 1180, y = 214; const cw = env.chip('LOWEST NUMBER', x, y, { a, size: 24 }); const k = ease(prog(t, t0 + 0.3, 0.4));
+    { const t0 = at('S17_35', 'lowest'), a = vis(t, t0, at('S17_37'), 0.3, 0.4); if (a > 0) { const x = 1180, y = 214; const cw = env.chip('LOWEST NUMBER', x, y, { a, size: 24 }); const k = ease(prog(t, t0 + 0.3, 0.4));
       ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = COL.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x - 6 + (cw + 12) * k, y); ctx.stroke(); ctx.restore(); } }
-    { const a = vis(t, at('S17_36', 'clearest') + 0.2, to - 0.4, 0.3, 0.3); lab(W3(SXs[1] + 0.5, topY(1), ZS + 0.5), 120, -130, 'CLEAREST QUOTE', 'orange', a); }
+    { const a = vis(t, at('S17_36', 'clearest') + 0.2, at('S17_37'), 0.3, 0.4); lab(W3(SXs[1] + 0.5, topY(1), ZS + 0.5), 120, -130, 'CLEAREST QUOTE', 'orange', a); }
   }
 
   const KB = { fy: 0.9, fz: ZS + 0.4, yaw: -22, pitch: 22, dist: 13.5, tx: 1230, ty: 600 };
@@ -234,11 +233,11 @@ export default function (env) {
       K(at('S17_21'), 17, Object.assign({ dx: SXs[2] - 0.2 }, KB, { dist: 14.5, tx: 1150 })),
       K(at('S17_26') + 0.5, 17, Object.assign({ dx: SXs[2] - 0.1 }, KB, { dist: 14, tx: 1150 })),
       K(at('S17_27'), 17, { dx: -0.6, fy: 0.9, fz: -1.6, yaw: -23, pitch: 26, dist: 20.5, tx: 1200, ty: 600 }),
-      K(at('S17_28', 'table'), 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2, yaw: -12, pitch: 52, dist: 15.5, tx: 1250, ty: 540 }),
-      K(at('S17_30') + 1.0, 17, { dx: -1.5, fy: 0, fz: TZ0 + TH / 2, yaw: -12, pitch: 52, dist: 15, tx: 1250, ty: 540 }),
+      K(at('S17_28', 'table'), 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2 + 0.4, yaw: -12, pitch: 56, dist: 15.5, tx: 1250, ty: 540 }),
+      K(at('S17_30') + 1.0, 17, { dx: -1.5, fy: 0, fz: TZ0 + TH / 2 + 0.4, yaw: -12, pitch: 56, dist: 15, tx: 1250, ty: 540 }),
       K(at('S17_31'), 17, { dx: -1.4, fy: 0.3, fz: 0.4, yaw: -16, pitch: 40, dist: 23, tx: 1220, ty: 560 }),
       K(at('S17_33'), 17, { dx: -1.4, fy: 0.2, fz: 0.6, yaw: -16, pitch: 42, dist: 22, tx: 1220, ty: 560 }),
-      K(at('S17_34'), 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2 + 0.3, yaw: -12, pitch: 52, dist: 15.5, tx: 1250, ty: 540 }),
+      K(at('S17_34'), 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2 + 0.5, yaw: -12, pitch: 56, dist: 15.5, tx: 1250, ty: 540 }),
       K(at('S17_35'), 17, { dx: -1.0, fy: 0.8, fz: -0.6, yaw: -22, pitch: 32, dist: 23, tx: 1200, ty: 590 }),
       K(at('S17_36') + 1.2, 17, { dx: -1.0, fy: 0.8, fz: -0.8, yaw: -22, pitch: 30, dist: 21.5, tx: 1200, ty: 590 }),
       K(at('S17_37') + 0.3, 17, { dx: 3.5, fy: 0.8, fz: -1.0, yaw: -24, pitch: 28, dist: 25, tx: 1200, ty: 600 }),

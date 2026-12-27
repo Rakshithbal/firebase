@@ -216,7 +216,7 @@ export default function (env) {
       doc1(tPart[3] - 0.2, P.parts[3]),
       doc1(T.more, P.agree + 1.3, { dist: 21, pitch: 27 }),
       doc1(T.adv - 0.2, P.adv, { dist: 19 }),
-      doc1(T.size - 0.4, P.house - 0.3, { fy: 0.3, fz: RZ - 0.9, pitch: 44, dist: 18.5, tx: 1200, ty: 520 }),
+      doc1(T.size - 0.4, P.house - 0.3, { fy: 0.3, fz: RZ - 0.5, pitch: 44, dist: 18.5, tx: 1200, ty: 500 }),
       doc1(tRedEnd + 0.1, P.adv - 0.2, { dist: 18 }),
       doc1(T.write + 0.6, P.adv - 0.1, { dist: 17.5 }),
       doc1(T.bank - 0.3, (P.adv + P.file) / 2 + 0.3, { fy: 0.5, fz: ZB + 1.0, pitch: 31, dist: 18.5 }),
