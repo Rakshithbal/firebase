@@ -190,3 +190,10 @@ Read this first. It replaces the memory of the long cloud session that did this 
 ## 27 Dec — Build Line previews; cinematic = Blender
 - PC: `bnb\BuildLine_1min_A_noBlender.mp4`, `bnb\BuildLine_1min_B_Blender.mp4` (60 s each). User chose **Blender** for M01's cinematic shots (hybrid: Blender cinematic + three.js table). Blender scripts on PC in `bnb\blender_preview\`.
 - Still pending: user approval of the M01 scripts.
+
+## 27–28 Dec — M01 overnight cloud build (no PC needed)
+- **Locked:** BNB Build Line style, palette B Navy studio, Blender for cinematic openers. Michael (Kokoro) draft voice.
+- **Done in the cloud:** voice + timing + audio mix for all 9 parts (`m01/partN/`, 84 min of narration); framework `kit3d/m01/full.html?part=N`; all 45 chapters `kit3d/m01/chapters/s01–s45.js`; review passes with contact sheets for parts 1–8 (`kit3d/m01/review/`), part 9 in progress; 9 Blender opener scripts + shared module (`blender/`, built and test-rendered via bpy/Cycles CPU, not yet on the PC).
+- **Framework fixes made overnight:** 24 px callouts + navy halo, stronger text-column fade, chapter update errors caught, camera drift capped (long gaps glide over the last 4 s), headline waits for the camera, true brand orange (no tone mapping), deeper palette-B brick.
+- **Next (PC):** follow `m01/RENDER.md` — kit update, 9 table renders, Blender openers, assemble, cuts. Copy `bnb\bnb_render_allowlist.json` to `bnb\.claude\settings.local.json` first so renders don't prompt.
+- **Known weak spots to check in the first PC renders:** a handful of last fixes per part are syntax-checked only (listed in the review reports); occasional mid-glide frames between stations; leftover dimmed models from neighbouring stations under the text column.
