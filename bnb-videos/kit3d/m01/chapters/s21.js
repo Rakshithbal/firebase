@@ -119,16 +119,16 @@ export default function (env) {
     gx.forEach((g) => { x.beginPath(); x.moveTo(w * g, h * 0.22); x.lineTo(w * g, h * 0.84); x.stroke(); }); gy.forEach((g) => { x.beginPath(); x.moveTo(w * 0.1, h * g); x.lineTo(w * 0.9, h * g); x.stroke(); });
     x.setLineDash([]); x.strokeStyle = ink(0.8); x.lineWidth = 3; gx.forEach((g) => gy.forEach((v) => { x.strokeRect(w * g - h * 0.07, h * v - h * 0.07, h * 0.14, h * 0.14); x.fillStyle = ink(0.75); x.fillRect(w * g - h * 0.018, h * v - h * 0.018, h * 0.036, h * 0.036); }));
     x.fillStyle = ink(0.5); x.font = `500 ${Math.round(h * 0.045)}px Plex`; x.fillText('SAMPLE · NOT A REAL DOCUMENT', w * 0.07, h * 0.95); } });
-  drawing.position.set(-5.9, 0, -1.0); root.add(drawing);
+  drawing.position.set(5.0, 0, 1.2); root.add(drawing);   // review: right front (was −5.9: sat under the text column + notes)
   const approval = unfoldSheet({ w: 0.82, h: 1.06, angle: 0, base: 0.4, px: 240, draw: (x, w, h) => { x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, w, h);
     x.fillStyle = ink(0.85); x.font = `600 ${Math.round(h * 0.065)}px Plex`; x.fillText('WRITTEN APPROVAL', w * 0.09, h * 0.14);
     for (let i = 0; i < 6; i++) { x.fillStyle = ink(0.18); x.fillRect(w * 0.09, h * (0.26 + i * 0.08), w * (0.8 - (i % 3) * 0.14), h * 0.02); }
     x.strokeStyle = ink(0.6); x.lineWidth = 2; x.beginPath(); x.moveTo(w * 0.5, h * 0.84); x.lineTo(w * 0.9, h * 0.84); x.stroke();
     x.fillStyle = ink(0.5); x.font = `500 ${Math.round(h * 0.036)}px Plex`; x.fillText('ENGINEER', w * 0.5, h * 0.88); x.fillText('SAMPLE · NOT A REAL DOCUMENT', w * 0.09, h * 0.96); } });
-  approval.position.set(5.2, 0, 1.3); root.add(approval);
+  approval.position.set(3.55, 0, 1.6); root.add(approval);
 
   // excavation extras: spoil heap, loads ghost, soil test core
-  const spoil = new THREE.Mesh(new THREE.ConeGeometry(1.0, 0.75, 28), MAT.soilSide); spoil.castShadow = spoil.receiveShadow = true; spoil.position.set(-5.5, 0.375, -2.9); root.add(spoil);
+  const spoil = new THREE.Mesh(new THREE.ConeGeometry(1.0, 0.75, 28), MAT.soilSide); spoil.castShadow = spoil.receiveShadow = true; spoil.position.set(6.8, 0.375, -1.7); root.add(spoil);
   const loadsBox = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(5.8, 1.3, 2.6)), new THREE.LineDashedMaterial({ color: PP.label, dashSize: 0.14, gapSize: 0.09, transparent: true, opacity: 0 }));
   loadsBox.computeLineDistances(); loadsBox.position.set(0, TOP + 0.65, -2.75); root.add(loadsBox);
   const core = new THREE.Group(); core.position.set(5.1, 0, -3.6); root.add(core);
@@ -207,7 +207,7 @@ export default function (env) {
     grow(approval, on ? prog(t, T.written - 0.3, 0.4) : 0); setAngle(approval, 76 * ease(prog(t, T.written, 0.8)));
     // excavation extras
     { const u = ease(prog(t, T.exc, 2.6)); spoil.visible = u > 0.01; spoil.scale.set(Math.max(0.001, 0.4 + 0.6 * u), Math.max(0.001, u), Math.max(0.001, 0.4 + 0.6 * u)); spoil.position.y = 0.375 * u; }
-    { const a = vis(t, T.loads, T.two, 0.4, 0.4); loadsBox.material.opacity = a * 0.9; loadsBox.visible = a > 0.01; }
+    { const a = vis(t, T.loads, T.two - 0.3, 0.4, 0.4); loadsBox.material.opacity = a * 0.9; loadsBox.visible = a > 0.01; }
     { const u = prog(t, at('S21_12', 'soil', 1) - 0.3, 0.5); core.visible = on && u > 0; snap(core, Math.max(0, u), { drop: 0.6, settle: 0.015 }); }
     // two plots: rise on "two plots", sink on "pause"
     [plotA, plotB].forEach((P, i) => { const u = prog(t, T.two + i * 0.3, 0.55), s = 1 - ease(prog(t, T.pause - 0.6, 0.7)); P.g.visible = on && u > 0 && s > 0.002;
@@ -226,10 +226,10 @@ export default function (env) {
     if (t < from - 0.2 || t > to + 0.3) return;
     const L = env.leader, ctx = env.ctx;
     // S21_1–4
-    L(hp(2.6, 0.48, ZC), { dx: 120, dy: -60 }, 'FOUNDATION', { side: 1, hot: true, sub: 'YOU WILL NEVER SEE IT AGAIN' }, vis(t, T.found + 0.1, T.walls + 0.4, 0.3, 0.4));
+    L(hp(2.6, 0.48, ZC), { dx: 40, dy: -150 }, 'FOUNDATION', { side: 1, hot: true, sub: 'YOU WILL NEVER SEE IT AGAIN' }, vis(t, T.found + 0.1, T.walls + 0.4, 0.3, 0.4));
     L(hp(-3.4, 0.6, ZC), { dx: -40, dy: -230 }, 'FRONT FACE CUT AWAY', { side: -1 }, vis(t, T.stands + 0.6, T.found, 0.3, 0.3));
     // S21_5–7 setting out
-    L(sheetPoint(drawing, 0.5, 1.0, 0.02), { dx: 40, dy: -120 }, 'STRUCTURAL DRAWING', { side: 1, sub: 'SAMPLE' }, vis(t, T.pos + 0.6, T.lines, 0.3, 0.4));
+    L(sheetPoint(drawing, 0.5, 1.0, 0.02), { dx: -40, dy: -120 }, 'STRUCTURAL DRAWING', { side: -1, sub: 'SAMPLE' }, vis(t, T.pos + 0.6, T.lines, 0.3, 0.4));
     L(hp(-2.4 + HP, YT, -3.3 - HP), { dx: 60, dy: -110 }, 'FOOTING POSITIONS', { side: 1 }, vis(t, T.foots + 0.3, T.set + 0.2, 0.3, 0.3));
     L(hp(1.2, YT, -3.3), { dx: 90, dy: -120 }, 'CENTRE LINES', { side: 1, hot: true }, vis(t, T.set + 0.5, T.error, 0.3, 0.3));
     L(hp(3.85, YS + 0.05, -3.3), { dx: 70, dy: -90 }, 'PEGS + LINES', { side: 1 }, vis(t, T.pegs + 0.4, T.error, 0.3, 0.3));
@@ -239,7 +239,7 @@ export default function (env) {
     { const a = vis(t, T.against - 0.2, T.exc, 0.3, 0.4); if (a > 0) {
       PXs.forEach((x, i) => [-3.3, ZC - 0.03].forEach((z, j) => { const q = env.proj(hp(x, YT, z)); env.tick(q[0], q[1] - 18, 13, ease(prog(t, T.against + (i + j * 3) * 0.1, 0.4)) * a, COL.teal, 4); }));
       const q = env.proj(sheetPoint(drawing, 0.82, 0.8, 0.04)); env.tick(q[0], q[1], 20, ease(prog(t, T.against, 0.45)) * a, COL.teal, 5);
-      L(q, { dx: 60, dy: -90 }, 'CHECKED AGAINST THE DRAWING', { side: 1, color: COL.teal, sub: 'BEFORE THE FIRST PIT' }, a); } }
+      L(q, { dx: -60, dy: -100 }, 'CHECKED AGAINST THE DRAWING', { side: -1, color: COL.teal, sub: 'BEFORE THE FIRST PIT' }, a); } }
     // S21_10–12 excavation: depth + size bracket (the one orange idea), soil, loads, soil test
     { const a = vis(t, T.depth, T.soil, 0.3, 0.4); if (a > 0) { const q0 = env.proj(hp(HP + 0.12, TOP, ZC)), q1 = env.proj(hp(HP + 0.12, PB, ZC)), w0 = env.proj(hp(-HP, PB - 0.08, ZC)), w1 = env.proj(hp(HP, PB - 0.08, ZC));
       const kd = ease(prog(t, T.depth, 0.5)), ks = ease(prog(t, at('S21_11', 'size'), 0.5));
@@ -247,9 +247,9 @@ export default function (env) {
       ctx.beginPath(); ctx.moveTo(q0[0] - 8, q0[1]); ctx.lineTo(q0[0] + 8, q0[1]); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(lerp(q0[0], q1[0], kd), lerp(q0[1], q1[1], kd)); if (kd > 0.98) { ctx.moveTo(q1[0] - 8, q1[1]); ctx.lineTo(q1[0] + 8, q1[1]); } ctx.stroke();
       if (ks > 0) { ctx.beginPath(); ctx.moveTo(w0[0], w0[1] - 8); ctx.lineTo(w0[0], w0[1] + 8); ctx.moveTo(w0[0], w0[1]); ctx.lineTo(lerp(w0[0], w1[0], ks), lerp(w0[1], w1[1], ks)); if (ks > 0.98) { ctx.moveTo(w1[0], w1[1] - 8); ctx.lineTo(w1[0], w1[1] + 8); } ctx.stroke(); }
       ctx.restore(); L([(q0[0] + q1[0]) / 2 + 4, (q0[1] + q1[1]) / 2], { dx: 110, dy: -150 }, 'DEPTH + SIZE', { side: 1, hot: true, sub: "YOUR ENGINEER'S DESIGN" }, a * ease(prog(t, T.designed - 0.3, 0.4))); } }
-    L(hp(-3.4, 0.55, ZC), { dx: -30, dy: -200 }, 'YOUR SOIL', { side: -1 }, vis(t, T.soil + 0.1, T.two, 0.3, 0.4));
-    L(hp(-2.9, TOP + 1.3, -1.45), { dx: -40, dy: -110 }, 'LOADS OF YOUR HOUSE', { side: -1 }, vis(t, T.loads + 0.3, T.two, 0.3, 0.4));
-    L(hp(5.1, 0.88, -3.6), { dx: 60, dy: -110 }, 'SOIL TEST', { side: 1, sub: 'WHAT IT FOUND' }, vis(t, T.test, T.two, 0.3, 0.4));
+    L(hp(-3.4, 0.55, ZC), { dx: 20, dy: -240 }, 'YOUR SOIL', { side: 1 }, vis(t, T.soil + 0.1, T.two - 0.4, 0.3, 0.4));
+    L(hp(-2.9, TOP + 1.3, -1.45), { dx: 40, dy: -110 }, 'LOADS OF YOUR HOUSE', { side: 1 }, vis(t, T.loads + 0.3, T.two - 0.4, 0.3, 0.4));
+    L(hp(5.1, 0.88, -3.6), { dx: 60, dy: -110 }, 'SOIL TEST', { side: 1, sub: 'WHAT IT FOUND' }, vis(t, T.test, T.two - 0.4, 0.3, 0.4));
     // S21_13–14 two plots
     L(hp(1.3, 1.1, ZP + 0.5), { dx: -40, dy: -120 }, 'SHALLOWER HERE', { side: -1 }, vis(t, T.road, T.pause - 0.4, 0.3, 0.4));
     L(hp(3.9, 0.2, ZP + 0.53), { dx: 120, dy: -170 }, 'DEEPER HERE', { side: 1, sub: 'SAME ROAD · RELATIVE ONLY' }, vis(t, T.road + 0.5, T.pause - 0.4, 0.3, 0.4));
@@ -264,7 +264,7 @@ export default function (env) {
     L(hp(0.1, PB + 0.03, -1.55), { dx: 150, dy: -80 }, 'SOFT PATCH?', { side: 1 }, vis(t, T.soft + 0.2, T.clean, 0.3, 0.4));
     env.chip('DECIDE NOW · NOT AFTER THE POUR', 1120, 250, { kind: 'orange', a: vis(t, T.decide, T.clean, 0.3, 0.4), size: 22 });
     // S21_20–22 base, explode, steel, concrete
-    L(hp(2.4 + HP, PC, ZC), { dx: 90, dy: -120 }, 'PLAIN CONCRETE BASE', { side: 1, sub: 'USUALLY A THIN LAYER' }, vis(t, T.plain + 0.4, T.steel, 0.3, 0.3));
+    L(hp(2.4 + HP, PC, ZC), { dx: 90, dy: -175 }, 'PLAIN CONCRETE BASE', { side: 1, sub: 'USUALLY A THIN LAYER' }, vis(t, T.plain + 0.4, T.steel, 0.3, 0.3));
     { const E = ease(prog(t, T.steel, 1.0)); const a0 = vis(t, T.steel + 0.5, T.placed, 0.3, 0.3);
       L(hp(HP, PB, ZC), { dx: 210, dy: 10 }, 'PIT BOTTOM · CLEAN, LEVEL', { side: 1, num: 1 }, a0);
       L(hp(HP, PC + EX.pcc * E, ZC), { dx: 200, dy: -20 }, 'PLAIN CONCRETE BASE', { side: 1, num: 2 }, a0 * ease(prog(t, T.steel + 0.7, 0.3)));
@@ -292,14 +292,15 @@ export default function (env) {
       K(T.stands + 0.2, N, { dx: 0.6, fy: 2.0, fz: -2.4, yaw: -24, pitch: 25, dist: 22, tx: 1180, ty: 610 }),
       K(T.walls, N, { dx: 0.6, fy: 1.6, fz: -2.4, yaw: -23, pitch: 24, dist: 20.5, tx: 1180, ty: 610 }),
       K(T.look, N, { dx: 0.3, fy: 0.7, fz: -1.6, yaw: -18, pitch: 22, dist: 15.5, tx: 1180, ty: 600 }),
-      K(T.mark, N, { dx: -2.2, fy: 0.8, fz: -0.6, yaw: -22, pitch: 34, dist: 24, tx: 1200, ty: 580 }),
-      K(T.set - 0.4, N, { dx: 0.2, fy: 1.0, fz: -2.5, yaw: -20, pitch: 44, dist: 19.5, tx: 1190, ty: 570 }),
+      K(T.mark, N, { dx: 1.4, fy: 0.8, fz: -0.6, yaw: -22, pitch: 34, dist: 24, tx: 1200, ty: 580 }),
+      K(T.set - 0.4, N, { dx: 0.9, fy: 1.0, fz: -2.1, yaw: -20, pitch: 44, dist: 21, tx: 1190, ty: 550 }),
       K(T.ref, N, { dx: 0.8, fy: 1.0, fz: -2.4, yaw: -21, pitch: 42, dist: 20.5, tx: 1190, ty: 580 }),
       K(T.error, N, { dx: 0.5, fy: 1.1, fz: -2.4, yaw: -21, pitch: 41, dist: 21, tx: 1180, ty: 600 }),
-      K(T.check, N, { dx: -2.4, fy: 0.9, fz: -0.8, yaw: -21, pitch: 38, dist: 24.5, tx: 1210, ty: 590 }),
+      K(T.check, N, { dx: 1.6, fy: 0.9, fz: -0.8, yaw: -21, pitch: 38, dist: 24.5, tx: 1210, ty: 590 }),
       K(T.exc - 0.3, N, { dx: 0.0, fy: 0.8, fz: -2.2, yaw: -22, pitch: 31, dist: 19, tx: 1180, ty: 600 }),
       K(T.depth - 0.3, N, { dx: 0.4, fy: 0.6, fz: -1.5, yaw: -15, pitch: 17, dist: 12.5, tx: 1180, ty: 600 }),
       K(T.soil - 0.2, N, { dx: 0.8, fy: 1.3, fz: -2.3, yaw: -22, pitch: 25, dist: 21, tx: 1180, ty: 620 }),
+      K(T.two - 1.3, N, { dx: 0.8, fy: 1.3, fz: -2.3, yaw: -22, pitch: 25, dist: 20.6, tx: 1180, ty: 620 }),   // review: hold (labels were dragged left under the text column)
       K(T.two, N, { dx: 2.6, fy: 0.5, fz: 1.6, yaw: -20, pitch: 28, dist: 14.5, tx: 1200, ty: 640 }),
       K(T.copy, N, { dx: 2.6, fy: 0.5, fz: 1.6, yaw: -20, pitch: 28, dist: 14, tx: 1200, ty: 650 }),
       K(T.pause - 0.2, N, { dx: 0.0, fy: 0.6, fz: -1.6, yaw: -16, pitch: 30, dist: 14.5, tx: 1180, ty: 640 }),

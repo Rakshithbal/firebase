@@ -226,7 +226,7 @@ export default function (env) {
       R(pd, -40, 'CONTINUOUS', { color: COL.teal, sub: 'NO GAPS AT CORNERS OR DOORWAYS' }, fix(tDoor)); }
     // termites
     { const head = trailCurve.getPointAt(Math.min(1, ease(prog(t, tAnts - 0.3, 7.5)))); const ha = vis(t, tAnts + 0.4, tTreat, 0.3, 0.3);
-      U(W3(head.x, head.y, head.z), -60, -180, 'TERMITES', { side: -1, color: COL.red, sub: 'FROM THE SOIL, THROUGH TINY GAPS' }, ha); }
+      U(W3(head.x, head.y, head.z), -60, -180, 'TERMITES', { side: -1, color: COL.red, sub: 'UP THROUGH TINY GAPS' }, ha); }
     { const pf = W3(-0.11, 1.8, DZ0 + 0.03); R(pf, -120, 'DOORS · FRAMES', { color: COL.red, sub: 'DAMAGED FROM THE INSIDE' }, vis(t, at('S24_16', 'doors'), tTreat, 0.3, 0.3));
       const q = P(pf); const mr = vis(t, at('S24_16', 'inside'), tStop + 0.3, 0.3, 0.2); env.cross(q[0] - 30, q[1] - 30, 12, mr, COL.red, 4);
       env.tick(q[0] - 30, q[1] - 30, 16, ease(prog(t, tStop + 0.3, 0.5)) * vis(t, tStop + 0.3, at('S24_18') + 0.5, 0.2, 0.3), COL.teal, 4); }
@@ -261,9 +261,9 @@ export default function (env) {
       k(tTie, { dx: 0.9, fy: 1.3, fz: -1.7, yaw: -24, pitch: 30, dist: 16 }),
       k(tSteel - 0.3, { dx: 0.4, fy: 1.5, fz: -1.2, yaw: -22, pitch: 30, dist: 12.5 }),
       k(at('S24_7'), { dx: 0.1, fy: 1.6, fz: -1.3, yaw: -28, pitch: 18, dist: 14.5 }),
-      k(at('S24_9', 'salt'), { dx: 0.0, fy: 1.7, fz: -1.3, yaw: -30, pitch: 17, dist: 12.5 }),
+      k(at('S24_9', 'salt'), { dx: 0.0, fy: 1.7, fz: -1.3, yaw: -30, pitch: 17, dist: 13.6, ty: 545 }),   // review: block corner was in the bottom band
       k(tLift, { dx: 0.4, fy: 1.8, fz: -1.5, yaw: -24, pitch: 22, dist: 15.5 }),
-      k(at('S24_13'), { dx: 0.5, fy: 1.6, fz: -1.7, yaw: -26, pitch: 34, dist: 14.5 }),
+      k(at('S24_13'), { dx: 0.5, fy: 1.6, fz: -1.7, yaw: -26, pitch: 34, dist: 15, ty: 560 }),
       k(at('S24_14'), { dx: -0.2, fy: 1.3, fz: -1.3, yaw: -32, pitch: 26, dist: 14.5 }),
       k(at('S24_16'), { dx: -0.1, fy: 1.5, fz: -1.4, yaw: -32, pitch: 25, dist: 13 }),
       k(tTreat, { dx: 0.3, fy: 1.2, fz: -1.4, yaw: -26, pitch: 32, dist: 16 }),

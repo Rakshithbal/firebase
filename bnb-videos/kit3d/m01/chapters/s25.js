@@ -256,7 +256,8 @@ export default function (env) {
       K(at('S25_3'), 25, { dx: -6.7, fy: 0.85, fz: -2.3, yaw: -28, pitch: 26, dist: 17.5, tx: 1180, ty: 600 }),
       K(tPos - 1.3, 25, { dx: -6.7, fy: 0.85, fz: -2.3, yaw: -28, pitch: 26, dist: 17.5, tx: 1180, ty: 600 }),
       K(tPos, 25, { dx: -2.3, fy: 0.4, fz: -1.6, yaw: -26, pitch: 31, dist: 15.5, tx: 1170, ty: 610 }),
-      K(tDraw - 0.3, 25, { dx: -2.2, fy: 0.2, fz: -0.5, yaw: -22, pitch: 42, dist: 17.5, tx: 1180, ty: 520 }),
+      K(tDraw - 0.3, 25, { dx: -2.2, fy: 0.2, fz: -0.2, yaw: -22, pitch: 42, dist: 17.5, tx: 1180, ty: 500 }),
+      K(Math.max(tDraw + 0.9, tRot - 1.6), 25, { dx: -2.2, fy: 0.2, fz: -0.2, yaw: -22, pitch: 42, dist: 17.2, tx: 1180, ty: 500 }),   // review: hold on the plan card (it drifted into the bottom band)
       K(tRot - 0.3, 25, { dx: -2.3, fy: 0.5, fz: -1.9, yaw: -26, pitch: 30, dist: 13.5, tx: 1170, ty: 620 }),
       K(at('S25_8') - 1.3, 25, { dx: -2.3, fy: 0.5, fz: -1.9, yaw: -26, pitch: 30, dist: 13, tx: 1170, ty: 620 }),
       K(at('S25_8'), 25, { dx: DX[0], fy: 1.75, fz: DZ, yaw: -26, pitch: 20, dist: 13.5, tx: 1180, ty: 560 }),

@@ -96,7 +96,7 @@ export default function (env) {
   const signoff = unfoldSheet({ w: 0.75, h: 0.95, angle: 0, base: 0.35, px: 220, draw: (x, w, h) => { docBase(x, w, h, 'INSPECTION'); lines(x, w, h, 0.24, 3);
     ['COUNT', 'SIZE', 'SPACING', 'LAPS', 'COVER'].forEach((s, i) => { const y = 0.46 + i * 0.075; x.strokeStyle = ink(0.6); x.lineWidth = 2; x.strokeRect(w * 0.08, h * (y - 0.04), h * 0.05, h * 0.05); x.fillStyle = ink(0.7); x.font = `500 ${Math.round(h * 0.04)}px Plex`; x.fillText(s, w * 0.22, h * y); });
     x.fillStyle = ink(0.6); x.font = `600 ${Math.round(h * 0.045)}px Plex`; x.fillText('ENGINEER · SIGN-OFF', w * 0.08, h * 0.88); } });
-  signoff.position.set(CX + 1.65, 0, CZ + 0.9); signoff.rotation.y = -0.3; root.add(signoff);
+  signoff.position.set(CX + 2.6, 0, CZ + 1.0); signoff.rotation.y = -0.3; root.add(signoff);
 
   // ===== B. grade =====
   const gb = new THREE.Group(); gb.position.set(GX, 1.3, -1.1); root.add(gb);
@@ -227,7 +227,7 @@ export default function (env) {
     // beam
     L(W3(BX + 2.2, BTOP - 0.1, BZ + 0.1), { dx: 70, dy: -120 }, 'SQUEEZED · STRONG', { side: 1 }, vis(t, tSq + 0.1, tPull, 0.3, 0.3));
     { const a = vis(t, tPull + 0.3, tSteel + 0.4, 0.3, 0.3); L(W3(BX, BTOP - BH - 0.05, BZ + 0.1), { dx: 60, dy: 90 }, 'PULLED · CRACKS', { side: 1, sub: 'BENT UNDER LOAD' }, a); }
-    L(W3(BX - 1.2, BTOP - BH + 0.09, BZ + 0.1), { dx: -40, dy: -170 }, 'STEEL TAKES THE PULL', { side: -1, color: COL.orange }, vis(t, tTens + 0.2, at('S22_6'), 0.3, 0.4));
+    L(W3(BX - 1.2, BTOP - BH + 0.09, BZ + 0.1), { dx: -40, dy: -170 }, 'STEEL TAKES THE PULL', { side: -1, color: COL.orange }, vis(t, tTens + 0.2, at('S22_4') + 1.6, 0.3, 0.4));
     // S22_5: everything depends on the bars
     [['footings', W3(CX - 0.6, 0.25, CZ + 0.8), { dx: -40, dy: -150 }, 'FOOTINGS'], ['columns', W3(CX + 0.15, 2.3, CZ), { dx: 40, dy: -90 }, 'COLUMNS'], ['beams', W3(BX, BTOP + 0.05, BZ), { dx: 40, dy: -130 }, 'BEAMS']]
       .forEach(([w, p, d, s]) => L(p, d, s, { side: d.dx < 0 ? -1 : 1 }, vis(t, at('S22_5', w), at('S22_6') + 0.2, 0.3, 0.35)));
@@ -241,9 +241,9 @@ export default function (env) {
     { const a = vis(t, tExact, tDealer + 0.2, 0.3, 0.4); if (a > 0) { const p = env.proj(sheetPoint(gDraw, 0.73, 0.33, 0.03)), q = env.proj(W3(GX + 0.65, 1.3, -1.0)); const k = ease(prog(t, tExact, 0.6));
       ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = COL.orange; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -t * 40; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(lerp(p[0], q[0], k), lerp(p[1], q[1], k)); ctx.stroke(); ctx.restore();
       env.ring(p, t, tExact, COL.orange, 10, 60); env.chip('BUY EXACTLY THIS', (p[0] + q[0]) / 2, Math.min(p[1], q[1]) - 50, { a: a * k, kind: 'orange', align: 'center', size: 18 }); } }
-    { const a = vis(t, tDealer + 0.4, tQty - 0.1, 0.3, 0.3); if (a > 0) { const q = env.proj(W3(GX - 0.3 + 0.55, 0.2, 1.55)); env.cross(q[0], q[1] - 40, 16, a * ease(prog(t, at('S22_12', 'different'), 0.4)));
-      L(W3(GX - 0.3 - 0.6, 0.15, 1.55), { dx: -40, dy: -120 }, 'DEALER: DIFFERENT GRADE', { side: -1, color: COL.red }, a); } }
-    L(W3(GX - 0.3 + 0.9, 0.15, 1.55), { dx: 80, dy: -80 }, 'ASK YOUR ENGINEER FIRST', { side: 1, color: COL.teal }, vis(t, tAsk + 0.2, tQty - 0.1, 0.3, 0.3));
+    { const a = vis(t, tDealer + 0.4, at('S22_13') - 0.3, 0.3, 0.3); if (a > 0) { const q = env.proj(W3(GX - 0.3 + 0.55, 0.2, 1.55)); env.cross(q[0], q[1] - 40, 16, a * ease(prog(t, at('S22_12', 'different'), 0.4)));
+      L(W3(GX - 0.3 - 0.6, 0.15, 1.55), { dx: -40, dy: -170 }, 'DEALER: DIFFERENT GRADE', { side: -1, color: COL.red }, a); } }
+    L(W3(GX - 0.3 + 0.9, 0.15, 1.55), { dx: 80, dy: -140 }, 'ASK YOUR ENGINEER FIRST', { side: 1, color: COL.teal }, vis(t, tAsk + 0.2, at('S22_13') - 0.3, 0.3, 0.3));
     // quantity
     env.chip('BILLED BY WEIGHT', 1180, 250, { a: vis(t, tWeight, tBBS, 0.3, 0.4), size: 20 });
     { const q = env.proj(sheetPoint(qDraw, 0.5, 1.0, 0.02)); [['many', 'HOW MANY'], ['size', 'WHAT SIZE'], ['long', 'HOW LONG'], ['bent', 'HOW BENT']].forEach(([w, s], i) =>
@@ -259,18 +259,18 @@ export default function (env) {
     chk(W3(DX + 1.46, 0.3, DZ + 0.36), tMarks, tSurf, 'MARKINGS = DRAWING GRADE', { dx: 60, dy: -150 }, 1);
     chk(W3(DX - 1.4, 0.27, DZ + 0.36), tSizes, tSurf, 'SIZES = BILL', { dx: -50, dy: -120 }, -1);
     chk(sheetPoint(cert, 0.5, 0.75, 0.03), tCert + 0.2, tSurf, 'TEST CERTIFICATE', { dx: 60, dy: -110 }, 1);
-    L(W3(DX - 0.7, 0.12, SZ), { dx: -50, dy: -140 }, 'LIGHT BROWN FILM · COMMON', { side: -1 }, vis(t, tFilm, at('S22_30'), 0.3, 0.4));
+    L(W3(DX - 0.7, 0.12, SZ), { dx: 30, dy: 110 }, 'LIGHT BROWN FILM · COMMON', { side: 1 }, vis(t, tFilm, at('S22_30'), 0.3, 0.4));
     { const a = vis(t, tRust, at('S22_30') - 0.1, 0.3, 0.4); if (a > 0) { const q = env.proj(W3(DX + 1.0, 0.2, SZ + 0.1)); env.cross(q[0], q[1] - 50, 16, a); L(W3(DX + 1.5, 0.12, SZ + 0.1), { dx: 60, dy: -150 }, 'HEAVY, FLAKING RUST', { side: 1, color: COL.red }, a); } }
     L(W3(DX + 0.4, 0.12, SZ + 0.1), { dx: 20, dy: -240 }, 'ASK YOUR ENGINEER BEFORE USING IT', { side: 1, color: COL.teal }, vis(t, tEng2, at('S22_30') - 0.1, 0.3, 0.4));
     L(W3(DX + 1.0, 0.08, DZ + 0.75), { dx: 60, dy: -60 }, 'OFF THE GROUND · ON SUPPORTS', { side: 1, color: COL.teal }, vis(t, tGround, at('S22_31'), 0.3, 0.4));
     L(W3(DX - 0.6, 0.44, DZ), { dx: -60, dy: -130 }, 'COVERED FROM RAIN', { side: -1, color: COL.teal }, vis(t, tCover + 0.4, at('S22_31'), 0.3, 0.4));
     // in place
     L(W3(CX + 0.2, 1.4, CZ + 0.2), { dx: 80, dy: -150 }, 'CHECKED IN PLACE', { side: 1, color: COL.orange, sub: 'BEFORE ANY CONCRETE' }, vis(t, tCheck + 0.2, tC[0] + 0.2, 0.3, 0.3));
-    const pts = [[W3(CX + 0.4, 0.23, CZ + 0.78), 'COUNT', { dx: 90, dy: 20 }, 1], [W3(CX - 0.78, 0.2, CZ + 0.6), 'SIZE', { dx: -70, dy: 10 }, -1], [W3(CX - 0.2, 1.9, CZ + 0.17), 'SPACING', { dx: -90, dy: -60 }, -1],
+    const pts = [[W3(CX + 0.4, 0.23, CZ + 0.78), 'COUNT', { dx: 70, dy: 90 }, 1], [W3(CX - 0.78, 0.2, CZ + 0.6), 'SIZE', { dx: -40, dy: 90 }, -1], [W3(CX - 0.2, 1.9, CZ + 0.17), 'SPACING', { dx: -90, dy: -60 }, -1],
       [W3(CX + 0.15, (LAP0 + LAP1) / 2, CZ + 0.15), 'LAPS', { dx: 110, dy: -40 }, 1], [W3(CX + 0.21, 0.75, CZ), 'COVER BLOCKS', { dx: 110, dy: 30 }, 1]];
     pts.forEach(([p, s, d, side], i) => chk(p, tC[i], end, s, d, side));
     { const a = vis(t, tSign, end, 0.3, 0.4); if (a > 0) { const q = env.proj(sheetPoint(signoff, 0.55, 0.12, 0.03)); env.tick(q[0], q[1], 20, ease(prog(t, tSign + 0.2, 0.5)) * a, COL.teal, 5);
-      L(sheetPoint(signoff, 0.5, 1.0, 0.02), { dx: 40, dy: -120 }, 'ENGINEER SIGNS OFF', { side: 1, color: COL.teal }, a); } }
+      L(sheetPoint(signoff, 0.5, 1.0, 0.02), { dx: -30, dy: -140 }, 'ENGINEER SIGNS OFF', { side: -1, color: COL.teal }, a); } }
   }
 
   return {
@@ -284,7 +284,8 @@ export default function (env) {
       K(at('S22_5'), 22, { dx: 1.8, fy: 0.6, fz: -1.4, yaw: -20, pitch: 30, dist: 40, tx: 1200, ty: 600 }),
       K(at('S22_6'), 22, { dx: GX + 0.6, fy: 1.0, fz: -1.3, yaw: -24, pitch: 20, dist: 13, tx: 1190, ty: 590 }),
       K(at('S22_9'), 22, { dx: GX + 1.0, fy: 0.9, fz: -1.4, yaw: -24, pitch: 22, dist: 14.5, tx: 1190, ty: 600 }),
-      K(at('S22_12'), 22, { dx: GX + 0.6, fy: 0.6, fz: -0.4, yaw: -22, pitch: 27, dist: 15.5, tx: 1190, ty: 590 }),
+      K(at('S22_12'), 22, { dx: GX + 0.6, fy: 0.6, fz: 0.8, yaw: -22, pitch: 27, dist: 15.5, tx: 1190, ty: 520 }),
+      K(at('S22_13') - 0.7, 22, { dx: GX + 0.6, fy: 0.6, fz: 0.8, yaw: -22, pitch: 27, dist: 15.2, tx: 1190, ty: 520 }),   // review: hold on the dealer's bar (camera used to leave mid-line)
       K(at('S22_13'), 22, { dx: QX, fy: 0.5, fz: -2.0, yaw: -22, pitch: 32, dist: 17, tx: 1190, ty: 600 }),
       K(at('S22_16'), 22, { dx: QX, fy: 0.2, fz: -1.6, yaw: -18, pitch: 46, dist: 14.5, tx: 1190, ty: 580 }),
       K(at('S22_18'), 22, { dx: QX, fy: 0.9, fz: -2.6, yaw: -20, pitch: 30, dist: 17, tx: 1190, ty: 620 }),

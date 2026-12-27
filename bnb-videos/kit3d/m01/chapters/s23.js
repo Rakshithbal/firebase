@@ -164,7 +164,8 @@ export default function (env) {
       span(-s / 2, -s / 2 + t, 0, h, -s / 2, s / 2, timberMat, 0.008), span(s / 2 - t, s / 2, 0, h, -s / 2, s / 2, timberMat, 0.008));
     g.add(span(-s / 2, s / 2, h, h + 0.03, -s / 2, -s / 2 + t, tealMat, 0.006), span(-s / 2, s / 2, h, h + 0.03, s / 2 - t, s / 2, tealMat, 0.006), span(-s / 2, -s / 2 + t, h, h + 0.03, -s / 2, s / 2, tealMat, 0.006), span(s / 2 - t, s / 2, h, h + 0.03, -s / 2, s / 2, tealMat, 0.006));
     g.add(span(-s / 2 + t, s / 2 - t, t, h - 0.03, -s / 2 + t, s / 2 - t, fill === bagMat ? std('#A9A49C', 0.95) : fill, 0.01)); root.add(g); return g; });
-  const GSTART = [-7.2, -8.1, -9.0], GEND = [-0.5, -1.35, -2.2];
+  const GSTART = [-4.4, -5.3, -6.2],   // review: start right of the text column (was −7.2…−9.0, under the notes)
+        GEND = [-0.5, -1.35, -2.2];
 
   // ---------- ready-mix: the delivery ticket and the order stand up side by side (UNFOLD) ----------
   const fields = (x, w, h) => { ['GRADE', 'QUANTITY', 'MIX', 'TIME OUT'].forEach((s, i) => { const y = h * (0.3 + i * 0.13); x.fillStyle = ink(0.75); x.font = `600 ${Math.round(h * 0.05)}px Plex`; x.fillText(s, w * 0.08, y);
@@ -249,7 +250,7 @@ export default function (env) {
     const NAMES = ['CEMENT', 'SAND', 'COARSE AGGREGATE', 'WATER'];
     carts.forEach((c, i) => { const a = vis(t, T.name[i] + 0.1, T.s3 + 0.4, 0.3, 0.35); if (a <= 0) return; L(W3(c.position.x, 0.45, 0), { dx: -20 + i * 10, dy: -120 - (i % 2) * 70 }, NAMES[i], { side: i < 2 ? -1 : 1 }, a); });
     // right mix (teal) vs wrong mix (red)
-    { const a = vis(t, tMixed + 0.3, T.s5 + 0.2, 0.3, 0.4); if (a > 0) { L(W3(CUBE[0], 0.75, ZC), { dx: -20, dy: -170 }, 'RIGHT MIX', { side: -1, color: COL.teal, sub: 'ONE OF THE STRONGEST MATERIALS' }, a); } }
+    { const a = vis(t, tMixed + 0.3, T.s5 + 0.2, 0.3, 0.4); if (a > 0) { L(W3(CUBE[0], 0.75, ZC), { dx: 30, dy: -190 }, 'RIGHT MIX', { side: -1, color: COL.teal, sub: 'ONE OF THE STRONGEST MATERIALS' }, a); } }
     { const a = vis(t, T.same, T.s5 + 0.2, 0.3, 0.4); if (a > 0) L(W3(CUBE[1], 0.75, ZC), { dx: 80, dy: -150 }, 'LOOKS THE SAME ON THE DAY', { side: 1 }, a);
       const b = vis(t, T.isnt, T.s5 + 0.2, 0.25, 0.4); if (b > 0) { const q = env.proj(W3(CUBE[1], 0.36, ZC + 0.37)); env.cross(q[0], q[1], 16, b); L(q, { dx: 90, dy: 70 }, "BUT IT ISN'T", { side: 1, color: COL.red }, b); } }
     // grade
@@ -257,7 +258,7 @@ export default function (env) {
     // engineer decides (teal) · not on site (red)
     L(W3(MEM[1], 1.3, -1.9), { dx: 60, dy: -110 }, 'ENGINEER DECIDES', { side: 1, color: COL.teal, sub: 'GRADE FOR EACH PART + THE MIX' }, vis(t, T.eng8 + 0.2, T.s9 + 0.2, 0.3, 0.4));
     { const a = vis(t, T.site - 0.2, T.s10, 0.3, 0.4), b = vis(t, T.mason - 0.1, T.s10, 0.3, 0.4); const p = W3(MX, 1.55, MZ);
-      L(p, { dx: -120, dy: -120 }, 'NOT CHANGED ON SITE', { side: -1, color: COL.red }, a); L(W3(MX + 0.5, 0.6, MZ + 0.4), { dx: 160, dy: -40 }, '"WHAT EVERYONE USES"', { side: 1, color: COL.red, sub: 'NOT A REASON' }, b); }
+      L(p, { dx: 60, dy: -150 }, 'NOT CHANGED ON SITE', { side: 1, color: COL.red }, a); L(W3(MX + 0.5, 0.6, MZ + 0.4), { dx: 160, dy: -40 }, '"WHAT EVERYONE USES"', { side: 1, color: COL.red, sub: 'NOT A REASON' }, b); }
     // cement
     { const a = vis(t, T.cement + 0.1, T.s12, 0.3, 0.4); L(W3(-8.6, topY + 0.02, ZS - 0.05), { dx: 90, dy: -140 }, 'CEMENT · TYPE + GRADE SPECIFIED', { side: 1, hot: t < T.dry, sub: 'FRESH · STORED DRY' }, a);
       const d = vis(t, T.dry, T.s12, 0.25, 0.4); if (d > 0) { const q = env.proj(W3(-8.6, 1.02, ZS)); env.tick(q[0] - 40, q[1] - 30, 18, ease(prog(t, T.dry, 0.45)) * d); } }
@@ -286,7 +287,7 @@ export default function (env) {
       const a = vis(t, T.poured - 0.3, T.s27 + 0.2, 0.25, 0.4); if (a > 0) { const q = env.proj(W3((CUBE[0] + CUBE[1]) / 2 + 0.1, 0.9, -4.05)); env.ring(q, t, T.poured - 0.3, COL.teal, 10, 70); env.tick(q[0], q[1], 22, ease(prog(t, T.poured - 0.3, 0.45)) * a);
         L(q, { dx: 40, dy: 120 }, 'CHECK BEFORE THE POUR', { side: 1, color: COL.teal }, a * ease(prog(t, T.poured, 0.3))); } }
     // cube samples
-    L(W3(6.75, 0.3, -0.95), { dx: -80, dy: -150 }, 'CUBE SAMPLES?', { side: -1, hot: true, sub: 'ASK WHETHER TO TAKE THEM FOR TESTING' }, vis(t, T.cube + 0.2, T.s28, 0.3, 0.4));
+    L(W3(6.75, 0.3, -0.95), { dx: 70, dy: -150 }, 'CUBE SAMPLES?', { side: 1, hot: true, sub: 'ASK WHETHER TO TAKE THEM FOR TESTING' }, vis(t, T.cube + 0.2, T.s28, 0.3, 0.4));
     // curing
     { L(W3(MEM[0], 0.3, -1.9), { dx: 120, dy: -170 }, 'KEEP IT MOIST', { side: 1, color: COL.teal, sub: 'WHILE IT GAINS STRENGTH' }, vis(t, T.moist + 0.2, T.s30, 0.3, 0.4));
       L(W3(MEM[1], 1.25, -1.9), { dx: 150, dy: -60 }, 'HOW LONG? → YOUR ENGINEER', { side: 1, color: COL.teal }, vis(t, T.long - 0.2, T.s30, 0.3, 0.4)); }
@@ -305,7 +306,8 @@ export default function (env) {
       K(T.s4 + 0.3, 23, { dx: 3.4, fy: 0.6, fz: -1.3, yaw: -27, pitch: 26, dist: 16.5, tx: 1170, ty: 600 }),
       K(T.M - 0.6, 23, { dx: 3.8, fy: 0.3, fz: -0.2, yaw: -22, pitch: 38, dist: 18.5, tx: 1170, ty: 580 }),
       K(T.s8, 23, { dx: 6.2, fy: 0.6, fz: -1.1, yaw: -26, pitch: 30, dist: 23, tx: 1180, ty: 600 }),
-      K(T.s9, 23, { dx: 3.0, fy: 0.8, fz: -1.1, yaw: -26, pitch: 29, dist: 22, tx: 1180, ty: 600 }),
+      K(T.s9, 23, { dx: 4.8, fy: 0.8, fz: -1.1, yaw: -26, pitch: 29, dist: 25, tx: 1180, ty: 600 }),
+      K(T.s10 - 1.3, 23, { dx: 4.8, fy: 0.8, fz: -1.1, yaw: -26, pitch: 29, dist: 24.6, tx: 1180, ty: 600 }),   // review: hold (was drifting off the members)
       K(T.s10, 23, { dx: -5.6, fy: 0.5, fz: -1.6, yaw: -26, pitch: 30, dist: 21, tx: 1170, ty: 600 }),
       K(T.cement - 0.2, 23, { dx: -8.1, fy: 0.5, fz: -2.4, yaw: -26, pitch: 34, dist: 15, tx: 1170, ty: 620 }),
       K(T.s12, 23, { dx: -6.0, fy: 0.4, fz: -2.2, yaw: -26, pitch: 30, dist: 17, tx: 1170, ty: 620 }),
@@ -316,6 +318,7 @@ export default function (env) {
       K(T.extra - 0.3, 23, { dx: 0.9, fy: 1.1, fz: -1.4, yaw: -26, pitch: 24, dist: 14.5, tx: 1170, ty: 620 }),
       K(T.s23 + 0.5, 23, { dx: 0.4, fy: 0.9, fz: -1.3, yaw: -26, pitch: 25, dist: 15.5, tx: 1170, ty: 620 }),
       K(T.s24, 23, { dx: -2.6, fy: 0.6, fz: -0.8, yaw: -25, pitch: 30, dist: 21, tx: 1180, ty: 600 }),
+      K(T.s26 - 1.25, 23, { dx: -2.4, fy: 0.6, fz: -0.8, yaw: -25, pitch: 30, dist: 20.6, tx: 1180, ty: 600 }),   // review: hold on the gauge boxes
       K(T.s26, 23, { dx: 4.1, fy: 0.8, fz: -3.3, yaw: -24, pitch: 29, dist: 17, tx: 1200, ty: 620 }),
       K(T.s27, 23, { dx: 6.8, fy: 0.4, fz: -1.4, yaw: -26, pitch: 31, dist: 15, tx: 1170, ty: 620 }),
       K(T.s28 + 0.3, 23, { dx: 7.3, fy: 0.6, fz: -1.7, yaw: -26, pitch: 30, dist: 16.5, tx: 1170, ty: 620 }),
