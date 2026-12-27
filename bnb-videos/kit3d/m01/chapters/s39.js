@@ -94,7 +94,7 @@ export default function (env) {
   const gates = G.map((gx) => { const g = new THREE.Group(); g.position.set(gx, 0, 0); root.add(g);
     g.add(span(-0.08, 0.08, 0, 1.75, -0.82, -0.66, MAT.model, 0.02), span(-0.08, 0.08, 0, 1.75, 0.66, 0.82, MAT.model, 0.02));
     const beam = span(-0.1, 0.1, 1.75, 1.9, -0.84, 0.84, MAT.model, 0.02); g.add(beam); g.userData.beam = beam; return g; });
-  const gateLabel = ['1 · PRIMER', '2 · PUTTY / FILLER', '3 · FINISH COATS'].map((s, i) => { const p = printText(s, { size: 0.2, weight: 600, spacing: 0.12, color: PAL.ink }); p.position.set(G[i], 0.005, 1.3); p.material.opacity = 0; root.add(p); return p; });
+  const gateLabel = ['1 · PRIMER', '2 · PUTTY / FILLER', '3 · FINISH COATS'].map((s, i) => { const p = printText(s, { size: 0.2, weight: 600, spacing: 0.12, color: PAL.ink }); const k = Math.min(1, 1.9 / p.userData.w); p.scale.set(k, k, 1); p.position.set(G[i], 0.005, 1.3); p.material.opacity = 0; root.add(p); return p; });
 
   // ---------- the wall sample on its cart (TRAVEL) — layers stepped at the trailing (cut) end ----------
   const cart = new THREE.Group(); root.add(cart);
@@ -184,7 +184,7 @@ export default function (env) {
   const calRain = calSeg(6, 12, 'rgba(79,195,247,0.35)', 'RAINS → WAIT', (x, w, h) => { x.strokeStyle = 'rgba(79,195,247,0.95)'; x.lineWidth = 3; for (let i = 0; i < 14; i++) { const u = 0.62 + (i % 7) * 0.05, v = i < 7 ? 0.22 : 0.62; x.beginPath(); x.moveTo(u * w, v * h); x.lineTo(u * w - 6, v * h + h * 0.18); x.stroke(); } });
 
   // ---------- colour note card (PRINT) with an orange frame ----------
-  const NX = 9.7, NZ = 1.9, NW = 1.7, NH = 1.1;
+  const NX = 3.6, NZ = 1.9, NW = 1.7, NH = 1.1;          // where the paint quote lay (long gone): the house stays out of the text column
   const note = printPlane(NW, NH, (x, w, h) => { x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, w, h); x.fillStyle = ink(0.85); x.font = `600 ${Math.round(h * 0.085)}px Plex`; x.fillText('COLOUR NOTE', w * 0.07, h * 0.15);
     x.font = `500 ${Math.round(h * 0.055)}px Plex`; for (let i = 0; i < 3; i++) { const y = h * (0.3 + i * 0.19); x.strokeStyle = ink(0.6); x.lineWidth = 2; x.strokeRect(w * 0.07, y - h * 0.06, h * 0.12, h * 0.12);
       x.fillStyle = ink(0.7); x.fillText('ROOM', w * 0.18, y); x.fillText('COLOUR NAME', w * 0.38, y); x.fillText('PRODUCT', w * 0.7, y); x.fillStyle = ink(0.2); x.fillRect(w * 0.18, y + h * 0.05, w * 0.75, 2); }
@@ -216,7 +216,7 @@ export default function (env) {
       const u = live ? ease(prog(t, tm.hide - 0.1, 0.6)) : 0; skinB.visible = u > 0.01 && out > 0.01; skinB.scale.set(1, Math.max(0.001, u), Math.max(0.001, out)); skinB.position.y = 1.04 + (1.98 - 1.04) * (1 - u);
       op(crackR, live ? ease(prog(t, tm.notfix - 0.1, 0.5)) * out : 0); }
     // gates: there from the start (white); each beam goes orange while its coat is named
-    const gateOn = [[tm.primer - 0.25, tm.putty - 0.25], [tm.putty - 0.25, tm.finish - 0.25], [tm.finish - 0.25, tm.q1]];
+    const gateOn = [[tm.primer - 0.25, tm.putty - 0.25], [tm.putty - 0.25, tm.finish - 0.25], [tm.finish - 0.25, at('S39_17')]];   // calm before 'writing' takes the orange
     gates.forEach((g, i) => { g.visible = on; g.userData.beam.material = live && t >= gateOn[i][0] && t < gateOn[i][1] ? M.orange : MAT.model; });
     gateLabel.forEach((p, i) => op(p, live ? ease(prog(t, tm.three + i * 0.2, 0.5)) * (1 - ease(prog(t, tm.inside, 0.6))) : 0));
     // cart: appears at the start of the line on "layers" (stays parked at its end after the window)
@@ -269,7 +269,7 @@ export default function (env) {
     { const a = vis(t, tm.hide + 0.3, tm.layers, 0.3, 0.3); L(Wp(0.95, 1.5), { dx: 90, dy: -150 }, 'PAINT HIDES A CRACK', { side: 1, color: COL.red, sub: t >= tm.notfix ? 'IT DOES NOT FIX IT' : 'FOR A WHILE' }, a); }
     // S39_12–16 the coats, in order
     const lay = [[tm.primer, 'PRIMER', 'HELPS THE PAINT HOLD'], [tm.putty, 'PUTTY / FILLER', 'SOMETIMES · SMOOTH SURFACE'], [tm.finish, 'FINISH COATS', 'THE COATS YOU SEE']];
-    lay.forEach(([t0, s, sub], i) => { const t1 = i < 2 ? lay[i + 1][0] : tm.q1; const a = vis(t, t0 + 0.3, t1 + 0.1, 0.25, 0.25); if (a <= 0) return; L(P(G[i], 1.9, 0), { dx: 60, dy: -110 }, s, { side: 1, num: i + 1, sub }, a); });
+    lay.forEach(([t0, s, sub], i) => { const t1 = i < 2 ? lay[i + 1][0] : at('S39_17') - 0.1; const a = vis(t, t0 + 0.3, t1 + 0.1, 0.25, 0.25); if (a <= 0) return; L(P(G[i], 1.9, 0), { dx: 60, dy: -110 }, s, { side: 1, num: i + 1, sub }, a); });
     L(P(C0, 1.2, 0), { dx: -20, dy: -150 }, 'WALL SAMPLE', { side: -1, sub: 'LAYERS EXAGGERATED' }, vis(t, tm.layers + 0.3, tm.primer, 0.3, 0.3));
     // S39_17–18 quote
     [[tm.q1, 0, 'WHICH PRIMER?'], [tm.q2, 2, 'HOW MANY FINISH COATS?']].forEach(([t0, r, s], i) => { const a = vis(t, t0 + 0.1, tm.inside, 0.3, 0.3); if (a <= 0) return; const q = env.proj(qRow(r));
@@ -323,8 +323,8 @@ export default function (env) {
       K(at('S39_27') + 0.8, 39, { dx: HX + 0.1, fy: 1.0, fz: HZ + 1.0, yaw: -22, pitch: 21, dist: 17.0, tx: 1180, ty: 620 }),
       K(tm.timing, 39, { dx: CX + 0.3, fy: 0.0, fz: CZ, yaw: -12, pitch: 50, dist: 19, tx: 1220, ty: 560 }),
       K(at('S39_30') + 1.4, 39, { dx: CX + 0.4, fy: 0.0, fz: CZ, yaw: -12, pitch: 50, dist: 18.5, tx: 1220, ty: 560 }),
-      K(tm.tip, 39, { dx: NX - 0.2, fy: 0.0, fz: NZ, yaw: -16, pitch: 52, dist: 15.5, tx: 1200, ty: 600 }),
-      K(at('S39_33') + 0.6, 39, { dx: NX - 0.2, fy: 0.0, fz: NZ, yaw: -16, pitch: 52, dist: 15, tx: 1200, ty: 600 }),
+      K(tm.tip, 39, { dx: NX - 0.2, fy: 0.0, fz: NZ, yaw: -16, pitch: 52, dist: 14.5, tx: 1180, ty: 600 }),
+      K(at('S39_33') + 0.6, 39, { dx: NX - 0.2, fy: 0.0, fz: NZ, yaw: -16, pitch: 52, dist: 14, tx: 1180, ty: 600 }),
       K(tm.next, 39, { dx: HX + 2.0, fy: 0.9, fz: -0.8, yaw: -24, pitch: 30, dist: 30, tx: 1190, ty: 580 }),
       K(Math.max(tm.next + 1.3, tl.end('S39_34') - 0.5), 39, { dx: HX + 3.5, fy: 0.9, fz: -0.8, yaw: -24, pitch: 30, dist: 30, tx: 1190, ty: 580 }),
     ],

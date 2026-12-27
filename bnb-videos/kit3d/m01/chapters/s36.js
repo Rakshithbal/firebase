@@ -149,7 +149,7 @@ export default function (env) {
   const wetT = [at('S36_14', 'kitchen'), at('S36_14', 'wash'), at('S36_14', 'bathrooms')];
 
   // ---------- S36_34: the final payment (demo blocks, no amounts) ----------
-  const payG = new THREE.Group(); payG.position.set(6.7, 0, ZS - 0.1); root.add(payG);
+  const payG = new THREE.Group(); payG.position.set(5.6, 0, 1.45); root.add(payG);
   const pay = [0, 1].map((i) => { const b = block(0.9, 0.22, 0.65, MAT.budget[0], { r: 0.025, at: V(0, 0.11 + i * 0.24, 0) }); payG.add(b); return b; });
   const payName = printText('FINAL PAYMENT · TILER', { size: 0.2, weight: 600, spacing: 0.14, color: PP.label }); payName.position.set(0, 0.005, 0.95); payName.material.opacity = 0; payG.add(payName);
   // kitchen outline (bridge)
@@ -196,8 +196,8 @@ export default function (env) {
     { const end = ease(prog(t, T.s20, 0.5)); const u = live ? (t - (T.grips - 0.2)) / 0.5 : -1; grip.visible = u > 0 && end < 0.999;
       if (grip.visible) { snap(grip, Math.min(1, u), { drop: 0.8, settle: 0.02 }); grip.scale.set(1, Math.max(0.001, 1 - end), 1); op(gName[1], 0.95 * ease(prog(t, T.grips, 0.4))); } }
     // section specimens: layers snap in order; sink on S36_24
-    { const end = ease(prog(t, T.s24 - 0.1, 0.5)); [[specA, T.laying], [specB, T.bond]].forEach(([S, t0]) => { S.g.visible = live && t >= t0 - 0.1 && end < 0.999; if (!S.g.visible) return;
-      S.g.scale.set(1, Math.max(0.001, 1 - end), 1); ['base', 'bed', 'tile'].forEach((k, li) => S.L[k].forEach((o) => pop(o, t, t0 + li * 0.28, 0.45, 0.7))); }); }
+    { const end = ease(prog(t, T.s24 - 0.1, 0.5)); [[specA, [T.s20 + 0.4, T.laying - 0.1, T.laying + 0.2]], [specB, [T.bond, T.bond + 0.28, T.bond + 0.56]]].forEach(([S, ts]) => { S.g.visible = live && t >= ts[0] - 0.1 && end < 0.999; if (!S.g.visible) return;
+      S.g.scale.set(1, Math.max(0.001, 1 - end), 1); ['base', 'bed', 'tile'].forEach((k, li) => S.L[k].forEach((o) => pop(o, t, ts[li], 0.45, 0.7))); }); }
     // coin: hovers in on S36_24, hops tile to tile, rests on the hollow tile; orange while the tap test is the idea
     { const a = live ? vis(t, T.s24 + 0.3, T.s30 + 0.4, 0.4, 0.5) : 0; coin.visible = a > 0.01; coinMesh.material = t < T.s30 ? M.orange : brass;
       let p = tileXZ(...TAPS[0]), y = FT + 0.45 * (1 - ease(prog(t, T.s24 + 0.3, 0.8))) + 0.25 * (1 - ease(prog(t, tA - 0.6, 0.6)));
@@ -209,8 +209,8 @@ export default function (env) {
     op(joints, live ? 0.85 * vis(t, at('S36_30', 'joints'), T.low + 0.2, 0.5, 0.5) : 0);
     { const a = live ? vis(t, T.light - 0.2, T.s34 + 0.2, 0.4, 0.5) : 0; edge.visible = glint.visible = a > 0.01; edge.material.opacity = 0.95 * a; glint.material.opacity = 0.9 * a; }
     // payment + kitchen bridge
-    { const u = live ? (t - (T.s34 + 0.2)) / 0.5 : -1; payG.visible = u > 0; if (payG.visible) { pay.forEach((b, i) => pop(b, t, T.s34 + 0.2 + i * 0.15, 0.45, 0.7)); op(payName, 0.95 * ease(prog(t, T.s34 + 0.4, 0.4)));
-      const m = t >= T.payment && t < T.kitchen ? M.orange : MAT.budget[0]; pay.forEach((b) => (b.material = m)); } }
+    { const u = live ? (t - (T.s34 + 0.2)) / 0.5 : -1, gone = ease(prog(t, T.s37, 0.6)); payG.visible = u > 0 && gone < 0.999; if (payG.visible) { pay.forEach((b, i) => pop(b, t, T.s34 + 0.2 + i * 0.15, 0.45, 0.7)); op(payName, 0.95 * ease(prog(t, T.s34 + 0.4, 0.4)) * (1 - gone));
+      payG.scale.set(1, Math.max(0.001, 1 - gone), 1); const m = t >= T.payment && t < at('S36_35') ? M.orange : MAT.budget[0]; pay.forEach((b) => (b.material = m)); } }   // a prop: sinks away before the kitchen takes the orange
     setOp(kitOut, live ? ease(prog(t, T.kitchen - 0.1, 0.5)) * (1 - ease(prog(t, to - 0.5, 0.5))) : 0);
   }
 
@@ -222,7 +222,7 @@ export default function (env) {
     { const a = vis(t, T.photo + 0.2, T.s4 + 0.2, 0.3, 0.35); if (a > 0) { const q = proj(sheetPoint(photo, 0.5, 0.5, 0.04)); env.cross(q[0], q[1], 26, a * ease(prog(t, T.photo + 0.2, 0.4)), COL.red, 6);
       L(sheetPoint(photo, 0.5, 1.0, 0.02), { dx: 60, dy: -110 }, 'ONE SHOWROOM PHOTO', { side: 1, color: COL.red }, a); } }
     // samples
-    [['VITRIFIED', T.vit, 0, -1], ['CERAMIC', T.cer, 1, 1]].forEach(([s, t0, i, side]) => L(W3(SXp[i] - 0.5, SH, ZS - 0.4), { dx: side * 50, dy: -130 }, s, { side, sub: 'SAMPLE · NO BRAND' }, vis(t, t0 + 0.3, T.diff, 0.3, 0.3)));
+    [['VITRIFIED', T.vit, 0, 1], ['CERAMIC', T.cer, 1, 1]].forEach(([s, t0, i, side]) => L(W3(SXp[i] - 0.5, SH, ZS - 0.4), { dx: side * 50, dy: -130 }, s, { side, sub: 'SAMPLE · NO BRAND' }, vis(t, t0 + 0.3, T.diff, 0.3, 0.3)));
     { const a = vis(t, T.diff + 0.6, T.s10, 0.3, 0.4); L(W3(SXp[0] - 0.2, SH * 0.5, ZS + CZ), { dx: -40, dy: -130 }, 'DENSER BODY', { side: -1, num: 1, sub: 'TAKES IN LESS WATER' }, a);
       L(W3(SXp[1] - 0.5, SH * 0.5, ZS + CZ), { dx: -30, dy: -230 }, 'LIGHTER BODY', { side: -1, num: 2, sub: 'GENERALLY' }, a * (1 - ease(prog(t, T.walls - 0.3, 0.3)))); }
     L(W3(SXp[1] + 0.3, SH, ZS - 0.6), { dx: -30, dy: -150 }, 'OFTEN USED ON WALLS', { side: -1 }, vis(t, T.walls, T.s10, 0.3, 0.35));
@@ -257,7 +257,7 @@ export default function (env) {
     // before the final payment: three checks, then the payment
     { const ca = vis(t, T.s34 + 0.4, T.s37, 0.3, 0.4); ['TAP TEST', 'JOINTS', 'LOW-ANGLE LOOK'].forEach((s, i) => { const a = ca * ease(prog(t, T.s34 + 0.4 + i * 0.35, 0.35)); const w = env.chip(s, 1180, 250 + i * 58, { kind: 'teal', a, size: 24 });
       env.tick(1180 + w + 30, 250 + i * 58, 13, a * ease(prog(t, T.s34 + 0.7 + i * 0.35, 0.4)), COL.teal); });
-      L(W3(6.7, 0.5, ZS - 0.1), { dx: 40, dy: -140 }, 'FINAL PAYMENT', { side: 1, sub: 'AFTER THE CHECKS' }, vis(t, T.payment, T.s37, 0.3, 0.35)); }
+      L(W3(5.6, 0.5, 1.45), { dx: 40, dy: -140 }, 'FINAL PAYMENT', { side: 1, sub: 'AFTER THE CHECKS' }, vis(t, T.payment, T.s37, 0.3, 0.35)); }
   }
 
   return {
@@ -267,24 +267,26 @@ export default function (env) {
       K(from, 36, { dx: 0.4, fy: 0.3, fz: -1.0, yaw: -26, pitch: 36, dist: 27, tx: 1190, ty: 560 }),
       K(at('S36_2'), 36, { dx: 0.2, fy: 0.3, fz: -1.2, yaw: -25, pitch: 37, dist: 25.5, tx: 1190, ty: 560 }),
       K(T.room0, 36, { dx: -0.6, fy: 0.3, fz: -0.8, yaw: -24, pitch: 38, dist: 24, tx: 1190, ty: 560 }),
-      K(T.s4, 36, { dx: 2.6, fy: 0.2, fz: 2.7, yaw: -24, pitch: 30, dist: 13, tx: 1200, ty: 600 }),
-      K(T.diff, 36, { dx: 2.6, fy: 0.15, fz: 2.9, yaw: -20, pitch: 21, dist: 11.5, tx: 1200, ty: 610 }),
-      K(T.s10 - 1.4, 36, { dx: 2.7, fy: 0.15, fz: 2.9, yaw: -20, pitch: 21, dist: 11, tx: 1200, ty: 610 }),
+      K(T.s4, 36, { dx: 2.6, fy: 0.2, fz: 2.7, yaw: -20, pitch: 36, dist: 13, tx: 1260, ty: 630 }),
+      K(T.diff, 36, { dx: 2.6, fy: 0.15, fz: 2.9, yaw: -18, pitch: 33, dist: 12, tx: 1260, ty: 640 }),
+      K(T.s10 - 1.4, 36, { dx: 2.7, fy: 0.15, fz: 2.9, yaw: -18, pitch: 34, dist: 11.6, tx: 1260, ty: 640 }),
       K(T.s10, 36, { dx: 0.0, fy: 0.3, fz: -2.65, yaw: -18, pitch: 54, dist: 20.5, tx: 1180, ty: 560 }),
       K(T.s16 - 1.4, 36, { dx: 0.3, fy: 0.3, fz: -2.65, yaw: -18, pitch: 54, dist: 19.5, tx: 1180, ty: 560 }),
-      K(T.s16, 36, { dx: 2.85, fy: 0.2, fz: 2.7, yaw: -24, pitch: 28, dist: 12.5, tx: 1200, ty: 610 }),
-      K(T.s20 - 1.4, 36, { dx: 2.85, fy: 0.2, fz: 2.7, yaw: -24, pitch: 27, dist: 12, tx: 1200, ty: 610 }),
-      K(T.s20, 36, { dx: 2.8, fy: 0.3, fz: 2.9, yaw: -14, pitch: 15, dist: 11, tx: 1280, ty: 580 }),
-      K(T.s24 - 1.4, 36, { dx: 2.8, fy: 0.3, fz: 2.9, yaw: -14, pitch: 15, dist: 10.5, tx: 1280, ty: 580 }),
+      K(T.s16, 36, { dx: 2.85, fy: 0.2, fz: 2.7, yaw: -20, pitch: 36, dist: 12.5, tx: 1260, ty: 640 }),
+      K(T.s20 - 1.4, 36, { dx: 2.85, fy: 0.2, fz: 2.7, yaw: -20, pitch: 35, dist: 12, tx: 1260, ty: 640 }),
+      K(T.s20, 36, { dx: 2.8, fy: 0.3, fz: 2.9, yaw: -14, pitch: 24, dist: 11, tx: 1300, ty: 620 }),
+      K(T.s24 - 1.4, 36, { dx: 2.8, fy: 0.3, fz: 2.9, yaw: -14, pitch: 24, dist: 10.5, tx: 1300, ty: 620 }),
       K(T.s24, 36, { dx: -2.65, fy: 0.3, fz: -2.65, yaw: -22, pitch: 50, dist: 13.5, tx: 1180, ty: 580 }),
       K(tH, 36, { dx: -2.65, fy: 0.3, fz: -2.5, yaw: -22, pitch: 50, dist: 12, tx: 1180, ty: 580 }),
       K(T.s30 + 0.4, 36, { dx: -2.65, fy: 0.3, fz: -2.6, yaw: -22, pitch: 52, dist: 12.5, tx: 1180, ty: 580 }),
       K(T.low, 36, { dx: -2.65, fy: 0.35, fz: -2.9, yaw: -30, pitch: 12, dist: 11, tx: 1180, ty: 560 }),
       K(T.s34 - 1.4, 36, { dx: -2.6, fy: 0.35, fz: -2.9, yaw: -30, pitch: 12, dist: 10.6, tx: 1180, ty: 560 }),
       K(T.s34, 36, { dx: 1.6, fy: 0.3, fz: -0.4, yaw: -24, pitch: 34, dist: 25, tx: 1190, ty: 590 }),
+      K(at('S36_35') + 0.3, 36, { dx: 1.6, fy: 0.3, fz: -0.4, yaw: -24, pitch: 34, dist: 24.5, tx: 1190, ty: 590 }),
       K(T.fixed - 0.4, 36, { dx: -2.4, fy: 0.3, fz: -2.6, yaw: -22, pitch: 46, dist: 15, tx: 1180, ty: 590 }),
-      K(T.kitchen - 0.6, 36, { dx: 1.4, fy: 0.3, fz: -3.55, yaw: -22, pitch: 46, dist: 14.5, tx: 1180, ty: 580 }),
-      K(Math.max(T.kitchen + 0.8, tl.end('S36_37') + 0.3), 36, { dx: 1.4, fy: 0.3, fz: -3.55, yaw: -22, pitch: 46, dist: 13.8, tx: 1180, ty: 580 }),
+      K(T.s37, 36, { dx: -2.4, fy: 0.3, fz: -2.6, yaw: -22, pitch: 46, dist: 14.6, tx: 1180, ty: 590 }),
+      K(T.kitchen - 0.6, 36, { dx: 1.4, fy: 0.3, fz: -3.55, yaw: -22, pitch: 46, dist: 22, tx: 1180, ty: 540 }),
+      K(Math.max(T.kitchen + 0.8, tl.end('S36_37') + 0.3), 36, { dx: 1.4, fy: 0.3, fz: -3.55, yaw: -22, pitch: 46, dist: 21.2, tx: 1180, ty: 540 }),
     ],
     heads: [
       [from, 'The *floor* you touch most.', 'You walk on it every day, for years.'],

@@ -234,7 +234,7 @@ export default function (env) {
     L(W3(pu(0.42), 0.01, pv(0.36)), { dx: -40, dy: -110 }, 'HOW MANY JOINTS? WHERE?', { side: -1 }, vis(t, at('S37_32', 'joints') + 0.3, at('S37_33', 'joint'), 0.3, 0.3));
     { const a = vis(t, at('S37_33', 'joint') + 0.25, at('S37_34'), 0.3, 0.35); if (a > 0) { const q = env.proj(W3(pu(0.555), 0.01, pv(0.56))); env.cross(q[0], q[1], 14, a); L(q, { dx: 90, dy: -130 }, 'JOINT BESIDE THE SINK', { side: 1, color: COL.red, sub: 'WATER EVERY DAY' }, a); } }
     { const a = vis(t, at('S37_34', 'sample') + 0.2, at('S37_36'), 0.35, 0.4); pieces.forEach((p, i) => env.ring(p.getWorldPosition(V(0, 0, 0)), t, at('S37_34', 'sample') + 0.3 + i * 0.15, COL.orange, 10, 70));
-      const q = env.proj(W3(4.2, 1.2, SZ)); env.chip('TEST A SAMPLE THE WAY YOU COOK', q[0], q[1] - 150, { kind: 'orange', fill: true, a, size: 22, align: 'center' }); }
+      env.chip('TEST A SAMPLE THE WAY YOU COOK', 1270, 270, { kind: 'orange', fill: true, a, size: 22, align: 'center' }); }
     L(W3(SXs[0] + 1.5, 0.06, -1.95), { dx: -20, dy: -170 }, 'SAMPLE PIECE', { side: -1 }, vis(t, at('S37_34', 'sample') + 0.5, at('S37_35') + 0.4, 0.3, 0.3));
     { const t1 = at('S37_37'); ['material', 'edges', 'joints'].forEach((w, i) => { const a = vis(t, at('S37_36', w), t1, 0.3, 0.4); if (a <= 0) return; const q = env.proj(qRow(i)); env.tick(q[0], q[1], 13, ease(prog(t, at('S37_36', w), 0.45)) * a); });
       L(W3(QX + QW / 2 - 0.1, 0.01, QZ - QH / 2 + 0.2), { dx: 60, dy: -110 }, 'COMPARE QUOTES', { side: 1, sub: 'WRITTEN DOWN' }, vis(t, at('S37_36', 'compare') + 0.3, t1, 0.3, 0.35)); }
@@ -264,10 +264,12 @@ export default function (env) {
       K(at('S37_30'), n, { dx: 4.4, fy: 0.4, fz: -1.8, yaw: -22, pitch: 30, dist: 15.5, tx: 1170, ty: 600 }),
       K(at('S37_31'), n, { dx: 5.0, fy: 0.0, fz: 2.0, yaw: -14, pitch: 48, dist: 16.5, tx: 1170, ty: 560 }),
       K(at('S37_34'), n, { dx: 4.6, fy: 0.3, fz: -1.7, yaw: -22, pitch: 32, dist: 17, tx: 1170, ty: 600 }),
+      K(at('S37_36') - 1.3, n, { dx: 4.6, fy: 0.3, fz: -1.7, yaw: -22, pitch: 32, dist: 16.6, tx: 1170, ty: 600 }),
       K(at('S37_36'), n, { dx: QX - 0.3, fy: 0.0, fz: QZ, yaw: -14, pitch: 50, dist: 12.5, tx: 1170, ty: 560 }),
       K(at('S37_37'), n, { dx: -5.0, fy: 0.9, fz: -2.4, yaw: -24, pitch: 26, dist: 17, tx: 1170, ty: 600 }),
       K(at('S37_39'), n, { dx: -4.8, fy: 0.9, fz: -2.4, yaw: -24, pitch: 26, dist: 16, tx: 1170, ty: 600 }),
       K(at('S37_40'), n, { dx: 1.5, fy: 0.8, fz: -1.4, yaw: -24, pitch: 29, dist: 30, tx: 1190, ty: 580 }),
+      K(Math.max(at('S37_40') + 1.3, tl.end('S37_40') + 0.05), n, { dx: 1.9, fy: 0.8, fz: -1.4, yaw: -24, pitch: 29, dist: 29.5, tx: 1190, ty: 580 }),
     ],
     heads: [
       [from, 'Hard to *change* later.', 'Once it is cast and covered, moving it usually means breaking it.'],

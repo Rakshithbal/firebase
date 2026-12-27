@@ -179,7 +179,7 @@ export default function (env) {
     const on = t >= from; root.visible = on;
     if (!on) return;
     // ---- A · plot
-    const lineHot = vis(t, T.line, T.foot - 0.6, 0.3, 0.4);
+    const lineHot = vis(t, T.line, T.bIn - 0.2, 0.3, 0.4);            // calm before the footing takes the orange
     const tealPeg = vis(t, T.surveyor, T.surveyor + 1.6, 0.15, 0.4);
     pegsO.visible = lineHot > 0.5 && tealPeg < 0.5; pegsC.visible = tealPeg >= 0.5; pegsT.visible = !pegsO.visible && !pegsC.visible;
     setOp(lineO, lineHot); setOp(lineC, Math.max(0, ease(prog(t, T.line, 0.6)) - lineHot) * 0.9);
@@ -299,14 +299,17 @@ export default function (env) {
       K(T.plan - 0.6, 40, { dx: -6.2, fy: 0.4, fz: -0.6, yaw: -22, pitch: 36, dist: 25, tx: 1190, ty: 580 }),
       K(T.wrong - 0.3, 40, { dx: -7.0, fy: 0.4, fz: -2.6, yaw: -26, pitch: 34, dist: 20, tx: 1200, ty: 600 }),
       K(T.surveyor + 1.5, 40, { dx: -6.8, fy: 0.4, fz: -2.6, yaw: -26, pitch: 34, dist: 21, tx: 1200, ty: 600 }),
-      K(T.bIn, 40, { dx: 0.6, fy: 1.1, fz: -2.2, yaw: -38, pitch: 22, dist: 17, tx: 1180, ty: 620 }),
-      K(T.foot - 0.3, 40, { dx: 0.8, fy: 1.9, fz: -2.2, yaw: -36, pitch: 20, dist: 21, tx: 1170, ty: 580 }),
-      K(T.rain - 0.6, 40, { dx: 0.6, fy: 1.1, fz: -2.2, yaw: -36, pitch: 26, dist: 16, tx: 1180, ty: 620 }),
-      K(T.eng + 1.0, 40, { dx: 0.6, fy: 1.2, fz: -2.2, yaw: -34, pitch: 25, dist: 17, tx: 1180, ty: 620 }),
+      K(T.bIn, 40, { dx: 0.6, fy: 1.1, fz: -2.2, yaw: -32, pitch: 25, dist: 17, tx: 1250, ty: 590 }),
+      K(T.foot - 0.3, 40, { dx: 0.8, fy: 1.9, fz: -2.2, yaw: -31, pitch: 23, dist: 21, tx: 1240, ty: 570 }),
+      K(T.rain - 0.6, 40, { dx: 0.6, fy: 1.1, fz: -2.2, yaw: -31, pitch: 28, dist: 16, tx: 1250, ty: 590 }),
+      K(T.collect - 0.5, 40, { dx: 0.5, fy: 1.0, fz: -2.5, yaw: -30, pitch: 42, dist: 16, tx: 1240, ty: 600 }),   // look over the wall: water piles up behind it
+      K(T.eng - 0.3, 40, { dx: 0.5, fy: 1.0, fz: -2.5, yaw: -30, pitch: 41, dist: 16.4, tx: 1240, ty: 600 }),
+      K(T.eng + 1.0, 40, { dx: 0.6, fy: 1.2, fz: -2.2, yaw: -30, pitch: 30, dist: 17, tx: 1250, ty: 590 }),
       K(T.gate, 40, { dx: 5.4, fy: 0.7, fz: -1.8, yaw: -28, pitch: 30, dist: 19, tx: 1180, ty: 600 }),
       K(T.posts - 0.3, 40, { dx: 5.2, fy: 1.0, fz: -1.4, yaw: -28, pitch: 26, dist: 18, tx: 1180, ty: 600 }),
       K(T.swing - 0.4, 40, { dx: 5.6, fy: 0.4, fz: -1.6, yaw: -22, pitch: 46, dist: 19, tx: 1180, ty: 600 }),
       K(T.width - 0.6, 40, { dx: 5.4, fy: 0.3, fz: 0.4, yaw: -20, pitch: 48, dist: 22, tx: 1180, ty: 560 }),
+      K(T.later - 0.3, 40, { dx: 5.4, fy: 0.3, fz: 0.4, yaw: -20, pitch: 48, dist: 21.5, tx: 1180, ty: 560 }),
       K(T.floor, 40, { dx: 5.0, fy: 0.6, fz: -1.4, yaw: -26, pitch: 34, dist: 19, tx: 1180, ty: 600 }),
       K(T.crack - 0.4, 40, { dx: 4.9, fy: 0.4, fz: -2.6, yaw: -26, pitch: 40, dist: 15.5, tx: 1180, ty: 610 }),
       K(T.box - 0.8, 40, { dx: 9.0, fy: 0.6, fz: -0.4, yaw: -26, pitch: 32, dist: 18, tx: 1170, ty: 600 }),

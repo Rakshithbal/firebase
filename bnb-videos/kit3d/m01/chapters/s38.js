@@ -141,7 +141,7 @@ export default function (env) {
     return { g, base, top }; });
   const ghost = block(0.9, UNIT, 0.9, ghostMat, { r: 0.03, at: V(0, yOf(5), 0) }); cols[0].g.add(ghost);
   // printed budget names (words only) + demo-values line
-  const labels = NAMES.map((s, i) => { const g = new THREE.Group(); const a = printText(s, { size: 0.42, weight: 600, spacing: 0.14, color: PAL.ink }); a.position.set(BX[i] + 0.4, 0.005, 1.35); const b = printText('BUDGET', { size: 0.17, weight: 500, spacing: 0.18, color: PP.label }); b.position.set(BX[i] + 0.4, 0.005, 1.85); g.add(a, b); root.add(g); return g; });
+  const labels = NAMES.map((s, i) => { const g = new THREE.Group(); const a = printText(s, { size: 0.42, weight: 600, spacing: 0.14, color: PAL.ink }); a.position.set(BX[i] + 0.4, 0.005, 0.88); const b = printText('BUDGET', { size: 0.17, weight: 500, spacing: 0.18, color: PP.label }); b.position.set(BX[i] + 0.4, 0.005, 1.33); g.add(a, b); root.add(g); return g; });
   const demo = printText('DEMO VALUES · NO AMOUNTS', { size: 0.17, weight: 500, spacing: 0.16, color: PP.label }); demo.position.set(BX[2] + SXO, 0.005, -0.9); root.add(demo);
   const setOp = (g, a) => { g.visible = a > 0.003; g.traverse((o) => { if (o.material) o.material.opacity = a; }); };
 
@@ -287,8 +287,8 @@ export default function (env) {
       WIDE(at('S38_4'), { dist: 34.5 }),
       KB(at('S38_5'), 1, { dx: BX[1] + 1.0, dist: 21, pitch: 30 }),
       KB(at('S38_9'), 1, { dx: BX[1] + 1.0, dist: 20, pitch: 30 }),
-      KB(at('S38_10') + 0.6, 1, { dx: BX[1] + 0.3, dist: 15.5, pitch: 36 }),
-      KB(tSame - 0.3, 1, { dx: BX[1] + 0.3, dist: 15, pitch: 36 }),
+      KB(at('S38_10') + 0.6, 1, { dx: BX[1] + 0.3, dist: 15.5, pitch: 36, ty: 550 }),
+      KB(tSame - 0.3, 1, { dx: BX[1] + 0.3, dist: 15, pitch: 36, ty: 550 }),
       WIDE(tSame + 0.9, { dist: 34 }),
       KB(tLow, 0, { dist: 19 }),
       KB(at('S38_17'), 0, { dist: 17.5 }),
@@ -296,12 +296,13 @@ export default function (env) {
       KB(at('S38_22'), 1, { dist: 17.5 }),
       KB(tHigh, 2, { dist: 19 }),
       KB(at('S38_26'), 2, { dist: 17.5 }),
-      KB(at('S38_29'), 2, { dx: BX[2] + 0.6, dist: 15.5, pitch: 25 }),
-      KB(at('S38_30'), 1, { dx: BX[1] + 0.6, fz: ZB + 0.7, dist: 17, pitch: 42 }),
-      KB(at('S38_33'), 1, { dx: BX[1] + 1.6, fz: ZB + 0.9, dist: 19.5, pitch: 40 }),
-      KB(at('S38_34'), 1, { dx: BX[1] + 1.0, fz: ZB + 0.7, dist: 17.5, pitch: 42 }),
+      KB(at('S38_29'), 2, { dx: BX[2] + 0.6, dist: 15.5, pitch: 25, ty: 570 }),
+      KB(at('S38_30'), 1, { dx: BX[1] + 0.6, fz: ZB + 0.7, dist: 17, pitch: 42, ty: 550 }),
+      KB(at('S38_33'), 1, { dx: BX[1] + 1.6, fz: ZB + 0.9, dist: 19.5, pitch: 40, ty: 570 }),
+      KB(at('S38_34'), 1, { dx: BX[1] + 1.0, fz: ZB + 0.7, dist: 17.5, pitch: 42, ty: 550 }),
       WIDE(at('S38_35'), { dist: 34 }),
       WIDE(tNext, { dist: 37, pitch: 29 }),
+      WIDE(Math.max(tNext + 1.3, tl.end('S38_37') + 0.05), { dx: 1.0, dist: 36.5, pitch: 29 }),
     ],
     heads: [
       [from, 'Same bathroom, three *budgets*.', 'Low, middle and high. Words only, no amounts.'],
