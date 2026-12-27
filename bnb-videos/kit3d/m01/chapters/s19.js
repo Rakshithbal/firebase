@@ -202,7 +202,7 @@ export default function (env) {
     { const p = W3(STO + 1.1, 0.1, ZB); lab(p, 60, -120, 'STEEL ON WET SOIL', 'red', vis(t, T.s13, T.soff + 0.5, 0.3, 0.3));
       lab(W3(STO + 1.1, 0.25, ZB), 60, -120, 'ON TIMBER BLOCKS', 'teal', vis(t, T.soil, T.s15, 0.3, 0.35)); }
     // S19_14: short on a pour day, crew waiting
-    lab(W3(STO + 3.5, 0.75, ZB + 0.1), 30, -150, 'SHORT ON A POUR DAY · TEAM WAITS', 'red', vis(t, T.short, T.cbuys, 0.3, 0.35));
+    lab(W3(STO + 3.5, 0.75, ZB + 0.1), -40, -150, 'SHORT ON A POUR DAY · TEAM WAITS', 'red', vis(t, T.short, T.cbuys, 0.3, 0.35));
     // S19_15–17: contractor buys — the quote names type · grade · qty (the orange idea, one column at a time)
     lab(sheetPoint(quote, 0.5, 1.0, 0.02), -40, -100, 'QUOTE · SAMPLE', 'label', vis(t, T.quote + 0.2, T.type, 0.3, 0.3));
     [[T.type, 1, 'TYPE'], [T.cgrade, 2, 'GRADE'], [T.cqty, 3, 'QTY']].forEach(([t0, c, s], i) => { const a = vis(t, t0, T.s18, 0.25, 0.4); if (a <= 0) return;
@@ -222,7 +222,7 @@ export default function (env) {
     { const a = vis(t, T.photo - 0.1, T.s26, 0.25, 0.4); if (a > 0) { const c = env.proj(W3((cartX(0, t) + cartX(1, t)) / 2, 0.25, 0)); const fw = 330, fh = 210, k = 1 + 0.08 * (1 - ease(prog(t, T.photo - 0.1, 0.35)));
       ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = COL.chalk; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(c[0] - fw * k / 2, c[1] - fh * k / 2, fw * k, fh * k, 22); ctx.stroke();
       ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0] + fw * k / 2 - 18, c[1], 6, 0, 7); ctx.stroke(); ctx.restore(); env.ring([c[0], c[1]], t, T.photo + 0.15, COL.chalk, 30, 190);
-      env.chip('PHOTO · BAGS + BARS VISIBLE', c[0], c[1] - fh / 2 - 34, { kind: 'label', a, align: 'center', size: 22 }); } }
+      env.chip('PHOTO · BAGS + BARS VISIBLE', c[0] + fw / 2 + 24, c[1] - fh / 2 + 24, { kind: 'label', a, align: 'left', size: 22 }); } }
     // S19_26–27: engineer (teal = who answers) + ticks on bags and bars
     { const a = vis(t, T.eng, T.s28, 0.3, 0.4); env.chip('GRADE + TYPE → ASK YOUR ENGINEER', 1180, 250, { kind: 'teal', a, size: 22 });
       [[0, T.bags, 0.5], [1, T.bars, 0.3]].forEach(([i, t0, y]) => { const b = vis(t, t0, T.s28, 0.3, 0.4); if (b <= 0) return; const q = env.proj(cartTop(i, t, y)); env.tick(q[0], q[1] - 28, 16, ease(prog(t, t0, 0.45)) * b, COL.teal); env.ring(q, t, t0, COL.teal, 8, 50); }); }

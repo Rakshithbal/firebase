@@ -215,7 +215,7 @@ export default function (env) {
     { const a = vis(t, at('S20_9', 'agreement'), at('S20_10'), 0.3, 0.4); env.chip('WHO PAYS? WRITE IT IN THE AGREEMENT', 1180, 840, { kind: 'teal', a, size: 24, align: 'center' }); }
     // storage
     tag(W3(-3.95, TOP + 1.1, -3.6), 70, -130, 'LOCKABLE SHED', 'label', vis(t, tShed + 0.5, at('S20_14'), 0.3, 0.4));
-    tag(W3(-4.0, TOP + 0.5, -3.4), -80, -60, 'OFF THE GROUND · DRY', 'teal', vis(t, tDry, at('S20_14'), 0.3, 0.4));
+    tag(W3(-4.0, TOP + 0.4, -3.4), 70, 150, 'OFF THE GROUND · DRY', 'teal', vis(t, tDry, at('S20_14'), 0.3, 0.4));
     { const a = vis(t, tLost + 0.25, at('S20_14'), 0.3, 0.4); if (a > 0) { const q = env.proj(W3(-2.45, TOP + 0.15, -1.55)); env.cross(q[0], q[1] - 30, 16, a, COL.red);
       tag(W3(-2.45, TOP + 0.15, -1.55), 80, -110, 'LOST BAGS ADD UP', 'red', a); } }
     // marking
@@ -229,13 +229,13 @@ export default function (env) {
     { const a = vis(t, tPool + 0.6, tEng + 0.6, 0.3, 0.4); if (a > 0) { const p = W3((PX0 + PX1) / 2, 0.36, (PZ0 + PZ1) / 2); env.ring(env.proj(p), t, tPool + 0.6, COL.red, 10, 70); tag(p, 90, 100, 'PIT FILLS WITH WATER', 'red', a); } }
     { const a = vis(t, tEng, at('S20_23'), 0.3, 0.4); env.chip('ASK YOUR ENGINEER WHEN TO START', 1180, 250, { kind: 'teal', a, size: 24 }); env.chip('YOUR PLOT · YOUR SOIL', 1180, 310, { kind: 'label', a: a * ease(prog(t, at('S20_22', 'plot'), 0.4)), size: 24 }); }
     { const a = vis(t, tRush, tProt - 0.2, 0.3, 0.4); if (a > 0) { env.chip("DON'T RUSH TO BEAT THE WEATHER", 1180, 250, { kind: 'red', a, size: 24 }); } }
-    { const a = vis(t, tProt + 0.5, at('S20_26'), 0.3, 0.4); if (a > 0) tag(W3(PX1 + 0.1, TOP + 0.05, PZ1), 90, -120, 'COVER OPEN PITS', 'teal', a); env.chip('PITS · STEEL · FRESH CONCRETE → ASK YOUR ENGINEER', 1180, 250, { kind: 'teal', a: a * ease(prog(t, at('S20_25', 'steel'), 0.4)), size: 24 }); }
+    { const a = vis(t, tProt + 0.5, at('S20_26'), 0.3, 0.4); if (a > 0) tag(W3(PX1 + 0.1, TOP + 0.05, PZ1), 90, -120, 'COVER OPEN PITS', 'teal', a); { const a2 = a * ease(prog(t, at('S20_25', 'steel'), 0.4)); env.chip('PITS · STEEL · FRESH CONCRETE', 1180, 250, { kind: 'teal', a: a2, size: 24 }); env.chip('ASK YOUR ENGINEER HOW', 1180, 310, { kind: 'teal', a: a2, size: 24 }); } }
     // board + kit
     tag(sheetPoint(bsheet, 0.5, 1.0, 0.03), 40, -170, 'SITE BOARD · IF REQUIRED', 'label', vis(t, tBoard + 0.5, at('S20_29'), 0.3, 0.4));
     tag(W3(-2.35, TOP + 0.34, -1.35), 70, -120, 'FIRST-AID KIT', 'label', vis(t, tKit + 0.4, at('S20_29'), 0.3, 0.4));
     // wrap: part 4 complete
-    [['contract', 'CONTRACT'], ['money', 'MONEY'], ['site', 'SITE']].forEach(([w, s], i) => { const t0 = at('S20_30', w); const a = vis(t, t0, end(to) + 0.1, 0.3, 0.3); if (a <= 0) return;
-      const x = 1180 + i * 230, y = 250; const cw = env.chip(s, x, y, { kind: 'teal', a, size: 24 }); env.tick(x + cw + 24, y, 16, a * ease(prog(t, t0 + 0.2, 0.4)), COL.teal); });
+    { let x = 1180; [['contract', 'CONTRACT'], ['money', 'MONEY'], ['site', 'SITE']].forEach(([w, s]) => { const t0 = at('S20_30', w); const a = vis(t, t0, end(to) + 0.1, 0.3, 0.3); const y = 250;
+      const cw = env.chip(s, x, y, { kind: 'teal', a, size: 24 }) || s.length * 22 + 31; env.tick(x + cw + 24, y, 16, a * ease(prog(t, t0 + 0.2, 0.4)), COL.teal); x += cw + 72; }); }
     tag(W3(HX0, TOP + 0.32, (HZ0 + HZ1) / 2), -70, -120, 'NEXT · BELOW THE GROUND', 'orange', vis(t, tNext + 0.2, to + 0.1, 0.3, 0.3));
   }
 
