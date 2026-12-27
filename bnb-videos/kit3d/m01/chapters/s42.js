@@ -254,9 +254,9 @@ export default function (env) {
     labels.forEach((s, i) => op(s, on ? 0.95 * ease(prog(t, T.room + i * 0.25, 0.5)) : 0));
     doors.forEach((p, i) => { const a = live ? 80 * ease(prog(t, T.open + i * 0.18, 0.6)) * (1 - ease(prog(t, T.lock + i * 0.18, 0.7))) : 0; p.rotation.y = p.userData.r0 + a * Math.PI / 180; });
     { const a = live ? vis(t, T.clock - 0.2, T.s9 + 0.3, 0.6, 0.5) : 0; path.visible = a > 0.01; path.children.forEach((m) => (m.material.opacity = 0.999 * a)); }
-    pins.forEach((g, i) => { const first = live && t < T.s9 + 0.6, second = live && t >= T.again && t < to - 0.3;
+    pins.forEach((g, i) => { const first = live && t < T.s9 + 0.6, second = live && t >= T.again && t < T.s35 + 1.2;
       if (first) { pop(g, t, pinT[i] - 0.1, 0.45, 0.6); g.scale.setScalar(Math.max(0.001, 1 - ease(prog(t, T.s9 + 0.1, 0.5)))); pinHead[i].material = t < T.s9 ? M.orange : brass; }
-      else if (second) { pop(g, t, pinT2[i], 0.45, 0.6); g.scale.setScalar(Math.max(0.001, 1 - ease(prog(t, to - 0.8, 0.5)))); pinHead[i].material = tealMat; }
+      else if (second) { pop(g, t, pinT2[i], 0.45, 0.6); g.scale.setScalar(Math.max(0.001, 1 - ease(prog(t, T.s35 + 0.6, 0.5)))); pinHead[i].material = tealMat; }
       else g.visible = false; });
     // ---- tile section + coin ----
     { const end = ease(prog(t, T.s13 + 0.1, 0.5)); spec.visible = live && t >= T.s9 - 0.2 && end < 0.999;
@@ -307,12 +307,12 @@ export default function (env) {
     const L = env.leader, proj = env.proj;
     // tools + sheet
     [[pencil, T.pencil, 'PENCIL', -1, 0.1], [torch, T.torch, 'TORCH', 1, 0.25], [phone, T.phone, 'PHONE', 1, 0.06]].forEach(([o, t0, s, side, y], i) =>
-      L(W3(o.position.x, y, o.position.z), { dx: side * (50 + i * 10), dy: i === 2 ? 90 : -110 - i * 30 }, s, { side }, vis(t, t0 + 0.25, T.s5, 0.3, 0.35)));
-    L(sheetPoint(snagSheet, 0.5, 1.0, 0.02), { dx: 60, dy: -90 }, 'SNAG LIST', { side: 1, sub: 'THINGS TO FIX' }, vis(t, T.snag + 0.5, T.s5, 0.3, 0.35));
+      L(W3(o.position.x, y, o.position.z), { dx: side * (50 + i * 10), dy: i === 2 ? 90 : -110 - i * 30 }, s, { side }, vis(t, t0 + 0.25, T.s4 + 1.6, 0.3, 0.35)));
+    L(sheetPoint(snagSheet, 0.5, 1.0, 0.02), { dx: 60, dy: -90 }, 'SNAG LIST', { side: 1, sub: 'THINGS TO FIX' }, vis(t, T.snag + 0.5, T.s4 + 1.6, 0.3, 0.35));
     env.chip('WHILE THE BUILDER IS STILL ON SITE', 1180, 250, { kind: 'chalk', a: vis(t, T.site - 0.3, T.s5, 0.3, 0.35), size: 24 });
     // plan: start at the door, pins numbered in walk order, door checks
     L(W3(-7.35, WC, -0.5), { dx: -40, dy: 120 }, 'START AT THE DOOR', { side: -1, sub: 'CLOCKWISE' }, vis(t, T.clock + 0.2, T.open, 0.3, 0.35));
-    { const a1 = live2(t) ? 1 : 0; const pa = vis(t, T.clock, T.s9 + 0.3, 0.3, 0.3), pb = vis(t, T.again - 0.2, to - 0.4, 0.3, 0.3);
+    { const a1 = live2(t) ? 1 : 0; const pa = vis(t, T.clock, T.s9 + 0.3, 0.3, 0.3), pb = vis(t, T.again - 0.2, T.s35 + 1.0, 0.3, 0.3);
       PINS.forEach(([x, z], i) => { const q = proj(W3(x, WC + 0.5, z));
         const a = a1 * Math.max(pa * ease(prog(t, pinT[i] + 0.2, 0.3)), pb * ease(prog(t, pinT2[i] + 0.3, 0.3))); if (a <= 0.01) return;
         const kind = t < T.s9 ? 'orange' : t >= T.again - 0.4 ? 'teal' : 'label'; env.chip(String(i + 1), q[0] - 9, q[1] - 22, { kind, a, size: 24 });
@@ -331,7 +331,7 @@ export default function (env) {
     L(W3(SXB + 0.7, yTop(0.7), ZF), { dx: 70, dy: -90 }, 'WHERE DOES IT GO?', { side: 1 }, vis(t, T.run + 0.4, T.s13, 0.3, 0.35));
     // electrics + sink
     [['LIGHTS', T.light, 0.98], ['FANS', T.fan, 0.68], ['SOCKETS', T.socket, 0.38]].forEach(([s, t0, y], i) => L(W3(2.5 - 0.75, y, ZF), { dx: -60, dy: -40 - i * 10 }, s, { side: -1 }, vis(t, t0 + 0.1, T.s15 + 0.5, 0.3, 0.35)));
-    L(W3(4.0, 0.66, ZF + 0.08), { dx: 40, dy: -200 }, 'MAIN BOARD LABELLED?', { side: 1 }, vis(t, T.board, T.s16, 0.3, 0.35));
+    L(W3(4.0, 0.66, ZF + 0.08), { dx: 40, dy: -200 }, 'MAIN BOARD LABELLED?', { side: 1 }, vis(t, T.board, T.taps, 0.3, 0.35));
     L(W3(5.6, 1.0, ZF - 0.1), { dx: 50, dy: -110 }, 'EVERY TAP AND FLUSH', { side: 1 }, vis(t, T.taps, T.sinkw, 0.3, 0.3));
     { const q = W3(5.6, 0.4, ZF); env.ring(proj(q), t, T.drips + 0.2, COL.red, 8, 60); L(q, { dx: 70, dy: -150 }, 'DRIPS UNDER THE SINK?', { side: 1, color: COL.red }, vis(t, T.sinkw + 0.1, T.s16, 0.3, 0.35)); }
     // cracks: the hairline (left wall), numbered section layers on its cut end
@@ -343,7 +343,7 @@ export default function (env) {
     L(W3(7.22, 0.56, ZFACE), { dx: -70, dy: -120 }, 'WIDE', { side: -1, num: 1, color: COL.red }, vis(t, T.wide + 0.3, rOut, 0.3, 0.35));
     L(W3(...ptAt(WCP, uMark), ZFACE), { dx: -90, dy: 80 }, 'KEEPS GROWING', { side: -1, num: 2, color: COL.red }, vis(t, T.grow + 0.3, rOut, 0.3, 0.35));
     L(W3(7.02, 1.8, ZCOL), { dx: 60, dy: -50 }, 'IN BEAM · COLUMN · SLAB', { side: 1, num: 3, color: COL.red }, vis(t, T.beams + 0.3, rOut, 0.3, 0.35));
-    L(W3(8.55, 1.5, ZFACE), { dx: 80, dy: -110 }, 'AT DOOR + WINDOW CORNERS', { side: 1, num: 4, color: COL.red }, vis(t, T.corners + 0.2, rOut, 0.3, 0.35));
+    L(W3(8.55, 1.5, ZFACE), { dx: 100, dy: 330 }, 'AT DOOR + WINDOW CORNERS', { side: -1, num: 4, color: COL.red }, vis(t, T.corners + 0.2, rOut, 0.3, 0.35));
     // mark both ends + date, photo with scale, past the mark, show your engineer
     { const a = vis(t, T.date - 0.1, T.s27 + 1.0, 0.3, 0.4); [WCP[0], tipMark].forEach(([x, y], i) => { const q = proj(W3(x, y, ZFACE)); env.chip('DATE ____', q[0] + (i ? -190 : -230), q[1] + (i ? 30 : -100), { kind: 'chalk', a: a * ease(prog(t, T.date + i * 0.3, 0.35)), size: 24 }); }); }
     L(W3(7.4, 0.7, ZFACE), { dx: 80, dy: -120 }, 'MARK BOTH ENDS', { side: 1, sub: 'PENCIL' }, vis(t, T.ends + 0.2, T.photo, 0.3, 0.3));
@@ -364,8 +364,8 @@ export default function (env) {
     L(W3(0.6 + SW * 0.4, 0.02, 3.1 - SD * 0.3), { dx: 60, dy: -200 }, 'FIX BY', { side: 1, sub: 'A DATE FOR EACH ITEM' }, vis(t, T.fixdate, T.s33 + 0.3, 0.3, 0.35));
     // walk again → items fixed · bridge
     env.chip('ITEMS FIXED', 1180, 250, { kind: 'teal', a: vis(t, T.fixed, T.s35, 0.3, 0.35), size: 24 });
-    L(W3(10.2, 0.45, 1.7), { dx: 40, dy: -120 }, 'LAST PAYMENT', { side: 1 }, vis(t, T.payment, to, 0.3, 0.3));
-    L(W3(10.2, 0.1, 2.9), { dx: 60, dy: -60 }, 'PAPERS FOR LIFE', { side: 1 }, vis(t, T.papers + 0.2, to, 0.3, 0.3));
+    L(W3(10.2, 0.45, 1.7), { dx: -50, dy: 50 }, 'LAST PAYMENT', { side: -1 }, vis(t, T.payment, to, 0.3, 0.3));
+    L(W3(10.2, 0.1, 2.9), { dx: -60, dy: 70 }, 'PAPERS FOR LIFE', { side: -1 }, vis(t, T.papers + 0.2, to, 0.3, 0.3));
   }
   const live2 = (t) => t >= from && t < to;
 
@@ -377,7 +377,7 @@ export default function (env) {
       KK(from, { dx: -3.0, fy: 0.5, fz: -0.4, yaw: -26, pitch: 32, dist: 30, tx: 1190, ty: 570 }),
       KK(T.walk, { dx: -3.2, fy: 0.5, fz: -0.2, yaw: -26, pitch: 31, dist: 28.5, tx: 1190, ty: 570 }),
       KK(T.pencil - 0.3, { dx: -4.9, fy: 0.3, fz: ZF - 0.1, yaw: -22, pitch: 30, dist: 13, tx: 1200, ty: 600 }),
-      KK(T.s4 + 1.0, { dx: -4.7, fy: 0.3, fz: ZF - 0.2, yaw: -22, pitch: 29, dist: 12.2, tx: 1200, ty: 600 }),
+      KK(T.s5 - 1.4, { dx: -4.7, fy: 0.3, fz: ZF - 0.2, yaw: -22, pitch: 29, dist: 12.2, tx: 1200, ty: 600 }),
       KK(T.s5, { dx: -5.0, fy: 0.3, fz: -2.65, yaw: -18, pitch: 54, dist: 19, tx: 1180, ty: 560 }),
       KK(T.s8 + 1.2, { dx: -5.0, fy: 0.3, fz: -2.65, yaw: -18, pitch: 54, dist: 17.5, tx: 1180, ty: 560 }),
       KK(T.s9, { dx: SXT + 0.2, fy: 0.3, fz: ZF, yaw: -20, pitch: 24, dist: 10.5, tx: 1220, ty: 610 }),
@@ -389,12 +389,12 @@ export default function (env) {
       KK(T.s19, { dx: 7.7, fy: 1.0, fz: -1.8, yaw: -20, pitch: 12, dist: 12.5, tx: 1170, ty: 580 }),
       KK(T.s23, { dx: 7.2, fy: 0.5, fz: -1.8, yaw: -16, pitch: 10, dist: 8.2, tx: 1160, ty: 560 }),
       KK(T.s27, { dx: 7.4, fy: 0.7, fz: -1.8, yaw: -18, pitch: 11, dist: 9.6, tx: 1160, ty: 580 }),
-      KK(T.s28, { dx: 7.6, fy: 0.2, fz: ZF, yaw: -22, pitch: 36, dist: 11, tx: 1190, ty: 600 }),
+      KK(T.s28, { dx: 7.6, fy: 0.2, fz: ZF, yaw: -22, pitch: 57, dist: 11, tx: 1250, ty: 580 }),   // steeper: the cut walls behind stay out of the text column
       KK(T.s30, { dx: 2.6, fy: 0.0, fz: 3.1, yaw: -12, pitch: 58, dist: 14.5, tx: 1190, ty: 580 }),
       KK(T.s33 - 0.4, { dx: 2.7, fy: 0.0, fz: 3.1, yaw: -12, pitch: 58, dist: 14, tx: 1190, ty: 580 }),
       KK(T.again + 0.4, { dx: -5.0, fy: 0.3, fz: -2.65, yaw: -18, pitch: 50, dist: 19, tx: 1180, ty: 560 }),
-      KK(T.s35, { dx: 2.0, fy: 0.5, fz: -0.3, yaw: -24, pitch: 32, dist: 31, tx: 1190, ty: 570 }),
-      KK(Math.max(T.s35 + 1.4, tl.end('S42_35') + 0.2), { dx: 2.4, fy: 0.5, fz: -0.3, yaw: -24, pitch: 32, dist: 30, tx: 1190, ty: 570 }),
+      KK(T.s35, { dx: 3.6, fy: 0.5, fz: -0.3, yaw: -24, pitch: 32, dist: 31, tx: 1190, ty: 570 }),
+      KK(Math.max(T.s35 + 1.4, tl.end('S42_35') + 0.2), { dx: 4.0, fy: 0.5, fz: -0.3, yaw: -24, pitch: 32, dist: 30, tx: 1190, ty: 570 }),
     ],
     heads: [
       [from, 'Walk it before the *keys*.', 'Slowly, with a pencil, a torch and a phone.'],

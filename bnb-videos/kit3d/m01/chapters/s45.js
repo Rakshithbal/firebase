@@ -183,10 +183,18 @@ export default function (env) {
       env.chip('AND YOUR ADVOCATE', 1180, 350, { kind: 'teal', a: a * ease(prog(t, tConfirm + 0.4, 0.5)), size: 26 });
       env.tick(1150, 282, 20, a * ease(prog(t, at('S45_45', 'engineer'), 0.4)), COL.teal); env.tick(1150, 350, 20, a * ease(prog(t, at('S45_45', 'advocate'), 0.4)), COL.teal); } }
     // the line: station 45 back toward 01
-    { const a = vis(t, tPull + 1.5, tConfirm - 0.2, 0.5, 0.4); if (a > 0) { const q = env.proj(V(X + HX, YP + 0.4, HZ)); env.chip('STATION 45 · THE FINISHED HOUSE', q[0], q[1] - 40, { a, align: 'center', size: 14 }); } }
+    { const a = vis(t, tPull + 1.5, tConfirm - 0.2, 0.5, 0.4); if (a > 0) { const q = env.proj(V(X + HX, YP + 0.4, HZ)); env.chip('STATION 45 · THE FINISHED HOUSE', q[0], q[1] + 120, { a, align: 'center', size: 14 }); } }
   }
 
   const HF = HX;
+  // wide pull-back as one continuous dolly: mid keys keep every gap ≤ 6 s, so full.js never inserts a hold inside the move
+  const pullKeys = () => { const P = [K(tPull, 45, { dx: HF - 1.5, fy: 1.0, fz: -1.2, yaw: -26, pitch: 29, dist: 30, tx: 1180, ty: 600 }),
+      K(at('S45_44'), 45, { dx: -16, fy: 0.0, fz: -1.5, yaw: -24, pitch: 30, dist: 70, tx: 1180, ty: 560 }),
+      K(at('S45_46'), 45, { dx: -28, fy: 0.0, fz: -1.5, yaw: -23, pitch: 31, dist: 96, tx: 1180, ty: 560 }),
+      K(to, 45, { dx: -30, fy: 0.0, fz: -1.5, yaw: -23, pitch: 31, dist: 100, tx: 1180, ty: 560 })];
+    const out = [P[0]]; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.ceil((b.t - a.t) / 5.5);
+      for (let k = 1; k < n; k++) { const u = k / n, m = {}; Object.keys(b).forEach((f) => (m[f] = typeof b[f] === 'number' ? lerp(a[f], b[f], u) : b[f])); out.push(m); } out.push(b); }
+    return out; };
   return {
     from, to, update, draw,
     verbs: ['STACK', 'SNAP', 'HOLD'],
@@ -198,10 +206,7 @@ export default function (env) {
       K(tR[6], 45, { dx: HF, fy: 1.2, fz: -1.2, yaw: -26, pitch: 27.5, dist: 21.5, tx: 1160, ty: 610 }),
       K(tR[8], 45, { dx: HF, fy: 1.3, fz: -1.2, yaw: -26, pitch: 27, dist: 20.5, tx: 1160, ty: 610 }),
       K(tTen, 45, { dx: HF + 0.2, fy: 1.1, fz: -1.0, yaw: -26, pitch: 29, dist: 24, tx: 1170, ty: 610 }),
-      K(tPull, 45, { dx: HF - 1.5, fy: 1.0, fz: -1.2, yaw: -26, pitch: 29, dist: 30, tx: 1180, ty: 600 }),
-      K(at('S45_44'), 45, { dx: -16, fy: 0.0, fz: -1.5, yaw: -24, pitch: 30, dist: 70, tx: 1180, ty: 560 }),
-      K(at('S45_46'), 45, { dx: -28, fy: 0.0, fz: -1.5, yaw: -23, pitch: 31, dist: 96, tx: 1180, ty: 560 }),
-      K(to, 45, { dx: -30, fy: 0.0, fz: -1.5, yaw: -23, pitch: 31, dist: 100, tx: 1180, ty: 560 }),
+      ...pullKeys(),
     ],
     heads: [
       [from, 'From empty plot to *keys*.', 'We started with an empty plot. Now there is a house, and a set of keys.'],

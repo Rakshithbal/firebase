@@ -161,7 +161,7 @@ export default function (env) {
       lockBody.material = t < T.agree ? M.orange : calm; const o = ease(prog(t, T.unlock, 0.35)); shG.position.y = 0.12 * o; shG.rotation.y = 1.4 * ease(prog(t, T.unlock + 0.2, 0.3)); }
     // agreement
     grow(agree, prog(tt, T.agree - 0.35, 0.35)); setAngle(agree, 80 * ease(prog(tt, T.agree, 0.9)));
-    agreeEdge.visible = t >= T.agree; agreeEdge.material = t < T.check ? M.orange : calm;
+    agreeEdge.visible = t >= T.agree; agreeEdge.material = t < T.hold ? M.orange : calm;
     // checklist
     grow(check, prog(tt, T.check - 0.35, 0.35)); setAngle(check, 78 * ease(prog(tt, T.check, 0.85)));
     checkEdge.visible = t >= T.check; checkEdge.material = t < T.papers ? M.orange : calm;
@@ -200,8 +200,8 @@ export default function (env) {
     L(sheetPoint(agree, 0.5, 1.0, 0.05), { dx: 50, dy: -100 }, 'YOUR AGREEMENT', { side: 1 }, vis(t, T.agree + 0.5, T.final - 0.1, 0.3, 0.3));
     L(sheetPoint(agree, 0.85, 0.47, 0.05), { dx: 130, dy: -60 }, 'FINAL STAGE?', { side: 1, sub: 'WHAT DOES IT SAY?' }, vis(t, T.final, T.hold - 0.1, 0.3, 0.3));
     // held back + defect period (printed dividers in the last cell)
-    L(V(X + (D1 + D2) / 2 - 0.08, 0.04, BZ - BH / 2), { dx: 40, dy: -190 }, 'HELD BACK', { side: 1, sub: 'UNTIL THE SNAG LIST IS CLOSED' }, vis(t, T.hold + 0.3, T.check, 0.3, 0.4));
-    L(V(X + (D2 + LX0 + LW) / 2, 0.04, BZ + BH / 2), { dx: 70, dy: 70 }, 'DEFECT PERIOD', { side: 1, sub: 'SOME KEEP A SMALLER PART AFTER HANDOVER' }, vis(t, T.small + 0.3, T.check, 0.3, 0.4));
+    L(V(X + (D1 + D2) / 2 - 0.08, 0.04, BZ - BH / 2), { dx: 10, dy: -190 }, 'HELD BACK', { side: -1, sub: 'UNTIL THE SNAG LIST IS CLOSED' }, vis(t, T.hold + 0.3, T.check, 0.3, 0.4));
+    L(V(X + (D2 + LX0 + LW) / 2, 0.04, BZ + BH / 2), { dx: -60, dy: 160 }, 'DEFECT PERIOD', { side: -1, sub: 'A SMALLER PART, AFTER HANDOVER' }, vis(t, T.small + 0.3, T.check, 0.3, 0.4));
     // snag list closed: a chip by the padlock, label until the snags are fixed, then teal
     { const q = env.proj(lockP); const a = vis(t, T.snag, T.pay + 0.8, 0.3, 0.4); env.chip('SNAG LIST CLOSED', q[0] - 60, q[1] - 70, { kind: t < T.c1 + 0.2 ? 'label' : 'teal', a, size: 24, align: 'right' }); }
     // follow yours · says nothing? ask your advocate (teal)
@@ -233,7 +233,7 @@ export default function (env) {
   }
 
   const wideK = (t, o = {}) => K(t, N, Object.assign({ dx: 0.4, fy: 0.6, fz: -0.4, yaw: -22, pitch: 32, dist: 38, tx: 1200, ty: 580 }, o));
-  const docK = (t, dx, o = {}) => K(t, N, Object.assign({ dx, fy: 0.85, fz: ZB + 0.5, yaw: -26, pitch: 25, dist: 17.5, tx: 1180, ty: 570 }, o));
+  const docK = (t, dx, o = {}) => K(t, N, Object.assign({ dx, fy: 0.85, fz: ZB + 0.5, yaw: -26, pitch: 25, dist: 17.5, tx: 1240, ty: 570 }, o));
   const barK = (t, o = {}) => K(t, N, Object.assign({ dx: bx(3), fy: 0.3, fz: BZ - 0.6, yaw: -22, pitch: 40, dist: 17, tx: 1150, ty: 560 }, o));
   return {
     from, to, update, draw,

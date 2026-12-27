@@ -188,7 +188,9 @@ export default function (env) {
       for (let i = 1; i < stops.length; i++) x = lerp(x, stops[i][1], ease(prog(t, stops[i][0] - 0.2, 1.0)));
       const a = vis(t, tYear + 0.3, tSeason + 0.3, 0.4, 0.5); nowM.visible = a > 0.02; nowM.scale.setScalar(Math.max(0.001, a)); nowM.position.set(x, 0.03, AZ - 0.25); }
     // rows
-    befRows.forEach((r) => { const a = ease(prog(t, r.t0 - 0.1, 0.45)); setOp(r.g, a); r.g.position.z = 0.12 * (1 - a); setOp(r.tk, ease(prog(t, r.t1, 0.35))); });
+    // BEFORE THE RAINS rows sit under the text column while the camera reads the rain plan: dim them for that beat
+    const befDim = 1 - 0.82 * vis(t, tSpots[0] - 0.8, tGoes, 0.5, 0.5);
+    befRows.forEach((r) => { const a = ease(prog(t, r.t0 - 0.1, 0.45)); setOp(r.g, a * befDim); r.g.position.z = 0.12 * (1 - a); setOp(r.tk, ease(prog(t, r.t1, 0.35)) * befDim); });
     setOp(planHead, ease(prog(t, tWalk - 0.1, 0.45))); { const a = ease(prog(t, tWalk, 0.6)); plan.visible = a > 0.003; plan.material.opacity = a; }
     spots.forEach((s, i) => { const a = ease(prog(t, tSpots[i] - 0.05, 0.4)); s.visible = a > 0.003; s.material.opacity = a; });
     { const a = ease(prog(t, tDamp, 0.7)); blot.visible = a > 0.003; blot.material.opacity = a; }
@@ -243,7 +245,7 @@ export default function (env) {
     L(H(0.6, YT + 0.4, 0), { dx: 60, dy: -110 }, 'FIRST HEAVY RAIN', { side: 1, sub: 'WALK THE HOUSE' }, vis(t, tRain + 0.4, tSpots[0] - 0.3, 0.3, 0.35));
     const SPN = ['CEILINGS', 'WALL CORNERS', 'WINDOW EDGES', 'WALLS BEHIND BATHROOMS'], SPD = [{ dx: -80, dy: 90 }, { dx: 120, dy: -50 }, { dx: 130, dy: 50 }, { dx: -90, dy: 100 }];
     spotP.forEach((p, i) => L(p.clone().add(V(X, 0, 0)), SPD[i], SPN[i], { side: SPD[i].dx < 0 ? -1 : 1 }, vis(t, tSpots[i] + 0.25, tDamp - 0.1, 0.3, 0.3)));
-    L(T(PX0 + 0.42 * PW, PZ0 + 0.8 * PD), { dx: 70, dy: 150 }, 'DAMP PATCH · PEELING PAINT · MUSTY SMELL', { side: 1 }, vis(t, tDamp + 0.4, tGoes, 0.3, 0.35));
+    L(T(PX0 + 0.42 * PW, PZ0 + 0.8 * PD), { dx: 70, dy: 150 }, 'DAMP PATCH', { side: 1, sub: 'PEELING PAINT · MUSTY SMELL' }, vis(t, tDamp + 0.4, tGoes, 0.3, 0.35));
     L(T(1.8, PZ0 + 1.3), { dx: 30, dy: 110 }, 'PHOTO + DATE', { side: 1 }, vis(t, tPhoto + 0.3, tAfter, 0.3, 0.3));
     L(T(3.3, PZ0 + 1.3), { dx: 30, dy: 110 }, 'THE DAY AFTER · LOOK AGAIN', { side: 1 }, vis(t, tAgain + 0.1, tGoes, 0.3, 0.35));
     // where water gets in (on the model)
@@ -252,9 +254,9 @@ export default function (env) {
     { const a = vis(t, tPaint, tMarked, 0.3, 0.4); const x = 1180, y = 250; const w = env.chip('JUST PAINT OVER IT', x, y, { kind: 'red', a, size: 24 }); env.cross(x + w + 26, y, 13, a * ease(prog(t, tPaint + 0.3, 0.3)), COL.red, 4);
       const b = vis(t, tSource - 0.5, tMarked, 0.3, 0.4); env.chip('FIX THE SOURCE FIRST', x, y + 62, { kind: 'teal', a: b, size: 24 }); env.chip('ENGINEER / WATERPROOFING CONTRACTOR', x, y + 118, { kind: 'teal', a: vis(t, tShow + 0.2, tMarked, 0.3, 0.4), size: 20 }); }
     // the marked crack
-    { const a = vis(t, tMarked + 0.1, tDoors, 0.3, 0.35); if (a > 0) { env.ring(H(0.72, PH + 0.6, FZ), t, tMarked, COL.orange, 10, 80); L(H(0.72, PH + 0.75, FZ), { dx: 80, dy: -140 }, 'THE CRACK YOU MARKED', { side: 1, sub: 'PENCIL MARKS AT BOTH ENDS' }, a); } }
+    { const a = vis(t, tMarked + 0.1, tDoors, 0.3, 0.35); if (a > 0) { env.ring(H(0.72, PH + 0.6, FZ), t, tMarked, COL.orange, 10, 80); L(H(0.72, PH + 0.75, FZ), { dx: 80, dy: -140 }, 'THE CRACK YOU MARKED', { side: 1, sub: 'PENCIL MARKS AT BOTH ENDS' }, a * (1 - ease(prog(t, tGrows, 0.3)))); } }
     env.chip('SOME MOVEMENT AS THE HOUSE SETTLES AND DRIES', 1180, 250, { kind: 'label', a: vis(t, tSettle - 0.2, tGrows, 0.3, 0.35), size: 22 });
-    L(H(0.75, PH + 0.28, FZ), { dx: -90, dy: 90 }, 'GROWS · OR A NEW CRACK', { side: -1, sub: 'GOES STRAIGHT TO YOUR ENGINEER', color: COL.teal }, vis(t, tGrows + 0.3, tDoors, 0.3, 0.35));
+    L(H(0.75, PH + 0.28, FZ), { dx: 250, dy: -80 }, 'GROWING OR NEW?', { side: 1, sub: 'TO YOUR ENGINEER', color: COL.teal }, vis(t, tGrows + 0.3, tDoors, 0.3, 0.35));
     // doors
     L(H(0.05, PH + 0.6, FZ - 0.06), { dx: -80, dy: -140 }, 'DOORS MAY STICK', { side: -1, sub: 'WOOD TAKES IN MOISTURE' }, vis(t, tStick, tAfterS - 0.2, 0.3, 0.35));
     { const a = vis(t, tAfterS + 0.3, tSnag, 0.3, 0.35); if (a > 0) { const q = env.proj(T(AX0 + 0.15, RZ(4))); env.ring(q, t, tDuring + 0.2, COL.teal, 10, 60); } }
@@ -276,14 +278,15 @@ export default function (env) {
       K(tSump - 0.2, N, { dx: HX - 1.3, fy: 1.1, fz: HZ + 0.6, yaw: -28, pitch: 30, dist: 20, tx: 1180, ty: 600 }),
       K(tPlumber + 0.8, N, { dx: HX - 1.2, fy: 1.1, fz: HZ + 0.6, yaw: -28, pitch: 30, dist: 19.5, tx: 1180, ty: 600 }),
       K(tRain - 0.2, N, { dx: HX - 0.4, fy: 1.2, fz: HZ + 0.6, yaw: -26, pitch: 26, dist: 22, tx: 1180, ty: 600 }),
-      K(tSpots[0] - 0.5, N, { dx: 0.5, fy: 0.0, fz: 4.7, yaw: -10, pitch: 52, dist: 20, tx: 1260, ty: 540 }),
-      K(tAgain + 0.6, N, { dx: 0.7, fy: 0.0, fz: 4.7, yaw: -10, pitch: 52, dist: 19.5, tx: 1260, ty: 540 }),
+      K(tSpots[0] - 0.5, N, { dx: 0.7, fy: 0.0, fz: 4.7, yaw: -10, pitch: 56, dist: 18.5, tx: 1340, ty: 550 }),   // BEFORE THE RAINS list kept out of the text column
+      K(tAgain + 0.6, N, { dx: 0.9, fy: 0.0, fz: 4.7, yaw: -10, pitch: 56, dist: 18, tx: 1340, ty: 550 }),
       K(tGoes - 0.2, N, { dx: HX - 2.6, fy: 1.2, fz: HZ + 0.2, yaw: -34, pitch: 22, dist: 15, tx: 1200, ty: 600 }),
       K(tSource, N, { dx: HX - 2.4, fy: 1.2, fz: HZ + 0.2, yaw: -34, pitch: 22, dist: 15.5, tx: 1200, ty: 600 }),
       K(tMarked - 0.3, N, { dx: HX + 0.6, fy: 0.95, fz: HZ + 1.5, yaw: -20, pitch: 18, dist: 13, tx: 1180, ty: 620 }),
       K(tDoors, N, { dx: HX + 0.2, fy: 0.9, fz: HZ + 1.5, yaw: -20, pitch: 18, dist: 13.5, tx: 1180, ty: 620 }),
       K(tAfterS - 0.4, N, { dx: 7.2, fy: 0.0, fz: 4.2, yaw: -12, pitch: 50, dist: 18, tx: 1230, ty: 540 }),
-      K(tSnag - 0.2, N, { dx: 0.6, fy: 0.0, fz: 3.6, yaw: -12, pitch: 52, dist: 36, tx: 1230, ty: 540 }),
+      K(tL(27) - 0.3, N, { dx: 7.2, fy: 0.0, fz: 4.2, yaw: -12, pitch: 50, dist: 18, tx: 1230, ty: 540 }),   // hold on AFTER THE SEASON through "not during it"
+      K(Math.max(tSnag - 0.2, tL(27) + 0.9), N, { dx: 0.6, fy: 0.0, fz: 3.6, yaw: -12, pitch: 52, dist: 36, tx: 1230, ty: 540 }),
       K(tSeason, N, { dx: 1.4, fy: 0.6, fz: 1.0, yaw: -20, pitch: 38, dist: 42, tx: 1210, ty: 560 }),
       K(tTen, N, { dx: 3.6, fy: 0.6, fz: 0.6, yaw: -22, pitch: 34, dist: 40, tx: 1210, ty: 560 }),
     ],
