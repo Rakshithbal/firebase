@@ -186,3 +186,7 @@ Read this first. It replaces the memory of the long cloud session that did this 
 ## 27 Dec — M01 style LOCKED
 - Style: **BNB Build Line** (`youtube/BNB_BuildLine_style.md`), palette **B · Navy studio** (`kit3d/buildline/palettes.js`, `?pal=B`). Verb map = `youtube/M01_style_map.md`. Preview: PC `bnb\BuildLine_preview.mp4` (old white palette); colour sheet `kit3d/buildline/out/palettes_sheet.jpg`.
 - Next: user approves M01 scripts → voice for 9 parts → full Build Line kits → Part 1.
+
+## 27 Dec — Build Line previews; cinematic = Blender
+- PC: `bnb\BuildLine_1min_A_noBlender.mp4`, `bnb\BuildLine_1min_B_Blender.mp4` (60 s each). User chose **Blender** for M01's cinematic shots (hybrid: Blender cinematic + three.js table). Blender scripts on PC in `bnb\blender_preview\`.
+- Still pending: user approval of the M01 scripts.

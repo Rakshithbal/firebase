@@ -1,6 +1,8 @@
 # BNB Build Line: one master style blended from 9
 
 > **LOCKED for M01 (27 Dec): palette B · Navy studio** (see `kit3d/buildline/palettes.js`, `?pal=B`). Deep navy table #0E2440 with a light-blue grid, rim light, true material colours (clay-red brick, grey AAC block, warm grey concrete, brown soil with strata, blue services, timber, ceramic tile, cream paper), chalk text #EEF3FA, light-blue labels #8FB3DA, BNB orange #EF4B06 with a slight glow as the one idea. The off-white "Paper" palette below is superseded. Colours stay adjustable in `palettes.js`.
+>
+> **Cinematic layer (27 Dec): Blender.** The ~5 min of full-scale cinematic shots (cold open, act and part openers, finale) are built and rendered in Blender 4.2 EEVEE on the PC (`bnb\blender_preview\cold.py`, `finale.py`; portable Blender in `bnb\tools\`), in the same crafted 9-style model language. The table scenes stay in three.js. Known fixes for the Blender pass: stronger navy regrade at the end of the crane, true #EF4B06 key (AgX washes emissives), visible god rays, richer house detail, title overlays composited on top.
 
 **The idea in one line:** the whole film happens on one long white drafting table, a *build line*. A precise white scale model of the house is assembled station by station along it, explained like an instruction atlas. Every one of the 9 source styles becomes a *verb* in this one world, not a separate look.
 
