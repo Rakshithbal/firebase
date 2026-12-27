@@ -224,8 +224,8 @@ function chrome(t, c) {
   // headline (+ deck) by beats: [t0, 'Headline with one *orange* word', 'optional deck']
   const heads = c.heads || []; const k = cur(heads, t); let yEnd = 232 + 30 + 84 * 0.82;
   if (k >= 0) { const [t0, hl, deck] = heads[k]; const nt = heads[k + 1] ? heads[k + 1][0] : 1e9; const o = (1 - ease(prog(t, nt - 0.3, 0.28))) * out;
-    const size = hl.length > 34 ? 72 : 84; yEnd = headline(hl, x, 232 + 30 + size * 0.82, size, t, Math.max(t0, c.from + 0.4), o);
-    if (deck) { const f = sans(400, 25); wrapLines(deck, f, GRID.w4 - 30).forEach((s, i) => { const e = ease(prog(t, Math.max(t0, c.from + 0.4) + 0.25 + i * 0.07, 0.45)) * o; txt(s, x, yEnd + 62 + i * 35 + 8 * (1 - e), { f, color: 'rgba(238,243,250,0.72)', alpha: e }); }); } }
+    const size = hl.length > 34 ? 72 : 84; yEnd = headline(hl, x, 232 + 30 + size * 0.82, size, t, Math.max(t0, c.from + 1.2), o);
+    if (deck) { const f = sans(400, 25); wrapLines(deck, f, GRID.w4 - 30).forEach((s, i) => { const e = ease(prog(t, Math.max(t0, c.from + 1.2) + 0.25 + i * 0.07, 0.45)) * o; txt(s, x, yEnd + 62 + i * 35 + 8 * (1 - e), { f, color: 'rgba(238,243,250,0.72)', alpha: e }); }); } }
   // verb chips (lead verb filled) — bottom of the text column
   a = inA(0.6) * out; if (a > 0.002) { const verbs = c.verbs || [SEG[c.n - 1].verb]; const y = 860; txt('VERB', x, y + 5, { f: mono(500, 13), spacing: 2.4, color: COL.label, alpha: a * 0.8 }); let cx = x + 60;
     verbs.forEach((v, i) => { cx += chip(v, cx, y, { kind: i ? 'label' : 'chalk', fill: i === 0, a, size: 13 }) + 8; }); }
