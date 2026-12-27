@@ -282,7 +282,7 @@ export default function (env) {
   }
 
   const KH = (o) => Object.assign({ dx: HX, fy: 1.2, fz: HZ + 1.2, yaw: -20, pitch: 18, dist: 15, tx: 1200, ty: 590 }, o);
-  const KP = (o) => Object.assign({ dx: PX + 0.3, fy: 1.1, fz: PZ + 0.4, yaw: -16, pitch: 14, dist: 10.5, tx: 1200, ty: 580 }, o);
+  const KP = (o) => Object.assign({ dx: PX + 0.3, fy: 1.1, fz: PZ + 0.4, yaw: -16, pitch: 14, dist: 13, tx: 1250, ty: 560 }, o);
   const KS = (o) => Object.assign({ dx: 8.5, fy: 1.4, fz: -2.2, yaw: -24, pitch: 22, dist: 15, tx: 1130, ty: 600 }, o);
   return {
     from, to, update, draw,
@@ -296,16 +296,18 @@ export default function (env) {
       K(T.bandName + 0.3, 29, KH({ fy: 1.2, fz: HZ, yaw: -26, pitch: 30, dist: 17, ty: 600 })),
       K(T.drawing5 - 0.4, 29, KH({ fy: 0.8, fz: HZ + 2.4, yaw: -22, pitch: 38, dist: 19, ty: 580 })),
       K(T.checks - 0.3, 29, KP({})),
-      K(T.rest - 0.2, 29, KP({ dx: PX + WC, fy: 1.3, dist: 8.2 })),
-      K(T.ask8 + 0.6, 29, KP({ dx: PX + WC, fy: 1.3, dist: 8.0 })),
-      K(T.height - 0.2, 29, KP({ dist: 11 })),
-      K(T.now11 + 0.4, 29, KP({ dist: 10.6 })),
+      K(T.rest - 0.2, 29, KP({ dx: PX + WC, fy: 1.3, dist: 11.5 })),
+      K(T.ask8 + 0.6, 29, KP({ dx: PX + WC, fy: 1.3, dist: 11.2 })),
+      K(T.height - 0.2, 29, KP({ dist: 13.5 })),
+      K(T.now11 + 0.4, 29, KP({ dist: 13 })),
       K(T.sun - 0.1, 29, KP({ dx: PX + WC, fy: 1.3, fz: PZ + 0.6, yaw: -24, pitch: 18, dist: 9.5 })),
       K(T.cant + 0.4, 29, KP({ dx: PX + WC, fy: 1.2, fz: PZ + 0.6, yaw: -24, pitch: 16, dist: 9.0 })),
-      K(T.c14 + 0.2, 29, KP({ dx: PX + WC + 0.3, fy: 1.45, fz: PZ + 0.5, yaw: -46, pitch: 10, dist: 6.4, ty: 560 })),
-      K(T.anchored + 0.4, 29, KP({ dx: PX + WC + 0.3, fy: 1.45, fz: PZ + 0.45, yaw: -46, pitch: 10, dist: 6.1, ty: 560 })),
-      K(T.slopes - 0.3, 29, KP({ dx: PX + WC + 0.3, fy: 1.35, fz: PZ + 0.55, yaw: -44, pitch: 12, dist: 6.8, ty: 560 })),
-      K(T.stair - 0.2, 29, KS({})),
+      K(T.c14 + 0.2, 29, KP({ dx: PX + WC + 0.3, fy: 1.45, fz: PZ + 0.5, yaw: -46, pitch: 10, dist: 6.4, ty: 500 })),
+      K(T.anchored + 0.4, 29, KP({ dx: PX + WC + 0.3, fy: 1.45, fz: PZ + 0.45, yaw: -46, pitch: 10, dist: 6.1, ty: 500 })),
+      K(T.slopes - 0.3, 29, KP({ dx: PX + WC + 0.3, fy: 1.35, fz: PZ + 0.55, yaw: -44, pitch: 12, dist: 6.8, ty: 500 })),
+      K(tl.end('S29_17') - 1.3, 29, KP({ dx: PX + WC + 0.3, fy: 1.35, fz: PZ + 0.55, yaw: -44, pitch: 12, dist: 7.1, ty: 500 })),
+      K(tl.end('S29_17') + 0.2, 29, { dx: 4.6, fy: 1.2, fz: -1.8, yaw: -24, pitch: 22, dist: 21, tx: 1230, ty: 590 }),
+      K(Math.max(T.stair + 0.9, tl.end('S29_17') + 1.6), 29, KS({})),
       K(T.step20, 29, KS({ fy: 1.0, dist: 13.5, pitch: 20 })),
       K(T.headroom - 0.2, 29, KS({ fy: 1.6, dist: 14.5, pitch: 18, ty: 610 })),
       K(T.handrail + 0.5, 29, KS({ fy: 1.4, dist: 13.8, pitch: 22 })),

@@ -30,7 +30,7 @@ export default function (env) {
   const std = (c, r = 0.8, x = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: 0 }, x));
   const glassMat = std('#16304F', 0.22, { metalness: 0.3 });           // dark-glass sample plinths
   const steelMat = std(PP.steel, 0.55, { metalness: 0.35 });
-  const whiteMat = std('#ECEAE4', 0.55), cabMat = std(PP.timber, 0.8), vialMat = std(PP.water, 0.3);
+  const whiteMat = std('#ECEAE4', 0.55), cabMat = std('#9AA3AD', 0.75), vialMat = std(PP.water, 0.3);
   const paleBrick = std('#C0805C', 0.85);                               // under-burnt brick (paler, uneven)
   const ZW = -2.0;                                                       // depth of the walls (behind the track)
 
@@ -272,21 +272,21 @@ export default function (env) {
     from, to, update, draw,
     verbs: ['SNAP', 'TURN', 'PRINT'],
     keys: holdKeys([
-      [from, { dx: FRAME, fy: 1.2, fz: -1.4, yaw: -26, pitch: 25, dist: 22, tx: 1190, ty: 600 }],
-      [at('S28_2', 'frame'), { dx: FRAME, fy: 1.3, fz: -1.5, yaw: -26, pitch: 24, dist: 20, tx: 1190, ty: 600 }],
+      [from, { dx: FRAME, fy: 1.2, fz: -1.4, yaw: -22, pitch: 25, dist: 22, tx: 1250, ty: 600 }],
+      [at('S28_2', 'frame'), { dx: FRAME, fy: 1.3, fz: -1.5, yaw: -22, pitch: 24, dist: 20, tx: 1250, ty: 600 }],
       [at('S28_3', 'choice'), { dx: -3.0, fy: 0.9, fz: -0.4, yaw: -24, pitch: 29, dist: 31, tx: 1190, ty: 590 }],
       [at('S28_5'), { dx: 1.5, fy: 0.6, fz: 0.6, yaw: -24, pitch: 30, dist: 22, tx: 1190, ty: 600 }],
-      [at('S28_6'), { dx: -1.0, fy: 0.7, fz: -0.2, yaw: -26, pitch: 27, dist: 17, tx: 1180, ty: 620 }],
-      [at('S28_9'), { dx: -1.0, fy: 0.3, fz: 1.8, yaw: -22, pitch: 40, dist: 12.5, tx: 1180, ty: 560 }],
-      [at('S28_11'), { dx: 0.3, fy: 0.7, fz: -0.8, yaw: -25, pitch: 31, dist: 19, tx: 1180, ty: 620 }],
-      [at('S28_13'), { dx: 3.4, fy: 0.7, fz: -0.8, yaw: -26, pitch: 31, dist: 17, tx: 1180, ty: 620 }],
-      [at('S28_15'), { dx: 4.0, fy: 0.9, fz: -1.6, yaw: -24, pitch: 29, dist: 12.5, tx: 1180, ty: 600 }],
-      [at('S28_16'), { dx: -6.6, fy: 0.0, fz: 3.0, yaw: -18, pitch: 48, dist: 16.5, tx: 1190, ty: 560 }],
-      [at('S28_18'), { dx: 8.0, fy: 0.0, fz: 3.0, yaw: -18, pitch: 50, dist: 14.5, tx: 1190, ty: 560 }],
+      [at('S28_6'), { dx: -0.4, fy: 0.7, fz: -0.2, yaw: -14, pitch: 29, dist: 17, tx: 1250, ty: 620 }],
+      [at('S28_9'), { dx: -0.8, fy: 0.3, fz: 2.2, yaw: -14, pitch: 50, dist: 12.5, tx: 1240, ty: 600 }],
+      [at('S28_11'), { dx: 0.6, fy: 0.7, fz: -0.4, yaw: -14, pitch: 31, dist: 19, tx: 1250, ty: 580 }],
+      [at('S28_13'), { dx: 3.4, fy: 0.7, fz: -0.6, yaw: -18, pitch: 31, dist: 17, tx: 1220, ty: 545 }],
+      [at('S28_15'), { dx: 4.0, fy: 0.9, fz: -1.6, yaw: -16, pitch: 29, dist: 12.5, tx: 1230, ty: 560 }],
+      [at('S28_16'), { dx: -6.6, fy: 0.0, fz: 3.2, yaw: -14, pitch: 56, dist: 15.5, tx: 1220, ty: 570 }],
+      [at('S28_18'), { dx: 8.0, fy: 0.0, fz: 3.0, yaw: -12, pitch: 60, dist: 14, tx: 1240, ty: 560 }],
       [at('S28_20'), { dx: 8.1, fy: 0.8, fz: -1.2, yaw: -25, pitch: 24, dist: 14, tx: 1180, ty: 620 }],
       [at('S28_24'), { dx: 8.1, fy: 1.1, fz: -1.2, yaw: -25, pitch: 24, dist: 15.5, tx: 1180, ty: 620 }],
-      [at('S28_25'), { dx: -5.0, fy: 1.4, fz: -1.6, yaw: -26, pitch: 22, dist: 15, tx: 1180, ty: 600 }],
-      [Math.max(at('S28_26', 'over') + 1.3, to - 0.2), { dx: -5.0, fy: 1.5, fz: -1.6, yaw: -26, pitch: 22, dist: 14, tx: 1180, ty: 600 }],
+      [at('S28_25'), { dx: -5.0, fy: 1.4, fz: -1.6, yaw: -20, pitch: 22, dist: 18.5, tx: 1260, ty: 590 }],
+      [Math.max(at('S28_26', 'over') + 1.3, to - 0.2), { dx: -5.0, fy: 1.5, fz: -1.6, yaw: -20, pitch: 22, dist: 17.5, tx: 1260, ty: 590 }],
     ]),
     heads: [
       [from, 'Walls fill the *gaps*.', 'Once the frame is up, the walls fill in.'],

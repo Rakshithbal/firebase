@@ -216,7 +216,7 @@ export default function (env) {
     const L = env.leader, P = env.proj;
     // the two models
     L(W3(SXc - 1.2, SY1 + 0.05, SZc - 1.2), { dx: -40, dy: -120 }, 'SLAB ON PROPS', { side: -1, sub: 'JUST POURED' }, vis(t, from + 0.5, at('S27_2'), 0.4, 0.4));
-    L(W3(BX0 + 0.4, BY1, ZC - 0.2), { dx: -30, dy: -140 }, 'INSIDE THE CONCRETE', { side: -1, sub: 'MAGNIFIED · NOT TO SCALE' }, vis(t, at('S27_2') - 0.2, T.react + 0.2, 0.4, 0.3));
+    L(W3(BX0 + 0.4, BY1, ZC - 0.2), { dx: 50, dy: -140 }, 'INSIDE THE CONCRETE', { side: 1, sub: 'MAGNIFIED · NOT TO SCALE' }, vis(t, at('S27_2') - 0.2, T.react + 0.2, 0.4, 0.3));
     // the mechanism
     const gp = W3(BCx, GY + GR, ZC + 0.07);
     L(gp, { dx: 60, dy: -230 }, 'CEMENT + WATER REACT', { side: 1, color: COL.orange }, vis(t, T.react + 0.2, T.going - 0.1, 0.3, 0.3));
@@ -228,13 +228,13 @@ export default function (env) {
     { const a = vis(t, T.sun, T.part, 0.3, 0.3); const q = P(SUN_BLOCK.clone().add(V(X, 0, 0))); env.chip('SUN', q[0] + 70, q[1] - 10, { a, size: 22 }); env.chip('WIND', q[0] + 70, q[1] + 44, { a: a * ease(prog(t, T.wind, 0.3)), size: 22 }); }
     // methods by part (orange = the method being named)
     L(W3(BX[1] + 0.5, SY1 + 0.06, BZ[1] - 0.6), { dx: -60, dy: -190 }, 'PONDING', { side: -1, color: COL.orange, sub: 'BUNDS + STANDING WATER' }, vis(t, T.ponding + 0.1, T.cols, 0.3, 0.3));
-    L(W3(CXs[1], 1.0, CZs[1] + 0.16), { dx: 110, dy: -90 }, 'WET SACKS', { side: 1, color: COL.orange, sub: 'COLUMNS + BEAMS · KEPT WET' }, vis(t, T.sacks + 0.3, T.spray, 0.3, 0.3));
+    L(W3(SXc + 1.0, 1.8, SZc + 1.25), { dx: 40, dy: -270 }, 'WET SACKS', { side: 1, color: COL.orange, sub: 'COLUMNS + BEAMS · KEPT WET' }, vis(t, T.sacks + 0.3, T.spray, 0.3, 0.3));
     L(W3(WX1 - 0.3, WY1, WZF), { dx: 70, dy: -140 }, 'SPRAY', { side: 1, color: COL.orange, sub: 'WALLS + PLASTER · THROUGH THE DAY' }, vis(t, T.spray + 0.3, T.long, 0.3, 0.3));
     { const q = P(W3(WX1, WY1 + 0.6, WZF)); const a1 = vis(t, T.sheets, T.long, 0.3, 0.3), a2 = vis(t, T.compound, T.long, 0.3, 0.3);
       env.chip('SHEETS', q[0] + 40, q[1] + 120, { a: a1, size: 22 }); env.chip('CURING COMPOUND', q[0] + 40, q[1] + 174, { a: a2, size: 22 }); }
     // how long? — factors, weather, the right answer, the wrong sources
     { const q = P(W3(CDX + CDW / 2 + 0.2, 0.01, CDZ - CDH / 2 + 0.2));
-      [['CEMENT TYPE', T.cement], ['THE PART', T.partW], ['THE WEATHER', T.weather]].forEach(([s, t0], i) => env.chip(s, q[0] + 30, q[1] + i * 54, { a: vis(t, t0, T.ask, 0.3, 0.3), size: 22 }));
+      [['CEMENT TYPE', T.cement], ['THE PART', T.partW], ['THE WEATHER', T.weather]].forEach(([s, t0], i) => env.chip(s, q[0] + 90, q[1] + i * 54, { a: vis(t, t0, T.ask, 0.3, 0.3), size: 22 }));
       const s = P(SUN_BLOCK.clone().add(V(X, 0, 0)));
       const ah = vis(t, T.hot, T.ask, 0.3, 0.3); const qs = P(W3(SXc + 1.8, SY1 + 1.3, SZc)); env.chip('HOT · DRY · WINDY → FAST', qs[0] + 30, qs[1] - 60, { a: ah, size: 22 });
       env.chip('COOL MONSOON WEEK → SLOWER', qs[0] + 30, qs[1] - 6, { a: vis(t, T.monsoon, T.ask, 0.3, 0.3), size: 22 }); void s;
@@ -246,7 +246,7 @@ export default function (env) {
     // the log
     { const c2 = cells[Math.min(LN - 1, 5)]; const pm = W3(c2.x, 0.01, LZ - LW / 2);
       L(pm, { dx: 60, dy: -140 }, 'STOPPED EARLY', { side: 1, color: COL.red, sub: 'THE COMMON MISTAKE' }, vis(t, T.stop + 0.8, T.resp, 0.3, 0.4));
-      L(W3(cells[0].x + 0.4, 0.01, LZ - LW / 2), { dx: -40, dy: -130 }, 'FIRST DAYS: DONE', { side: -1 }, vis(t, T.first, T.resp, 0.3, 0.4));
+      L(W3(cells[0].x + 0.4, 0.01, LZ - LW / 2), { dx: 30, dy: -150 }, 'FIRST DAYS: DONE', { side: 1 }, vis(t, T.first, T.resp, 0.3, 0.4));
       const qc = P(W3(cells[0].x - LW / 2, 0.01, LZ + LW / 2 + 0.25));
       env.chip('WHO IS RESPONSIBLE?', qc[0], qc[1] + 30, { kind: 'teal', a: vis(t, T.resp, T.props, 0.3, 0.4), size: 22 });
       env.chip('HOW WILL YOU CHECK?', qc[0], qc[1] + 84, { kind: 'teal', a: vis(t, T.check, T.props, 0.3, 0.4), size: 22 });
@@ -268,11 +268,11 @@ export default function (env) {
     keys: holdKeys([
       [from, { dx: -2.2, fy: 1.1, fz: -1.6, yaw: -24, pitch: 27, dist: 31, ty: 600 }],
       [at('S27_1') + 2.4, { dx: -2.2, fy: 1.1, fz: -1.6, yaw: -24, pitch: 27, dist: 29.5, ty: 600 }],
-      [at('S27_2'), { dx: BCx, fy: 1.2, fz: ZC - 0.3, yaw: -16, pitch: 18, dist: 15.5, tx: 1180, ty: 620 }],
-      [T.going, { dx: BCx, fy: 1.15, fz: ZC - 0.3, yaw: -16, pitch: 17.5, dist: 14.5, tx: 1180, ty: 620 }],
-      [T.dries - 0.3, { dx: BCx + 0.4, fy: 2.0, fz: ZC - 0.8, yaw: -16, pitch: 20, dist: 19.5, tx: 1180, ty: 640 }],
-      [T.curing, { dx: BCx, fy: 1.3, fz: ZC - 0.3, yaw: -16, pitch: 18, dist: 16, tx: 1180, ty: 620 }],
-      [T.sun, { dx: BCx + 0.4, fy: 2.1, fz: ZC - 0.8, yaw: -18, pitch: 20, dist: 20, tx: 1180, ty: 640 }],
+      [at('S27_2'), { dx: BCx, fy: 1.2, fz: ZC - 0.3, yaw: -10, pitch: 18, dist: 16.5, tx: 1290, ty: 620 }],
+      [T.going, { dx: BCx, fy: 1.15, fz: ZC - 0.3, yaw: -10, pitch: 17.5, dist: 15.8, tx: 1290, ty: 620 }],
+      [T.dries - 0.3, { dx: BCx + 0.4, fy: 2.0, fz: ZC - 0.8, yaw: -12, pitch: 20, dist: 19.5, tx: 1250, ty: 640 }],
+      [T.curing, { dx: BCx, fy: 1.3, fz: ZC - 0.3, yaw: -10, pitch: 18, dist: 16.5, tx: 1290, ty: 620 }],
+      [T.sun, { dx: BCx + 0.4, fy: 2.1, fz: ZC - 0.8, yaw: -12, pitch: 20, dist: 20, tx: 1250, ty: 640 }],
       [T.part, { dx: SXc, fy: 1.5, fz: SZc + 0.4, yaw: -24, pitch: 30, dist: 20, tx: 1180, ty: 620 }],
       [T.ponding, { dx: SXc, fy: 1.8, fz: SZc + 0.4, yaw: -22, pitch: 40, dist: 17.5, tx: 1180, ty: 620 }],
       [T.cols, { dx: SXc + 0.4, fy: 1.1, fz: SZc + 0.6, yaw: -24, pitch: 20, dist: 16.5, tx: 1170, ty: 600 }],
@@ -280,10 +280,10 @@ export default function (env) {
       [T.sheets - 0.2, { dx: 4.8, fy: 0.9, fz: -1.6, yaw: -22, pitch: 23, dist: 17, tx: 1160, ty: 600 }],
       [T.long, { dx: CDX + 0.6, fy: 0.6, fz: 0.6, yaw: -18, pitch: 40, dist: 22, tx: 1180, ty: 560 }],
       [T.hot - 0.3, { dx: CDX + 0.9, fy: 1.0, fz: 0.0, yaw: -20, pitch: 34, dist: 24, tx: 1180, ty: 580 }],
-      [T.ask, { dx: CDX + 0.6, fy: 0.5, fz: 1.4, yaw: -18, pitch: 44, dist: 19, tx: 1180, ty: 560 }],
-      [T.mistake, { dx: LX0 + 4.2, fy: 0.3, fz: LZ - 0.8, yaw: -16, pitch: 46, dist: 20, tx: 1180, ty: 540 }],
-      [T.moves, { dx: LX0 + 4.4, fy: 0.3, fz: LZ - 0.8, yaw: -16, pitch: 45, dist: 19, tx: 1180, ty: 540 }],
-      [T.log, { dx: LX0 + 5.0, fy: 0.4, fz: LZ - 1.2, yaw: -18, pitch: 42, dist: 21, tx: 1180, ty: 540 }],
+      [T.ask, { dx: CDX + 0.6, fy: 0.5, fz: 2.4, yaw: -18, pitch: 44, dist: 19, tx: 1180, ty: 600 }],
+      [T.mistake, { dx: LX0 + 4.2, fy: 0.3, fz: LZ - 0.4, yaw: -8, pitch: 46, dist: 20, tx: 1260, ty: 560 }],
+      [T.moves, { dx: LX0 + 4.4, fy: 0.3, fz: LZ - 0.4, yaw: -8, pitch: 45, dist: 19, tx: 1260, ty: 560 }],
+      [T.log, { dx: LX0 + 5.0, fy: 0.4, fz: LZ - 0.8, yaw: -10, pitch: 42, dist: 21, tx: 1260, ty: 560 }],
       [T.water - 0.3, { dx: TKX - 1.6, fy: 0.9, fz: TKZ + 1.6, yaw: -22, pitch: 28, dist: 17, tx: 1180, ty: 600 }],
       [T.props - 0.4, { dx: SXc + 0.6, fy: 1.1, fz: SZc + 0.8, yaw: -24, pitch: 14, dist: 15.5, tx: 1170, ty: 600 }],
       [T.walls - 0.6, { dx: SXc + 0.8, fy: 1.1, fz: SZc + 0.8, yaw: -24, pitch: 15, dist: 15, tx: 1170, ty: 600 }],

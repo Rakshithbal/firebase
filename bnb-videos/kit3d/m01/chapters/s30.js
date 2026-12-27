@@ -209,7 +209,7 @@ export default function (env) {
 
     // role panels: in on their words, out when the checklist starts
     const pOut = 1 - ease(prog(tt, tList - 0.2, 0.6)), rOut = 1 - ease(prog(tt, tQ0 - 0.3, 0.6));
-    const dim = 1 - 0.68 * ease(prog(tt, tPhotos - 0.6, 0.8));
+    const dim = 1 - 0.84 * ease(prog(tt, tPhotos - 0.6, 0.8));
     const inP = (t0) => ease(prog(tt, t0, 0.45)) * rOut;
     setOp(PE.bg, inP(tEng - 0.3)); setOp(PS.bg, inP(tSup - 0.3)); setOp(PE.head, inP(tEng)); setOp(PS.head, inP(tSup));
     PE.rows.forEach((g, i) => setOp(g, inP(tE[i]))); PS.rows.forEach((g, i) => setOp(g, inP(tS[i])));
@@ -222,8 +222,10 @@ export default function (env) {
       Qs.forEach((q, i) => { const qa = ease(prog(tt, tQ[i] - 0.1, 0.45)); const hot = tt >= tQ[i] && tt < (i < 2 ? tQ[i + 1] : tWrite); setOp(q.g, a * qa); setOp(q.c, hot ? 0 : a * qa); setOp(q.o, hot ? a * qa : 0); });
       setOp(QW, a * ease(prog(tt, tWrite - 0.1, 0.45))); }
     // checklist: column heads on "checklist", rows print as read, ticks at the end of each line; stays after `to`
-    colHead.forEach((g, i) => setOp(g, dim * ease(prog(tt, tList + 0.2 + i * 0.25, 0.6))));
-    rows.forEach((r, i) => { const a = ease(prog(tt, tRow[i] - 0.15, 0.45)); setOp(r.g, a * dim); r.g.position.z = 0.15 * (1 - a); const k = ease(prog(tt, tTick[i], 0.35)); setOp(r.tk, k * dim); });
+    // while the second column is read, the first one steps back (it would sit under the text column); full again on "every line"
+    const c1 = 1 - 0.82 * vis(tt, tRow[5] - 0.4, tAll, 0.6, 0.6), cf = (i) => (i < 5 ? c1 : 1);
+    colHead.forEach((g, i) => setOp(g, dim * (i ? 1 : c1) * ease(prog(tt, tList + 0.2 + i * 0.25, 0.6))));
+    rows.forEach((r, i) => { const a = ease(prog(tt, tRow[i] - 0.15, 0.45)); setOp(r.g, a * dim * cf(i)); r.g.position.z = 0.15 * (1 - a); const k = ease(prog(tt, tTick[i], 0.35)); setOp(r.tk, k * dim * cf(i)); });
     // cursor
     { let k = -1; for (let i = 0; i < 14; i++) if (tt >= tRow[i] - 0.2) k = i; const a = k >= 0 ? vis(tt, tRow[0] - 0.2, tAll + 0.2, 0.3, 0.4) : 0; cursor.visible = a > 0.01;
       if (cursor.visible) { const [x, z] = [rows[k].x, rows[k].z]; let px = x - 0.25, pz = z, s = 1;
@@ -261,19 +263,19 @@ export default function (env) {
       K(from, N, { dx: 0.5, fy: 0.8, fz: -1.2, yaw: -24, pitch: 31, dist: 41, tx: 1200, ty: 560 }),
       K(tL(1) + 1.4, N, { dx: 3.6, fy: 1.5, fz: -2.4, yaw: -28, pitch: 27, dist: 27, tx: 1180, ty: 600 }),
       K(tCheck - 0.4, N, { dx: 4.4, fy: 1.7, fz: -2.6, yaw: -28, pitch: 26, dist: 24, tx: 1180, ty: 600 }),
-      K(tEng - 0.2, N, { dx: -3.9, fy: 0.2, fz: 2.6, yaw: -14, pitch: 43, dist: 29, tx: 1230, ty: 560 }),
-      K(tE[0], N, { dx: -4.6, fy: 0.2, fz: 3.0, yaw: -14, pitch: 44, dist: 25, tx: 1230, ty: 560 }),
-      K(tE[5] + 0.6, N, { dx: -4.4, fy: 0.2, fz: 3.0, yaw: -14, pitch: 44, dist: 24.5, tx: 1230, ty: 560 }),
-      K(tL(7), N, { dx: -1.3, fy: 0.2, fz: 2.4, yaw: -15, pitch: 42, dist: 27, tx: 1230, ty: 560 }),
-      K(tL(9), N, { dx: -3.7, fy: 0.2, fz: 2.6, yaw: -14, pitch: 43, dist: 30, tx: 1230, ty: 560 }),
-      K(tL(10) + 1.5, N, { dx: -3.7, fy: 0.2, fz: 2.6, yaw: -14, pitch: 43, dist: 29, tx: 1230, ty: 560 }),
-      K(tQ0, N, { dx: 6.4, fy: 0.2, fz: 3.6, yaw: -14, pitch: 44, dist: 22, tx: 1230, ty: 560 }),
-      K(tWrite + 1.0, N, { dx: 6.5, fy: 0.2, fz: 3.8, yaw: -14, pitch: 45, dist: 21, tx: 1230, ty: 560 }),
-      K(tList + 0.2, N, { dx: -5.4, fy: 0.0, fz: 3.6, yaw: -11, pitch: 48, dist: 21, tx: 1240, ty: 560 }),
-      K(tRow[4] + 1.5, N, { dx: -5.2, fy: 0.0, fz: 3.8, yaw: -11, pitch: 48, dist: 20.5, tx: 1240, ty: 560 }),
-      K(tRow[5] - 0.2, N, { dx: 5.0, fy: 0.0, fz: 3.6, yaw: -12, pitch: 47, dist: 22, tx: 1240, ty: 540 }),
-      K(tRow[8], N, { dx: 5.1, fy: 0.0, fz: 4.4, yaw: -12, pitch: 47, dist: 21.5, tx: 1240, ty: 540 }),
-      K(tRow[13] + 1.0, N, { dx: 5.2, fy: 0.0, fz: 5.2, yaw: -12, pitch: 47, dist: 21.5, tx: 1240, ty: 540 }),
+      K(tEng - 0.2, N, { dx: -3.9, fy: 0.2, fz: 3.0, yaw: -14, pitch: 50, dist: 29, tx: 1230, ty: 560 }),
+      K(tE[0], N, { dx: -4.6, fy: 0.2, fz: 3.5, yaw: -14, pitch: 52, dist: 25, tx: 1230, ty: 560 }),
+      K(tE[5] + 0.6, N, { dx: -4.4, fy: 0.2, fz: 3.5, yaw: -14, pitch: 52, dist: 24.5, tx: 1230, ty: 560 }),
+      K(tL(7), N, { dx: -1.3, fy: 0.2, fz: 3.2, yaw: -15, pitch: 50, dist: 27, tx: 1230, ty: 560 }),
+      K(tL(9), N, { dx: -3.7, fy: 0.2, fz: 3.2, yaw: -14, pitch: 50, dist: 30, tx: 1230, ty: 560 }),
+      K(tL(10) + 1.5, N, { dx: -3.7, fy: 0.2, fz: 3.2, yaw: -14, pitch: 50, dist: 29, tx: 1230, ty: 560 }),
+      K(tQ0, N, { dx: 6.4, fy: 0.2, fz: 3.9, yaw: -12, pitch: 52, dist: 22, tx: 1230, ty: 560 }),
+      K(tWrite + 1.0, N, { dx: 6.5, fy: 0.2, fz: 4.1, yaw: -12, pitch: 53, dist: 21, tx: 1230, ty: 560 }),
+      K(tList + 0.2, N, { dx: -5.4, fy: 0.0, fz: 3.9, yaw: -11, pitch: 56, dist: 21, tx: 1240, ty: 560 }),
+      K(tRow[4] + 1.5, N, { dx: -5.2, fy: 0.0, fz: 4.1, yaw: -11, pitch: 56, dist: 20.5, tx: 1240, ty: 560 }),
+      K(tRow[5] - 0.2, N, { dx: 5.0, fy: 0.0, fz: 3.9, yaw: -12, pitch: 55, dist: 22, tx: 1240, ty: 540 }),
+      K(tRow[8], N, { dx: 5.1, fy: 0.0, fz: 4.6, yaw: -12, pitch: 55, dist: 21.5, tx: 1240, ty: 540 }),
+      K(tRow[13] + 1.0, N, { dx: 5.2, fy: 0.0, fz: 5.3, yaw: -12, pitch: 55, dist: 21.5, tx: 1240, ty: 540 }),
       K(tAll, N, { dx: 0.4, fy: 0.4, fz: 1.6, yaw: -16, pitch: 41, dist: 38, tx: 1210, ty: 560 }),
       K(tPhotos - 0.4, N, { dx: -6.3, fy: 0.6, fz: -2.3, yaw: -26, pitch: 31, dist: 17, tx: 1190, ty: 660 }),
       K(tUp - 0.2, N, { dx: -6.0, fy: 0.6, fz: -2.3, yaw: -26, pitch: 30.5, dist: 16.5, tx: 1190, ty: 660 }),

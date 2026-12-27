@@ -159,20 +159,20 @@ export default function (env) {
     L(W(-3.6, Y1 - 0.3, -1.05), { dx: -60, dy: -140 }, 'COLUMNS UP', { side: -1, sub: 'STATION 26' }, vis(t, from + 0.6, tProps, 0.4, 0.4));
     L(W(2.0, Y1 - 0.4, -0.9), { dx: 70, dy: -150 }, 'SHUTTERING + PROPS', { side: 1 }, vis(t, tDeck + 0.4, at('S26_3'), 0.3, 0.35));
     L(W(6.4, 1.6, -2.6), { dx: 40, dy: -150 }, 'MIXER OR READY-MIX', { side: 1 }, vis(t, tMixer + 0.4, at('S26_3'), 0.3, 0.35));
-    L(W(-1.2, Y1 - 0.5, -1.0), { dx: -40, dy: -170 }, 'UNDERNEATH: HIDDEN FOR GOOD', { side: -1 }, vis(t, at('S26_3', 'hidden'), at('S26_5'), 0.3, 0.35));
+    L(W(-1.2, Y1 - 0.5, -1.0), { dx: 60, dy: -200 }, 'UNDERNEATH: HIDDEN FOR GOOD', { side: 1 }, vis(t, at('S26_3', 'hidden'), at('S26_5'), 0.3, 0.35));
     env.chip('BEFORE THE POUR', 1180, 250, { kind: 'orange', a: vis(t, at('S26_4', 'before'), at('S26_5'), 0.3, 0.35), size: 24 });
     env.chip('NOT AFTER', 1180, 310, { kind: 'label', a: vis(t, at('S26_4', 'after'), at('S26_5'), 0.3, 0.35), size: 24 });
     // steel checks: numbered manual callouts, the live one hot (orange)
-    L(W(-2.0, YB2 + 0.05, -1.4), { dx: -50, dy: -160 }, 'SLAB + BEAM STEEL', { side: -1, sub: 'AGAINST THE STRUCTURAL DRAWING' }, vis(t, tSteel + 0.6, tCount, 0.4, 0.3));
+    L(W(-2.0, YB2 + 0.05, -1.4), { dx: 60, dy: -180 }, 'SLAB + BEAM STEEL', { side: 1, sub: 'AGAINST THE STRUCTURAL DRAWING' }, vis(t, tSteel + 0.6, tCount, 0.4, 0.3));
     const checks = [[tCount, at('S26_8'), 'NUMBER OF BARS', W(-3.0, YB2, -0.85)], [tSize, at('S26_9'), 'BAR SIZE', W(xCols[KS], YB2 + 0.04, -0.85)], [tSpace, at('S26_10'), 'SPACING', W((xCols[17] + xCols[18]) / 2, YB2 + 0.08, -0.75)],
       [tExtra, at('S26_11'), 'EXTRA BARS OVER SUPPORTS', W(-0.84, YB2 + 0.04, -1.2)], [tLaps, at('S26_12'), 'LAPS · WHERE TWO BARS JOIN', W(1.15, YB1, zRows[8])], [tCover, tSign, 'COVER BLOCKS UNDER THE STEEL', W(-0.7, Y1 + 0.03, -1.1)]];
-    checks.forEach(([t0, t1, s, p], i) => { const a = vis(t, t0 + 0.1, t1 + 0.15, 0.25, 0.25); if (a <= 0) return; L(p, { dx: i % 2 ? 90 : -90, dy: -150 - (i % 3) * 22 }, s, { side: i % 2 ? 1 : -1, num: i + 1, hot: true }, a); });
+    checks.forEach(([t0, t1, s, p], i) => { const a = vis(t, t0 + 0.1, t1 + 0.15, 0.25, 0.25); if (a <= 0) return; L(p, { dx: 70, dy: -150 - (i % 3) * 22 }, s, { side: 1, num: i + 1, hot: true }, a); });
     { const a = vis(t, tSign, at('S26_14'), 0.3, 0.35); if (a > 0) { const q = env.proj(W(0, YB2 + 0.1, -2.4)); env.ring(q, t, tSign, COL.teal, 12, 90); env.tick(q[0], q[1], 24, ease(prog(t, tSign, 0.45)) * a, COL.teal, 5);
       L(q, { dx: 90, dy: -110 }, 'ENGINEER SIGN-OFF', { side: 1, color: COL.teal, sub: 'BEFORE THE CONCRETE IS ORDERED' }, a * ease(prog(t, tSign + 0.3, 0.3))); } }
     // shuttering + props (under the deck)
-    { const a = vis(t, tTemp + 0.3, tProp, 0.3, 0.35); L(W(-2.8, Y1 - 0.04, -0.68), { dx: -40, dy: -130 }, 'TEMPORARY FLOOR', { side: -1, sub: 'HOLDS THE WET CONCRETE' }, a);
+    { const a = vis(t, tTemp + 0.3, tProp, 0.3, 0.35); L(W(-2.8, Y1 - 0.04, -0.68), { dx: 60, dy: -130 }, 'TEMPORARY FLOOR', { side: 1, sub: 'HOLDS THE WET CONCRETE' }, a);
       ['LEVEL', 'FIRM', 'TIGHT · NO GAPS'].forEach((s, i) => env.chip(s, 1180 + [0, 140, 270][i], 250, { a: vis(t, at('S26_16', ['level', 'firm', 'tight'][i]), tProp, 0.3, 0.35), size: 24 })); }
-    { const a = vis(t, tProp + 0.2, tSink, 0.3, 0.3); L(W(-1.2, 1.0, -1.2), { dx: -50, dy: -120 }, 'PROPS', { side: -1, sub: 'FIRM GROUND OR PLANKS · STRAIGHT · BRACED' }, a); }
+    { const a = vis(t, tProp + 0.2, tSink, 0.3, 0.3); L(W(-1.2, 1.0, -1.2), { dx: 60, dy: -130 }, 'PROPS', { side: 1, sub: 'FIRM GROUND OR PLANKS · STRAIGHT · BRACED' }, a); }
     { const a = vis(t, tSink + 0.2, tFix + 0.2, 0.3, 0.3); if (a > 0) { L(W(1.2, 0.5, -1.2), { dx: 90, dy: -60 }, 'PROP SINKS', { side: 1, color: COL.red }, a);
       L(W(1.0, Y1 - DT - 0.15, -0.75), { dx: 110, dy: -120 }, 'SAG IN YOUR CEILING', { side: 1, color: COL.red }, a * ease(prog(t, tSag, 0.3))); } }
     { const a = vis(t, tFix + 0.2, at('S26_19') + 0.4, 0.3, 0.35); L(W(1.2, 0.14, -1.1), { dx: 100, dy: -90 }, 'PLANK UNDER IT', { side: 1, color: COL.teal, sub: 'STANDS FIRM AGAIN' }, a); }
@@ -203,22 +203,22 @@ export default function (env) {
       k(at('S26_2', 'mixer'), { dx: 1.4, fy: 1.0, fz: -2.0, yaw: -26, pitch: 27, dist: 30 }),
       k(at('S26_3'), { dx: 0.4, fy: 1.2, fz: -2.2, yaw: -26, pitch: 25, dist: 25 }),
       k(at('S26_4') + 0.8, { dx: 0.3, fy: 1.2, fz: -2.2, yaw: -26, pitch: 25, dist: 24 }),
-      k(tSteel, { dx: -0.4, fy: Y1, fz: -2.4, yaw: -22, pitch: 44, dist: 17.5, ty: 600 }),
-      k(tCount, { dx: -0.2, fy: Y1, fz: -2.3, yaw: -22, pitch: 43, dist: 15.5, ty: 610 }),
-      k(tLaps - 0.2, { dx: 0.4, fy: Y1, fz: -2.2, yaw: -22, pitch: 42, dist: 15, ty: 610 }),
-      k(tCover - 0.3, { dx: -0.4, fy: Y1, fz: -1.0, yaw: -20, pitch: 15, dist: 11, ty: 600 }),
+      k(tSteel, { dx: -0.4, fy: Y1, fz: -2.4, yaw: -22, pitch: 44, dist: 20.5, tx: 1230, ty: 570 }),
+      k(tCount, { dx: -0.2, fy: Y1, fz: -2.3, yaw: -22, pitch: 43, dist: 19.5, tx: 1230, ty: 575 }),
+      k(tLaps - 0.2, { dx: 0.4, fy: Y1, fz: -2.2, yaw: -22, pitch: 42, dist: 18.5, tx: 1230, ty: 575 }),
+      k(tCover - 0.3, { dx: 0.6, fy: Y1, fz: -1.2, yaw: -20, pitch: 22, dist: 14.5, tx: 1260, ty: 560 }),
       k(tSign, { dx: 0.0, fy: Y1, fz: -2.3, yaw: -23, pitch: 36, dist: 19 }),
-      k(at('S26_14'), { dx: 0.4, fy: 1.0, fz: -1.8, yaw: -22, pitch: 3, dist: 17, tx: 1240, ty: 600 }),
-      k(at('S26_16') + 1.2, { dx: 0.5, fy: 1.0, fz: -1.8, yaw: -22, pitch: 3, dist: 16, tx: 1240, ty: 600 }),
-      k(tProp, { dx: 0.6, fy: 0.9, fz: -1.8, yaw: -23, pitch: 4, dist: 15, tx: 1240, ty: 610 }),
-      k(tSink - 0.3, { dx: 1.2, fy: 1.0, fz: -1.4, yaw: -20, pitch: 6, dist: 11.5, tx: 1260, ty: 620 }),
-      k(tFix + 0.4, { dx: 1.2, fy: 1.0, fz: -1.4, yaw: -20, pitch: 6, dist: 11.5, tx: 1260, ty: 620 }),
-      k(at('S26_19'), { dx: 0.0, fy: Y1, fz: -2.4, yaw: -22, pitch: 46, dist: 18.5, ty: 600 }),
-      k(at('S26_22') + 0.4, { dx: 0.3, fy: Y1, fz: -2.4, yaw: -22, pitch: 45, dist: 17.5, ty: 600 }),
+      k(at('S26_14'), { dx: 0.4, fy: 1.0, fz: -1.8, yaw: -22, pitch: 3, dist: 18.5, tx: 1300, ty: 590 }),
+      k(at('S26_16') + 1.2, { dx: 0.5, fy: 1.0, fz: -1.8, yaw: -22, pitch: 3, dist: 17.5, tx: 1300, ty: 590 }),
+      k(tProp, { dx: 0.6, fy: 0.9, fz: -1.8, yaw: -23, pitch: 4, dist: 16.5, tx: 1300, ty: 595 }),
+      k(tSink - 0.3, { dx: 1.2, fy: 1.0, fz: -1.4, yaw: -20, pitch: 6, dist: 14, tx: 1320, ty: 600 }),
+      k(tFix + 0.4, { dx: 1.2, fy: 1.0, fz: -1.4, yaw: -20, pitch: 6, dist: 14, tx: 1320, ty: 600 }),
+      k(at('S26_19'), { dx: 0.0, fy: Y1, fz: -2.4, yaw: -22, pitch: 46, dist: 20, tx: 1220, ty: 580 }),
+      k(at('S26_22') + 0.4, { dx: 0.3, fy: Y1, fz: -2.4, yaw: -22, pitch: 45, dist: 19.5, tx: 1220, ty: 580 }),
       k(at('S26_23'), { dx: 1.8, fy: 1.1, fz: -2.0, yaw: -25, pitch: 30, dist: 26 }),
       k(tSamples - 0.3, { dx: 2.6, fy: 1.0, fz: -1.8, yaw: -25, pitch: 29, dist: 24 }),
-      k(tCompact - 0.4, { dx: -0.6, fy: Y1, fz: -2.2, yaw: -23, pitch: 33, dist: 17.5, ty: 600 }),
-      k(tWater + 0.6, { dx: -0.3, fy: Y1, fz: -2.2, yaw: -23, pitch: 32, dist: 17, ty: 600 }),
+      k(tCompact - 0.4, { dx: -0.6, fy: Y1, fz: -2.2, yaw: -23, pitch: 33, dist: 20, tx: 1240, ty: 570 }),
+      k(tWater + 0.6, { dx: -0.3, fy: Y1, fz: -2.2, yaw: -23, pitch: 32, dist: 19.5, tx: 1240, ty: 570 }),
       k(at('S26_27'), { dx: -1.4, fy: 2.0, fz: -2.2, yaw: -24, pitch: 21, dist: 29, ty: 620 }),
       k(tEnds, { dx: 0.6, fy: 1.1, fz: -2.0, yaw: -26, pitch: 27, dist: 30 }),
       k(Math.max(tEnds + 1.4, tl.end('S26_30') + 0.3), { dx: 0.8, fy: 1.1, fz: -2.0, yaw: -26, pitch: 26.5, dist: 29 }),
