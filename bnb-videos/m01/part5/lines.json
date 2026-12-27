@@ -1,0 +1,732 @@
+[
+{
+"id": "S21_1",
+"sec": 21,
+"text": "Everything you build stands on something you will never see again."
+},
+{
+"id": "S21_2",
+"sec": 21,
+"text": "That is the foundation."
+},
+{
+"id": "S21_3",
+"sec": 21,
+"text": "Once the walls go up, nobody looks at it."
+},
+{
+"id": "S21_4",
+"sec": 21,
+"text": "So this is the stage to look closely."
+},
+{
+"id": "S21_5",
+"sec": 21,
+"text": "It starts with marking out."
+},
+{
+"id": "S21_6",
+"sec": 21,
+"text": "The positions of the columns and footings are taken from the structural drawing and set out on the ground."
+},
+{
+"id": "S21_7",
+"sec": 21,
+"text": "Lines, pegs and a reference level are fixed before anyone digs."
+},
+{
+"id": "S21_8",
+"sec": 21,
+"text": "A small error in the setting out moves the whole house with it."
+},
+{
+"id": "S21_9",
+"sec": 21,
+"text": "So check the centre lines against the drawing before the first pit is opened."
+},
+{
+"id": "S21_10",
+"sec": 21,
+"text": "Then comes excavation."
+},
+{
+"id": "S21_11",
+"sec": 21,
+"text": "The pits are dug to the depth and size your engineer has designed."
+},
+{
+"id": "S21_12",
+"sec": 21,
+"text": "That design depends on your soil, the loads of your house, and sometimes on what the soil test found."
+},
+{
+"id": "S21_13",
+"sec": 21,
+"text": "Two plots on the same road can need very different foundations."
+},
+{
+"id": "S21_14",
+"sec": 21,
+"text": "So there is no standard depth you should copy from a neighbour."
+},
+{
+"id": "S21_15",
+"sec": 21,
+"text": "When the pits are dug, pause."
+},
+{
+"id": "S21_16",
+"sec": 21,
+"text": "Ask your engineer to see the bottom of the pit before anything goes in."
+},
+{
+"id": "S21_17",
+"sec": 21,
+"text": "Is the soil firm, as expected?"
+},
+{
+"id": "S21_18",
+"sec": 21,
+"text": "Is there loose filling, water, or a soft patch?"
+},
+{
+"id": "S21_19",
+"sec": 21,
+"text": "This is the moment to decide, not after the concrete is poured."
+},
+{
+"id": "S21_20",
+"sec": 21,
+"text": "Next, the base is levelled and cleaned."
+},
+{
+"id": "S21_21",
+"sec": 21,
+"text": "Usually a thin layer of plain concrete goes in first, so the footing steel sits on a clean, flat surface."
+},
+{
+"id": "S21_22",
+"sec": 21,
+"text": "Then the footing steel is placed, checked, and concreted."
+},
+{
+"id": "S21_23",
+"sec": 21,
+"text": "The most common mistake here is quiet."
+},
+{
+"id": "S21_24",
+"sec": 21,
+"text": "Footings made a little smaller, a little shallower, or with fewer bars, because someone says it's enough."
+},
+{
+"id": "S21_25",
+"sec": 21,
+"text": "Never accept a change to the footings without your engineer's written approval."
+},
+{
+"id": "S21_26",
+"sec": 21,
+"text": "Confirm every foundation detail with your engineer."
+},
+{
+"id": "S21_27",
+"sec": 21,
+"text": "Next, the steel that goes inside these footings."
+},
+{
+"id": "S22_1",
+"sec": 22,
+"text": "Concrete is strong when you squeeze it."
+},
+{
+"id": "S22_2",
+"sec": 22,
+"text": "But it cracks easily when it's pulled or bent."
+},
+{
+"id": "S22_3",
+"sec": 22,
+"text": "That's why steel goes inside."
+},
+{
+"id": "S22_4",
+"sec": 22,
+"text": "The bars carry the pulling forces that concrete can't."
+},
+{
+"id": "S22_5",
+"sec": 22,
+"text": "Your footings, columns, beams and slab all depend on them."
+},
+{
+"id": "S22_6",
+"sec": 22,
+"text": "Start with the grade."
+},
+{
+"id": "S22_7",
+"sec": 22,
+"text": "Steel bars are made in different grades, and the grade is usually marked on the bar itself."
+},
+{
+"id": "S22_8",
+"sec": 22,
+"text": "In simple terms, the grade tells you the strength the bar is made for."
+},
+{
+"id": "S22_9",
+"sec": 22,
+"text": "Which grade your house needs is not a shop decision."
+},
+{
+"id": "S22_10",
+"sec": 22,
+"text": "Your structural engineer chooses it and writes it on the drawing."
+},
+{
+"id": "S22_11",
+"sec": 22,
+"text": "Buy exactly what the drawing says."
+},
+{
+"id": "S22_12",
+"sec": 22,
+"text": "If the dealer suggests a different grade, ask your engineer first."
+},
+{
+"id": "S22_13",
+"sec": 22,
+"text": "Next, quantity."
+},
+{
+"id": "S22_14",
+"sec": 22,
+"text": "Steel is usually bought and billed by weight."
+},
+{
+"id": "S22_15",
+"sec": 22,
+"text": "But the drawing shows bars: how many, what size, how long, and how they are bent."
+},
+{
+"id": "S22_16",
+"sec": 22,
+"text": "Ask your engineer for a bar bending schedule."
+},
+{
+"id": "S22_17",
+"sec": 22,
+"text": "It turns the drawing into a list of bars and an expected weight."
+},
+{
+"id": "S22_18",
+"sec": 22,
+"text": "Compare that with your quote."
+},
+{
+"id": "S22_19",
+"sec": 22,
+"text": "A big gap either way is worth a question."
+},
+{
+"id": "S22_20",
+"sec": 22,
+"text": "Too little steel is a safety problem."
+},
+{
+"id": "S22_21",
+"sec": 22,
+"text": "Too much is your money."
+},
+{
+"id": "S22_22",
+"sec": 22,
+"text": "When steel arrives, check it."
+},
+{
+"id": "S22_23",
+"sec": 22,
+"text": "Do the markings on the bars match the grade on the drawing?"
+},
+{
+"id": "S22_24",
+"sec": 22,
+"text": "Do the sizes match the bill?"
+},
+{
+"id": "S22_25",
+"sec": 22,
+"text": "Is there a test certificate from the supplier?"
+},
+{
+"id": "S22_26",
+"sec": 22,
+"text": "Look at the surface too."
+},
+{
+"id": "S22_27",
+"sec": 22,
+"text": "A light brown film is common."
+},
+{
+"id": "S22_28",
+"sec": 22,
+"text": "Heavy, flaking rust is not."
+},
+{
+"id": "S22_29",
+"sec": 22,
+"text": "Ask your engineer before using it."
+},
+{
+"id": "S22_30",
+"sec": 22,
+"text": "Store steel off the ground, on supports, and covered from rain."
+},
+{
+"id": "S22_31",
+"sec": 22,
+"text": "And before any concrete covers it, the bars must be checked in place."
+},
+{
+"id": "S22_32",
+"sec": 22,
+"text": "Count, size, spacing, laps and cover blocks."
+},
+{
+"id": "S22_33",
+"sec": 22,
+"text": "Have your engineer inspect and sign off."
+},
+{
+"id": "S22_34",
+"sec": 22,
+"text": "Confirm every steel detail with your engineer."
+},
+{
+"id": "S22_35",
+"sec": 22,
+"text": "Next, the concrete that wraps around this steel."
+},
+{
+"id": "S23_1",
+"sec": 23,
+"text": "Concrete is a mix of four things."
+},
+{
+"id": "S23_2",
+"sec": 23,
+"text": "Cement, sand, coarse aggregate, and water."
+},
+{
+"id": "S23_3",
+"sec": 23,
+"text": "Get the mix right, and it becomes one of the strongest materials in your house."
+},
+{
+"id": "S23_4",
+"sec": 23,
+"text": "Get it wrong, and it looks the same on the day, but it isn't."
+},
+{
+"id": "S23_5",
+"sec": 23,
+"text": "You'll hear concrete described by a grade."
+},
+{
+"id": "S23_6",
+"sec": 23,
+"text": "Often it's the letter M followed by a number."
+},
+{
+"id": "S23_7",
+"sec": 23,
+"text": "In simple terms, the grade is the strength the concrete is designed to reach."
+},
+{
+"id": "S23_8",
+"sec": 23,
+"text": "Your engineer decides which grade each part of the house needs, and the mix that achieves it."
+},
+{
+"id": "S23_9",
+"sec": 23,
+"text": "That's not something to change on site, or to choose because a mason says it's what everyone uses."
+},
+{
+"id": "S23_10",
+"sec": 23,
+"text": "Now the ingredients."
+},
+{
+"id": "S23_11",
+"sec": 23,
+"text": "Cement should be the type and grade your engineer specified, fresh, and stored dry."
+},
+{
+"id": "S23_12",
+"sec": 23,
+"text": "Sand can be river sand or manufactured sand."
+},
+{
+"id": "S23_13",
+"sec": 23,
+"text": "Both can be good, and both can be poor."
+},
+{
+"id": "S23_14",
+"sec": 23,
+"text": "What matters is the load in front of you."
+},
+{
+"id": "S23_15",
+"sec": 23,
+"text": "Is it clean?"
+},
+{
+"id": "S23_16",
+"sec": 23,
+"text": "Is there a lot of silt, dust or clay?"
+},
+{
+"id": "S23_17",
+"sec": 23,
+"text": "Ask your engineer which sand suits concrete, and how to check each load."
+},
+{
+"id": "S23_18",
+"sec": 23,
+"text": "The aggregate should be clean and of the size specified."
+},
+{
+"id": "S23_19",
+"sec": 23,
+"text": "Then water."
+},
+{
+"id": "S23_20",
+"sec": 23,
+"text": "This is where most site concrete goes wrong."
+},
+{
+"id": "S23_21",
+"sec": 23,
+"text": "Extra water makes concrete easier to pour and spread."
+},
+{
+"id": "S23_22",
+"sec": 23,
+"text": "It also makes it weaker."
+},
+{
+"id": "S23_23",
+"sec": 23,
+"text": "So the water should be measured, not added by the bucket whenever the mix feels stiff."
+},
+{
+"id": "S23_24",
+"sec": 23,
+"text": "Measure everything."
+},
+{
+"id": "S23_25",
+"sec": 23,
+"text": "Use boxes or batching, not loose shovels."
+},
+{
+"id": "S23_26",
+"sec": 23,
+"text": "If you use ready-mix concrete, check the delivery ticket against what was ordered, before it's poured."
+},
+{
+"id": "S23_27",
+"sec": 23,
+"text": "Ask whether cube samples should be taken for testing."
+},
+{
+"id": "S23_28",
+"sec": 23,
+"text": "And after the pour, the concrete has to be kept moist while it gains strength."
+},
+{
+"id": "S23_29",
+"sec": 23,
+"text": "Your engineer will tell you how long."
+},
+{
+"id": "S23_30",
+"sec": 23,
+"text": "Confirm every concrete detail with your engineer."
+},
+{
+"id": "S23_31",
+"sec": 23,
+"text": "Next, the plinth, where the house meets the ground."
+},
+{
+"id": "S24_1",
+"sec": 24,
+"text": "The plinth is where your house meets the ground."
+},
+{
+"id": "S24_2",
+"sec": 24,
+"text": "Three things usually happen here, and all three are easy to skip and hard to fix later."
+},
+{
+"id": "S24_3",
+"sec": 24,
+"text": "First, the plinth beam."
+},
+{
+"id": "S24_4",
+"sec": 24,
+"text": "Many houses have a beam running along the walls at plinth level, tying the columns together."
+},
+{
+"id": "S24_5",
+"sec": 24,
+"text": "Whether your house needs one, and its size and steel, is your engineer's design."
+},
+{
+"id": "S24_6",
+"sec": 24,
+"text": "Like every other concrete member, its steel should be checked before the pour."
+},
+{
+"id": "S24_7",
+"sec": 24,
+"text": "Second, damp protection."
+},
+{
+"id": "S24_8",
+"sec": 24,
+"text": "Moisture from the ground can rise slowly into the walls."
+},
+{
+"id": "S24_9",
+"sec": 24,
+"text": "Once it's inside, you'll see peeling paint, salt marks on the plaster, and a musty smell in the rooms."
+},
+{
+"id": "S24_10",
+"sec": 24,
+"text": "And it's very difficult to cure later."
+},
+{
+"id": "S24_11",
+"sec": 24,
+"text": "That's why a damp proof course, often called DPC, is laid at plinth level, before the walls start."
+},
+{
+"id": "S24_12",
+"sec": 24,
+"text": "Ask your engineer what damp protection your plinth needs, and how it should be done on your site."
+},
+{
+"id": "S24_13",
+"sec": 24,
+"text": "Then make sure it's actually laid, continuously, with no gaps at the corners or doorways."
+},
+{
+"id": "S24_14",
+"sec": 24,
+"text": "Third, termite treatment."
+},
+{
+"id": "S24_15",
+"sec": 24,
+"text": "Termites live in the soil and can travel up through tiny gaps into the house."
+},
+{
+"id": "S24_16",
+"sec": 24,
+"text": "They damage wooden doors, frames and cupboards, often from the inside, where you can't see."
+},
+{
+"id": "S24_17",
+"sec": 24,
+"text": "Anti-termite treatment is usually done on the soil at the foundation and plinth stage, before the floor is filled and covered."
+},
+{
+"id": "S24_18",
+"sec": 24,
+"text": "Ask your engineer whether it's advised for your plot, and use a trained applicator."
+},
+{
+"id": "S24_19",
+"sec": 24,
+"text": "Ask for a record of what was done, and when."
+},
+{
+"id": "S24_20",
+"sec": 24,
+"text": "The filling inside the plinth also matters."
+},
+{
+"id": "S24_21",
+"sec": 24,
+"text": "It's usually done in layers, watered and compacted, so the floor doesn't sink later."
+},
+{
+"id": "S24_22",
+"sec": 24,
+"text": "All of this is covered within days."
+},
+{
+"id": "S24_23",
+"sec": 24,
+"text": "So check each step before the next one hides it."
+},
+{
+"id": "S24_24",
+"sec": 24,
+"text": "Confirm every plinth detail with your engineer."
+},
+{
+"id": "S24_25",
+"sec": 24,
+"text": "Next, the columns that rise from here."
+},
+{
+"id": "S25_1",
+"sec": 25,
+"text": "Columns are the legs of your house."
+},
+{
+"id": "S25_2",
+"sec": 25,
+"text": "They take the weight of the slabs, beams and walls, and carry it down to the footings."
+},
+{
+"id": "S25_3",
+"sec": 25,
+"text": "In a framed house, a column in the wrong place, or the wrong size, affects everything above it."
+},
+{
+"id": "S25_4",
+"sec": 25,
+"text": "It starts with position."
+},
+{
+"id": "S25_5",
+"sec": 25,
+"text": "Columns are set out from the same centre lines used for the footings."
+},
+{
+"id": "S25_6",
+"sec": 25,
+"text": "Before the steel cage goes up, check that each column is where the drawing shows it, and turned the right way."
+},
+{
+"id": "S25_7",
+"sec": 25,
+"text": "A column rotated by mistake can clash with doors, windows and beams later."
+},
+{
+"id": "S25_8",
+"sec": 25,
+"text": "Next, the steel cage."
+},
+{
+"id": "S25_9",
+"sec": 25,
+"text": "The vertical bars and the ties that wrap around them are shown in the structural drawing."
+},
+{
+"id": "S25_10",
+"sec": 25,
+"text": "Count the bars."
+},
+{
+"id": "S25_11",
+"sec": 25,
+"text": "Check the size."
+},
+{
+"id": "S25_12",
+"sec": 25,
+"text": "Check the spacing of the ties, especially near the ends, where the drawing may ask for closer spacing."
+},
+{
+"id": "S25_13",
+"sec": 25,
+"text": "Check where bars are joined, and that the laps are as designed."
+},
+{
+"id": "S25_14",
+"sec": 25,
+"text": "And check the cover blocks, so the steel sits away from the formwork."
+},
+{
+"id": "S25_15",
+"sec": 25,
+"text": "Then the formwork."
+},
+{
+"id": "S25_16",
+"sec": 25,
+"text": "It should be plumb, straight, firmly braced and tight at the joints."
+},
+{
+"id": "S25_17",
+"sec": 25,
+"text": "Loose formwork leaks cement slurry, leaving rough, honeycombed patches."
+},
+{
+"id": "S25_18",
+"sec": 25,
+"text": "A column that leans is very hard to correct."
+},
+{
+"id": "S25_19",
+"sec": 25,
+"text": "During the pour, the concrete should be placed carefully and compacted properly, usually with a vibrator, so there are no hidden voids."
+},
+{
+"id": "S25_20",
+"sec": 25,
+"text": "Your engineer can advise on how high concrete can safely be dropped."
+},
+{
+"id": "S25_21",
+"sec": 25,
+"text": "After the formwork is removed, look at the surface."
+},
+{
+"id": "S25_22",
+"sec": 25,
+"text": "Small blemishes are common."
+},
+{
+"id": "S25_23",
+"sec": 25,
+"text": "Large honeycombing or exposed steel is not."
+},
+{
+"id": "S25_24",
+"sec": 25,
+"text": "Ask your engineer before anyone plasters over it."
+},
+{
+"id": "S25_25",
+"sec": 25,
+"text": "And keep the columns moist while they gain strength."
+},
+{
+"id": "S25_26",
+"sec": 25,
+"text": "Wet sacks are commonly used."
+},
+{
+"id": "S25_27",
+"sec": 25,
+"text": "Confirm every column detail with your engineer."
+},
+{
+"id": "S25_28",
+"sec": 25,
+"text": "Next, the slab, and the checks on pour day."
+}
+]

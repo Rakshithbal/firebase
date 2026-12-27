@@ -1,0 +1,892 @@
+[
+{
+"id": "S06_1",
+"sec": 6,
+"text": "You've found a plot you like."
+},
+{
+"id": "S06_2",
+"sec": 6,
+"text": "The title documents look fine."
+},
+{
+"id": "S06_3",
+"sec": 6,
+"text": "But there's one more question to ask before you pay anything."
+},
+{
+"id": "S06_4",
+"sec": 6,
+"text": "Does this property carry any hidden burden?"
+},
+{
+"id": "S06_5",
+"sec": 6,
+"text": "That burden is called an encumbrance."
+},
+{
+"id": "S06_6",
+"sec": 6,
+"text": "It could be a loan taken against the land."
+},
+{
+"id": "S06_7",
+"sec": 6,
+"text": "It could be a mortgage, a court case, or a claim by someone else."
+},
+{
+"id": "S06_8",
+"sec": 6,
+"text": "If it isn't cleared before you buy, it can follow the property to you."
+},
+{
+"id": "S06_9",
+"sec": 6,
+"text": "So how do you check?"
+},
+{
+"id": "S06_10",
+"sec": 6,
+"text": "You ask for an encumbrance certificate."
+},
+{
+"id": "S06_11",
+"sec": 6,
+"text": "It's generally issued by the sub-registrar's office, and it lists the registered transactions on that property over the period you ask for."
+},
+{
+"id": "S06_12",
+"sec": 6,
+"text": "Sales, mortgages, gifts, releases."
+},
+{
+"id": "S06_13",
+"sec": 6,
+"text": "If a loan was taken and later repaid, you should see that too."
+},
+{
+"id": "S06_14",
+"sec": 6,
+"text": "Here's the catch."
+},
+{
+"id": "S06_15",
+"sec": 6,
+"text": "The certificate only shows what was registered."
+},
+{
+"id": "S06_16",
+"sec": 6,
+"text": "Some things may not appear on it at all."
+},
+{
+"id": "S06_17",
+"sec": 6,
+"text": "A pending court case, or an unregistered agreement, for example."
+},
+{
+"id": "S06_18",
+"sec": 6,
+"text": "That's why the certificate is a starting point, not the final answer."
+},
+{
+"id": "S06_19",
+"sec": 6,
+"text": "Ask for it to cover a long enough period."
+},
+{
+"id": "S06_20",
+"sec": 6,
+"text": "Your advocate will tell you how many years makes sense for this property."
+},
+{
+"id": "S06_21",
+"sec": 6,
+"text": "Then read it alongside the title documents."
+},
+{
+"id": "S06_22",
+"sec": 6,
+"text": "The owner names should follow one clean chain."
+},
+{
+"id": "S06_23",
+"sec": 6,
+"text": "The survey number and the area should match."
+},
+{
+"id": "S06_24",
+"sec": 6,
+"text": "Any mortgage should show as released."
+},
+{
+"id": "S06_25",
+"sec": 6,
+"text": "And then do the most important step."
+},
+{
+"id": "S06_26",
+"sec": 6,
+"text": "Hand the full set to an advocate."
+},
+{
+"id": "S06_27",
+"sec": 6,
+"text": "Not the seller's advocate."
+},
+{
+"id": "S06_28",
+"sec": 6,
+"text": "Your own."
+},
+{
+"id": "S06_29",
+"sec": 6,
+"text": "Ask for a written opinion on the title before you sign an agreement or pay a token."
+},
+{
+"id": "S06_30",
+"sec": 6,
+"text": "Yes, it costs a fee."
+},
+{
+"id": "S06_31",
+"sec": 6,
+"text": "But it's small next to what you're investing."
+},
+{
+"id": "S06_32",
+"sec": 6,
+"text": "A clean encumbrance check and an advocate's opinion protect the biggest purchase of your life."
+},
+{
+"id": "S06_33",
+"sec": 6,
+"text": "Once the burden check is clear, the next question is simpler."
+},
+{
+"id": "S06_34",
+"sec": 6,
+"text": "Can a house even be built on this land?"
+},
+{
+"id": "S07_1",
+"sec": 7,
+"text": "Every piece of land has a permitted use on paper."
+},
+{
+"id": "S07_2",
+"sec": 7,
+"text": "Farming."
+},
+{
+"id": "S07_3",
+"sec": 7,
+"text": "Housing."
+},
+{
+"id": "S07_4",
+"sec": 7,
+"text": "Commercial."
+},
+{
+"id": "S07_5",
+"sec": 7,
+"text": "Industrial."
+},
+{
+"id": "S07_6",
+"sec": 7,
+"text": "And a house can generally be built only where the paperwork allows it."
+},
+{
+"id": "S07_7",
+"sec": 7,
+"text": "This is where many first-time buyers get caught."
+},
+{
+"id": "S07_8",
+"sec": 7,
+"text": "The land looks like a plot."
+},
+{
+"id": "S07_9",
+"sec": 7,
+"text": "It has pegs and a road."
+},
+{
+"id": "S07_10",
+"sec": 7,
+"text": "But on paper, it may still be agricultural land."
+},
+{
+"id": "S07_11",
+"sec": 7,
+"text": "Agricultural land usually needs a conversion order before it can be used for a house."
+},
+{
+"id": "S07_12",
+"sec": 7,
+"text": "This is an official order that changes the permitted use."
+},
+{
+"id": "S07_13",
+"sec": 7,
+"text": "Without it, plan approval and home loans can get stuck."
+},
+{
+"id": "S07_14",
+"sec": 7,
+"text": "So ask the seller for the conversion order, and read it carefully."
+},
+{
+"id": "S07_15",
+"sec": 7,
+"text": "Check that the survey number, the area and the owner's name match your other documents."
+},
+{
+"id": "S07_16",
+"sec": 7,
+"text": "Next, look at the master plan."
+},
+{
+"id": "S07_17",
+"sec": 7,
+"text": "Cities and towns have a plan that marks zones, roads and open spaces."
+},
+{
+"id": "S07_18",
+"sec": 7,
+"text": "A plot inside a residential zone is very different from one marked for a future road or a park."
+},
+{
+"id": "S07_19",
+"sec": 7,
+"text": "Your architect or advocate can check this with the local planning authority."
+},
+{
+"id": "S07_20",
+"sec": 7,
+"text": "Then there's the layout itself."
+},
+{
+"id": "S07_21",
+"sec": 7,
+"text": "If your plot is part of a layout, ask whether the layout is approved."
+},
+{
+"id": "S07_22",
+"sec": 7,
+"text": "An approved layout has been checked for roads, drains, open spaces and civic sites."
+},
+{
+"id": "S07_23",
+"sec": 7,
+"text": "Ask for the approved layout plan, and find your plot number on it."
+},
+{
+"id": "S07_24",
+"sec": 7,
+"text": "The plot on the ground should match the plot on the plan."
+},
+{
+"id": "S07_25",
+"sec": 7,
+"text": "Same size."
+},
+{
+"id": "S07_26",
+"sec": 7,
+"text": "Same shape."
+},
+{
+"id": "S07_27",
+"sec": 7,
+"text": "Same road."
+},
+{
+"id": "S07_28",
+"sec": 7,
+"text": "If a broker says, \"Conversion will come later,\" or, \"Everyone here built without it,\" slow down."
+},
+{
+"id": "S07_29",
+"sec": 7,
+"text": "Those are reasons to check more, not less."
+},
+{
+"id": "S07_30",
+"sec": 7,
+"text": "Rules and procedures change."
+},
+{
+"id": "S07_31",
+"sec": 7,
+"text": "So always check the current position for this specific plot."
+},
+{
+"id": "S07_32",
+"sec": 7,
+"text": "Confirm with an advocate before you pay."
+},
+{
+"id": "S07_33",
+"sec": 7,
+"text": "When the papers say a house is allowed, it's time to look at the ground itself."
+},
+{
+"id": "S08_1",
+"sec": 8,
+"text": "Your house will stand on soil for its whole life."
+},
+{
+"id": "S08_2",
+"sec": 8,
+"text": "So before anyone designs the foundation, you need to know two things."
+},
+{
+"id": "S08_3",
+"sec": 8,
+"text": "What is the soil like?"
+},
+{
+"id": "S08_4",
+"sec": 8,
+"text": "And exactly what land do you have?"
+},
+{
+"id": "S08_5",
+"sec": 8,
+"text": "Start with the soil."
+},
+{
+"id": "S08_6",
+"sec": 8,
+"text": "Not all soil behaves the same way."
+},
+{
+"id": "S08_7",
+"sec": 8,
+"text": "Some is firm and steady."
+},
+{
+"id": "S08_8",
+"sec": 8,
+"text": "Some is loose."
+},
+{
+"id": "S08_9",
+"sec": 8,
+"text": "And some, like the black cotton soil found in many parts of North Karnataka, swells when it gets wet and shrinks when it dries."
+},
+{
+"id": "S08_10",
+"sec": 8,
+"text": "That movement can crack walls and floors if the foundation isn't designed for it."
+},
+{
+"id": "S08_11",
+"sec": 8,
+"text": "A soil test tells your engineer what's under the surface."
+},
+{
+"id": "S08_12",
+"sec": 8,
+"text": "Usually, a few pits or bore holes are dug on the plot."
+},
+{
+"id": "S08_13",
+"sec": 8,
+"text": "Samples are taken and tested."
+},
+{
+"id": "S08_14",
+"sec": 8,
+"text": "The report helps the engineer decide the type of foundation, how deep it should go, and how strong it needs to be."
+},
+{
+"id": "S08_15",
+"sec": 8,
+"text": "Will your plot need a full soil test?"
+},
+{
+"id": "S08_16",
+"sec": 8,
+"text": "That depends on the site, the soil around you and the size of the house."
+},
+{
+"id": "S08_17",
+"sec": 8,
+"text": "Ask your engineer."
+},
+{
+"id": "S08_18",
+"sec": 8,
+"text": "Don't skip it just to save a little now."
+},
+{
+"id": "S08_19",
+"sec": 8,
+"text": "A wrong foundation is very hard to fix later."
+},
+{
+"id": "S08_20",
+"sec": 8,
+"text": "Now the survey."
+},
+{
+"id": "S08_21",
+"sec": 8,
+"text": "A site survey measures the actual plot on the ground."
+},
+{
+"id": "S08_22",
+"sec": 8,
+"text": "The boundaries."
+},
+{
+"id": "S08_23",
+"sec": 8,
+"text": "The corners."
+},
+{
+"id": "S08_24",
+"sec": 8,
+"text": "The road width in front."
+},
+{
+"id": "S08_25",
+"sec": 8,
+"text": "The levels, meaning which side is higher and where rainwater will flow."
+},
+{
+"id": "S08_26",
+"sec": 8,
+"text": "It also notes trees, poles, drains and anything else on or near the site."
+},
+{
+"id": "S08_27",
+"sec": 8,
+"text": "Then compare."
+},
+{
+"id": "S08_28",
+"sec": 8,
+"text": "Does the plot on the ground match the size in your documents?"
+},
+{
+"id": "S08_29",
+"sec": 8,
+"text": "If it doesn't, find out why before the drawings begin."
+},
+{
+"id": "S08_30",
+"sec": 8,
+"text": "The soil report and the survey drawing become the base for everything that follows."
+},
+{
+"id": "S08_31",
+"sec": 8,
+"text": "Your design."
+},
+{
+"id": "S08_32",
+"sec": 8,
+"text": "Your foundation."
+},
+{
+"id": "S08_33",
+"sec": 8,
+"text": "Your estimate."
+},
+{
+"id": "S08_34",
+"sec": 8,
+"text": "Confirm the details with your engineer."
+},
+{
+"id": "S08_35",
+"sec": 8,
+"text": "With the ground understood, you can start to think clearly about what all of this will cost."
+},
+{
+"id": "S09_1",
+"sec": 9,
+"text": "\"How much will my house cost?\""
+},
+{
+"id": "S09_2",
+"sec": 9,
+"text": "It's the first question everyone asks."
+},
+{
+"id": "S09_3",
+"sec": 9,
+"text": "And the honest answer is: it depends."
+},
+{
+"id": "S09_4",
+"sec": 9,
+"text": "On the size."
+},
+{
+"id": "S09_5",
+"sec": 9,
+"text": "The number of floors."
+},
+{
+"id": "S09_6",
+"sec": 9,
+"text": "Your city."
+},
+{
+"id": "S09_7",
+"sec": 9,
+"text": "The soil."
+},
+{
+"id": "S09_8",
+"sec": 9,
+"text": "And the finishes you choose."
+},
+{
+"id": "S09_9",
+"sec": 9,
+"text": "Prices also change over time."
+},
+{
+"id": "S09_10",
+"sec": 9,
+"text": "So instead of chasing one number, learn how to think about cost."
+},
+{
+"id": "S09_11",
+"sec": 9,
+"text": "Start by splitting the budget into parts."
+},
+{
+"id": "S09_12",
+"sec": 9,
+"text": "First, the structure."
+},
+{
+"id": "S09_13",
+"sec": 9,
+"text": "Foundation, columns, beams, slabs and walls."
+},
+{
+"id": "S09_14",
+"sec": 9,
+"text": "Second, the services."
+},
+{
+"id": "S09_15",
+"sec": 9,
+"text": "Plumbing, electrical and water."
+},
+{
+"id": "S09_16",
+"sec": 9,
+"text": "Third, the finishes."
+},
+{
+"id": "S09_17",
+"sec": 9,
+"text": "Flooring, doors, windows, paint, kitchen and bathrooms."
+},
+{
+"id": "S09_18",
+"sec": 9,
+"text": "The structure is where you should never cut corners."
+},
+{
+"id": "S09_19",
+"sec": 9,
+"text": "The finishes are where you have the most choice."
+},
+{
+"id": "S09_20",
+"sec": 9,
+"text": "Next, list what a construction estimate usually leaves out."
+},
+{
+"id": "S09_21",
+"sec": 9,
+"text": "The plot itself."
+},
+{
+"id": "S09_22",
+"sec": 9,
+"text": "Documents and advocate fees."
+},
+{
+"id": "S09_23",
+"sec": 9,
+"text": "Approval fees."
+},
+{
+"id": "S09_24",
+"sec": 9,
+"text": "The soil test and drawings."
+},
+{
+"id": "S09_25",
+"sec": 9,
+"text": "The compound wall and gate."
+},
+{
+"id": "S09_26",
+"sec": 9,
+"text": "A sump, a tank or a borewell."
+},
+{
+"id": "S09_27",
+"sec": 9,
+"text": "Electricity and water connections."
+},
+{
+"id": "S09_28",
+"sec": 9,
+"text": "Interiors and furniture."
+},
+{
+"id": "S09_29",
+"sec": 9,
+"text": "Add each one separately, so nothing surprises you halfway through."
+},
+{
+"id": "S09_30",
+"sec": 9,
+"text": "Then keep a buffer."
+},
+{
+"id": "S09_31",
+"sec": 9,
+"text": "Prices move."
+},
+{
+"id": "S09_32",
+"sec": 9,
+"text": "Small changes add up."
+},
+{
+"id": "S09_33",
+"sec": 9,
+"text": "Something unexpected always comes up on site."
+},
+{
+"id": "S09_34",
+"sec": 9,
+"text": "Decide on a buffer before you start, and don't spend it on upgrades."
+},
+{
+"id": "S09_35",
+"sec": 9,
+"text": "Now, a useful habit."
+},
+{
+"id": "S09_36",
+"sec": 9,
+"text": "Use a cost calculator for a rough starting range."
+},
+{
+"id": "S09_37",
+"sec": 9,
+"text": "Then, when drawings are ready, get proper quotes for the same scope."
+},
+{
+"id": "S09_38",
+"sec": 9,
+"text": "Compare them line by line."
+},
+{
+"id": "S09_39",
+"sec": 9,
+"text": "A quote that's much cheaper usually leaves something out."
+},
+{
+"id": "S09_40",
+"sec": 9,
+"text": "Finally, match the budget to the money."
+},
+{
+"id": "S09_41",
+"sec": 9,
+"text": "How much is your own savings?"
+},
+{
+"id": "S09_42",
+"sec": 9,
+"text": "How much will the loan cover?"
+},
+{
+"id": "S09_43",
+"sec": 9,
+"text": "And when will each part of the money be available?"
+},
+{
+"id": "S09_44",
+"sec": 9,
+"text": "A budget only works if the cash arrives when the work needs it."
+},
+{
+"id": "S09_45",
+"sec": 9,
+"text": "Plan the cost first, and talk to contractors second."
+},
+{
+"id": "S09_46",
+"sec": 9,
+"text": "And for most families, a big part of that money comes from a home loan, released step by step."
+},
+{
+"id": "S10_1",
+"sec": 10,
+"text": "Many families expect a home loan to arrive as one big amount."
+},
+{
+"id": "S10_2",
+"sec": 10,
+"text": "For building a house, it usually doesn't."
+},
+{
+"id": "S10_3",
+"sec": 10,
+"text": "The bank generally releases the money in parts, as the building goes up."
+},
+{
+"id": "S10_4",
+"sec": 10,
+"text": "This is called a stage-wise release."
+},
+{
+"id": "S10_5",
+"sec": 10,
+"text": "Here's how it usually works."
+},
+{
+"id": "S10_6",
+"sec": 10,
+"text": "First, you apply, and the bank checks you."
+},
+{
+"id": "S10_7",
+"sec": 10,
+"text": "Your income, your repayment history, your other loans."
+},
+{
+"id": "S10_8",
+"sec": 10,
+"text": "Then it checks the property."
+},
+{
+"id": "S10_9",
+"sec": 10,
+"text": "The title documents, the khata, the approved plan and the cost estimate."
+},
+{
+"id": "S10_10",
+"sec": 10,
+"text": "If everything is in order, the bank sanctions a loan amount."
+},
+{
+"id": "S10_11",
+"sec": 10,
+"text": "But sanction is not the same as money in hand."
+},
+{
+"id": "S10_12",
+"sec": 10,
+"text": "The money comes in stages."
+},
+{
+"id": "S10_13",
+"sec": 10,
+"text": "The stages are usually linked to work on site, such as the foundation and plinth, the slab, the walls, and finishing."
+},
+{
+"id": "S10_14",
+"sec": 10,
+"text": "Before each release, the bank may send someone to inspect the progress, or ask for photos and an engineer's certificate."
+},
+{
+"id": "S10_15",
+"sec": 10,
+"text": "The bank also usually expects you to put in your own money first."
+},
+{
+"id": "S10_16",
+"sec": 10,
+"text": "This is often called your own contribution, or margin."
+},
+{
+"id": "S10_17",
+"sec": 10,
+"text": "How much it is, and when you must spend it, depends on your bank and your loan."
+},
+{
+"id": "S10_18",
+"sec": 10,
+"text": "Ask before you start."
+},
+{
+"id": "S10_19",
+"sec": 10,
+"text": "Now the important part."
+},
+{
+"id": "S10_20",
+"sec": 10,
+"text": "Match your payment schedule with your contractor to the bank's stages."
+},
+{
+"id": "S10_21",
+"sec": 10,
+"text": "If your contractor wants money for the slab, but the bank releases funds only after inspection, you need cash to bridge that gap."
+},
+{
+"id": "S10_22",
+"sec": 10,
+"text": "Plan for it."
+},
+{
+"id": "S10_23",
+"sec": 10,
+"text": "So ask your bank these questions early."
+},
+{
+"id": "S10_24",
+"sec": 10,
+"text": "What are the stages?"
+},
+{
+"id": "S10_25",
+"sec": 10,
+"text": "What do you need to see before each release?"
+},
+{
+"id": "S10_26",
+"sec": 10,
+"text": "How long does a release usually take?"
+},
+{
+"id": "S10_27",
+"sec": 10,
+"text": "And when does repayment start?"
+},
+{
+"id": "S10_28",
+"sec": 10,
+"text": "Rules and terms differ from bank to bank."
+},
+{
+"id": "S10_29",
+"sec": 10,
+"text": "Ask your bank, and get the answers in writing."
+},
+{
+"id": "S10_30",
+"sec": 10,
+"text": "With the money planned, the next step is the team that turns the plan into a house."
+}
+]

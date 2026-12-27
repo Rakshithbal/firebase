@@ -1,0 +1,767 @@
+[
+{
+"id": "S31_1",
+"sec": 31,
+"text": "Welcome to Act 3."
+},
+{
+"id": "S31_2",
+"sec": 31,
+"text": "The structure is up, and now we make it a home you can live in."
+},
+{
+"id": "S31_3",
+"sec": 31,
+"text": "And the first job hides inside the walls."
+},
+{
+"id": "S31_4",
+"sec": 31,
+"text": "Electrical wiring."
+},
+{
+"id": "S31_5",
+"sec": 31,
+"text": "Here's the thing most people learn too late."
+},
+{
+"id": "S31_6",
+"sec": 31,
+"text": "Once the walls are plastered, every wire is buried."
+},
+{
+"id": "S31_7",
+"sec": 31,
+"text": "Changing it later means cutting, patching and repainting."
+},
+{
+"id": "S31_8",
+"sec": 31,
+"text": "So the real work happens on paper, before a single wall is chased."
+},
+{
+"id": "S31_9",
+"sec": 31,
+"text": "Start with how you'll live."
+},
+{
+"id": "S31_10",
+"sec": 31,
+"text": "Walk through each room in your head."
+},
+{
+"id": "S31_11",
+"sec": 31,
+"text": "Where does the bed go?"
+},
+{
+"id": "S31_12",
+"sec": 31,
+"text": "The TV?"
+},
+{
+"id": "S31_13",
+"sec": 31,
+"text": "The fridge, the mixer, the washing machine?"
+},
+{
+"id": "S31_14",
+"sec": 31,
+"text": "Where will you charge your phone at night?"
+},
+{
+"id": "S31_15",
+"sec": 31,
+"text": "Every one of those needs a point in the right place."
+},
+{
+"id": "S31_16",
+"sec": 31,
+"text": "Then mark it."
+},
+{
+"id": "S31_17",
+"sec": 31,
+"text": "Ask your electrician to draw a layout that shows every switch, socket, light and fan, room by room."
+},
+{
+"id": "S31_18",
+"sec": 31,
+"text": "Then go to site and mark the same points on the bare walls with chalk."
+},
+{
+"id": "S31_19",
+"sec": 31,
+"text": "Check the heights and positions while you can still change them."
+},
+{
+"id": "S31_20",
+"sec": 31,
+"text": "Heavy appliances need their own thought."
+},
+{
+"id": "S31_21",
+"sec": 31,
+"text": "An air conditioner, a geyser, a pump or a cooking appliance can draw a lot of power."
+},
+{
+"id": "S31_22",
+"sec": 31,
+"text": "Your licensed electrician decides the wire, the circuit and the protection for each one."
+},
+{
+"id": "S31_23",
+"sec": 31,
+"text": "Don't guess those, and don't let anyone else guess them either."
+},
+{
+"id": "S31_24",
+"sec": 31,
+"text": "The wires run inside conduit pipes laid in the walls and slab."
+},
+{
+"id": "S31_25",
+"sec": 31,
+"text": "Conduits let wires be pulled out and replaced later without breaking the wall."
+},
+{
+"id": "S31_26",
+"sec": 31,
+"text": "Ask that conduits are laid neatly, joined properly, and kept clear before plaster."
+},
+{
+"id": "S31_27",
+"sec": 31,
+"text": "Ask about earthing and the main distribution board too."
+},
+{
+"id": "S31_28",
+"sec": 31,
+"text": "Where will it sit, and is there room for more circuits later?"
+},
+{
+"id": "S31_29",
+"sec": 31,
+"text": "Finally, photograph every wall before plaster."
+},
+{
+"id": "S31_30",
+"sec": 31,
+"text": "Those photos tell you where not to drill for years."
+},
+{
+"id": "S31_31",
+"sec": 31,
+"text": "Wires are one network in the walls."
+},
+{
+"id": "S31_32",
+"sec": 31,
+"text": "Pipes are the other."
+},
+{
+"id": "S32_1",
+"sec": 32,
+"text": "Plumbing is two systems in one house."
+},
+{
+"id": "S32_2",
+"sec": 32,
+"text": "One brings clean water in, under pressure."
+},
+{
+"id": "S32_3",
+"sec": 32,
+"text": "The other takes used water out, by gravity."
+},
+{
+"id": "S32_4",
+"sec": 32,
+"text": "They need different thinking."
+},
+{
+"id": "S32_5",
+"sec": 32,
+"text": "Let's start with supply."
+},
+{
+"id": "S32_6",
+"sec": 32,
+"text": "You'll hear names like CPVC, uPVC and PPR."
+},
+{
+"id": "S32_7",
+"sec": 32,
+"text": "People ask which one is best."
+},
+{
+"id": "S32_8",
+"sec": 32,
+"text": "That's the wrong question."
+},
+{
+"id": "S32_9",
+"sec": 32,
+"text": "The right question is which pipe goes where."
+},
+{
+"id": "S32_10",
+"sec": 32,
+"text": "Hot water lines need a pipe made for hot water."
+},
+{
+"id": "S32_11",
+"sec": 32,
+"text": "Cold water lines, outdoor lines and underground lines can each need a different type."
+},
+{
+"id": "S32_12",
+"sec": 32,
+"text": "Ask your licensed plumber to mark the pipe type for every line on the drawing."
+},
+{
+"id": "S32_13",
+"sec": 32,
+"text": "Then check the markings printed on the pipes on site."
+},
+{
+"id": "S32_14",
+"sec": 32,
+"text": "Now drainage."
+},
+{
+"id": "S32_15",
+"sec": 32,
+"text": "Drain pipes don't have a pump pushing them."
+},
+{
+"id": "S32_16",
+"sec": 32,
+"text": "Water flows only because the pipe slopes downward, all the way to the outlet."
+},
+{
+"id": "S32_17",
+"sec": 32,
+"text": "Too flat, and water sits and waste settles."
+},
+{
+"id": "S32_18",
+"sec": 32,
+"text": "That's how blockages begin."
+},
+{
+"id": "S32_19",
+"sec": 32,
+"text": "Your plumber and engineer decide the slope for each line."
+},
+{
+"id": "S32_20",
+"sec": 32,
+"text": "Your job is to ask that it's checked, not eyeballed."
+},
+{
+"id": "S32_21",
+"sec": 32,
+"text": "Floor traps and bathroom drains need the same care."
+},
+{
+"id": "S32_22",
+"sec": 32,
+"text": "The floor must slope towards them, or water collects in a corner."
+},
+{
+"id": "S32_23",
+"sec": 32,
+"text": "Plan for cleaning too."
+},
+{
+"id": "S32_24",
+"sec": 32,
+"text": "Drain lines need inspection points and chambers where a blockage can be cleared without breaking a floor."
+},
+{
+"id": "S32_25",
+"sec": 32,
+"text": "Ask where they are before the floor is laid."
+},
+{
+"id": "S32_26",
+"sec": 32,
+"text": "And here's the step people skip."
+},
+{
+"id": "S32_27",
+"sec": 32,
+"text": "Pressure-test the supply lines before tiles or plaster cover them."
+},
+{
+"id": "S32_28",
+"sec": 32,
+"text": "Water is held in the pipes for a while and the gauge is watched."
+},
+{
+"id": "S32_29",
+"sec": 32,
+"text": "If it drops, there's a leak."
+},
+{
+"id": "S32_30",
+"sec": 32,
+"text": "Finding it now costs a fitting."
+},
+{
+"id": "S32_31",
+"sec": 32,
+"text": "Finding it later costs a wall."
+},
+{
+"id": "S32_32",
+"sec": 32,
+"text": "Like the wiring, photograph every pipe run before it's covered."
+},
+{
+"id": "S32_33",
+"sec": 32,
+"text": "And once pipes and wires are in, the walls are ready for their coat."
+},
+{
+"id": "S33_1",
+"sec": 33,
+"text": "Plaster is the skin of your house."
+},
+{
+"id": "S33_2",
+"sec": 33,
+"text": "It protects the brickwork, gives a flat surface for paint and tiles, and on the outside it's the first defence against rain."
+},
+{
+"id": "S33_3",
+"sec": 33,
+"text": "Done well, nobody notices it."
+},
+{
+"id": "S33_4",
+"sec": 33,
+"text": "Done badly, you see it every day, in cracks, hollow patches and peeling paint."
+},
+{
+"id": "S33_5",
+"sec": 33,
+"text": "Good plaster starts before the first trowel."
+},
+{
+"id": "S33_6",
+"sec": 33,
+"text": "The wall should be clean, with dust and loose mortar removed."
+},
+{
+"id": "S33_7",
+"sec": 33,
+"text": "Conduits and pipes must already be in, tested and fixed in place."
+},
+{
+"id": "S33_8",
+"sec": 33,
+"text": "Where two different materials meet, like a brick wall and a concrete beam or column, ask your engineer how that joint will be treated."
+},
+{
+"id": "S33_9",
+"sec": 33,
+"text": "That line is where cracks love to start."
+},
+{
+"id": "S33_10",
+"sec": 33,
+"text": "The wall is usually wetted before plaster goes on, so the dry brick doesn't suck water out of the fresh mix."
+},
+{
+"id": "S33_11",
+"sec": 33,
+"text": "Your engineer or supervisor will say how."
+},
+{
+"id": "S33_12",
+"sec": 33,
+"text": "The thickness and the number of coats depend on the wall and whether it's inside or outside."
+},
+{
+"id": "S33_13",
+"sec": 33,
+"text": "Don't accept a heavy coat used to hide a crooked wall."
+},
+{
+"id": "S33_14",
+"sec": 33,
+"text": "Ask why it's needed."
+},
+{
+"id": "S33_15",
+"sec": 33,
+"text": "Then curing."
+},
+{
+"id": "S33_16",
+"sec": 33,
+"text": "Like concrete, plaster needs to stay damp while it gains strength."
+},
+{
+"id": "S33_17",
+"sec": 33,
+"text": "Skipping curing is one of the commonest reasons for fine cracks later."
+},
+{
+"id": "S33_18",
+"sec": 33,
+"text": "Now the checks."
+},
+{
+"id": "S33_19",
+"sec": 33,
+"text": "Hold a long straight edge against the wall."
+},
+{
+"id": "S33_20",
+"sec": 33,
+"text": "Big gaps mean the surface isn't flat."
+},
+{
+"id": "S33_21",
+"sec": 33,
+"text": "Look at corners and edges, they should be straight and sharp."
+},
+{
+"id": "S33_22",
+"sec": 33,
+"text": "And before you pay for plastering, do the tap test."
+},
+{
+"id": "S33_23",
+"sec": 33,
+"text": "Tap the wall with your knuckles or a small wooden handle."
+},
+{
+"id": "S33_24",
+"sec": 33,
+"text": "A dull, hollow sound means the plaster hasn't bonded behind."
+},
+{
+"id": "S33_25",
+"sec": 33,
+"text": "Mark those spots with chalk, and get them fixed before painting."
+},
+{
+"id": "S33_26",
+"sec": 33,
+"text": "Thin hairline cracks can appear as walls dry."
+},
+{
+"id": "S33_27",
+"sec": 33,
+"text": "Wide or growing cracks need your engineer."
+},
+{
+"id": "S33_28",
+"sec": 33,
+"text": "Plaster keeps rain off the walls."
+},
+{
+"id": "S33_29",
+"sec": 33,
+"text": "Waterproofing keeps it out of the floors and roof."
+},
+{
+"id": "S34_1",
+"sec": 34,
+"text": "Water damage is slow and expensive."
+},
+{
+"id": "S34_2",
+"sec": 34,
+"text": "A damp patch on the ceiling below a bathroom."
+},
+{
+"id": "S34_3",
+"sec": 34,
+"text": "A musty smell after the first monsoon."
+},
+{
+"id": "S34_4",
+"sec": 34,
+"text": "Peeling paint near the floor."
+},
+{
+"id": "S34_5",
+"sec": 34,
+"text": "Most of it traces back to two places."
+},
+{
+"id": "S34_6",
+"sec": 34,
+"text": "Bathrooms and the terrace."
+},
+{
+"id": "S34_7",
+"sec": 34,
+"text": "And both are far cheaper to protect during construction than to repair later."
+},
+{
+"id": "S34_8",
+"sec": 34,
+"text": "Bathrooms first."
+},
+{
+"id": "S34_9",
+"sec": 34,
+"text": "The waterproofing layer goes on the floor and up the walls, before tiles."
+},
+{
+"id": "S34_10",
+"sec": 34,
+"text": "It must continue up the wall to a height your engineer specifies, especially around the shower."
+},
+{
+"id": "S34_11",
+"sec": 34,
+"text": "The weakest points are corners, the floor trap and every pipe that passes through."
+},
+{
+"id": "S34_12",
+"sec": 34,
+"text": "Ask your applicator how each of those will be sealed."
+},
+{
+"id": "S34_13",
+"sec": 34,
+"text": "Then ask for a ponding test."
+},
+{
+"id": "S34_14",
+"sec": 34,
+"text": "Water is held on the bathroom floor for a set time, and someone checks the ceiling below."
+},
+{
+"id": "S34_15",
+"sec": 34,
+"text": "Dry below means you can tile."
+},
+{
+"id": "S34_16",
+"sec": 34,
+"text": "Damp means fix it now, while it's still easy."
+},
+{
+"id": "S34_17",
+"sec": 34,
+"text": "Now the terrace."
+},
+{
+"id": "S34_18",
+"sec": 34,
+"text": "It faces sun, heat and heavy rain every year."
+},
+{
+"id": "S34_19",
+"sec": 34,
+"text": "Three things matter."
+},
+{
+"id": "S34_20",
+"sec": 34,
+"text": "Slope, so water runs to the outlets."
+},
+{
+"id": "S34_21",
+"sec": 34,
+"text": "Enough outlets, kept clear of leaves."
+},
+{
+"id": "S34_22",
+"sec": 34,
+"text": "And a waterproofing system applied on a clean, sound, dry surface, in the right order, with each layer allowed to cure."
+},
+{
+"id": "S34_23",
+"sec": 34,
+"text": "The joint where the slab meets the parapet wall moves the most with heat."
+},
+{
+"id": "S34_24",
+"sec": 34,
+"text": "So do the pipe openings."
+},
+{
+"id": "S34_25",
+"sec": 34,
+"text": "Those need flexible treatment, not a rigid filler that cracks again."
+},
+{
+"id": "S34_26",
+"sec": 34,
+"text": "Again, test it with ponding before you call it done."
+},
+{
+"id": "S34_27",
+"sec": 34,
+"text": "Ask what system is used, how many layers, and whether there's a written warranty."
+},
+{
+"id": "S34_28",
+"sec": 34,
+"text": "After that, protect it."
+},
+{
+"id": "S34_29",
+"sec": 34,
+"text": "Don't drill into a finished terrace or bathroom floor without asking how it will be resealed."
+},
+{
+"id": "S34_30",
+"sec": 34,
+"text": "Your house is now sealed against water."
+},
+{
+"id": "S34_31",
+"sec": 34,
+"text": "Next, the openings that let in light and air."
+},
+{
+"id": "S35_1",
+"sec": 35,
+"text": "Doors and windows are the parts of your house you touch every single day."
+},
+{
+"id": "S35_2",
+"sec": 35,
+"text": "They decide light, breeze, security and noise."
+},
+{
+"id": "S35_3",
+"sec": 35,
+"text": "And they're also the places where water and air sneak in if the fitting is careless."
+},
+{
+"id": "S35_4",
+"sec": 35,
+"text": "Start with the openings themselves."
+},
+{
+"id": "S35_5",
+"sec": 35,
+"text": "The sizes and positions were fixed in your drawings and built into the walls."
+},
+{
+"id": "S35_6",
+"sec": 35,
+"text": "Before ordering anything, measure every opening on site."
+},
+{
+"id": "S35_7",
+"sec": 35,
+"text": "Walls are never perfectly true."
+},
+{
+"id": "S35_8",
+"sec": 35,
+"text": "Order to the real size, not the drawing size."
+},
+{
+"id": "S35_9",
+"sec": 35,
+"text": "Next, material."
+},
+{
+"id": "S35_10",
+"sec": 35,
+"text": "You'll compare wood, steel, aluminium and uPVC."
+},
+{
+"id": "S35_11",
+"sec": 35,
+"text": "There's no single best."
+},
+{
+"id": "S35_12",
+"sec": 35,
+"text": "Ask how each one handles sun, rain and termites where you live, how much care it needs, and what the warranty covers."
+},
+{
+"id": "S35_13",
+"sec": 35,
+"text": "Main doors need strength and good locks."
+},
+{
+"id": "S35_14",
+"sec": 35,
+"text": "Bathroom doors face constant moisture, so ask for a material made for wet areas."
+},
+{
+"id": "S35_15",
+"sec": 35,
+"text": "Windows facing the monsoon side need good seals and drip edges."
+},
+{
+"id": "S35_16",
+"sec": 35,
+"text": "Now the fitting."
+},
+{
+"id": "S35_17",
+"sec": 35,
+"text": "Frames must be fixed firmly into the wall, plumb and square."
+},
+{
+"id": "S35_18",
+"sec": 35,
+"text": "Check with a spirit level."
+},
+{
+"id": "S35_19",
+"sec": 35,
+"text": "A frame that's out of line makes the shutter rub or leave gaps."
+},
+{
+"id": "S35_20",
+"sec": 35,
+"text": "The joint between the frame and the wall needs sealing, inside and out, or rain will track in around it."
+},
+{
+"id": "S35_21",
+"sec": 35,
+"text": "Ask your engineer how frames are anchored, especially for heavy doors."
+},
+{
+"id": "S35_22",
+"sec": 35,
+"text": "Think about the extras too."
+},
+{
+"id": "S35_23",
+"sec": 35,
+"text": "Grills for security, mesh for mosquitoes, and which way each shutter opens so it doesn't hit furniture or a switch."
+},
+{
+"id": "S35_24",
+"sec": 35,
+"text": "Then test before you accept."
+},
+{
+"id": "S35_25",
+"sec": 35,
+"text": "Open and close every door and window."
+},
+{
+"id": "S35_26",
+"sec": 35,
+"text": "They should move smoothly, latch easily and sit tight when shut."
+},
+{
+"id": "S35_27",
+"sec": 35,
+"text": "After the first heavy rain, look around every frame for damp."
+},
+{
+"id": "S35_28",
+"sec": 35,
+"text": "With services sealed inside the walls, the house is ready for its finishes."
+}
+]

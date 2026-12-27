@@ -1,0 +1,837 @@
+[
+{
+"id": "S16_1",
+"sec": 16,
+"text": "Act two."
+},
+{
+"id": "S16_2",
+"sec": 16,
+"text": "Now we build the structure."
+},
+{
+"id": "S16_3",
+"sec": 16,
+"text": "And the first big choice is not about cement or steel."
+},
+{
+"id": "S16_4",
+"sec": 16,
+"text": "It's about how you hire the people who build."
+},
+{
+"id": "S16_5",
+"sec": 16,
+"text": "In Karnataka, you'll mostly hear about two kinds of contract."
+},
+{
+"id": "S16_6",
+"sec": 16,
+"text": "The first is a labour contract."
+},
+{
+"id": "S16_7",
+"sec": 16,
+"text": "You buy the materials."
+},
+{
+"id": "S16_8",
+"sec": 16,
+"text": "The contractor brings the masons, helpers and tools, and does the work."
+},
+{
+"id": "S16_9",
+"sec": 16,
+"text": "The second is a full contract, sometimes called a material-and-labour contract."
+},
+{
+"id": "S16_10",
+"sec": 16,
+"text": "The contractor supplies both."
+},
+{
+"id": "S16_11",
+"sec": 16,
+"text": "You pay for the finished work, stage by stage."
+},
+{
+"id": "S16_12",
+"sec": 16,
+"text": "Neither one is always better."
+},
+{
+"id": "S16_13",
+"sec": 16,
+"text": "Each suits a different kind of owner."
+},
+{
+"id": "S16_14",
+"sec": 16,
+"text": "A labour contract gives you more control."
+},
+{
+"id": "S16_15",
+"sec": 16,
+"text": "You choose the materials."
+},
+{
+"id": "S16_16",
+"sec": 16,
+"text": "You see every bill."
+},
+{
+"id": "S16_17",
+"sec": 16,
+"text": "But it takes your time."
+},
+{
+"id": "S16_18",
+"sec": 16,
+"text": "Someone has to order, check deliveries, store things safely and make sure nothing runs out on a pour day."
+},
+{
+"id": "S16_19",
+"sec": 16,
+"text": "If you live far from the site, or you have a full-time job, that is a lot to carry."
+},
+{
+"id": "S16_20",
+"sec": 16,
+"text": "A full contract is simpler to run."
+},
+{
+"id": "S16_21",
+"sec": 16,
+"text": "One person is responsible for most things."
+},
+{
+"id": "S16_22",
+"sec": 16,
+"text": "But it only works if the quote is very clear."
+},
+{
+"id": "S16_23",
+"sec": 16,
+"text": "Every material needs a type, a grade and a quantity written against it."
+},
+{
+"id": "S16_24",
+"sec": 16,
+"text": "Otherwise \"good quality\" means whatever is cheapest that week."
+},
+{
+"id": "S16_25",
+"sec": 16,
+"text": "Some families mix the two."
+},
+{
+"id": "S16_26",
+"sec": 16,
+"text": "The contractor supplies labour and some materials, and the owner buys a few key items."
+},
+{
+"id": "S16_27",
+"sec": 16,
+"text": "That can work well too, if the split is written down."
+},
+{
+"id": "S16_28",
+"sec": 16,
+"text": "So ask yourself three honest questions."
+},
+{
+"id": "S16_29",
+"sec": 16,
+"text": "How often can I be on site?"
+},
+{
+"id": "S16_30",
+"sec": 16,
+"text": "Do I have someone to check materials?"
+},
+{
+"id": "S16_31",
+"sec": 16,
+"text": "And how much do I trust this contractor's past work?"
+},
+{
+"id": "S16_32",
+"sec": 16,
+"text": "Whichever you choose, get the scope, the materials and the payment stages in writing."
+},
+{
+"id": "S16_33",
+"sec": 16,
+"text": "And have an advocate read the agreement before you sign."
+},
+{
+"id": "S16_34",
+"sec": 16,
+"text": "Next, once the quotes come in, how do you compare them fairly?"
+},
+{
+"id": "S17_1",
+"sec": 17,
+"text": "You've asked three contractors for quotes."
+},
+{
+"id": "S17_2",
+"sec": 17,
+"text": "One is clearly lower."
+},
+{
+"id": "S17_3",
+"sec": 17,
+"text": "It's tempting to pick it and move on."
+},
+{
+"id": "S17_4",
+"sec": 17,
+"text": "Don't."
+},
+{
+"id": "S17_5",
+"sec": 17,
+"text": "Not yet."
+},
+{
+"id": "S17_6",
+"sec": 17,
+"text": "Quotes are only comparable when they cover the same work."
+},
+{
+"id": "S17_7",
+"sec": 17,
+"text": "Very often, the cheaper quote is cheaper because something is missing."
+},
+{
+"id": "S17_8",
+"sec": 17,
+"text": "So start with the drawings."
+},
+{
+"id": "S17_9",
+"sec": 17,
+"text": "Give every contractor the same approved plan and the same structural drawings."
+},
+{
+"id": "S17_10",
+"sec": 17,
+"text": "Ask them to quote against those, not against a rough idea of the house."
+},
+{
+"id": "S17_11",
+"sec": 17,
+"text": "Then read each quote line by line."
+},
+{
+"id": "S17_12",
+"sec": 17,
+"text": "Look for three things."
+},
+{
+"id": "S17_13",
+"sec": 17,
+"text": "First, vague lines."
+},
+{
+"id": "S17_14",
+"sec": 17,
+"text": "\"Cement, as required.\""
+},
+{
+"id": "S17_15",
+"sec": 17,
+"text": "\"Steel as per need.\""
+},
+{
+"id": "S17_16",
+"sec": 17,
+"text": "A line with no quantity can't be checked."
+},
+{
+"id": "S17_17",
+"sec": 17,
+"text": "Ask for the type, the grade and the quantity, and how that quantity was worked out."
+},
+{
+"id": "S17_18",
+"sec": 17,
+"text": "Second, lump sums."
+},
+{
+"id": "S17_19",
+"sec": 17,
+"text": "One big number for plastering, or for plumbing, tells you nothing about what's inside it."
+},
+{
+"id": "S17_20",
+"sec": 17,
+"text": "Ask for big lines to be broken into materials, labour and quantity."
+},
+{
+"id": "S17_21",
+"sec": 17,
+"text": "Third, missing lines."
+},
+{
+"id": "S17_22",
+"sec": 17,
+"text": "These are the things no one thinks to write."
+},
+{
+"id": "S17_23",
+"sec": 17,
+"text": "Who arranges water and electricity for the site?"
+},
+{
+"id": "S17_24",
+"sec": 17,
+"text": "Who handles curing?"
+},
+{
+"id": "S17_25",
+"sec": 17,
+"text": "Who puts up scaffolding?"
+},
+{
+"id": "S17_26",
+"sec": 17,
+"text": "Who clears the debris at the end?"
+},
+{
+"id": "S17_27",
+"sec": 17,
+"text": "If it isn't written, it can come back later as an extra bill."
+},
+{
+"id": "S17_28",
+"sec": 17,
+"text": "Now put the quotes side by side, in a simple table."
+},
+{
+"id": "S17_29",
+"sec": 17,
+"text": "Same items in the same order."
+},
+{
+"id": "S17_30",
+"sec": 17,
+"text": "Where one quote is silent, write a question mark."
+},
+{
+"id": "S17_31",
+"sec": 17,
+"text": "Then call each contractor and fill in the gaps."
+},
+{
+"id": "S17_32",
+"sec": 17,
+"text": "Ask your engineer to check the quantities against the drawing."
+},
+{
+"id": "S17_33",
+"sec": 17,
+"text": "A big gap either way is worth a question."
+},
+{
+"id": "S17_34",
+"sec": 17,
+"text": "Only when every line is filled in, compare the totals."
+},
+{
+"id": "S17_35",
+"sec": 17,
+"text": "And remember, the lowest number is not the goal."
+},
+{
+"id": "S17_36",
+"sec": 17,
+"text": "The clearest quote is."
+},
+{
+"id": "S17_37",
+"sec": 17,
+"text": "Next, how to turn that quote into an agreement that protects you."
+},
+{
+"id": "S18_1",
+"sec": 18,
+"text": "A handshake feels friendly."
+},
+{
+"id": "S18_2",
+"sec": 18,
+"text": "But a house takes months, and memories change."
+},
+{
+"id": "S18_3",
+"sec": 18,
+"text": "A written agreement protects both you and the contractor."
+},
+{
+"id": "S18_4",
+"sec": 18,
+"text": "So what should it cover?"
+},
+{
+"id": "S18_5",
+"sec": 18,
+"text": "Think of it in four parts."
+},
+{
+"id": "S18_6",
+"sec": 18,
+"text": "One, the work."
+},
+{
+"id": "S18_7",
+"sec": 18,
+"text": "Which drawings, which floors, which items are included and which are not."
+},
+{
+"id": "S18_8",
+"sec": 18,
+"text": "Attach the final, agreed quote."
+},
+{
+"id": "S18_9",
+"sec": 18,
+"text": "Two, the materials."
+},
+{
+"id": "S18_10",
+"sec": 18,
+"text": "The type and grade of each main material, and who supplies it."
+},
+{
+"id": "S18_11",
+"sec": 18,
+"text": "Three, the money."
+},
+{
+"id": "S18_12",
+"sec": 18,
+"text": "The total, and a payment schedule tied to stages of work."
+},
+{
+"id": "S18_13",
+"sec": 18,
+"text": "For example: after the footings, after the plinth, after each slab, after the walls."
+},
+{
+"id": "S18_14",
+"sec": 18,
+"text": "Each payment is released only when that stage is complete and checked."
+},
+{
+"id": "S18_15",
+"sec": 18,
+"text": "Four, the rules for change."
+},
+{
+"id": "S18_16",
+"sec": 18,
+"text": "What happens if you add a room, or change a tile?"
+},
+{
+"id": "S18_17",
+"sec": 18,
+"text": "How is extra work priced and approved?"
+},
+{
+"id": "S18_18",
+"sec": 18,
+"text": "Ask for every change to be agreed in writing before it's done, not after."
+},
+{
+"id": "S18_19",
+"sec": 18,
+"text": "Many agreements also mention a start date, a target finish, what happens if work stops, and how disagreements will be settled."
+},
+{
+"id": "S18_20",
+"sec": 18,
+"text": "Ask your advocate which of these your agreement needs."
+},
+{
+"id": "S18_21",
+"sec": 18,
+"text": "Now, advances."
+},
+{
+"id": "S18_22",
+"sec": 18,
+"text": "Most contractors will ask for some money at the start."
+},
+{
+"id": "S18_23",
+"sec": 18,
+"text": "That's normal."
+},
+{
+"id": "S18_24",
+"sec": 18,
+"text": "They have to arrange labour and materials."
+},
+{
+"id": "S18_25",
+"sec": 18,
+"text": "But the size of the advance matters."
+},
+{
+"id": "S18_26",
+"sec": 18,
+"text": "When too much is paid before work is done, you lose control of the project."
+},
+{
+"id": "S18_27",
+"sec": 18,
+"text": "So when an advance is asked for, don't reply with a number."
+},
+{
+"id": "S18_28",
+"sec": 18,
+"text": "First ask what it's for."
+},
+{
+"id": "S18_29",
+"sec": 18,
+"text": "Then ask how it will be adjusted against the coming stage bills."
+},
+{
+"id": "S18_30",
+"sec": 18,
+"text": "Write that down too."
+},
+{
+"id": "S18_31",
+"sec": 18,
+"text": "Pay by bank transfer where you can."
+},
+{
+"id": "S18_32",
+"sec": 18,
+"text": "Get a signed receipt for every payment."
+},
+{
+"id": "S18_33",
+"sec": 18,
+"text": "Keep it all in one file."
+},
+{
+"id": "S18_34",
+"sec": 18,
+"text": "And before you sign anything, have an advocate read the agreement."
+},
+{
+"id": "S18_35",
+"sec": 18,
+"text": "Next, the question every owner asks: should I buy the materials myself?"
+},
+{
+"id": "S19_1",
+"sec": 19,
+"text": "\"Should I buy the materials myself, or let the contractor buy?\""
+},
+{
+"id": "S19_2",
+"sec": 19,
+"text": "It's one of the most common questions we hear."
+},
+{
+"id": "S19_3",
+"sec": 19,
+"text": "And the honest answer is: either can work."
+},
+{
+"id": "S19_4",
+"sec": 19,
+"text": "What matters is that it's clear."
+},
+{
+"id": "S19_5",
+"sec": 19,
+"text": "If you buy yourself, you control the source."
+},
+{
+"id": "S19_6",
+"sec": 19,
+"text": "You see the bills."
+},
+{
+"id": "S19_7",
+"sec": 19,
+"text": "You know exactly which grade of cement and steel went into your house."
+},
+{
+"id": "S19_8",
+"sec": 19,
+"text": "But buying is not just paying."
+},
+{
+"id": "S19_9",
+"sec": 19,
+"text": "Someone has to work out the quantities."
+},
+{
+"id": "S19_10",
+"sec": 19,
+"text": "Order at the right time."
+},
+{
+"id": "S19_11",
+"sec": 19,
+"text": "Check every delivery against the bill."
+},
+{
+"id": "S19_12",
+"sec": 19,
+"text": "Store cement off the ground and away from rain."
+},
+{
+"id": "S19_13",
+"sec": 19,
+"text": "Keep steel off wet soil."
+},
+{
+"id": "S19_14",
+"sec": 19,
+"text": "And make sure nothing runs short on the day of a pour, with the whole team waiting."
+},
+{
+"id": "S19_15",
+"sec": 19,
+"text": "If the contractor buys, you save that effort."
+},
+{
+"id": "S19_16",
+"sec": 19,
+"text": "But then the quote must name the type, the grade and the quantity for every main material."
+},
+{
+"id": "S19_17",
+"sec": 19,
+"text": "And you still need a way to check what actually arrived."
+},
+{
+"id": "S19_18",
+"sec": 19,
+"text": "Many owners split it."
+},
+{
+"id": "S19_19",
+"sec": 19,
+"text": "They buy the items where quality matters most, or where the bill is large, and leave the small items to the contractor."
+},
+{
+"id": "S19_20",
+"sec": 19,
+"text": "That's fine, as long as the agreement says clearly who buys what."
+},
+{
+"id": "S19_21",
+"sec": 19,
+"text": "Whatever you decide, a few habits help."
+},
+{
+"id": "S19_22",
+"sec": 19,
+"text": "Keep a simple register at the site."
+},
+{
+"id": "S19_23",
+"sec": 19,
+"text": "Date, material, quantity, who received it."
+},
+{
+"id": "S19_24",
+"sec": 19,
+"text": "Match deliveries against bills, every time."
+},
+{
+"id": "S19_25",
+"sec": 19,
+"text": "Take a photo of each delivery, with the bags or bars visible."
+},
+{
+"id": "S19_26",
+"sec": 19,
+"text": "Ask your engineer what grade and type each part of the structure needs."
+},
+{
+"id": "S19_27",
+"sec": 19,
+"text": "Then check that the bags and bars on site match."
+},
+{
+"id": "S19_28",
+"sec": 19,
+"text": "And keep every bill."
+},
+{
+"id": "S19_29",
+"sec": 19,
+"text": "You may need them for your loan, for warranties, or later for your own peace of mind."
+},
+{
+"id": "S19_30",
+"sec": 19,
+"text": "Next, the last step before the first spade goes in: setting up the site."
+},
+{
+"id": "S20_1",
+"sec": 20,
+"text": "The contract is signed."
+},
+{
+"id": "S20_2",
+"sec": 20,
+"text": "The materials plan is clear."
+},
+{
+"id": "S20_3",
+"sec": 20,
+"text": "Before the first spade goes in, the site itself needs to be ready."
+},
+{
+"id": "S20_4",
+"sec": 20,
+"text": "Start with the basics."
+},
+{
+"id": "S20_5",
+"sec": 20,
+"text": "Water and electricity."
+},
+{
+"id": "S20_6",
+"sec": 20,
+"text": "Construction needs a steady supply of water, for mixing and for curing."
+},
+{
+"id": "S20_7",
+"sec": 20,
+"text": "Ask the local body or the electricity supplier what's needed for a temporary connection, and apply early."
+},
+{
+"id": "S20_8",
+"sec": 20,
+"text": "Some families arrange a borewell or a water tanker."
+},
+{
+"id": "S20_9",
+"sec": 20,
+"text": "Write in the agreement who pays for site water and power."
+},
+{
+"id": "S20_10",
+"sec": 20,
+"text": "Then storage."
+},
+{
+"id": "S20_11",
+"sec": 20,
+"text": "A small lockable shed, or a covered corner, for cement, tools and fittings."
+},
+{
+"id": "S20_12",
+"sec": 20,
+"text": "Cement must stay dry."
+},
+{
+"id": "S20_13",
+"sec": 20,
+"text": "A few lost bags add up fast."
+},
+{
+"id": "S20_14",
+"sec": 20,
+"text": "Then marking."
+},
+{
+"id": "S20_15",
+"sec": 20,
+"text": "Your engineer or the site supervisor marks the house on the ground from the approved drawing."
+},
+{
+"id": "S20_16",
+"sec": 20,
+"text": "Check the setbacks from each boundary before digging starts."
+},
+{
+"id": "S20_17",
+"sec": 20,
+"text": "A mistake here is very hard to undo."
+},
+{
+"id": "S20_18",
+"sec": 20,
+"text": "Keep the approved drawings on site, in a plastic sleeve, where the mason can see them."
+},
+{
+"id": "S20_19",
+"sec": 20,
+"text": "Now, the start date."
+},
+{
+"id": "S20_20",
+"sec": 20,
+"text": "In North Karnataka, the monsoon shapes the calendar."
+},
+{
+"id": "S20_21",
+"sec": 20,
+"text": "Heavy rain can fill excavation pits, soften the soil and stop work for days."
+},
+{
+"id": "S20_22",
+"sec": 20,
+"text": "So talk to your engineer about when to start, given your plot and your soil."
+},
+{
+"id": "S20_23",
+"sec": 20,
+"text": "Many owners like the foundation to be done before the rains arrive."
+},
+{
+"id": "S20_24",
+"sec": 20,
+"text": "But don't rush the work to beat the weather."
+},
+{
+"id": "S20_25",
+"sec": 20,
+"text": "If rain comes mid-way, ask your engineer how to protect open pits, steel and fresh concrete."
+},
+{
+"id": "S20_26",
+"sec": 20,
+"text": "And a small thing that matters."
+},
+{
+"id": "S20_27",
+"sec": 20,
+"text": "A site board with the owner's details and approval reference, where the local rules require one."
+},
+{
+"id": "S20_28",
+"sec": 20,
+"text": "And a first-aid kit for the workers."
+},
+{
+"id": "S20_29",
+"sec": 20,
+"text": "That's Part 4."
+},
+{
+"id": "S20_30",
+"sec": 20,
+"text": "The contract, the money and the site are in place."
+},
+{
+"id": "S20_31",
+"sec": 20,
+"text": "Next, we go below the ground, to the foundation."
+}
+]

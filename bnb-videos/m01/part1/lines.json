@@ -1,0 +1,777 @@
+[
+{
+"id": "S01_1",
+"sec": 1,
+"text": "Building a house is the biggest project most families take on."
+},
+{
+"id": "S01_2",
+"sec": 1,
+"text": "Many costly mistakes happen quietly, long before anyone notices."
+},
+{
+"id": "S01_3",
+"sec": 1,
+"text": "A paper nobody checked."
+},
+{
+"id": "S01_4",
+"sec": 1,
+"text": "A plot that floods."
+},
+{
+"id": "S01_5",
+"sec": 1,
+"text": "A payment made too early."
+},
+{
+"id": "S01_6",
+"sec": 1,
+"text": "A slab that was never cured."
+},
+{
+"id": "S01_7",
+"sec": 1,
+"text": "This guide is here to help you avoid them, from the day you look at a plot to the day you get the keys."
+},
+{
+"id": "S01_8",
+"sec": 1,
+"text": "Let's see the whole journey on one tile."
+},
+{
+"id": "S01_9",
+"sec": 1,
+"text": "It starts with an empty plot."
+},
+{
+"id": "S01_10",
+"sec": 1,
+"text": "First come the papers."
+},
+{
+"id": "S01_11",
+"sec": 1,
+"text": "Who owns it?"
+},
+{
+"id": "S01_12",
+"sec": 1,
+"text": "What do the records say?"
+},
+{
+"id": "S01_13",
+"sec": 1,
+"text": "Can you build on it at all?"
+},
+{
+"id": "S01_14",
+"sec": 1,
+"text": "Then the soil, the survey and the budget."
+},
+{
+"id": "S01_15",
+"sec": 1,
+"text": "Then the design: the rooms, the drawings, and the plan approval."
+},
+{
+"id": "S01_16",
+"sec": 1,
+"text": "Next, the house rises."
+},
+{
+"id": "S01_17",
+"sec": 1,
+"text": "A contract and a payment schedule."
+},
+{
+"id": "S01_18",
+"sec": 1,
+"text": "The foundation and the steel."
+},
+{
+"id": "S01_19",
+"sec": 1,
+"text": "Columns, slabs and walls."
+},
+{
+"id": "S01_20",
+"sec": 1,
+"text": "Then the finishing: wires and pipes, plaster and waterproofing, floors, kitchen, bathrooms and paint."
+},
+{
+"id": "S01_21",
+"sec": 1,
+"text": "And finally the handover."
+},
+{
+"id": "S01_22",
+"sec": 1,
+"text": "The checks, the last payments, the papers you keep, and your first monsoon at home."
+},
+{
+"id": "S01_23",
+"sec": 1,
+"text": "The guide has three acts."
+},
+{
+"id": "S01_24",
+"sec": 1,
+"text": "Act one is before you build: the plot, the papers, the plan and the approval."
+},
+{
+"id": "S01_25",
+"sec": 1,
+"text": "Act two is building the structure: the contract, the foundation, the frame and the walls."
+},
+{
+"id": "S01_26",
+"sec": 1,
+"text": "Act three is finishing and moving in: services, finishes and handover."
+},
+{
+"id": "S01_27",
+"sec": 1,
+"text": "Every part stands on its own."
+},
+{
+"id": "S01_28",
+"sec": 1,
+"text": "Watch it end to end, or jump to the stage you're at today."
+},
+{
+"id": "S01_29",
+"sec": 1,
+"text": "One promise before we start."
+},
+{
+"id": "S01_30",
+"sec": 1,
+"text": "We won't quote prices, rates or rules that change from place to place."
+},
+{
+"id": "S01_31",
+"sec": 1,
+"text": "Those depend on your town, your plot and the year you build."
+},
+{
+"id": "S01_32",
+"sec": 1,
+"text": "Instead, you'll get the questions to ask, and who should answer them."
+},
+{
+"id": "S01_33",
+"sec": 1,
+"text": "An advocate for papers."
+},
+{
+"id": "S01_34",
+"sec": 1,
+"text": "An engineer for structure."
+},
+{
+"id": "S01_35",
+"sec": 1,
+"text": "Your local authority for approvals."
+},
+{
+"id": "S01_36",
+"sec": 1,
+"text": "So let's begin where every house begins: with the plot."
+},
+{
+"id": "S02_1",
+"sec": 2,
+"text": "Every house sits on a plot."
+},
+{
+"id": "S02_2",
+"sec": 2,
+"text": "Once it's built, you can change almost anything, except where it stands."
+},
+{
+"id": "S02_3",
+"sec": 2,
+"text": "So choose the plot slowly."
+},
+{
+"id": "S02_4",
+"sec": 2,
+"text": "Start with location."
+},
+{
+"id": "S02_5",
+"sec": 2,
+"text": "Think about daily life, not just the price."
+},
+{
+"id": "S02_6",
+"sec": 2,
+"text": "How far are school, work, the hospital and the market?"
+},
+{
+"id": "S02_7",
+"sec": 2,
+"text": "Is there a bus route?"
+},
+{
+"id": "S02_8",
+"sec": 2,
+"text": "Is the area growing or emptying?"
+},
+{
+"id": "S02_9",
+"sec": 2,
+"text": "Visit at different times."
+},
+{
+"id": "S02_10",
+"sec": 2,
+"text": "Morning traffic and evening quiet tell you different things."
+},
+{
+"id": "S02_11",
+"sec": 2,
+"text": "Then look at the land itself."
+},
+{
+"id": "S02_12",
+"sec": 2,
+"text": "Is the plot lower than the road, or lower than its neighbours?"
+},
+{
+"id": "S02_13",
+"sec": 2,
+"text": "Low land can collect rainwater."
+},
+{
+"id": "S02_14",
+"sec": 2,
+"text": "The best test is simple."
+},
+{
+"id": "S02_15",
+"sec": 2,
+"text": "Go back after a heavy rain and see where the water goes."
+},
+{
+"id": "S02_16",
+"sec": 2,
+"text": "Ask the neighbours if the street floods."
+},
+{
+"id": "S02_17",
+"sec": 2,
+"text": "Look for an open drain, a nala or a tank nearby."
+},
+{
+"id": "S02_18",
+"sec": 2,
+"text": "Next, the road."
+},
+{
+"id": "S02_19",
+"sec": 2,
+"text": "A plot needs proper access."
+},
+{
+"id": "S02_20",
+"sec": 2,
+"text": "Check that the road in front is a public road, not a path across someone else's land."
+},
+{
+"id": "S02_21",
+"sec": 2,
+"text": "In many places, the width of that road can affect what you're allowed to build."
+},
+{
+"id": "S02_22",
+"sec": 2,
+"text": "So note it, and ask your local authority."
+},
+{
+"id": "S02_23",
+"sec": 2,
+"text": "And check that water supply, drainage and power actually reach your plot, not just the layout gate."
+},
+{
+"id": "S02_24",
+"sec": 2,
+"text": "Now the shape."
+},
+{
+"id": "S02_25",
+"sec": 2,
+"text": "A regular rectangle is the easiest to plan."
+},
+{
+"id": "S02_26",
+"sec": 2,
+"text": "Every room gets straight walls, and little is wasted."
+},
+{
+"id": "S02_27",
+"sec": 2,
+"text": "Odd shapes, very narrow plots and sharp corners can still work."
+},
+{
+"id": "S02_28",
+"sec": 2,
+"text": "But they need more careful design, and they can lose usable space."
+},
+{
+"id": "S02_29",
+"sec": 2,
+"text": "Corner plots get light and air from two sides, but they may face open-space rules on both roads."
+},
+{
+"id": "S02_30",
+"sec": 2,
+"text": "Finally, direction."
+},
+{
+"id": "S02_31",
+"sec": 2,
+"text": "Which side does the road face?"
+},
+{
+"id": "S02_32",
+"sec": 2,
+"text": "That decides where your entrance, parking and living room can go."
+},
+{
+"id": "S02_33",
+"sec": 2,
+"text": "If Vaastu matters to your family, think about it now."
+},
+{
+"id": "S02_34",
+"sec": 2,
+"text": "Once you like a plot, the next question is how much house it can actually hold."
+},
+{
+"id": "S03_1",
+"sec": 3,
+"text": "Plot size is the first thing everyone quotes."
+},
+{
+"id": "S03_2",
+"sec": 3,
+"text": "But it isn't the size of your house."
+},
+{
+"id": "S03_3",
+"sec": 3,
+"text": "Before you plan a single room, the plot shrinks."
+},
+{
+"id": "S03_4",
+"sec": 3,
+"text": "Local rules ask you to leave open space around the building."
+},
+{
+"id": "S03_5",
+"sec": 3,
+"text": "These are called setbacks."
+},
+{
+"id": "S03_6",
+"sec": 3,
+"text": "Usually at the front, and often at the sides and back too."
+},
+{
+"id": "S03_7",
+"sec": 3,
+"text": "They bring in light and air, and keep your walls off the road and your neighbour's."
+},
+{
+"id": "S03_8",
+"sec": 3,
+"text": "What's left in the middle is the area you can actually build on."
+},
+{
+"id": "S03_9",
+"sec": 3,
+"text": "Then there are limits on how much you can build in total."
+},
+{
+"id": "S03_10",
+"sec": 3,
+"text": "Rules usually control how much of the plot the building can cover, how much floor area you can build across all floors, and how tall it can go."
+},
+{
+"id": "S03_11",
+"sec": 3,
+"text": "These often depend on the plot size, the road in front, and the zone your plot falls in."
+},
+{
+"id": "S03_12",
+"sec": 3,
+"text": "They differ between towns and change over time."
+},
+{
+"id": "S03_13",
+"sec": 3,
+"text": "So never assume."
+},
+{
+"id": "S03_14",
+"sec": 3,
+"text": "Ask your local authority, or have your engineer check the current rules for your exact plot."
+},
+{
+"id": "S03_15",
+"sec": 3,
+"text": "Now think about what has to fit inside that space."
+},
+{
+"id": "S03_16",
+"sec": 3,
+"text": "The staircase takes a fixed piece of every floor."
+},
+{
+"id": "S03_17",
+"sec": 3,
+"text": "Parking needs a clear path from the gate."
+},
+{
+"id": "S03_18",
+"sec": 3,
+"text": "The sump, septic tank or drain connection needs a place too."
+},
+{
+"id": "S03_19",
+"sec": 3,
+"text": "And on a narrow plot, every corridor eats into your rooms."
+},
+{
+"id": "S03_20",
+"sec": 3,
+"text": "A simple way to start."
+},
+{
+"id": "S03_21",
+"sec": 3,
+"text": "Ask your engineer for a one-page sketch."
+},
+{
+"id": "S03_22",
+"sec": 3,
+"text": "It should show the plot, the setbacks, the buildable area, and how many floors the rules allow."
+},
+{
+"id": "S03_23",
+"sec": 3,
+"text": "Get it before any room layout or advance."
+},
+{
+"id": "S03_24",
+"sec": 3,
+"text": "And think ahead."
+},
+{
+"id": "S03_25",
+"sec": 3,
+"text": "If you might add a floor later, or a rental unit, say so now."
+},
+{
+"id": "S03_26",
+"sec": 3,
+"text": "The foundation and columns must be designed for it from the start."
+},
+{
+"id": "S03_27",
+"sec": 3,
+"text": "Confirm that with your engineer."
+},
+{
+"id": "S03_28",
+"sec": 3,
+"text": "But before you design anything, be sure the seller actually owns the plot."
+},
+{
+"id": "S04_1",
+"sec": 4,
+"text": "A plot can look perfect on the ground and still be a problem on paper."
+},
+{
+"id": "S04_2",
+"sec": 4,
+"text": "The papers that show ownership are called title documents."
+},
+{
+"id": "S04_3",
+"sec": 4,
+"text": "You'll often hear two: the sale deed and the mother deed."
+},
+{
+"id": "S04_4",
+"sec": 4,
+"text": "The sale deed is the document that transfers the property from seller to buyer."
+},
+{
+"id": "S04_5",
+"sec": 4,
+"text": "It's registered at the sub-registrar's office."
+},
+{
+"id": "S04_6",
+"sec": 4,
+"text": "It describes the property: the survey or site number, the measurements, and the boundaries on each side."
+},
+{
+"id": "S04_7",
+"sec": 4,
+"text": "The mother deed is a common name for the earlier document that shows how the property came to the seller, or to the owners before them."
+},
+{
+"id": "S04_8",
+"sec": 4,
+"text": "Together with the deeds in between, it forms a chain of ownership."
+},
+{
+"id": "S04_9",
+"sec": 4,
+"text": "Every link should connect."
+},
+{
+"id": "S04_10",
+"sec": 4,
+"text": "Each seller should be the buyer in the deed before."
+},
+{
+"id": "S04_11",
+"sec": 4,
+"text": "So what do you check?"
+},
+{
+"id": "S04_12",
+"sec": 4,
+"text": "First, the seller."
+},
+{
+"id": "S04_13",
+"sec": 4,
+"text": "Is the person taking your money the person named as owner?"
+},
+{
+"id": "S04_14",
+"sec": 4,
+"text": "If someone is selling on the owner's behalf, ask why, and ask your advocate what papers that needs."
+},
+{
+"id": "S04_15",
+"sec": 4,
+"text": "Second, the property details."
+},
+{
+"id": "S04_16",
+"sec": 4,
+"text": "The survey number, the area and the boundaries should match across every document."
+},
+{
+"id": "S04_17",
+"sec": 4,
+"text": "They should also match the plot on the ground."
+},
+{
+"id": "S04_18",
+"sec": 4,
+"text": "Walk the boundary with the papers in your hand."
+},
+{
+"id": "S04_19",
+"sec": 4,
+"text": "Third, the chain."
+},
+{
+"id": "S04_20",
+"sec": 4,
+"text": "Ask for copies of every deed, not just the latest one."
+},
+{
+"id": "S04_21",
+"sec": 4,
+"text": "A missing link, a name that changes, or an area that grows or shrinks between deeds is a question to ask before you go further."
+},
+{
+"id": "S04_22",
+"sec": 4,
+"text": "Fourth, family property."
+},
+{
+"id": "S04_23",
+"sec": 4,
+"text": "If the plot came down through a family, check whether every legal heir has agreed to the sale."
+},
+{
+"id": "S04_24",
+"sec": 4,
+"text": "Your advocate will tell you what's needed."
+},
+{
+"id": "S04_25",
+"sec": 4,
+"text": "Get certified copies where you can."
+},
+{
+"id": "S04_26",
+"sec": 4,
+"text": "And never pay a token advance before your advocate has seen the full set."
+},
+{
+"id": "S04_27",
+"sec": 4,
+"text": "Once the title looks clean, there's one more record you'll be asked for again and again."
+},
+{
+"id": "S05_1",
+"sec": 5,
+"text": "Ask about any property in a Karnataka town, and someone will ask: is it A-khata or B-khata?"
+},
+{
+"id": "S05_2",
+"sec": 5,
+"text": "It sounds like paperwork."
+},
+{
+"id": "S05_3",
+"sec": 5,
+"text": "But it can affect your loan, your building plan and a future sale."
+},
+{
+"id": "S05_4",
+"sec": 5,
+"text": "A khata is a record kept by your local body, like the city corporation or town municipality."
+},
+{
+"id": "S05_5",
+"sec": 5,
+"text": "It lists the property and the person assessed for property tax on it."
+},
+{
+"id": "S05_6",
+"sec": 5,
+"text": "It isn't the title deed."
+},
+{
+"id": "S05_7",
+"sec": 5,
+"text": "The deed shows ownership."
+},
+{
+"id": "S05_8",
+"sec": 5,
+"text": "The khata is the local body's record of the property for tax."
+},
+{
+"id": "S05_9",
+"sec": 5,
+"text": "An A-khata is generally the record for properties that meet the local rules and have the required approvals."
+},
+{
+"id": "S05_10",
+"sec": 5,
+"text": "It's usually seen as the cleaner record, and easier to use for plan approvals and home loans."
+},
+{
+"id": "S05_11",
+"sec": 5,
+"text": "A B-khata is generally a record for properties with some gap in approvals or rules."
+},
+{
+"id": "S05_12",
+"sec": 5,
+"text": "The local body can collect tax."
+},
+{
+"id": "S05_13",
+"sec": 5,
+"text": "But you may find it harder to get a plan approved or a loan sanctioned."
+},
+{
+"id": "S05_14",
+"sec": 5,
+"text": "Rules for converting B-khata properties change from time to time."
+},
+{
+"id": "S05_15",
+"sec": 5,
+"text": "So check the current position for your exact plot."
+},
+{
+"id": "S05_16",
+"sec": 5,
+"text": "Then there's the e-khata."
+},
+{
+"id": "S05_17",
+"sec": 5,
+"text": "Local bodies have been moving property records online."
+},
+{
+"id": "S05_18",
+"sec": 5,
+"text": "The e-khata is the digital form of the record."
+},
+{
+"id": "S05_19",
+"sec": 5,
+"text": "It usually carries a property ID, the owner's name and the property details."
+},
+{
+"id": "S05_20",
+"sec": 5,
+"text": "Ask the seller for the current e-khata, not an old printout."
+},
+{
+"id": "S05_21",
+"sec": 5,
+"text": "Here's the check."
+},
+{
+"id": "S05_22",
+"sec": 5,
+"text": "Put the e-khata next to the sale deed."
+},
+{
+"id": "S05_23",
+"sec": 5,
+"text": "Do the owner's name, the area and the property details match?"
+},
+{
+"id": "S05_24",
+"sec": 5,
+"text": "Are the property tax receipts up to date?"
+},
+{
+"id": "S05_25",
+"sec": 5,
+"text": "If anything differs, stop and ask why."
+},
+{
+"id": "S05_26",
+"sec": 5,
+"text": "Before any advance, ask two people one question each."
+},
+{
+"id": "S05_27",
+"sec": 5,
+"text": "Your bank: will you lend on this property?"
+},
+{
+"id": "S05_28",
+"sec": 5,
+"text": "Your architect: can a plan be approved here?"
+},
+{
+"id": "S05_29",
+"sec": 5,
+"text": "Then take the whole set to your advocate."
+},
+{
+"id": "S05_30",
+"sec": 5,
+"text": "Next, the encumbrance check, and what your advocate looks for."
+}
+]
