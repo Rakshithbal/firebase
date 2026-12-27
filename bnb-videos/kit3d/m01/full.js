@@ -191,7 +191,7 @@ function sceneAt(t) {
   lightSpec = null; freeCam = null;
   const live = chAt(t);
   Object.entries(plates).forEach(([n, p]) => { const c = CH.find((x) => x.n === +n); p.bar.material.opacity = c ? 0.25 + 0.75 * vis(t, c.from, c.to, 0.6, 0.6) : 0.25; });
-  CH.forEach((c) => { if (c.update) c.update(t); });
+  CH.forEach((c) => { if (c.update) { try { c.update(t); } catch (e) { if (!c._warned) { c._warned = 1; console.warn('update s' + pad(c.n), e); } } } });   // one broken chapter must never take the whole part down
   CAM = freeCam ? Object.assign({ fov: 30, tx: W / 2, ty: H / 2 }, freeCam) : rig(t); setCam(CAM);
   const n = live ? live.n : SEGS[0]; pool.position.set(lerp(SX(n), CAM.fx, 0.5), 0.0015, -1);
   if (lightSpec) lightAt(lightSpec.center, lightSpec.extent || 20); else lightAt(V(CAM.fx, 0, CAM.fz), 20);

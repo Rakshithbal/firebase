@@ -33,7 +33,7 @@ export default function (env) {
   const calm = std('#D8C9A4', 0.45, { metalness: 0.4 });          // the orange goes brass once the next idea takes it
   const grow = (o, u, axis = 'xyz') => { o.visible = u > 0.001; const s = Math.max(0.001, easeOut(clamp01(u))); if (axis === 'y') o.scale.set(1, s, 1); else o.scale.setScalar(s); };
   const pop = (o, t, t0, dur = 0.5, drop = 0.9) => { const u = (t - t0) / dur; o.visible = u > 0; snap(o, Math.max(0, Math.min(1, u)), { drop, settle: 0.02 }); };
-  const setFlow = (g, a) => { g.visible = a > 0.01; g.traverse((m) => { if (m.material) m.material.opacity = Math.max(0.001, a); }); };
+  const setFlow = (g, a) => { if (!g) return; g.visible = a > 0.01; g.traverse((m) => { if (m.material) m.material.opacity = Math.max(0.001, a); }); };
   const ink = (a) => `rgba(21,21,21,${a})`;
   const setAngle = (sheet, deg) => { sheet.userData.pivot.rotation.x = -(Math.PI / 2 - deg * D2R); const cs = sheet.children[sheet.children.length - 1]; if (cs && cs.material) cs.material.opacity = Math.sin(deg * D2R) * 0.9; };
   const docBase = (x, w, h, title) => { x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, w, h); x.fillStyle = ink(0.85); x.font = `600 ${Math.round(h * 0.075)}px Plex`; x.fillText(title, w * 0.08, h * 0.13);
