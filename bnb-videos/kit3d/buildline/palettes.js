@@ -65,7 +65,7 @@ export function setupPalette({ PAL, M }) {
   const key = palKey(); if (!key) return null; const P = Object.assign({ key }, PALETTES[key]);
   installRemap(P);
   Object.assign(PAL, { paper: P.paper, ink: P.ink, orange: P.orange });
-  M.orange.color.set(P.orange); M.orange.emissive = new THREE.Color(P.orange); M.orange.emissiveIntensity = P.orangeGlow; M.orange.roughness = 0.42;
+  M.orange.color.set(P.orange); M.orange.emissive = new THREE.Color(P.orange); M.orange.emissiveIntensity = P.orangeGlow; M.orange.roughness = 0.42; M.orange.toneMapped = false; M.orange.emissiveIntensity = Math.min(P.orangeGlow, 0.3);   // true brand orange: skip tone mapping (it washed orange to salmon under the navy studio light)
   M.edge.color.set(P.edge); M.paper.color.set(P.paper); M.ink.color.set(P.ink);
   M.tree.color.set(P.tree); M.treeWarm.color.set(P.treeWarm); M.trunk.color.set(P.timber);
   return P;
