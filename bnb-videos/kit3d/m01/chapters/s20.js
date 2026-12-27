@@ -226,10 +226,10 @@ export default function (env) {
     tag(sheetPoint(dwg, 0.5, 1.0, 0.03), 60, -110, 'DRAWING ON SITE · IN A SLEEVE', 'label', vis(t, tSleeve + 0.5, at('S20_19'), 0.3, 0.4));
     // season + pit
     { const a = vis(t, tRain + 0.4, tEng, 0.3, 0.4); if (a > 0) tag(W3(1.1, 2.9, -2.6), 80, -60, 'HEAVY RAIN', 'label', a); }
-    { const a = vis(t, tPool + 0.6, tEng + 0.6, 0.3, 0.4); if (a > 0) { const p = W3((PX0 + PX1) / 2, 0.36, (PZ0 + PZ1) / 2); env.ring(env.proj(p), t, tPool + 0.6, COL.red, 10, 70); tag(p, 90, 100, 'PIT FILLS WITH WATER', 'red', a); } }
+    { const a = vis(t, tPool + 0.6, tEng + 0.6, 0.3, 0.4); if (a > 0) { const p = W3((PX0 + PX1) / 2, 0.36, (PZ0 + PZ1) / 2); env.ring(env.proj(p), t, tPool + 0.6, COL.red, 10, 70); tag(p, -90, 110, 'PIT FILLS WITH WATER', 'red', a); } }
     { const a = vis(t, tEng, at('S20_23'), 0.3, 0.4); env.chip('ASK YOUR ENGINEER WHEN TO START', 1180, 250, { kind: 'teal', a, size: 24 }); env.chip('YOUR PLOT · YOUR SOIL', 1180, 310, { kind: 'label', a: a * ease(prog(t, at('S20_22', 'plot'), 0.4)), size: 24 }); }
     { const a = vis(t, tRush, tProt - 0.2, 0.3, 0.4); if (a > 0) { env.chip("DON'T RUSH TO BEAT THE WEATHER", 1180, 250, { kind: 'red', a, size: 24 }); } }
-    { const a = vis(t, tProt + 0.5, at('S20_26'), 0.3, 0.4); if (a > 0) tag(W3(PX1 + 0.1, TOP + 0.05, PZ1), 90, -120, 'COVER OPEN PITS', 'teal', a); { const a2 = a * ease(prog(t, at('S20_25', 'steel'), 0.4)); env.chip('PITS · STEEL · FRESH CONCRETE', 1180, 250, { kind: 'teal', a: a2, size: 24 }); env.chip('ASK YOUR ENGINEER HOW', 1180, 310, { kind: 'teal', a: a2, size: 24 }); } }
+    { const a = vis(t, tProt + 0.5, at('S20_26'), 0.3, 0.4); if (a > 0) tag(W3(PX1 + 0.1, TOP + 0.05, PZ1), 60, -120, 'COVER OPEN PITS', 'teal', a); { const a2 = a * ease(prog(t, at('S20_25', 'steel'), 0.4)); env.chip('PITS · STEEL · FRESH CONCRETE', 1180, 250, { kind: 'teal', a: a2, size: 24 }); env.chip('ASK YOUR ENGINEER HOW', 1180, 310, { kind: 'teal', a: a2, size: 24 }); } }
     // board + kit
     tag(sheetPoint(bsheet, 0.5, 1.0, 0.03), 40, -170, 'SITE BOARD · IF REQUIRED', 'label', vis(t, tBoard + 0.5, at('S20_29'), 0.3, 0.4));
     tag(W3(-2.35, TOP + 0.34, -1.35), 70, -120, 'FIRST-AID KIT', 'label', vis(t, tKit + 0.4, at('S20_29'), 0.3, 0.4));
@@ -258,11 +258,11 @@ export default function (env) {
       [tMis, { dx: 1.8, fy: 0.6, fz: -2.6, yaw: -24, pitch: 38, dist: 21, tx: 1170, ty: 600 }],
       [at('S20_18'), { dx: 3.1, fy: 1.0, fz: -1.6, yaw: -28, pitch: 24, dist: 14.5, tx: 1170, ty: 600 }],
       [at('S20_19'), { dx: -1.4, fy: 0.0, fz: 1.4, yaw: -16, pitch: 50, dist: 22, tx: 1190, ty: 560 }],
-      [at('S20_21'), { dx: 1.0, fy: 1.1, fz: -2.6, yaw: -26, pitch: 29, dist: 19, tx: 1180, ty: 620 }],
-      [at('S20_22'), { dx: 1.0, fy: 1.0, fz: -2.6, yaw: -26, pitch: 30, dist: 18, tx: 1180, ty: 620 }],
+      [at('S20_21'), { dx: -0.5, fy: 0.9, fz: -1.0, yaw: -12, pitch: 30, dist: 23.2, tx: 1300, ty: 520 }],   // pit + clouds; the season strip stays above the caption band, the tile's left end right of the text column
+      [at('S20_22'), { dx: -0.5, fy: 0.9, fz: -1.0, yaw: -12, pitch: 30, dist: 22.9, tx: 1300, ty: 520 }],
       [at('S20_23'), { dx: -1.4, fy: 0.0, fz: 1.4, yaw: -16, pitch: 50, dist: 22, tx: 1190, ty: 560 }],
-      [at('S20_25'), { dx: 1.1, fy: 0.7, fz: -2.6, yaw: -26, pitch: 33, dist: 17.5, tx: 1180, ty: 620 }],
-      [at('S20_26'), { dx: -5.0, fy: 0.9, fz: -1.5, yaw: -28, pitch: 26, dist: 17.5, tx: 1180, ty: 610 }],
+      [at('S20_25'), { dx: -0.5, fy: 0.9, fz: -1.0, yaw: -12, pitch: 30, dist: 23, tx: 1300, ty: 520 }],
+      [at('S20_26'), { dx: -6.0, fy: 0.9, fz: -1.5, yaw: -28, pitch: 24, dist: 17, tx: 1180, ty: 520 }],   // board + kit; the strip falls below the frame
       [at('S20_29'), { dx: SITE, fy: 0.6, fz: -2.2, yaw: -22, pitch: 34, dist: 35, tx: 1190, ty: 610 }],
       [at('S20_31', 'below'), { dx: 1.0, fy: 0.5, fz: -2.6, yaw: -24, pitch: 40, dist: 22, tx: 1180, ty: 620 }],
       [Math.max(at('S20_31', 'below') + 1.4, to - 0.2), { dx: 1.0, fy: 0.5, fz: -2.6, yaw: -24, pitch: 40.5, dist: 21, tx: 1180, ty: 620 }],

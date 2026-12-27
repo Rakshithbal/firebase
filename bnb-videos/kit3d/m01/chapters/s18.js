@@ -211,16 +211,22 @@ export default function (env) {
       doc1(T.quote + 0.4, P.parts[0] + 0.35, { dist: 16.5 }),
       doc1(tPart[1] - 0.2, P.parts[1]),
       doc1(tPart[2] - 0.2, P.parts[2]),
-      doc1(T.sched + 0.2, P.house - 0.2, { fy: 0.5, fz: BZ - 1.8, pitch: 34, dist: 20, ty: 550 }),
-      doc1(tRel - 0.3, P.house - 0.2, { fy: 0.4, fz: BZ - 1.2, pitch: 40, dist: 18.5, ty: 540 }),
+      doc1(T.sched + 0.2, P.house - 0.2, { fy: 0.4, fz: BZ - 1.2, yaw: -20, pitch: 38, dist: 19.5, tx: 1220, ty: 650 }),   // sheets stay below the deck, bar above the band
+      doc1(tRel - 0.3, P.house - 0.2, { fy: 0.4, fz: BZ - 1.2, yaw: -20, pitch: 40, dist: 18.5, tx: 1220, ty: 650 }),
       doc1(tPart[3] - 0.2, P.parts[3]),
+      doc1(T.more - 1.25, P.parts[3] + 0.05, { dist: 17.3 }),   // hold on CHANGES through "in writing, before"
       doc1(T.more, P.agree + 1.3, { dist: 21, pitch: 27 }),
-      doc1(T.adv - 0.2, P.adv, { dist: 19 }),
-      doc1(T.size - 0.4, P.house - 0.3, { fy: 0.3, fz: RZ - 0.5, pitch: 44, dist: 18.5, tx: 1200, ty: 500 }),
-      doc1(tRedEnd + 0.1, P.adv - 0.2, { dist: 18 }),
-      doc1(T.write + 0.6, P.adv - 0.1, { dist: 17.5 }),
-      doc1(T.bank - 0.3, (P.adv + P.file) / 2 + 0.3, { fy: 0.5, fz: ZB + 1.0, pitch: 31, dist: 18.5 }),
-      doc1(T.file + 0.6, P.file - 0.4, { fy: 0.4, fz: ZB + 0.8, pitch: 32, dist: 16.5 }),
+      doc1(T.adv - 1.45, P.agree + 1.3, { dist: 20.8, pitch: 27 }),   // hold on the clauses + advocate
+      // advance: framed higher and to the right, so the payment bar in front of the track stays above the caption band
+      // and the house stays right of the text column
+      doc1(T.adv - 0.2, P.adv - 0.2, { fy: 0.9, fz: -1.5, yaw: -22, pitch: 25, dist: 21, tx: 1300, ty: 420 }),
+      doc1(T.size - 1.65, P.adv - 0.2, { fy: 0.9, fz: -1.5, yaw: -22, pitch: 25, dist: 20.8, tx: 1300, ty: 420 }),
+      doc1(T.size - 0.4, P.house - 0.3, { fy: 0.3, fz: RZ - 0.5, pitch: 44, dist: 20, tx: 1280, ty: 560 }),
+      doc1(tRedEnd - 1.15, P.house - 0.3, { fy: 0.3, fz: RZ - 0.5, pitch: 44, dist: 19.7, tx: 1280, ty: 560 }),   // hold on the red beat
+      doc1(tRedEnd + 0.1, P.adv - 0.2, { fy: 0.9, fz: -1.5, yaw: -22, pitch: 25, dist: 20.5, tx: 1300, ty: 420 }),
+      doc1(T.write + 0.6, P.adv - 0.2, { fy: 0.9, fz: -1.5, yaw: -22, pitch: 25, dist: 20.2, tx: 1300, ty: 420 }),
+      doc1(T.bank - 0.3, P.file - 2.0, { fy: 0.5, fz: 0.5, pitch: 38, dist: 22, tx: 1300, ty: 500 }),   // house + bars + file, all clear of text and band
+      doc1(T.file + 0.6, P.file - 1.9, { fy: 0.5, fz: 0.5, pitch: 38, dist: 21, tx: 1300, ty: 500 }),
       doc1(T.advocate - 0.3, P.agree + 0.6, { dist: 19 }),
       wideK(T.next, { dx: 4.0, dist: 36 }),
     ],

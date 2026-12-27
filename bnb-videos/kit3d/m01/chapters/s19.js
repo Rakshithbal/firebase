@@ -222,7 +222,7 @@ export default function (env) {
     { const a = vis(t, T.photo - 0.1, T.s26, 0.25, 0.4); if (a > 0) { const c = env.proj(W3((cartX(0, t) + cartX(1, t)) / 2, 0.25, 0)); const fw = 330, fh = 210, k = 1 + 0.08 * (1 - ease(prog(t, T.photo - 0.1, 0.35)));
       ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = COL.chalk; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(c[0] - fw * k / 2, c[1] - fh * k / 2, fw * k, fh * k, 22); ctx.stroke();
       ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0] + fw * k / 2 - 18, c[1], 6, 0, 7); ctx.stroke(); ctx.restore(); env.ring([c[0], c[1]], t, T.photo + 0.15, COL.chalk, 30, 190);
-      env.chip('PHOTO · BAGS + BARS VISIBLE', c[0] + fw / 2 + 24, c[1] - fh / 2 + 24, { kind: 'label', a, align: 'left', size: 22 }); } }
+      env.chip('PHOTO · BAGS + BARS VISIBLE', c[0] - fw / 2, c[1] + fh / 2 + 30, { kind: 'label', a, align: 'left', size: 22 }); } }   // chip under the frame: beside it, it ran off the right edge
     // S19_26–27: engineer (teal = who answers) + ticks on bags and bars
     { const a = vis(t, T.eng, T.s28, 0.3, 0.4); env.chip('GRADE + TYPE → ASK YOUR ENGINEER', 1180, 250, { kind: 'teal', a, size: 22 });
       [[0, T.bags, 0.5], [1, T.bars, 0.3]].forEach(([i, t0, y]) => { const b = vis(t, t0, T.s28, 0.3, 0.4); if (b <= 0) return; const q = env.proj(cartTop(i, t, y)); env.tick(q[0], q[1] - 28, 16, ease(prog(t, t0, 0.45)) * b, COL.teal); env.ring(q, t, t0, COL.teal, 8, 50); }); }

@@ -194,18 +194,18 @@ export default function (env) {
     { const out = at('S17_17'); lab(W3(SXs[1] + 0.5, rowY(1), ZS + 0.5), 130, 50, '"CEMENT, AS REQUIRED"', 'red', vis(t, at('S17_14') + 0.1, out, 0.3, 0.3));
       lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -40, '"STEEL AS PER NEED"', 'red', vis(t, at('S17_15') + 0.1, out, 0.3, 0.3));
       lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -140, 'NO QUANTITY · CAN\'T CHECK', 'red', vis(t, at('S17_16') + 0.1, out, 0.3, 0.3));
-      lab(W3(SXs[1] + 0.5, rowY(1), ZS + 0.5), 130, -60, 'TYPE · GRADE · QUANTITY', 'teal', vis(t, tVfix[0] + 0.3, at('S17_18'), 0.3, 0.35));
-      lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -150, 'HOW IT WAS WORKED OUT', 'teal', vis(t, at('S17_17', 'worked'), at('S17_18'), 0.3, 0.35)); }
+      lab(W3(SXs[1] + 0.5, rowY(1), ZS + 0.5), 130, -60, 'TYPE · GRADE · QUANTITY', 'teal', vis(t, tVfix[0] + 0.3, at('S17_18') - 0.2, 0.3, 0.35));
+      lab(W3(SXs[1] + 0.5, rowY(2), ZS + 0.5), 130, -150, 'HOW IT WAS WORKED OUT', 'teal', vis(t, at('S17_17', 'worked'), at('S17_18') - 0.2, 0.3, 0.35)); }
     // lump sums (A)
     { lab(W3(SXs[0] + 0.5, rowY(5), ZS + 0.5), 130, -120, 'ONE BIG NUMBER', 'red', vis(t, tL + 0.2, tLfix[0], 0.3, 0.3));
-      lab(W3(SXs[0] + 0.5, rowY(4) + 0.1, ZS + 0.5), 130, -80, 'MATERIALS · LABOUR · QUANTITY', 'teal', vis(t, tLfix[0] + 0.3, at('S17_21'), 0.3, 0.35)); }
+      lab(W3(SXs[0] + 0.5, rowY(4) + 0.1, ZS + 0.5), 130, -80, 'MATERIALS · LABOUR · QUANTITY', 'teal', vis(t, tLfix[0] + 0.3, at('S17_21') - 0.2, 0.3, 0.35)); }
     // missing lines (C): who arranges it?
     [['S17_23', 0, 'WHO? SITE WATER · POWER', 40], ['S17_24', 3, 'WHO? CURING', 0], ['S17_25', 6, 'WHO? SCAFFOLDING', -40], ['S17_26', 7, 'WHO? DEBRIS', -95]].forEach(([id, r, s, dy]) => {
-      lab(W3(SXs[2] + 0.5, rowY(r), ZS + 0.5), 120, dy, s, 'red', vis(t, at(id) + 0.15, at('S17_28'), 0.3, 0.4)); });
+      lab(W3(SXs[2] + 0.5, rowY(r), ZS + 0.5), 70, dy, s, 'red', vis(t, at(id) + 0.15, at('S17_28'), 0.3, 0.4)); });
     { const a = vis(t, at('S17_27', 'extra'), at('S17_28'), 0.3, 0.4); lab(W3(SXs[2] - 0.5, rowY(7) + U / 2, ZS), -140, -90, 'EXTRA BILL LATER', 'red', a); }
     // the table
     { const a = vis(t, at('S17_29'), at('S17_31'), 0.3, 0.4); lab(W3(TX0 + 0.3, 0.01, rowZ(0)), 10, -120, 'SAME ITEMS · SAME ORDER', 'label', a); }
-    { const a = vis(t, tFill + 0.2, at('S17_32'), 0.3, 0.4); lab(W3(colX(2) + 0.6, 0.01, rowZ(1)), 100, -60, 'CALL · FILL EVERY GAP', 'teal', a); }
+    { const a = vis(t, tFill + 0.2, at('S17_32'), 0.3, 0.4); lab(W3(colX(2), 0.01, rowZ(0)), 30, -50, 'FILL EVERY GAP', 'teal', a); }
     { const a = vis(t, at('S17_32', 'engineer'), at('S17_34'), 0.3, 0.4); lab(sheetPoint(draws[0], 0.5, 1.0, 0.02), 60, -170, 'ENGINEER CHECKS QUANTITIES', 'teal', a); }
     { const a = vis(t, at('S17_33', 'gap'), at('S17_34'), 0.3, 0.4); lab(W3(colX(1), 0.01, rowZ(3)), 200, -60, 'BIG GAP EITHER WAY? ASK', 'label', a); }
     { const a = vis(t, tTot + 0.3, at('S17_35'), 0.3, 0.4); lab(W3(colX(2) + 0.7, 0.01, rowZ(NR - 1)), 90, -40, 'TOTALS · LAST', 'label', a); }
@@ -228,16 +228,20 @@ export default function (env) {
       K(at('S17_11'), 17, { dx: -1.2, fy: 1.0, fz: -1.8, yaw: -23, pitch: 25, dist: 19.5, tx: 1200, ty: 600 }),
       K(at('S17_13'), 17, Object.assign({ dx: SXs[1] }, KB)),
       K(at('S17_17') + 0.5, 17, Object.assign({ dx: SXs[1] + 0.1 }, KB, { dist: 13 })),
-      K(at('S17_18'), 17, Object.assign({ dx: SXs[0] }, KB)),
+      K(at('S17_18') - 0.3, 17, Object.assign({ dx: SXs[1] + 0.1 }, KB, { dist: 12.9 })),   // hold on B until "Second" (its chips fade first)
+      K(at('S17_18') + 0.9, 17, Object.assign({ dx: SXs[0] }, KB)),
       K(at('S17_20') + 0.8, 17, Object.assign({ dx: SXs[0] + 0.1 }, KB, { dist: 13 })),
-      K(at('S17_21'), 17, Object.assign({ dx: SXs[2] - 0.2 }, KB, { dist: 14.5, tx: 1150 })),
-      K(at('S17_26') + 0.5, 17, Object.assign({ dx: SXs[2] - 0.1 }, KB, { dist: 14, tx: 1150 })),
+      K(at('S17_21') - 0.3, 17, Object.assign({ dx: SXs[0] + 0.1 }, KB, { dist: 12.9 })),   // hold on A until "Third" (its chips fade first)
+      K(at('S17_21') + 0.9, 17, Object.assign({ dx: 1.0 }, KB, { yaw: -12, dist: 17.5, tx: 1200, ty: 660 })),   // stack A stays clear of the text column
+      K(at('S17_26') + 0.5, 17, Object.assign({ dx: 1.0 }, KB, { yaw: -12, dist: 17, tx: 1200, ty: 660 })),
       K(at('S17_27'), 17, { dx: -0.6, fy: 0.9, fz: -1.6, yaw: -23, pitch: 26, dist: 20.5, tx: 1200, ty: 600 }),
+      K(at('S17_28', 'table') - 1.3, 17, { dx: -0.6, fy: 0.9, fz: -1.6, yaw: -23, pitch: 26, dist: 20.3, tx: 1200, ty: 600 }),   // hold until the table prints
       K(at('S17_28', 'table'), 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2 + 0.4, yaw: -12, pitch: 56, dist: 15.5, tx: 1250, ty: 540 }),
       K(at('S17_30') + 1.0, 17, { dx: -1.5, fy: 0, fz: TZ0 + TH / 2 + 0.4, yaw: -12, pitch: 56, dist: 15, tx: 1250, ty: 540 }),
       K(at('S17_31'), 17, { dx: -1.4, fy: 0.3, fz: 0.4, yaw: -16, pitch: 40, dist: 23, tx: 1220, ty: 560 }),
       K(at('S17_33'), 17, { dx: -1.4, fy: 0.2, fz: 0.6, yaw: -16, pitch: 42, dist: 22, tx: 1220, ty: 560 }),
       K(at('S17_34'), 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2 + 0.5, yaw: -12, pitch: 56, dist: 15.5, tx: 1250, ty: 540 }),
+      K(at('S17_35') - 1.25, 17, { dx: -1.6, fy: 0, fz: TZ0 + TH / 2 + 0.5, yaw: -12, pitch: 56, dist: 15.3, tx: 1250, ty: 540 }),   // hold on the totals
       K(at('S17_35'), 17, { dx: -1.0, fy: 0.8, fz: -0.6, yaw: -22, pitch: 32, dist: 23, tx: 1200, ty: 590 }),
       K(at('S17_36') + 1.2, 17, { dx: -1.0, fy: 0.8, fz: -0.8, yaw: -22, pitch: 30, dist: 21.5, tx: 1200, ty: 590 }),
       K(at('S17_37') + 0.3, 17, { dx: 3.5, fy: 0.8, fz: -1.0, yaw: -24, pitch: 28, dist: 25, tx: 1200, ty: 600 }),

@@ -169,8 +169,8 @@ export default function (env) {
     { const u = prog(t, tCem - 0.3, 0.5);
       const [ax, az, ay] = posAt(t, movesA), [bx, bz, by] = posAt(t, movesB);
       matA.position.set(ax + OFF.A, ay, az); matB.position.set(bx + OFF.B, by, bz); grow(matA, u); grow(matB, u); }
-    // ACT 2 title: in on "Act", orange on "structure", gone before the chart prints
-    { const a = vis(t, from + 0.2, tTwo - 0.2, 0.6, 0.6); setOp(act, a * 0.999); const o = a * vis(t, tStruct, tCem, 0.25, 0.4); setOp(actSubO, o * 0.999); setOp(actSub, a * (1 - o) * 0.999); }
+    // ACT 2 title: in on "Act", orange on "structure", gone as the camera pushes in on S16_3 (it would sit under the caption band)
+    { const a = vis(t, from + 0.2, at('S16_3') + 0.5, 0.6, 0.6); setOp(act, a * 0.999); const o = a * vis(t, tStruct, tCem, 0.25, 0.4); setOp(actSubO, o * 0.999); setOp(actSub, a * (1 - o) * 0.999); }
     // chart grid wipes in on "two"; the mixed column on "mix"
     { const u = ease(prog(t, tTwo - 0.3, 0.9)); setOp(gridA, u * 0.999); gridA.scale.set(Math.max(0.001, u), 1, 1); gridA.position.x = colX(0) + (colX(2) - colX(0)) * u / 2; }
     { const u = ease(prog(t, tMix - 0.2, 0.7)); setOp(gridB, u * 0.999); gridB.scale.set(Math.max(0.001, u), 1, 1); gridB.position.x = colX(2) + CW * u / 2; }
@@ -210,8 +210,8 @@ export default function (env) {
     L(mp(movesA, OFF.A), { dx: -110, dy: -50 }, 'YOU CHOOSE', { side: -1, sub: 'THE MATERIALS' }, vis(t, tChoose + DUR - 0.3, tBill + 0.8, 0.3, 0.35));
     // what a labour contract asks of you
     { const a = vis(t, tTasks[0] - 0.1, at('S16_20'), 0.3, 0.4); if (a > 0) { const q = env.proj(W3(PADS.owner + 0.6, 0.6, ZP));
-      ['ORDER', 'CHECK DELIVERIES', 'STORE SAFELY', 'NOTHING RUNS OUT ON POUR DAY'].forEach((s, i) => env.chip(s, q[0] + 120, q[1] - 250 + i * 46, { a: a * ease(prog(t, tTasks[i], 0.35)), size: 18 }));
-      L(W3(PADS.owner - 0.6, 0.3, ZP + 0.6), { dx: -40, dy: 170 - 330 }, 'A LOT TO CARRY', { side: -1, sub: 'FAR FROM SITE · FULL-TIME JOB' }, a * ease(prog(t, tFar, 0.4))); } }
+      ['ORDER', 'CHECK DELIVERIES', 'STORE SAFELY', 'NOTHING RUNS OUT ON POUR DAY'].forEach((s, i) => env.chip(s, q[0] - 330, Math.max(110, q[1] - 140) + i * 46, { a: a * ease(prog(t, tTasks[i], 0.35)), size: 18 }));
+      L(W3(PADS.owner - 0.6, 0.3, ZP + 0.6), { dx: -60, dy: 120 }, 'A LOT TO CARRY', { side: -1, sub: 'FAR FROM SITE · FULL-TIME JOB' }, a * ease(prog(t, tFar, 0.4))); } }
     // quotes: type · grade · quantity (teal) vs "good quality" (red)
     { const a = vis(t, tTGQ[0] + 0.5, at('S16_25'), 0.3, 0.4); if (a > 0) { const q = env.proj(sheetPoint(clearQ, 1.0, 0.75, 0.02));
       ['TYPE', 'GRADE', 'QUANTITY'].forEach((s, i) => { const b = a * ease(prog(t, tTGQ[i], 0.35)); const y = q[1] - 60 + i * 46; env.chip(s, q[0] + 70, y, { kind: 'teal', a: b, size: 18 }); env.tick(q[0] + 48, y, 11, b * ease(prog(t, tTGQ[i] + 0.25, 0.4)), COL.teal, 3.5); }); } }
@@ -219,9 +219,9 @@ export default function (env) {
       L(sheetPoint(vagueQ, 0.0, 0.85, 0.02), { dx: -80, dy: -110 }, '"GOOD QUALITY" = ?', { side: -1, color: COL.red, sub: 'WHATEVER IS CHEAPEST THAT WEEK' }, a * ease(prog(t, tGood + 0.3, 0.35))); } }
     // mixed: a few key items ride back to the owner
     { const [x, z, y] = posAt(t, movesB); L(W3(x + OFF.B, 0.6 + y, z), { dx: -50, dy: -130 }, 'A FEW KEY ITEMS', { side: -1, sub: 'BOUGHT BY THE OWNER' }, vis(t, tOwnerBuys + DUR - 0.3, tQ, 0.3, 0.35)); }
-    // advocate reads the agreement (teal)
-    { const a = vis(t, tAdv, tNext + 0.4, 0.3, 0.4); if (a > 0) { const q = env.proj(sheetPoint(agree, 0.75, 0.25, 0.04)); env.ring(q, t, tAdv, COL.teal, 10, 60); env.tick(q[0], q[1], 20, a * ease(prog(t, tAdv + 0.1, 0.45)), COL.teal, 5);
-      L(sheetPoint(agree, 1.0, 0.9, 0.02), { dx: 60, dy: -110 }, 'ADVOCATE READS IT', { side: 1, color: COL.teal, sub: 'BEFORE YOU SIGN' }, a * ease(prog(t, tAdv + 0.3, 0.35))); } }
+    // advocate reads the agreement (teal); the leader leaves before the pull-back (it ran off the right edge)
+    { const a = vis(t, tAdv, tNext + 0.4, 0.3, 0.4), aL = vis(t, tAdv, tNext - 1.15, 0.3, 0.4); if (a > 0) { const q = env.proj(sheetPoint(agree, 0.75, 0.25, 0.04)); env.ring(q, t, tAdv, COL.teal, 10, 60); env.tick(q[0], q[1], 20, a * ease(prog(t, tAdv + 0.1, 0.45)), COL.teal, 5);
+      L(sheetPoint(agree, 1.0, 0.9, 0.02), { dx: 60, dy: -110 }, 'ADVOCATE READS IT', { side: 1, color: COL.teal, sub: 'BEFORE YOU SIGN' }, aL * ease(prog(t, tAdv + 0.3, 0.35))); } }
   }
 
   const KS = (t, o) => K(t, N, o);
@@ -242,8 +242,8 @@ export default function (env) {
       KS(at('S16_13') + 0.6, { dx: -2.6, fy: 0.1, fz: 3.4, yaw: -16, pitch: 56, dist: 25.5, tx: 1230, ty: 480 }),
       KS(at('S16_14'), { dx: -5.0, fy: 0.2, fz: 2.4, yaw: -18, pitch: 50, dist: 21, tx: 1200, ty: 490 }),
       KS(at('S16_17') + 0.4, { dx: -5.0, fy: 0.2, fz: 2.5, yaw: -18, pitch: 50, dist: 20.5, tx: 1200, ty: 490 }),
-      KS(at('S16_18'), { dx: -5.2, fy: 0.5, fz: -1.8, yaw: -24, pitch: 30, dist: 15.5, tx: 1150, ty: 600 }),
-      KS(at('S16_19') + 1.2, { dx: -5.2, fy: 0.5, fz: -1.8, yaw: -24, pitch: 30, dist: 15, tx: 1150, ty: 600 }),
+      KS(at('S16_18'), { dx: -5.0, fy: 0.3, fz: 2.5, yaw: -18, pitch: 44, dist: 21, tx: 1150, ty: 540 }),   // whole chart above the caption band, pads clear of the BNB mark
+      KS(at('S16_19') + 1.2, { dx: -5.0, fy: 0.3, fz: 2.5, yaw: -18, pitch: 44, dist: 20.6, tx: 1150, ty: 540 }),
       KS(at('S16_20'), { dx: -0.2, fy: 0.2, fz: 3.0, yaw: -17, pitch: 51, dist: 21, tx: 1180, ty: 490 }),
       KS(at('S16_21') + 0.6, { dx: -0.2, fy: 0.2, fz: 3.0, yaw: -17, pitch: 51, dist: 20.5, tx: 1180, ty: 490 }),
       KS(at('S16_22'), { dx: PADS.contr + 0.1, fy: 0.6, fz: ZQ + 0.9, yaw: -22, pitch: 26, dist: 14.5, tx: 1200, ty: 600 }),
@@ -251,10 +251,12 @@ export default function (env) {
       KS(at('S16_25'), { dx: 1.2, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 30, tx: 1290, ty: 480 }),
       KS(tOwnerBuys, { dx: 1.6, fy: 0.2, fz: 3.0, yaw: -15, pitch: 53, dist: 25, tx: 1240, ty: 480 }),
       KS(at('S16_27') + 1.0, { dx: 1.6, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 24.5, tx: 1240, ty: 480 }),
+      KS(tQ - 1.25, { dx: 1.6, fy: 0.2, fz: 3.2, yaw: -15, pitch: 54, dist: 24.3, tx: 1240, ty: 480 }),   // hold on the mixed column until the questions
       KS(tQ, { dx: (QX0 + QX1) / 2 + 0.4, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15.5, tx: 1330, ty: 540 }),
       KS(at('S16_31') + 1.0, { dx: (QX0 + QX1) / 2 + 0.4, fy: 0.1, fz: -2.6, yaw: -14, pitch: 56, dist: 15, tx: 1330, ty: 540 }),
       KS(at('S16_32'), { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 17.5, tx: 1300, ty: 560 }),
       KS(at('S16_33') + 1.2, { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 17, tx: 1300, ty: 560 }),
+      KS(tNext - 1.25, { dx: (QX0 + QX1) / 2 + 1.2, fy: 0.3, fz: -2.4, yaw: -18, pitch: 46, dist: 16.8, tx: 1300, ty: 560 }),   // hold until the bridge
       KS(tNext, { dx: 1.5, fy: 0.5, fz: 0.4, yaw: -22, pitch: 36, dist: 38, tx: 1210, ty: 550 }),
       KS(Math.max(tNext + 1.4, to - 0.2), { dx: 2.0, fy: 0.5, fz: 0.4, yaw: -22, pitch: 35, dist: 40, tx: 1210, ty: 550 }),
     ],
