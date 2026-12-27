@@ -205,19 +205,19 @@ export default function (env) {
     L(W3(OP.bath.x0, FL + 1.2, ZF), { dx: 130, dy: -150 }, 'BATHROOM DOOR', { side: 1, sub: 'MADE FOR WET AREAS' }, vis(t, tBathD + 0.3, tWinM, 0.3, 0.3));
     L(W3(OP.win.x1, FL + OP.win.y1, ZF), { dx: 140, dy: -110 }, 'MONSOON-SIDE WINDOW', { side: 1, sub: 'GOOD SEALS · DRIP EDGES' }, vis(t, tWinM + 0.3, tFit, 0.3, 0.3));
     // S35_17–19: plumb + level; out of line (red)
-    L(W3(OP.win.x1 - 0.05, FL + OP.win.y1 - 0.05, ZW + 0.08), { dx: 130, dy: -110 }, 'FIXED FIRMLY · PLUMB · SQUARE', { side: 1 }, vis(t, tFrame + 0.5, tLevel, 0.3, 0.3));
+    L(W3(OP.win.x1 - 0.05, FL + OP.win.y1 - 0.05, ZW + 0.08), { dx: 110, dy: -120 }, 'FIXED FIRMLY', { side: 1, sub: 'PLUMB · SQUARE' }, vis(t, tFrame + 0.5, tLevel, 0.3, 0.3));
     { const a = vis(t, tLevel + 0.3, tOut, 0.3, 0.25); const q = env.proj(W3((OP.win.x0 + OP.win.x1) / 2, FL + OP.win.y0 + 0.16, ZW + 0.1));
-      if (a > 0) { env.tick(q[0] + 40, q[1] - 40, 18, ease(prog(t, tLevel + 0.3, 0.45)) * a, COL.teal, 5); L(q, { dx: 150, dy: 90 }, 'SPIRIT LEVEL · BUBBLE CENTRED', { side: 1, color: COL.teal }, a); } }
+      if (a > 0) { env.tick(q[0] + 40, q[1] - 40, 18, ease(prog(t, tLevel + 0.3, 0.45)) * a, COL.teal, 5); L(q, { dx: 150, dy: 90 }, 'SPIRIT LEVEL', { side: 1, color: COL.teal, sub: 'BUBBLE CENTRED' }, a); } }
     { const a = vis(t, tOut + 0.4, tBack + 0.2, 0.3, 0.3); if (a > 0) { const q0 = env.proj(W3(OP.win.x1 - 0.05, FL + OP.win.y0, ZW + 0.1)), q1 = env.proj(W3(OP.win.x1 - 0.05, FL + OP.win.y1, ZW + 0.1));
         ctx.save(); ctx.globalAlpha *= a * 0.9; ctx.strokeStyle = COL.chalk; ctx.lineWidth = 2; ctx.setLineDash([8, 7]); ctx.beginPath(); ctx.moveTo(q0[0], q0[1] + 30); ctx.lineTo(q1[0], q1[1] - 30); ctx.stroke(); ctx.restore();
         const q = env.proj(W3(OP.win.x1 - 0.1, FL + OP.win.y1 - 0.2, ZW + 0.1)); env.cross(q[0] + 36, q[1], 14, a, COL.red);
         L(q, { dx: 150, dy: -90 }, 'OUT OF LINE', { side: 1, color: COL.red, sub: 'SHUTTER RUBS OR LEAVES GAPS' }, a); } }
     // S35_20: joint, rain tracks in (red), sealed inside + out (teal)
-    L(W3(OP.win.x1 + 0.03, FL + OP.win.y0 + 0.4, ZF + 0.02), { dx: 150, dy: -120 }, 'FRAME-TO-WALL JOINT', { side: 1 }, vis(t, tJoint + 0.3, tRain, 0.3, 0.3));
+    L(W3(OP.win.x1 + 0.03, FL + OP.win.y0 + 0.4, ZF + 0.02), { dx: 90, dy: -120 }, 'FRAME-TO-WALL JOINT', { side: 1 }, vis(t, tJoint + 0.3, tRain, 0.3, 0.3));
     L(W3(OP.win.x0 - 0.02, FL + OP.win.y0 + 0.3, ZF + 0.03), { dx: -60, dy: 170 }, 'UNSEALED · RAIN TRACKS IN', { side: 1, color: COL.red }, vis(t, tRain + 0.3, tSeal + 0.3, 0.3, 0.3));
     L(W3(OP.win.x1 + 0.03, FL + OP.win.y1 + 0.03, ZF + 0.04), { dx: 90, dy: -120 }, 'SEALED · INSIDE AND OUT', { side: 1, color: COL.teal }, vis(t, tSeal + 0.5, tSeal + 2.6, 0.3, 0.3));
     // S35_21: anchoring (teal: who answers)
-    L(W3(OP.door.x1 - 0.06, FL + 0.95, ZW + 0.12), { dx: 160, dy: -130 }, 'ANCHORING', { side: 1, color: COL.teal, sub: 'ASK YOUR ENGINEER · HEAVY DOORS' }, vis(t, tAnch + 0.3, tExtra, 0.3, 0.3));
+    L(W3(OP.door.x1 - 0.06, FL + 0.95, ZW + 0.12), { dx: 100, dy: -130 }, 'ANCHORING', { side: 1, color: COL.teal, sub: 'ASK YOUR ENGINEER · HEAVY DOORS' }, vis(t, tAnch + 0.3, tExtra, 0.3, 0.3));
     // S35_23: grill, mesh, swing clear of furniture + switch
     L(W3(OP.win.x0 + 0.5, FL + OP.win.y1 - 0.2, ZW - 0.06), { dx: 150, dy: -150 }, 'GRILL · SECURITY', { side: 1 }, vis(t, tGrill + 0.4, tSwing, 0.3, 0.3));
     L(W3(OP.win.x1 - 0.3, FL + OP.win.y0 + 0.3, ZW - 0.02), { dx: 150, dy: 60 }, 'MESH · MOSQUITOES', { side: 1 }, vis(t, tMesh + 0.5, tSwing + 0.6, 0.3, 0.3));
@@ -243,18 +243,18 @@ export default function (env) {
       K(from, N, { dx: -1.6, fy: 1.1, fz: -1.4, yaw: -24, pitch: 24, dist: 27, tx: 1200, ty: 560 }),
       K(at('S35_3'), N, { dx: -1.6, fy: 1.1, fz: -1.4, yaw: -23, pitch: 23, dist: 24, tx: 1200, ty: 560 }),
       K(tOpen, N, { dx: -1.8, fy: 1.1, fz: -1.5, yaw: -22, pitch: 22, dist: 22, tx: 1200, ty: 560 }),
-      K(tMeas, N, { dx: wx, fy: FL + 1.25, fz: -1.6, yaw: -16, pitch: 15, dist: 12.5, tx: 1180, ty: 520 }),
-      K(at('S35_8'), N, { dx: wx, fy: FL + 1.25, fz: -1.6, yaw: -16, pitch: 15, dist: 12, tx: 1180, ty: 520 }),
+      K(tMeas, N, { dx: wx, fy: FL + 1.25, fz: -1.6, yaw: -16, pitch: 15, dist: 12.5, tx: 1280, ty: 520 }),
+      K(at('S35_8'), N, { dx: wx, fy: FL + 1.25, fz: -1.6, yaw: -16, pitch: 15, dist: 12, tx: 1280, ty: 520 }),
       K(tMat, N, { dx: -1.6, fy: 0.6, fz: 0.4, yaw: -20, pitch: 30, dist: 24, tx: 1200, ty: 520 }),
       K(at('S35_12') + 2, N, { dx: -1.6, fy: 0.6, fz: 0.4, yaw: -20, pitch: 29, dist: 23, tx: 1200, ty: 520 }),
       K(tDoorM, N, { dx: -2.0, fy: 1.0, fz: -1.6, yaw: -22, pitch: 21, dist: 19.5, tx: 1190, ty: 560 }),
       K(tWinM + 1.5, N, { dx: -2.0, fy: 1.0, fz: -1.6, yaw: -22, pitch: 21, dist: 19, tx: 1190, ty: 560 }),
-      K(tFit, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 15, dist: 12.5, tx: 1160, ty: 540 }),
-      K(tJoint, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 15, dist: 12, tx: 1160, ty: 540 }),
-      K(tSeal + 1.2, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 15, dist: 12, tx: 1160, ty: 540 }),
-      K(Math.max(tAnch + 0.2, tSeal + 2.4), N, { dx: (OP.door.x0 + OP.door.x1) / 2 + 0.3, fy: FL + 1.0, fz: -1.6, yaw: -18, pitch: 16, dist: 12.5, tx: 1160, ty: 540 }),
-      K(tExtra, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 16, dist: 13, tx: 1160, ty: 540 }),
-      K(tMesh + 1.1, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 16, dist: 12.5, tx: 1160, ty: 540 }),
+      K(tFit, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 15, dist: 12.5, tx: 1260, ty: 540 }),
+      K(tJoint, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 15, dist: 12, tx: 1260, ty: 540 }),
+      K(tSeal + 1.2, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 15, dist: 12, tx: 1260, ty: 540 }),
+      K(Math.max(tAnch + 0.2, tSeal + 2.4), N, { dx: (OP.door.x0 + OP.door.x1) / 2 + 0.3, fy: FL + 1.0, fz: -1.6, yaw: -18, pitch: 16, dist: 12.5, tx: 1260, ty: 540 }),
+      K(tExtra, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 16, dist: 13, tx: 1260, ty: 540 }),
+      K(tMesh + 1.1, N, { dx: wx, fy: FL + 1.2, fz: -1.6, yaw: -16, pitch: 16, dist: 12.5, tx: 1260, ty: 540 }),
       K(Math.max(tSwing - 0.2, tMesh + 2.3), N, { dx: -3.8, fy: 0.6, fz: -1.1, yaw: -18, pitch: 34, dist: 14.5, tx: 1160, ty: 560 }),
       K(tTest, N, { dx: -1.8, fy: 1.0, fz: -1.4, yaw: -22, pitch: 23, dist: 20, tx: 1190, ty: 560 }),
       K(tRain2, N, { dx: -1.6, fy: 1.3, fz: -1.6, yaw: -22, pitch: 26, dist: 23, tx: 1200, ty: 580 }),

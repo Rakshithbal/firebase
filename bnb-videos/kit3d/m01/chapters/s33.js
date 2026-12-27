@@ -220,7 +220,7 @@ export default function (env) {
     L(P(0.6, YT - 0.25, czOf(1) + 0.02), { dx: 120, dy: -120 }, 'PLASTER = THE SKIN', { side: 1, hot: true, sub: 'COATS LIFTED APART · NOT TO SCALE' }, vis(t, tSkin + 0.4, at('S33_2', 'protects'), 0.3, 0.3));
     L(P(-2.6, 1.6, ZF + 0.02), { dx: 20, dy: -250 }, 'PROTECTS THE BRICKWORK', { side: 1, num: 1 }, vis(t, at('S33_2', 'brickwork'), tClose1, 0.3, 0.35));
     L(P(0.4, 1.5, czOf(1) + 0.02), { dx: 150, dy: -170 }, 'FLAT FOR PAINT + TILES', { side: 1, num: 2 }, vis(t, at('S33_2', 'flat'), tClose1, 0.3, 0.35));
-    L(P(1.6, 0.9, czOf(1) + 0.02), { dx: 140, dy: 40 }, 'OUTSIDE: FIRST DEFENCE VS RAIN', { side: 1, num: 3 }, vis(t, at('S33_2', 'outside'), tClose1 + 0.3, 0.3, 0.35));
+    L(P(1.6, 0.9, czOf(1) + 0.02), { dx: -60, dy: 150 }, 'OUTSIDE: FIRST DEFENCE VS RAIN', { side: -1, num: 3 }, vis(t, at('S33_2', 'outside'), tClose1 + 0.3, 0.3, 0.35));
     // S33_3: done well
     { const a = vis(t, at('S33_3', 'nobody'), T.bad, 0.3, 0.3); if (a > 0) { const q = env.proj(P(-0.4, 1.3, C2F)); env.tick(q[0] + 260, q[1] - 200, 22, ease(prog(t, at('S33_3', 'nobody'), 0.5)) * a); env.chip('DONE WELL · NOBODY NOTICES', q[0] + 290, q[1] - 200, { kind: 'teal', a, size: 20 }); } }
     // S33_4: done badly (red)
@@ -243,7 +243,7 @@ export default function (env) {
     L(P(-1.4, YT - 0.3, czOf(0) + 0.02), { dx: 60, dy: -150 }, 'BASE COAT', { side: 1, num: 1 }, vis(t, T.coats - 0.2, T.heavy - 0.4, 0.3, 0.3));
     L(P(0.4, YT - 0.3, czOf(1) + 0.02), { dx: 180, dy: -110 }, 'FINISH COAT', { side: 1, num: 2 }, vis(t, T.coats + 0.1, T.heavy - 0.4, 0.3, 0.3));
     L(P(1.3, 1.1, czOf(1) + 0.02), { dx: 180, dy: 80 }, 'HOW THICK · HOW MANY COATS', { side: 1, hot: true, sub: 'DEPENDS ON THE WALL · INSIDE OR OUTSIDE' }, vis(t, at('S33_12', 'depend'), T.heavy - 0.4, 0.3, 0.3));
-    L(P(-6.4 - VL / 2, 1.2, -2.25), { dx: 180, dy: -170 }, 'HEAVY COAT HIDES A CROOKED WALL', { side: 1, color: COL.red }, vis(t, T.crooked, T.curing - 0.3, 0.3, 0.35));
+    L(P(-6.4 - VL / 2, 1.2, -2.25), { dx: 30, dy: -160 }, 'HEAVY COAT', { side: 1, color: COL.red, sub: 'HIDES A CROOKED WALL' }, vis(t, T.crooked, T.curing - 0.3, 0.3, 0.35));
     { const a = vis(t, T.why, T.curing - 0.3, 0.3, 0.3); const q = env.proj(P(-6.4, 0.2, -2.0)); env.chip('ASK WHY IT IS NEEDED', q[0] + 90, q[1] + 70, { kind: 'teal', a, size: 20 }); }
     // S33_15–17: curing
     L(P(-0.2, 1.8, C2F + 0.02), { dx: 150, dy: -170 }, 'KEEP IT DAMP · CURE', { side: 1, color: COL.teal, sub: 'WHILE IT GAINS STRENGTH' }, vis(t, T.curing + 0.3, T.fine - 0.3, 0.3, 0.3));

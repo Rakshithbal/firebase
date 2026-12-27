@@ -227,7 +227,7 @@ export default function (env) {
     // pipe preview
     { const k = ease(prog(t, tPipe - 0.1, 0.8)); reveal(pipe, k); lineAlpha(pipe, k > 0 ? 1 : 0); }
     // plan + icons + points
-    op(plan, ease(prog(t, tPlan - 0.2, 0.8)));
+    op(plan, ease(prog(t, Math.min(tPlan - 0.2, tPaper + 1.0), 0.8)));
     icons.forEach((g, i) => pop(g, t, tIcon[i] - 0.05, 0.5, 0.7));
     points.forEach((m, i) => { pop(m, t, tIcon[i] + 0.35, 0.35, 0.3); m.material = t < at('S31_16') ? ptOn : ptCalm; });
     op(layout, ease(prog(t, tLay - 0.2, 0.8)));
@@ -312,7 +312,8 @@ export default function (env) {
       K(tCut, n, { dx: HX - 0.2, fy: 1.0, fz: ZH - 0.3, yaw: -17, pitch: 17, dist: 15, tx: 1160, ty: 600 }),
       K(at('S31_5'), n, { dx: HX - 0.4, fy: 1.0, fz: ZH - 0.6, yaw: -16, pitch: 15, dist: 13.5, tx: 1160, ty: 610 }),
       K(at('S31_7') + 0.6, n, { dx: HX - 0.6, fy: 1.0, fz: ZH - 0.6, yaw: -16, pitch: 15, dist: 13, tx: 1160, ty: 610 }),
-      K(tPlan - 0.6, n, { dx: PA.x + 0.3, fy: 0.2, fz: PA.z + 0.2, yaw: -16, pitch: 44, dist: 15.5, tx: 1180, ty: 610 }),
+      K(tPaper + 0.5, n, { dx: HX - 0.6, fy: 1.0, fz: ZH - 0.6, yaw: -16, pitch: 15, dist: 13, tx: 1160, ty: 610 }),
+      K(Math.min(tPlan - 0.6, tPaper + 2.0), n, { dx: PA.x + 0.3, fy: 0.2, fz: PA.z + 0.2, yaw: -16, pitch: 44, dist: 15.5, tx: 1180, ty: 610 }),
       K(at('S31_14'), n, { dx: PA.x + 0.3, fy: 0.2, fz: PA.z + 0.2, yaw: -16, pitch: 45, dist: 15, tx: 1180, ty: 610 }),
       K(at('S31_16'), n, { dx: LS.x, fy: 0.0, fz: LS.z - 0.1, yaw: -10, pitch: 58, dist: 12.5, tx: 1220, ty: 560 }),
       K(at('S31_17', 'fan') + 0.6, n, { dx: LS.x, fy: 0.0, fz: LS.z - 0.1, yaw: -10, pitch: 58, dist: 12.2, tx: 1220, ty: 560 }),

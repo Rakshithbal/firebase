@@ -296,8 +296,8 @@ export default function (env) {
       { const a = vis(t, T.drops, T.photo - 0.3, 0.3, 0.3); const q = P(gp(0, 1.32)); env.tick(q[0], q[1] - 20, 22, a * ease(prog(t, T.drops + 0.1, 0.4)), COL.teal, 5);
         L(gp(0, 1.3), { dx: -40, dy: -110 }, 'HOLDS STEADY', { side: -1, color: COL.teal }, a); }
       { const a = vis(t, T.drops + 0.5, T.photo - 0.3, 0.3, 0.3); L(gp(1, 1.3), { dx: 60, dy: -130 }, 'GAUGE DROPS', { side: 1, color: COL.red }, a);
-        L(W3(gauges[1].g.position.x + 0.5, 0.3, GZ), { dx: -150, dy: 60 }, 'LEAK AT A JOINT', { side: -1, color: COL.red }, vis(t, T.leak + 0.2, T.photo - 0.3, 0.3, 0.3)); }
-      { const q = P(W3(gauges[1].g.position.x + 0.5, 0.1, GZ)); env.chip('NOW: A FITTING', q[0] + 20, q[1] + 60, { kind: 'teal', align: 'right', a: vis(t, T.fitting, T.photo - 0.3, 0.3, 0.3), size: 24 });
+        L(W3(gauges[1].g.position.x + 0.5, 0.3, GZ), { dx: -40, dy: 100 }, 'LEAK AT A JOINT', { side: -1, color: COL.red }, vis(t, T.leak + 0.2, T.photo - 0.3, 0.3, 0.3)); }
+      { const q = P(W3(gauges[1].g.position.x + 0.5, 0.1, GZ)); env.chip('NOW: A FITTING', q[0] + 245, q[1] + 60, { kind: 'teal', align: 'right', a: vis(t, T.fitting, T.photo - 0.3, 0.3, 0.3), size: 24 });
         const qw = P(W3(-3.4, 2.4, WZ)); env.chip('LATER: A WALL', qw[0] + 60, qw[1] - 60, { kind: 'red', a: vis(t, T.wall, T.photo - 0.3, 0.3, 0.3), size: 24 }); } }
     // photograph every run: a camera flash + viewfinder corners over the back wall
     { const a = vis(t, T.photo - 0.1, T.bridge + 0.2, 0.2, 0.4);
@@ -321,18 +321,18 @@ export default function (env) {
       K(T.diff, n, { dx: HC - 0.6, fy: 1.8, fz: -1.8, yaw: -20, pitch: 22, dist: 22, tx: 1180, ty: 600 }),
       K(T.cpvc - 0.6, n, { dx: 2.5, fy: 0.4, fz: SZ, yaw: -18, pitch: 30, dist: 11.5, tx: 1200, ty: 660 }),
       K(T.where, n, { dx: 2.5, fy: 0.4, fz: SZ, yaw: -18, pitch: 30, dist: 11, tx: 1200, ty: 680 }),
-      K(T.hot - 0.2, n, { dx: -5.4, fy: 2.1, fz: -2.4, yaw: -14, pitch: 18, dist: 15.5, tx: 1200, ty: 600 }),
+      K(T.hot - 0.2, n, { dx: -5.9, fy: 1.9, fz: -2.0, yaw: -16, pitch: 20, dist: 18.5, tx: 1260, ty: 560 }),
       K(T.outdoor - 0.3, n, { dx: HC - 1.4, fy: 1.6, fz: -1.6, yaw: -16, pitch: 20, dist: 21, tx: 1200, ty: 600 }),
-      K(T.mark - 0.4, n, { dx: DX, fy: 0, fz: DZ, yaw: -12, pitch: 52, dist: 11.5, tx: 1200, ty: 560 }),
+      K(T.mark - 0.4, n, { dx: 4.3, fy: 0, fz: DZ, yaw: -12, pitch: 52, dist: 14, tx: 1260, ty: 580 }),
       K(T.check, n, { dx: 2.6, fy: 0.35, fz: SZ, yaw: -16, pitch: 34, dist: 12.5, tx: 1200, ty: 640 }),
       K(T.drain, n, { dx: BX + 0.6, fy: 1.0, fz: BZ, yaw: -14, pitch: 24, dist: 12, tx: 1200, ty: 640 }),
       K(T.flat, n, { dx: BX + 0.3, fy: 1.0, fz: BZ, yaw: -14, pitch: 25, dist: 10.5, tx: 1200, ty: 640 }),
       K(T.decide, n, { dx: BX + 0.4, fy: 1.0, fz: BZ, yaw: -14, pitch: 25, dist: 11.5, tx: 1200, ty: 640 }),
       K(T.traps - 0.3, n, { dx: FX, fy: 0.3, fz: FZ, yaw: -16, pitch: 40, dist: 11.5, tx: 1200, ty: 620 }),
-      K(T.clean, n, { dx: -4.6, fy: 0.7, fz: -1.0, yaw: -14, pitch: 20, dist: 15, tx: 1200, ty: 620 }),
-      K(T.before, n, { dx: -4.6, fy: 0.7, fz: -1.0, yaw: -14, pitch: 20, dist: 14.5, tx: 1200, ty: 620 }),
-      K(T.ptest - 0.3, n, { dx: -5.0, fy: 0.75, fz: GZ, yaw: -12, pitch: 22, dist: 12, tx: 1200, ty: 660 }),
-      K(T.wall - 0.4, n, { dx: -5.0, fy: 1.4, fz: 0.0, yaw: -14, pitch: 22, dist: 18, tx: 1200, ty: 620 }),
+      K(T.clean, n, { dx: -6.0, fy: 0.9, fz: -1.0, yaw: -14, pitch: 20, dist: 17.5, tx: 1260, ty: 600 }),
+      K(T.before, n, { dx: -6.0, fy: 0.9, fz: -1.0, yaw: -14, pitch: 20, dist: 17, tx: 1260, ty: 600 }),
+      K(T.ptest - 0.3, n, { dx: -4.8, fy: 0.75, fz: GZ, yaw: -12, pitch: 22, dist: 13, tx: 1330, ty: 640 }),
+      K(T.wall - 0.4, n, { dx: -5.2, fy: 1.4, fz: 0.0, yaw: -14, pitch: 22, dist: 18.5, tx: 1260, ty: 520 }),
       K(T.photo - 0.3, n, { dx: HC - 0.6, fy: 1.9, fz: -1.8, yaw: -16, pitch: 20, dist: 21, tx: 1200, ty: 620 }),
       K(T.bridge + 0.4, n, { dx: HC + 1.0, fy: 1.6, fz: -1.4, yaw: -22, pitch: 25, dist: 29, tx: 1190, ty: 600 }),
     ]),

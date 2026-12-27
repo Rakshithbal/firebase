@@ -225,8 +225,10 @@ export default function (env) {
     env.chip('REPAIR LATER', 1200, 812, { kind: 'red', a: vis(t, c.repair, c.b8, 0.3, 0.4), size: 18 });
     // bathroom: the trays, the layer, height, weak points, ponding, tile
     const trayNames = ['WATERPROOF LAYER', 'PONDING TEST', 'TILE'];
-    bT.forEach((g, i) => { const a = vis(t, i === 0 ? c.b8 + 0.5 : bGo[i - 1] + 1.0, bGo[i] + 1.3, 0.3, 0.3); if (a <= 0 || !g.visible) return;
-      L(g.position.clone().add(V(X, 0.3, 0)), { dx: 120, dy: -70 }, trayNames[i], { side: 1, num: i + 1, hot: i === 0 && t >= c.b1go }, a); });
+    // a waiting tray low in the frame would put its label in the caption band: fade it out there (labelY = elbow height)
+    const bandFade = (p3, dy) => Math.max(0, Math.min(1, (820 - (P(p3)[1] + dy)) / 60));
+    bT.forEach((g, i) => { const gp = g.position.clone().add(V(X, 0.3, 0)); const a = vis(t, i === 0 ? c.b8 + 0.5 : bGo[i - 1] + 1.0, bGo[i] + 1.3, 0.3, 0.3) * bandFade(gp, -70); if (a <= 0 || !g.visible) return;
+      L(gp, { dx: 120, dy: -70 }, trayNames[i], { side: 1, num: i + 1, hot: i === 0 && t >= c.b1go }, a); });
     L(BW(0.9, ym + 0.03, 0.6), { dx: 120, dy: -170 }, 'FLOOR + UP THE WALLS', { side: 1, hot: true, sub: 'BEFORE TILES' }, vis(t, c.memF + 0.4, c.height, 0.3, 0.3));
     { const a = vis(t, c.height, c.weak, 0.3, 0.3); if (a > 0) { const p0 = P(BW(-0.25, ym, IZ + 0.03)), p1 = P(BW(-0.25, ym + HU, IZ + 0.03)), p2 = P(BW(-1.0, ym + HS, IZ + 0.03));
         ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = COL.chalk; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(p0[0] + 26, p0[1]); ctx.lineTo(p1[0] + 26, p1[1]); ctx.moveTo(p0[0] + 16, p0[1]); ctx.lineTo(p0[0] + 36, p0[1]); ctx.moveTo(p1[0] + 16, p1[1]); ctx.lineTo(p1[0] + 36, p1[1]); ctx.stroke(); ctx.restore();
@@ -250,8 +252,8 @@ export default function (env) {
     L(TW3(OUT[0].x, yc + 0.03, OUT[0].z), { dx: 260, dy: 70 }, 'ENOUGH OUTLETS', { side: 1, hot: true, sub: 'KEPT CLEAR OF LEAVES' }, vis(t, c.outlets + 0.2, c.sys, 0.3, 0.35));
     // terrace trays: in order
     const tNames = ['CLEAN · SOUND · DRY', 'WATERPROOFING LAYER', 'EACH LAYER CURES', 'PONDING TEST'];
-    tT.forEach((g, i) => { const a = vis(t, i === 0 ? c.sys + 0.5 : tGo[i - 1] + 1.0, tGo[i] + 1.35, 0.3, 0.3); if (a <= 0 || !g.visible) return;
-      L(g.position.clone().add(V(X, 0.3, 0)), { dx: 110, dy: -80 }, tNames[i], { side: 1, num: i + 1, hot: i === 1 && t >= tGo[1] }, a); });
+    tT.forEach((g, i) => { const gp = g.position.clone().add(V(X, 0.3, 0)); const a = vis(t, i === 0 ? c.sys + 0.5 : tGo[i - 1] + 1.0, tGo[i] + 1.35, 0.3, 0.3) * bandFade(gp, -80); if (a <= 0 || !g.visible) return;
+      L(gp, { dx: 110, dy: -80 }, tNames[i], { side: 1, num: i + 1, hot: i === 1 && t >= tGo[1] }, a); });
     L(TW3(0.0, yc + 0.03, 0.9), { dx: 160, dy: -110 }, 'IN THE RIGHT ORDER', { side: 1, hot: t < coatCalm, sub: t < coatCalm ? 'ON A CLEAN, SOUND, DRY SURFACE' : 'EACH LAYER ALLOWED TO CURE' }, vis(t, tGone[1], c.joint, 0.3, 0.3));
     // joints
     L(TW3(-0.6, yc + 0.07, PIZ + 0.05), { dx: 40, dy: -170 }, 'SLAB-PARAPET JOINT', { side: 1, hot: t < c.flex, sub: 'MOVES MOST WITH HEAT' }, vis(t, c.joint + 0.2, c.rigid, 0.3, 0.3));
@@ -264,9 +266,9 @@ export default function (env) {
     L(TW3(-0.2, yc + 0.12, 0.7), { dx: 110, dy: -180 }, 'PONDING TEST · AGAIN', { side: 1, sub: 'BEFORE YOU CALL IT DONE' }, vis(t, tGone[3] + 0.3, c.protect, 0.3, 0.3));
     [['WHAT SYSTEM?', c.sysQ], ['HOW MANY LAYERS?', c.layQ], ['WRITTEN WARRANTY?', c.warQ]].forEach(([s, t0], i) => env.chip(s, 1500, 250 + i * 46, { kind: 'teal', a: vis(t, t0, c.protect, 0.3, 0.4), size: 18 }));
     // protect: no drilling without a reseal plan
-    { const a = vis(t, c.drill, c.sealed, 0.3, 0.4); if (a > 0) { const q = P(TW3(-0.4, YSl + 0.3, 0.45)); env.cross(q[0], q[1], 18, a, COL.red);
+    { const a = vis(t, c.drill, c.sealed - 1.25, 0.3, 0.3); if (a > 0) { const q = P(TW3(-0.4, YSl + 0.3, 0.45)); env.cross(q[0], q[1], 18, a, COL.red);
         L(TW3(-0.4, YSl + 1.0, 0.45), { dx: -20, dy: -120 }, "DON'T DRILL A FINISHED FLOOR", { side: 1, color: COL.red }, a); } }
-    L(TW3(-0.4, yc + 0.03, 0.9), { dx: 200, dy: 90 }, 'ASK HOW IT WILL BE RESEALED', { side: 1, color: COL.teal }, vis(t, c.reseal - 0.2, c.sealed + 0.4, 0.3, 0.4));
+    L(TW3(-0.4, yc + 0.03, 0.9), { dx: 120, dy: 90 }, 'ASK FIRST', { side: 1, color: COL.teal, sub: 'HOW WILL IT BE RESEALED?' }, vis(t, c.reseal - 0.2, c.sealed - 1.25, 0.3, 0.3));
     // sealed against water
     { const a = vis(t, c.sealed + 0.2, end, 0.4, 0.4); if (a > 0) { [BW(0, YU + 0.15, 0), TW3(0, YSl + PH + 0.15, 0)].forEach((p, i) => { const q = P(p); env.tick(q[0], q[1] - 20, 22, ease(prog(t, c.sealed + 0.2 + i * 0.3, 0.5)) * a, COL.teal, 5); });
         L(TW3(0, YSl + PH + 0.15, 0), { dx: 40, dy: -110 }, 'SEALED', { side: 1, color: COL.teal, sub: 'BATHROOMS + TERRACE' }, a); } }
