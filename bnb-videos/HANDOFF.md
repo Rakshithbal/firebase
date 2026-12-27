@@ -182,3 +182,7 @@ Read this first. It replaces the memory of the long cloud session that did this 
 - Plan `youtube/M01_plan.md`; scripts `scripts/M01/part_1..9.md` (45 segments, 13,220 words) — written, NOT yet approved.
 - Style NOT final. User wants it "professional, clean and editorial"; decide tomorrow. Proposed mix: warm tile main + document board, manual/teardown, Swiss data, engineer's notebook, editorial blueprint (+ heritage act frames). Lean toward the clean/editorial options (Swiss data, editorial blueprint, R05-v2 editorial) when finalising.
 - Y11–Y20 scripts written, awaiting approval.
+
+## 27 Dec — M01 style LOCKED
+- Style: **BNB Build Line** (`youtube/BNB_BuildLine_style.md`), palette **B · Navy studio** (`kit3d/buildline/palettes.js`, `?pal=B`). Verb map = `youtube/M01_style_map.md`. Preview: PC `bnb\BuildLine_preview.mp4` (old white palette); colour sheet `kit3d/buildline/out/palettes_sheet.jpg`.
+- Next: user approves M01 scripts → voice for 9 parts → full Build Line kits → Part 1.

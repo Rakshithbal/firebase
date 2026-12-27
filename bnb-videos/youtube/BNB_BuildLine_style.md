@@ -1,5 +1,7 @@
 # BNB Build Line: one master style blended from 9
 
+> **LOCKED for M01 (27 Dec): palette B · Navy studio** (see `kit3d/buildline/palettes.js`, `?pal=B`). Deep navy table #0E2440 with a light-blue grid, rim light, true material colours (clay-red brick, grey AAC block, warm grey concrete, brown soil with strata, blue services, timber, ceramic tile, cream paper), chalk text #EEF3FA, light-blue labels #8FB3DA, BNB orange #EF4B06 with a slight glow as the one idea. The off-white "Paper" palette below is superseded. Colours stay adjustable in `palettes.js`.
+
 **The idea in one line:** the whole film happens on one long white drafting table, a *build line*. A precise white scale model of the house is assembled station by station along it, explained like an instruction atlas. Every one of the 9 source styles becomes a *verb* in this one world, not a separate look.
 
 ## The world
