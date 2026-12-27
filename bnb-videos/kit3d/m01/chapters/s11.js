@@ -176,7 +176,7 @@ export default function (env) {
     op(planHot, vis(t, at('S11_31', 'plan'), 1e9, 0.4) * (1 - ease(prog(t, to - 0.6, 0.5))));
     op(apprSheet, Math.max(vis(t, at('S11_9', 'drawings') - 0.2, at('S11_11') + 0.8, 0.6, 0.6), vis(t, at('S11_22'), at('S11_29'), 0.6, 0.6)));
     op(strSheet, Math.max(vis(t, at('S11_14', 'structural') - 0.2, at('S11_17') + 0.6, 0.6, 0.6), vis(t, at('S11_22'), at('S11_29'), 0.6, 0.6)));
-    op(namesCard, vis(t, at('S11_29', 'names') - 0.3, at('S11_31') + 0.4, 0.8, 0.7));
+    op(namesCard, vis(t, at('S11_29') + 0.3, at('S11_31') + 0.4, 0.8, 0.7));   // printed as the camera arrives (was blank until "names")
     // ghost: dims as the engineer talks, gone once the slab lands
     { const g = (1 - 0.5 * ease(prog(t, at('S11_12'), 0.6))) * (1 - ease(prog(t, tF.slab, 0.6))); ghost.visible = g > 0.01; ghostMat.opacity = 0.1 * g; gEdgeMat.opacity = 0.55 * g; }
     // CUT: front strip lifts away on "holds", returns when the contractor builds
@@ -262,7 +262,7 @@ export default function (env) {
     [['plot', 'YOUR PLOT', H3(-2.3, 0.5, 1.2), { dx: -60, dy: -160 }], ['soil', 'YOUR SOIL', H3(1.6, 0.25, 1.92), { dx: 120, dy: 60 }], ['plan', 'YOUR PLAN', PL(0.5, 0.5), { dx: -40, dy: -150 }]]
       .forEach(([w, s, p, d]) => call(p, d, s, { side: d.dx < 0 ? -1 : 1 }, vis(t, at('S11_27', w) + 0.1, tFix, 0.3, 0.4)));
     { const a = vis(t, tFix, at('S11_29'), 0.3, 0.4); if (a > 0) { const q = env.proj(H3(1.8, 1.1, 1.3)); env.ring(q, t, tFix, COL.teal, 10, 70); env.tick(q[0], q[1] - 30, 20, ease(prog(t, tFix, 0.45)) * a, COL.teal, 5);
-      call(q, [1160, 300], 'ITS OWN STRUCTURAL DESIGN', { side: 1, color: COL.teal }, a); } }
+      call(q, [1300, 236], 'ITS OWN STRUCTURAL DESIGN', { side: -1, color: COL.teal }, a); } }
     // three names (printed card) + who may sign (teal: local authority)
     { const a = vis(t, at('S11_29', 'hand'), at('S11_30', 'local'), 0.3, 0.3); if (a > 0) { const q = env.proj(V(X + NC.x + NC.w * 0.2, 0.02, NC.z - NC.h / 2)); chip('BEFORE YOU SIGN', q[0], q[1] - 40, { a }); } }
     { const a = vis(t, at('S11_30', 'local'), at('S11_31') + 0.4, 0.3, 0.4); if (a > 0) { chip('WHO MAY SIGN APPROVAL DRAWINGS?', 1240, 300, { a, kind: 'teal' }); chip('→ ASK YOUR LOCAL AUTHORITY', 1240, 360, { a: a * ease(prog(t, at('S11_30', 'local') + 0.3, 0.35)), kind: 'teal' }); } }
@@ -294,11 +294,11 @@ export default function (env) {
       K(at('S11_25'), n, { dx: HX - 0.5, fy: 0.9, fz: ZH + 0.5, yaw: -24, pitch: 25, dist: 19.5, tx: 1170, ty: 610 }),
       K(at('S11_27'), n, { dx: -2.6, fy: 0.6, fz: -2.6, yaw: -21, pitch: 32, dist: 28, tx: 1190, ty: 610 }),
       K(at('S11_28'), n, { dx: HX - 0.3, fy: 0.9, fz: ZH + 0.5, yaw: -23, pitch: 25, dist: 18.5, tx: 1170, ty: 610 }),
-      K(at('S11_29') - 1.3, n, { dx: HX - 0.3, fy: 0.9, fz: ZH + 0.5, yaw: -23, pitch: 25, dist: 18.2, tx: 1170, ty: 610 }),
-      K(at('S11_29'), n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 63, dist: 14.6, tx: 1230, ty: 580 }),
-      K(at('S11_30') + 1.0, n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 62, dist: 14.2, tx: 1230, ty: 590 }),
-      K(at('S11_31'), n, { dx: PA.x + 0.3, fy: 0.2, fz: -2.4, yaw: -19, pitch: 44, dist: 18.5, tx: 1180, ty: 600 }),
-      K(Math.max(at('S11_31') + 1.4, tl.end('S11_31') + 0.2), n, { dx: PA.x + 0.3, fy: 0.2, fz: -2.4, yaw: -19, pitch: 43, dist: 18, tx: 1180, ty: 600 }),
+      K(at('S11_29') - 0.5, n, { dx: HX - 0.3, fy: 0.9, fz: ZH + 0.5, yaw: -23, pitch: 25, dist: 18.2, tx: 1170, ty: 610 }),
+      K(at('S11_29') + 1.1, n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 63, dist: 14.6, tx: 1230, ty: 560 }),
+      K(at('S11_31') - 0.5, n, { dx: NC.x + 0.4, fy: 0.0, fz: NC.z - 0.1, yaw: -12, pitch: 62, dist: 14.2, tx: 1230, ty: 570 }),
+      K(at('S11_31') + 1.1, n, { dx: PA.x + 0.3, fy: 0.2, fz: -2.4, yaw: -19, pitch: 44, dist: 18.5, tx: 1180, ty: 600 }),
+      K(Math.max(at('S11_31') + 2.6, tl.end('S11_31') + 0.2), n, { dx: PA.x + 0.3, fy: 0.2, fz: -2.4, yaw: -19, pitch: 43, dist: 18, tx: 1180, ty: 600 }),
     ],
     heads: [
       [from, 'Three people, three *jobs*.', 'The architect, the structural engineer, and the contractor.'],

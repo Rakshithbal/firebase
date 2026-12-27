@@ -240,14 +240,14 @@ export default function (env) {
     K(tCheck + 0.8, env.n, { dx: -6.6, fy: 0.5, fz: -0.4, yaw: -26, pitch: 29, dist: 19, tx: 1170, ty: 580 }),
   ];
   GX.forEach((_, i) => { keys.push(KG(nameT[i] - 0.2, i)); keys.push(KG(Math.max(nameT[i] + 1.2, tickT[i] + 0.3), i)); });
-  keys.push(K(at('S15_28'), env.n, { dx: 8.2, fy: 0.5, fz: -0.3, yaw: -24, pitch: 29, dist: 19, tx: 1160, ty: 580 }),
-    K(at('S15_29', 'stopping'), env.n, { dx: 8.4, fy: 0.5, fz: -0.3, yaw: -24, pitch: 28.5, dist: 18, tx: 1160, ty: 580 }),
+  keys.push(K(at('S15_28'), env.n, { dx: 8.2, fy: 0.5, fz: -0.3, yaw: -24, pitch: 34, dist: 19, tx: 1160, ty: 590 }),
+    K(at('S15_29', 'stopping'), env.n, { dx: 8.4, fy: 0.5, fz: -0.3, yaw: -24, pitch: 33.5, dist: 18, tx: 1160, ty: 590 }),
     K(at('S15_30'), env.n, { dx: 0.2, fy: 0.3, fz: 1.0, yaw: -16, pitch: 40, dist: 30, tx: 1190, ty: 560 }),
     K(at('S15_32'), env.n, { dx: 0.0, fy: 0.3, fz: 1.0, yaw: -16, pitch: 39, dist: 31, tx: 1190, ty: 560 }),
     K(at('S15_33'), env.n, { dx: 0.0, fy: 0.0, fz: 1.6, yaw: -14, pitch: 44, dist: 44, tx: 1190, ty: 520 }),
     K(at('S15_34') + 1.5, env.n, { dx: 0.2, fy: 0.0, fz: 1.6, yaw: -14, pitch: 43, dist: 42, tx: 1190, ty: 520 }),
-    K(act2T, env.n, { dx: PIT - 0.2, fy: 0.4, fz: 0.2, yaw: -26, pitch: 31, dist: 18, tx: 1160, ty: 560 }),
-    K(Math.max(act2T + 1.3, to - 0.2), env.n, { dx: PIT, fy: 0.4, fz: 0.2, yaw: -26, pitch: 30.5, dist: 17, tx: 1160, ty: 560 }));
+    K(act2T, env.n, { dx: PIT - 0.2, fy: 0.4, fz: 0.2, yaw: -26, pitch: 35, dist: 18, tx: 1160, ty: 570 }),
+    K(Math.max(act2T + 1.3, to - 0.2), env.n, { dx: PIT, fy: 0.4, fz: 0.2, yaw: -26, pitch: 34.5, dist: 17, tx: 1160, ty: 570 }));
 
   const HD = ['The *plot*.', 'The *title*.', 'The *khata*.', 'The *encumbrance*.', 'The land *use*.', 'The *ground*.', 'The *money*.', 'The *team*.', 'The *design*.', 'The *drawings*.', 'The *approval*.'];
   const DK = ['Location, road access, shape, what fits after setbacks.', 'Mother deed and sale deed: a clean chain to the seller.', 'A or B record, and what it means for loan and approval.',

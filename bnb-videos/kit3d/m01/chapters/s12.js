@@ -169,7 +169,7 @@ export default function (env) {
     // compass, needle (orange on "direction")
     { const u = prog(t, tComp, 0.7); comp.visible = u > 0; comp.scale.set(1, Math.max(0.001, easeOut(u)), 1); const hot = t >= tDir && t < tMark[0] - 0.3; ndlO.visible = hot; ndlC.visible = !hot; }
     // draft plan prints on "first drawing", frame orange until the meeting beat, then a calm thin frame
-    { const a = ease(prog(t, tDraft, 0.7)); op(draft, a); const hot = t < at('S12_16'); op(frame, a * (hot ? 1 : 0.35)); frame.material.color.set(hot ? PP.orange : PP.label); }
+    { const a = ease(prog(t, tDraft, 0.7)); op(draft, a); const hot = t < at('S12_14'); op(frame, a * (hot ? 1 : 0.35)); frame.material.color.set(hot ? PP.orange : PP.label); }
     // consultant's marks: orange while "mark … draft plan" is the idea, then gone after the window
     marks.forEach((m, i) => { const a = ease(prog(t, tMark[i], 0.45)) * (live ? 1 : 0); const hot = t < tLim; op(m, a * (hot ? 1 : 0.6)); m.material.color.set(hot ? PP.orange : PP.label); });
     // Vaastu items: pooja corner + water storage appear on their words (and stay)
@@ -198,7 +198,7 @@ export default function (env) {
     [[-2.7, ZF], [-0.2, ZF], [2.6, ZF], [3.15, ZB], [-0.75, ZB]].forEach(([x, z], i) => { const t0 = tWin + i * 0.12, a = vis(t, t0, tTwo, 0.2, 0.4); if (a <= 0) return;
       const q = env.proj(W3(x, FL + 0.4, z)); env.ring(q, t, t0, COL.label, 8, 48); });
     L(W3(2.6, FL + 0.4, ZF), { dx: 70, dy: 130 }, 'WINDOW TO THE OUTSIDE', { side: 1 }, vis(t, tWin + 0.3, tTwo, 0.3, 0.4));
-    L(W3(3.9, 0.62, -2.05), { dx: -140, dy: -200 }, 'WINDOWS ON TWO SIDES', { side: 1, sub: 'AIR FLOWS THROUGH' }, vis(t, tTwo + 0.2, at('S12_10'), 0.3, 0.4));
+    L(W3(3.9, 0.62, -2.05), { dx: -40, dy: -210 }, 'WINDOWS ON TWO SIDES', { side: -1, sub: 'AIR FLOWS THROUGH' }, vis(t, tTwo + 0.2, at('S12_10'), 0.3, 0.4));
     // wet cluster + short pipes
     L(W3(0.3, 0.3, -3.7), { dx: 40, dy: -170 }, 'KITCHEN · UTILITY · BATH', { side: 1, sub: 'GROUPED' }, vis(t, tWet[2] + 0.6, at('S12_11'), 0.3, 0.4));
     L(W3(0.6, FL + 0.03, -4.22), { dx: 60, dy: -150 }, 'SHORT PIPE RUN', { side: 1, sub: 'EASIER TO MAINTAIN' }, vis(t, tPipe + 0.3, at('S12_12'), 0.3, 0.4));
@@ -206,8 +206,8 @@ export default function (env) {
     L(W3(CPX, 0.2, CPZ - 1.3), { dx: 40, dy: -130 }, 'VAASTU', { side: 1, sub: 'A TRADITION MANY FAMILIES VALUE' }, vis(t, tComp + 0.5, at('S12_14'), 0.3, 0.4));
     L(W3(DP.x + DP.w / 2, 0.02, DP.z - DP.h / 2), { dx: 60, dy: -90 }, 'PART OF THE FIRST DRAWING', { side: 1, sub: 'NOT ADDED AT THE END' }, vis(t, tDraft + 0.4, at('S12_14'), 0.3, 0.4));
     // where things go: five items, numbered, label blue
-    const items = [[W3(XA - 0.15, 0.4, -2.9), 'ENTRANCE', { dx: 40, dy: 150 }, 1], [W3(-0.7, 0.35, -3.75), 'KITCHEN', { dx: -20, dy: -190 }, -1], [W3(3.1, 0.35, -3.75), 'MAIN BEDROOM', { dx: 60, dy: -170 }, 1],
-      [W3(-2.0, FL + 0.16, -4.18), 'POOJA CORNER', { dx: -80, dy: -110 }, -1], [W3(4.62, 0.82, -4.55), 'WATER STORAGE', { dx: 90, dy: -110 }, 1]];
+    const items = [[W3(XA - 0.15, 0.4, -2.9), 'ENTRANCE', { dx: 40, dy: 150 }, 1], [W3(-0.7, 0.35, -3.75), 'KITCHEN', [1070, 330], 1], [W3(3.1, 0.35, -3.75), 'MAIN BEDROOM', [1350, 250], 1],
+      [W3(-2.0, FL + 0.16, -4.18), 'POOJA CORNER', [960, 250], 1], [W3(4.62, 0.82, -4.55), 'WATER STORAGE', [1480, 330], 1]];
     items.forEach(([p, s, d, side], i) => L(p, d, s, { side, num: i + 1 }, vis(t, tItems[i] + 0.15, at('S12_16'), 0.3, 0.4)));
     { const a = vis(t, at('S12_15', 'decisions'), at('S12_16'), 0.2, 0.4); if (a > 0) items.forEach(([p], i) => env.ring(env.proj(p), t, at('S12_15', 'decisions') + i * 0.1, COL.label, 8, 44)); }
     // first meeting: direction + road side
@@ -229,7 +229,7 @@ export default function (env) {
         env.tick(1520, 392, 22, ease(prog(t, tBoth, 0.45)) * a, COL.teal); } }
     // mistake (red): the kitchen moved later; its door, window and pipes follow
     { const a = vis(t, tMove + 0.3, tFix + 0.2, 0.3, 0.4); if (a > 0) {
-      L(W3(-0.7 + KM[0], 0.55, -3.75 + KM[1]), { dx: -60, dy: -150 }, 'KITCHEN MOVED LATER', { side: -1, color: COL.red }, a);
+      L(W3(-0.7 + KM[0], 0.55, -3.75 + KM[1]), { dx: 40, dy: -330 }, 'KITCHEN MOVED LATER', { side: 1, color: COL.red }, a);
       [[tDoors, W3(-2.6, FL + 0.3, ZM + 0.1), 'DOOR MOVES'], [tWins, W3(-2.7, FL + 0.35, ZF), 'WINDOW MOVES'], [tPipes, W3(-3.5, 0.3, -3.2), 'PIPES RE-RUN']].forEach(([t0, p, s], i) => {
         const b = vis(t, t0, tFix + 0.2, 0.2, 0.4) * a; if (b <= 0) return; const q = env.proj(p); env.ring(q, t, t0, COL.red, 8, 52); env.cross(q[0], q[1], 12, b, COL.red);
         L(q, { dx: 150 + i * 30, dy: -40 + i * 50 }, s, { side: 1, color: COL.red }, b * ease(prog(t, t0 + 0.2, 0.3))); }); } }
@@ -246,15 +246,16 @@ export default function (env) {
       K(tPub - 0.4, 12, { dx: 0.3, fy: 0.3, fz: -2.9, yaw: -18, pitch: 50, dist: 23, ty: 530 }),
       K(at('S12_6', 'road'), 12, { dx: 0.0, fy: 0.3, fz: -2.9, yaw: -19, pitch: 49, dist: 22.5, ty: 530 }),
       K(at('S12_7'), 12, { dx: 0.8, fy: 0.3, fz: -2.7, yaw: -22, pitch: 44, dist: 21, ty: 540 }),
-      K(at('S12_10'), 12, { dx: 0.3, fy: 0.3, fz: -3.6, yaw: -20, pitch: 50, dist: 18, ty: 540 }),
-      K(at('S12_11') + 1.6, 12, { dx: 0.3, fy: 0.3, fz: -3.7, yaw: -20, pitch: 51, dist: 17.5, ty: 540 }),
+      K(at('S12_10'), 12, { dx: 0.3, fy: 0.3, fz: -3.6, yaw: -20, pitch: 50, dist: 18, ty: 500 }),
+      K(at('S12_11') + 1.6, 12, { dx: 0.3, fy: 0.3, fz: -3.7, yaw: -20, pitch: 51, dist: 17.5, ty: 500 }),
       K(at('S12_12'), 12, { dx: 2.2, fy: 0.3, fz: -2.6, yaw: -22, pitch: 40, dist: 30, ty: 540 }),
       K(tDraft - 0.5, 12, { dx: 2.4, fy: 0.2, fz: 0.0, yaw: -18, pitch: 47, dist: 30, ty: 520 }),
       K(at('S12_14'), 12, { dx: 0.4, fy: 0.3, fz: -2.9, yaw: -22, pitch: 44, dist: 24, ty: 540 }),
       K(at('S12_16'), 12, { dx: 1.8, fy: 0.3, fz: -2.4, yaw: -22, pitch: 40, dist: 31, ty: 540 }),
       K(at('S12_18'), 12, { dx: DP.x, fy: 0.0, fz: DP.z - 0.2, yaw: -14, pitch: 56, dist: 15.5, ty: 500 }),
       K(tLim - 0.2, 12, { dx: 0.9, fy: 0.3, fz: -2.2, yaw: -22, pitch: 40, dist: 33, ty: 540 }),
-      K(tHomes - 0.3, 12, { dx: CPX, fy: 0.2, fz: CPZ, yaw: -22, pitch: 42, dist: 16, tx: 1180, ty: 560 }),
+      K(tHomes - 0.3, 12, { dx: CPX - 0.4, fy: 0.2, fz: CPZ, yaw: -22, pitch: 46, dist: 24, tx: 1450, ty: 560 }),
+      K(at('S12_21') - 0.6, 12, { dx: CPX - 0.4, fy: 0.2, fz: CPZ, yaw: -22, pitch: 46, dist: 23.6, tx: 1450, ty: 560 }),
       K(at('S12_21'), 12, { dx: 1.6, fy: 0.3, fz: -2.0, yaw: -22, pitch: 36, dist: 32, ty: 600 }),
       K(at('S12_23'), 12, { dx: -0.6, fy: 0.3, fz: -2.8, yaw: -20, pitch: 48, dist: 21, ty: 540 }),
       K(tFix + 0.6, 12, { dx: -0.3, fy: 0.3, fz: -2.8, yaw: -21, pitch: 46, dist: 22, ty: 540 }),

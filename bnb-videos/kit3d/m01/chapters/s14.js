@@ -183,10 +183,10 @@ export default function (env) {
       call(W3(P.plot + p.x, p.y, ZB + 0.4 + p.z), dx, dy, s, t < t1 ? 'orange' : 'label', a); });
     // S14_7–8: bank needs the approved plan · trouble later (mistakes, red)
     call(W3(P.bank, 1.0, ZB - 0.9), 90, -110, 'HOME LOAN', 'orange', vis(t, T.loan, at('S14_8'), 0.3, 0.35));
-    call(W3(P.bank, 1.0, ZB - 0.9), 90, -110, 'BANK · HOME LOAN', 'label', vis(t, at('S14_8'), T.file, 0.2, 0.35));
-    { const pt = W3(P.plot, TOP + 0.1, ZB + 0.4); const a0 = vis(t, at('S14_8'), T.file, 0.3, 0.35); if (a0 > 0) { const q = env.proj(pt); env.cross(q[0], q[1] - 10, 16, a0 * ease(prog(t, at('S14_8') + 0.2, 0.4)), COL.red, 4);
+    call(W3(P.bank, 1.0, ZB - 0.9), 90, -110, 'BANK · HOME LOAN', 'label', vis(t, at('S14_8'), at('S14_9'), 0.2, 0.35));
+    { const pt = W3(P.plot, TOP + 0.1, ZB + 0.4); const a0 = vis(t, at('S14_8'), at('S14_9'), 0.3, 0.35); if (a0 > 0) { const q = env.proj(pt); env.cross(q[0], q[1] - 10, 16, a0 * ease(prog(t, at('S14_8') + 0.2, 0.4)), COL.red, 4);
       call(pt, -40, -170, 'NO APPROVAL · OR BUILT DIFFERENTLY', 'red', a0, 20); }
-      ['WHEN YOU SELL', 'CONNECTIONS', 'ADDING A FLOOR'].forEach((s, i) => call(pt, 150, -60 + i * 58, s, 'red', vis(t, T.trouble[i], T.file, 0.3, 0.35))); }
+      ['WHEN YOU SELL', 'CONNECTIONS', 'ADDING A FLOOR'].forEach((s, i) => call(pt, 150, -60 + i * 58, s, 'red', vis(t, T.trouble[i], at('S14_9'), 0.3, 0.35))); }
     // S14_9–13: the file — the newest sheet named in orange
     FT.forEach(([s], i) => { const t1 = i < FT.length - 1 ? tFile[i + 1] : T.more; const a = vis(t, tFile[i] + 0.25, t1 + 0.05, 0.25, 0.25); if (a <= 0) return;
       call(sheetPoint(files[i], 0.5, 1.0, 0.02), i < 3 ? 40 : -40, -110, i === 2 ? 'TAX RECEIPTS' : i === 4 ? 'BUILDING PLAN · SECTIONS · ELEVATIONS' : i === 5 ? 'APPLICATION FORM' : s, 'orange', a, 24); });
@@ -194,7 +194,7 @@ export default function (env) {
       call(p, -60, -110, 'STRUCTURAL DETAILS', 'label', vis(t, T.struct, T.prep, 0.3, 0.35)); call(p, -60, -56, 'STABILITY CERTIFICATE', 'label', vis(t, T.stab, T.prep, 0.3, 0.35)); }
     env.chip('MANY AUTHORITIES: APPLY ONLINE', 1180, 250, { kind: 'label', a: vis(t, T.online, T.prep, 0.3, 0.35), size: 22 });
     // S14_14–15: architect prepares + submits; you check every name (teal ticks)
-    { const cp = () => carrier.position.clone().add(V(X, 0.25, 0)); call(cp(), 60, -150, 'ARCHITECT PREPARES + SUBMITS', 'orange', vis(t, T.prep + 0.2, T.complete - 0.2, 0.3, 0.35), 22);
+    { const cp = () => carrier.position.clone().add(V(X, 0.25, 0)); const cq = env.proj(cp()); if (cq[0] > 720 && cq[0] < 1800) call(cq, 60, -150, 'ARCHITECT PREPARES + SUBMITS', 'orange', vis(t, T.prep + 0.2, at('S14_15') - 0.4, 0.3, 0.35), 22);
       call(W3(P.office, 1.5, ZB - 0.3), 60, -110, 'QUESTIONS? ARCHITECT ANSWERS', 'label', vis(t, T.quest, T.complete, 0.3, 0.35)); }
     { const a = vis(t, at('S14_15'), T.three, 0.3, 0.35); if (a > 0) { files.forEach((s, i) => { const q = env.proj(sheetPoint(s, 0.86, 0.77, 0.03)); env.tick(q[0], q[1], 14, ease(prog(t, T.names + i * 0.16, 0.45)) * a, COL.teal, 4); });
       call(sheetPoint(files[2], 0.5, 1.0, 0.02), -40, -130, 'YOU CHECK: COMPLETE?', 'teal', vis(t, T.complete - 0.3, T.three, 0.3, 0.35)); call(sheetPoint(files[3], 0.5, 1.0, 0.02), 40, -130, 'NAMES MATCH?', 'teal', vis(t, T.names, T.three, 0.3, 0.35)); } }
@@ -225,7 +225,8 @@ export default function (env) {
       K(T.paper - 0.4, N, { dx: P.plot, fy: 0.5, fz: ZB + 0.5, yaw: -26, pitch: 36, dist: 17.5, tx: 1180, ty: 620 }),
       K(T.rules[2] + 0.8, N, { dx: P.plot + 0.1, fy: 0.5, fz: ZB + 0.5, yaw: -26, pitch: 37, dist: 16.8, tx: 1180, ty: 620 }),
       K(T.banks - 0.3, N, { dx: (P.plan + P.bank) / 2, fy: 0.6, fz: ZB + 0.6, yaw: -25, pitch: 31, dist: 23, tx: 1190, ty: 620 }),
-      K(T.file - 0.5, N, { dx: FX[2] + 0.6, fy: 0.6, fz: -1.3, yaw: -26, pitch: 27, dist: 20, tx: 1180, ty: 640 }),
+      K(at('S14_9') - 0.9, N, { dx: (P.plan + P.bank) / 2, fy: 0.6, fz: ZB + 0.6, yaw: -25, pitch: 31, dist: 22.4, tx: 1190, ty: 620 }),
+      K(T.file + 0.3, N, { dx: FX[2] + 0.6, fy: 0.6, fz: -1.3, yaw: -26, pitch: 27, dist: 20, tx: 1180, ty: 640 }),
       K(tFile[5] + 0.8, N, { dx: FX[3], fy: 0.6, fz: -1.3, yaw: -25, pitch: 27, dist: 19.5, tx: 1180, ty: 640 }),
       K(T.more - 0.2, N, { dx: (FX[3] + P.slot) / 2, fy: 0.6, fz: -1.2, yaw: -25, pitch: 28, dist: 21, tx: 1180, ty: 640 }),
       K(T.submit - 0.4, N, { dx: -1.2, fy: 0.5, fz: -0.8, yaw: -18, pitch: 31, dist: 41, tx: 1200, ty: 600 }),

@@ -195,7 +195,7 @@ export default function (env) {
     // future floor ghost
     { const fa = vis(t, T.floor - 0.1, at('S13_27'), 0.6, 0.6); ffFill.material.opacity = 0.045 * fa; ffEdges.material.opacity = 0.95 * fa; ffG.visible = fa > 0.01; ffG.scale.set(1, Math.max(0.001, ease(prog(t, T.floor - 0.1, 0.8))), 1); }
     // drawing stack snaps down
-    sheets.forEach((b, i) => { const u = prog(t, T.every - 0.3 + i * 0.16, 0.5); b.visible = u > 0; snap(b, Math.max(0, u), { drop: 0.9, settle: 0.008 }); });
+    sheets.forEach((b, i) => { const u = prog(t, at('S13_27') + 0.2 + i * 0.16, 0.5); b.visible = u > 0; snap(b, Math.max(0, u), { drop: 0.9, settle: 0.008 }); });
   }
 
   // ---------- 2D callouts ----------
@@ -209,36 +209,36 @@ export default function (env) {
       L(hp(1.8, TOP + SL, HD + 0.15), { dx: 80, dy: -150 }, 'STRUCTURAL', { side: 1, hot: t >= T.struct, sub: 'HOW IT STANDS' }, a2); }
     // S13_4–9: elevation callouts
     L(hp(-2.2, 0.55, HD + 0.05), { dx: -40, dy: -260 }, 'FRONT', { side: -1 }, vis(t, T.front + 0.15, T.simple, 0.3, 0.4));
-    L(hp(HW + 0.02, 1.4, 0.8), { dx: 70, dy: -200 }, 'SIDES', { side: 1 }, vis(t, T.sides + 0.15, T.simple, 0.3, 0.4));
-    L(hp(HW + 0.1, WY + WH / 2 + 0.03, HD + 0.09), { dx: 60, dy: -150 }, 'WINDOWS LINE UP', { side: 1 }, vis(t, T.line + 0.5, T.sun, 0.3, 0.3));
-    L(hp(1.0, 1.7, HD + 0.4), { dx: 60, dy: -170 }, 'SUNSHADE', { side: 1, sub: 'SUN OFF THE GLASS · RAIN OFF THE WALL' }, vis(t, T.sun + 0.5, T.colour, 0.3, 0.3));
+    L(hp(HW + 0.02, 1.4, 0.8), { dx: 30, dy: -200 }, 'SIDES', { side: 1 }, vis(t, T.sides + 0.15, T.simple, 0.3, 0.4));
+    L(hp(HW + 0.1, WY + WH / 2 + 0.03, HD + 0.09), { dx: -40, dy: -230 }, 'WINDOWS LINE UP', { side: -1 }, vis(t, T.line + 0.5, T.sun, 0.3, 0.3));
+    L(hp(1.0, 1.7, HD + 0.4), { dx: -60, dy: -240 }, 'SUNSHADE', { side: -1, sub: 'SUN OFF THE GLASS · RAIN OFF THE WALL' }, vis(t, T.sun + 0.5, T.colour, 0.3, 0.3));
     L(hp(-0.4, 1.5, HD + 0.02), { dx: -70, dy: -230 }, 'ONE MAIN COLOUR', { side: -1 }, vis(t, T.colour + 0.6, T.climate, 0.3, 0.4));
-    L(hp(1.9, 0.56, HD + 0.02), { dx: 80, dy: -250 }, 'ONE OR TWO MATERIALS', { side: 1 }, vis(t, T.mats + 0.5, T.climate, 0.3, 0.4));
+    L(hp(1.9, 0.56, HD + 0.02), { dx: -80, dy: 110 }, 'ONE OR TWO MATERIALS', { side: -1 }, vis(t, T.mats + 0.5, T.climate, 0.3, 0.4));
     // S13_10–13: the drip detail (red streak = mistake, teal drip edge = fix)
     { const a = vis(t, T.climate + 0.9, T.stops + 0.6, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(1.45, 1.15, HD + 0.02)); L(q, { dx: 90, dy: -40 }, 'WATER RUNS BACK · STREAKS', { side: 1, color: COL.red }, a); env.cross(q[0] - 2, q[1] + 60, 14, a, COL.red); } }
-    { const a = vis(t, T.drip + 0.35, tl.end('S13_12') + 0.3, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(0.15, 1.645, HD + 0.385)); L(q, { dx: -90, dy: -110 }, 'DRIP EDGE', { side: -1, color: COL.teal, sub: 'WATER FALLS CLEAR' }, a); } }
-    L(hp(2.05, WY, HD + 0.06), { dx: 90, dy: -150 }, 'UNDER SHADE · STAYS CLEANER', { side: 1 }, vis(t, T.shade + 0.2, at('S13_13'), 0.3, 0.3));
-    L(hp(1.0, 1.75, HD + 0.3), { dx: 70, dy: -140 }, 'ARCHITECT · SHOW IT ON THE DRAWING', { side: 1, color: COL.teal }, vis(t, T.ask, at('S13_14'), 0.3, 0.3));
+    { const a = vis(t, T.drip + 0.35, tl.end('S13_12') + 0.3, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(0.62, 1.645, HD + 0.385)); L(q, { dx: -90, dy: -110 }, 'DRIP EDGE', { side: -1, color: COL.teal, sub: 'WATER FALLS CLEAR' }, a); } }
+    L(hp(2.05, WY, HD + 0.06), { dx: -60, dy: -190 }, 'UNDER SHADE · STAYS CLEANER', { side: -1 }, vis(t, T.shade + 0.2, at('S13_13'), 0.3, 0.3));
+    L(hp(1.0, 1.75, HD + 0.3), { dx: -80, dy: -240 }, 'ARCHITECT · SHOW IT ON THE DRAWING', { side: -1, color: COL.teal }, vis(t, T.ask, at('S13_14'), 0.3, 0.3));
     // S13_14–18: exploded structure callouts
     const eu = ease(explodeU(t));
     L(V(X - 3.1 - 0.9, 0.02, ZP - 0.6), { dx: -40, dy: -110 }, 'FROM YOUR STRUCTURAL ENGINEER', { side: -1, color: COL.teal }, vis(t, T.eng + 0.3, T.foot, 0.3, 0.3));
     const lay = [[T.foot, 'FOOTINGS', hp(0, 0.12, 1.39 + 0.3), 0], [T.cols, 'COLUMNS', hp(2.69, 1.5, -1.39), 1], [T.beams, 'BEAMS', hp(HW - 0.1, 1.95, -0.5), 2], [T.slabs, 'SLAB', hp(HW + 0.15, TOP + SL / 2, -0.9), 3]];
-    lay.forEach(([t0, s, p, i], k) => { const a = vis(t, t0 + 0.2, T.key, 0.3, 0.4); if (a <= 0) return; p = p.clone(); p.y += i * GAP * eu;
+    lay.forEach(([t0, s, p, i], k) => { const a = vis(t, t0 + 0.2, at('S13_18') - 0.2, 0.3, 0.4); if (a <= 0) return; p = p.clone(); p.y += i * GAP * eu;
       const t1 = k < 3 ? lay[k + 1][0] : T.steel; L(p, k ? { dx: 150 + k * 10, dy: -40 - k * 14 } : { dx: 360, dy: -150 }, s, { side: 1, num: k + 1, hot: t >= t0 && t < t1 }, a); });
-    { const a = vis(t, T.sizes + 0.2, T.key, 0.3, 0.4); if (a > 0) { const p = hp(2.69, 1.4 + GAP * eu, 1.39 + cageU(t)); L(p, { dx: 170, dy: 90 }, 'SIZES + STEEL INSIDE', { side: 1, sub: 'AS DRAWN BY YOUR ENGINEER' }, a); } }
-    L(hp(0.6, TOP + SL + 3 * GAP * eu, -1.2), { dx: 60, dy: -90 }, 'CONCRETE MIX · NOTED', { side: 1 }, vis(t, T.mix + 0.1, T.key, 0.3, 0.4));
-    L(V(X - 3.1 + 0.8, 0.02, ZP - 0.2), { dx: 80, dy: -120 }, 'THE RULEBOOK ON SITE', { side: 1 }, vis(t, T.rule, T.key + 0.4, 0.3, 0.4));
+    { const a = vis(t, T.sizes + 0.2, at('S13_18') - 0.2, 0.3, 0.4); if (a > 0) { const p = hp(2.69, 1.4 + GAP * eu, 1.39 + cageU(t)); L(p, [1440, 850], 'SIZES + STEEL', { side: 1, sub: 'AS DRAWN BY YOUR ENGINEER' }, a); } }
+    L(hp(0.6, TOP + SL + 3 * GAP * eu, -1.2), { dx: 60, dy: -90 }, 'CONCRETE MIX · NOTED', { side: 1 }, vis(t, T.mix + 0.1, at('S13_18') - 0.2, 0.3, 0.4));
+    L(V(X - 3.1 + 0.8, 0.02, ZP - 0.2), { dx: 80, dy: -120 }, 'THE RULEBOOK ON SITE', { side: 1 }, vis(t, at('S13_18') + 0.8, T.key - 0.9, 0.3, 0.4));
     // S13_19–24: the key check (clashes red, fix teal)
     L(hp(-HW + 0.1, 1.5, HD), { dx: -70, dy: -170 }, "ARCHITECT'S PLAN", { side: -1, sub: 'MUST MATCH' }, vis(t, T.match - 0.6, T.col, 0.3, 0.3));
     L(hp(HW - 0.1, TOP, HD - 0.1), { dx: 80, dy: -150 }, 'STRUCTURAL DRAWINGS', { side: 1, sub: 'MUST MATCH' }, vis(t, T.match - 0.4, T.col, 0.3, 0.3));
-    { const a = vis(t, T.door, T.together + 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(colX(t), 1.0, HD + 0.06)); L(q, { dx: -100, dy: -170 }, 'COLUMN IN THE DOORWAY', { side: -1, color: COL.red }, a); env.cross(q[0], q[1] + 40, 14, a, COL.red); } }
-    { const a = vis(t, T.win, T.together + 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(1.4, beamY(t), HD + 0.05)); L(q, { dx: 90, dy: -150 }, 'BEAM ACROSS A WINDOW', { side: 1, color: COL.red }, a); env.cross(q[0] - 40, q[1] + 30, 14, a, COL.red); } }
+    { const a = vis(t, T.door, T.together + 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(colX(t), 1.0, HD + 0.06)); L(q, { dx: -60, dy: -170 }, 'COLUMN IN THE DOORWAY', { side: -1, color: COL.red }, a); env.cross(q[0], q[1] + 40, 14, a, COL.red); } }
+    { const a = vis(t, T.win, T.together + 0.2, 0.3, 0.4); if (a > 0) { const q = env.proj(hp(1.4, beamY(t), HD + 0.05)); L(q, { dx: 30, dy: -150 }, 'BEAM ACROSS A WINDOW', { side: 1, color: COL.red }, a); env.cross(q[0] - 40, q[1] + 30, 14, a, COL.red); } }
     env.chip('FOUND ON SITE · COSTS THE MOST', 1180, 300, { kind: 'red', a: vis(t, T.site, T.meet, 0.3, 0.4), size: 18 });
     { const a = vis(t, T.meet, at('S13_25'), 0.3, 0.4); env.chip('ARCHITECT + ENGINEER · ONE MEETING', 1180, 300, { kind: 'teal', a, size: 18 });
       const k = ease(prog(t, T.together + 0.8, 0.5)) * a; if (k > 0) { const q1 = env.proj(hp(-1.4, 1.2, HD + 0.1)), q2 = env.proj(hp(1.0, 1.95, HD + 0.1)); env.tick(q1[0], q1[1] - 50, 18, k, COL.teal); env.tick(q2[0], q2[1] - 40, 18, k, COL.teal); } }
     // S13_25–26: future floor
     L(hp(-HW, TOP + SL + 1.75, HD), { dx: -60, dy: -90 }, 'FUTURE FLOOR?', { side: -1, hot: true }, vis(t, T.floor + 0.3, at('S13_27'), 0.3, 0.4));
-    L(hp(HW, TOP + SL + 0.9, HD), { dx: 90, dy: -60 }, 'TELL YOUR ENGINEER NOW', { side: 1, color: COL.teal, sub: 'DESIGNED FOR IT FROM THE START' }, vis(t, T.engNow, at('S13_27'), 0.3, 0.4));
+    L(hp(HW, TOP + SL + 0.9, HD), [1600, 300], 'TELL YOUR ENGINEER NOW', { side: -1, color: COL.teal, sub: 'DESIGNED FOR IT FROM THE START' }, vis(t, T.engNow, at('S13_27'), 0.3, 0.4));
     // S13_27–28: the drawing set on site
     { const top = V(X + SX0 - 0.6, 0.15, SZ0 - 0.4); L(top, { dx: -80, dy: -150 }, 'PRINTED · SIGNED', { side: -1, sub: 'EVERY DRAWING, ON SITE' }, vis(t, T.signed + 0.1, T.next + 0.4, 0.3, 0.4));
       const q = env.proj(V(X + SX0 + 0.7, 0.15, SZ0 - 0.1)); env.chip('DATE · REV', q[0] + 40, q[1] - 110, { kind: 'orange', a: vis(t, T.date, T.next + 0.4, 0.3, 0.4), size: 20 });
@@ -255,22 +255,25 @@ export default function (env) {
       K(T.e4, 13, { dx: HX + 0.1, fy: 1.25, fz: HZ + 1.5, yaw: -6, pitch: 9, dist: 12.5, tx: 1190, ty: 560 }),
       K(T.line, 13, { dx: HX + 0.2, fy: 1.25, fz: HZ + 1.5, yaw: -6, pitch: 9, dist: 11.2, tx: 1190, ty: 560 }),
       K(T.colour, 13, { dx: HX + 0.1, fy: 1.2, fz: HZ + 1.5, yaw: -10, pitch: 11, dist: 12.5, tx: 1190, ty: 560 }),
-      K(T.climate, 13, { dx: HX + 1.0, fy: 1.3, fz: HZ + 1.9, yaw: -14, pitch: 8, dist: 6.8, tx: 1200, ty: 540 }),
-      K(at('S13_12'), 13, { dx: HX + 1.4, fy: 1.3, fz: HZ + 1.7, yaw: -12, pitch: 9, dist: 8.5, tx: 1200, ty: 550 }),
+      K(T.climate, 13, { dx: HX + 1.0, fy: 1.3, fz: HZ + 1.9, yaw: -26, pitch: 8, dist: 7.6, tx: 1280, ty: 540 }),
+      K(at('S13_12'), 13, { dx: HX + 1.4, fy: 1.3, fz: HZ + 1.7, yaw: -24, pitch: 9, dist: 9.2, tx: 1260, ty: 550 }),
       K(at('S13_13'), 13, { dx: HX + 0.1, fy: 1.2, fz: HZ + 1.5, yaw: -12, pitch: 12, dist: 13, tx: 1190, ty: 560 }),
       K(at('S13_14'), 13, { dx: HX - 0.5, fy: 1.9, fz: HZ, yaw: -28, pitch: 24, dist: 21, tx: 1190, ty: 600 }),
       K(T.eng, 13, { dx: HX - 2.2, fy: 1.4, fz: HZ + 2.0, yaw: -24, pitch: 31, dist: 24, tx: 1190, ty: 590 }),
-      K(T.foot - 0.3, 13, { dx: HX, fy: 2.1, fz: HZ, yaw: -28, pitch: 22, dist: 19.5, tx: 1190, ty: 610 }),
+      K(T.foot - 0.3, 13, { dx: HX, fy: 2.1, fz: HZ, yaw: -28, pitch: 22, dist: 24.5, tx: 1240, ty: 560 }),
+      K(T.steel - 1.4, 13, { dx: HX, fy: 2.1, fz: HZ, yaw: -28, pitch: 22, dist: 24, tx: 1240, ty: 560 }),
       K(T.steel - 0.2, 13, { dx: HX + 1.3, fy: 1.7, fz: HZ + 0.9, yaw: -26, pitch: 20, dist: 15.5, tx: 1190, ty: 600 }),
-      K(T.mix, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -28, pitch: 24, dist: 19, tx: 1190, ty: 610 }),
-      K(T.rule - 0.2, 13, { dx: HX - 2.8, fy: 0.9, fz: HZ + 2.6, yaw: -24, pitch: 38, dist: 24, tx: 1190, ty: 590 }),
+      K(T.mix, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -28, pitch: 24, dist: 24, tx: 1240, ty: 560 }),
+      K(at('S13_18') - 0.4, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -28, pitch: 24, dist: 23.6, tx: 1240, ty: 560 }),
+      K(at('S13_18') + 1.0, 13, { dx: HX - 2.8, fy: 0.9, fz: HZ + 2.6, yaw: -24, pitch: 38, dist: 24, tx: 1190, ty: 590 }),
+      K(T.key - 1.3, 13, { dx: HX - 2.8, fy: 0.9, fz: HZ + 2.6, yaw: -24, pitch: 38, dist: 23.6, tx: 1190, ty: 590 }),
       K(T.key, 13, { dx: HX, fy: 1.1, fz: HZ + 0.5, yaw: -22, pitch: 20, dist: 16, tx: 1190, ty: 590 }),
       K(T.col - 0.2, 13, { dx: HX - 0.3, fy: 1.1, fz: HZ + 1.2, yaw: -14, pitch: 14, dist: 12.5, tx: 1190, ty: 580 }),
       K(T.most, 13, { dx: HX, fy: 1.1, fz: HZ + 0.8, yaw: -18, pitch: 18, dist: 15, tx: 1190, ty: 590 }),
       K(T.together + 1.5, 13, { dx: HX, fy: 1.1, fz: HZ + 0.8, yaw: -18, pitch: 18, dist: 14.5, tx: 1190, ty: 590 }),
-      K(T.floor - 0.4, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -24, pitch: 22, dist: 19.5, tx: 1190, ty: 610 }),
-      K(at('S13_26') + 1.5, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -24, pitch: 22, dist: 18.8, tx: 1190, ty: 610 }),
-      K(at('S13_27'), 13, { dx: SX0 - 0.3, fy: 0.2, fz: SZ0 - 0.2, yaw: -16, pitch: 56, dist: 11.8, tx: 1180, ty: 560 }),
+      K(T.floor - 0.4, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -24, pitch: 22, dist: 21, tx: 1220, ty: 600 }),
+      K(at('S13_27') - 0.5, 13, { dx: HX, fy: 2.2, fz: HZ, yaw: -24, pitch: 22, dist: 20.4, tx: 1220, ty: 600 }),
+      K(at('S13_27') + 1.0, 13, { dx: SX0 - 0.3, fy: 0.2, fz: SZ0 - 0.2, yaw: -16, pitch: 56, dist: 11.8, tx: 1180, ty: 560 }),
       K(T.latest, 13, { dx: SX0 - 0.3, fy: 0.2, fz: SZ0 - 0.2, yaw: -16, pitch: 56, dist: 11.2, tx: 1180, ty: 560 }),
       K(T.next, 13, { dx: 7.5, fy: 0.7, fz: -0.6, yaw: -22, pitch: 30, dist: 28, tx: 1190, ty: 580 }),
     ],

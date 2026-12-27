@@ -180,6 +180,10 @@ for (let i = 1; i < keys.length; i++) { const A = keys[i - 1], B = keys[i];
   const chg = Math.abs(Math.log(B.dist / A.dist)) + Math.abs(B.yaw - A.yaw) / 30 + Math.abs(B.pitch - A.pitch) / 20 + Math.hypot(B.fx - A.fx, B.fy - A.fy, B.fz - A.fz) / 10 + Math.hypot(B.tx - A.tx, B.ty - A.ty) / 400 + Math.abs(B.fov - A.fov) / 10;
   if (chg < 0.08 || B.t - A.t >= 1.2) continue; const nx = keys[i + 1];
   if (!nx || nx.t - (A.t + 1.2) >= 0.3) B.t = A.t + 1.2; else { const pv = keys[i - 2]; A.t = Math.max(pv ? pv.t + 0.3 : 0, B.t - 1.2); } }
+// no long drifts: a framing change across a long gap glides over the last 4 s only (the camera holds before it), so it never wanders through whole lines
+for (let i = keys.length - 1; i > 0; i--) { const A = keys[i - 1], B = keys[i];
+  const chg = Math.abs(Math.log(B.dist / A.dist)) + Math.abs(B.yaw - A.yaw) / 30 + Math.abs(B.pitch - A.pitch) / 20 + Math.hypot(B.fx - A.fx, B.fy - A.fy, B.fz - A.fz) / 10 + Math.hypot(B.tx - A.tx, B.ty - A.ty) / 400 + Math.abs(B.fov - A.fov) / 10;
+  if (chg >= 0.08 && B.t - A.t > 6) keys.splice(i, 0, Object.assign({}, A, { t: B.t - 4 })); }
 { const f = keys[0] || K(T.open, SEGS[0]); if (f.t > T.open) keys.unshift(Object.assign({}, f, { t: T.open })); keys.unshift(Object.assign({}, f, { t: 0, dist: f.dist * 1.06, pitch: f.pitch + 1.5 })); }
 keys.push(Object.assign({}, keys[keys.length - 1], { t: 1e5 }));
 window.__keys = keys;
