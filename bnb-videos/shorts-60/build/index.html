@@ -720,6 +720,38 @@ Object.assign(SCENES,{
     rr(130,1110,820,80,10,C.bg2); rr(130,1110,260,80,10,C.orange); txt('BREAKING',260,1165,36,'#fff',{font:'Plex',weight:600,ls:4});
     for(let i=0;i<3;i++) rr(560+i*8,1220+i*10,300,10,4,'rgba(255,255,255,0.12)'); },
 });
+// --- shared scenes rebuilt in the editorial frame (hooks, stingers, punchlines used by the pilots) ---
+['A03','A04','D02','D03','F02','F03'].forEach(i=>EDITORIAL.add(i));
+Object.assign(PUNCH,{ A03:[[0,0.05,0.25,1]], A04:[['yes',0.04,0.18,0]], D02:[[0,0.05,0.22,1]], D03:[['one',0.05,0.18,1]], F02:[['this',0.05,0.2,1]], F03:[['choice',0.04,0.18,1]] });
+Object.assign(SCENES,{
+  A03(u,d){ kick('A03'); edHead(["Don't",'*scroll.*'],[-1,-1],u,{size:150});
+    shadowAt(540,1330,190); bag(540,1180,1.5,{look:[0,0.15],blink:(u%1.8>1.7)?1:0});
+    const p=eo(prog(u,0,0.3)); tape(170,860,1.0,{blade:lerp(80,690,p),bladeColor:C.orange,look:[1,0]}); },
+  A04(u,d){ kick('A04'); edHead(['Quick','*quiz.*'],[-1,-1],u,{size:150});
+    const f=eio(prog(u,0.1,0.55)); card(540,830,440,280,f,()=>txt('BNB',0,34,96,C.ink,{font:'Fraunces',weight:700}),()=>txt('?',0,80,230,'#fff',{font:'Fraunces',weight:700}));
+    const s1=pop(prog(u,cue('A04','yes')-0.2,cue('A04','yes')+0.2)), s2=pop(prog(u,cue('A04','no')-0.2,cue('A04','no')+0.2));
+    shadowAt(330,1330,110); brick(330,1280,1.2,{look:[0.6,-0.5]}); if(s1>0) sign(330,1080,'YES',C.paper,s1,-0.08);
+    shadowAt(760,1340,110); bag(760,1240,0.95,{look:[-0.6,-0.5]}); if(s2>0) sign(760,1040,'NO',C.paper,s2,0.08); },
+  D02(u,d){ ctx.save(); for(let i=0;i<14;i++){ const y=(i*157+u*2600)%1920; ctx.globalAlpha=0.07+0.07*(i%3); ctx.fillStyle='#fff'; ctx.fillRect(0,y,1080,6+(i%4)*4); } ctx.restore();
+    kick('D02'); edHead(['*Rewind.*'],[-1],u,{y:720,size:230});
+    for(let k=0;k<2;k++){ ctx.beginPath(); const x=ED.x+k*120; ctx.moveTo(x+110,820); ctx.lineTo(x,890); ctx.lineTo(x+110,960); ctx.closePath(); ctx.fillStyle=C.orange; ctx.fill(); }
+    shadowAt(640,1250,160); brick(640,1130,1.7,{rot:-u*9,look:[1,0]}); },
+  D03(u,d){ kick('D03'); const n=['three','two','one'].map(w=>cue('D03',w)); const k=u<n[1]?3:u<n[2]?2:1; const pr=clamp((u-n[0])/(n[2]+0.5-n[0]));
+    edHead(['*Think…*'],[-1],u,{y:560,size:170});
+    ctx.save(); ctx.lineWidth=24; ctx.lineCap='round'; ctx.strokeStyle='rgba(238,243,250,0.18)'; ctx.beginPath(); ctx.arc(540,900,200,0,7); ctx.stroke();
+    ctx.strokeStyle=C.orange; ctx.beginPath(); ctx.arc(540,900,200,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-pr)); ctx.stroke(); ctx.restore();
+    if(u>=n[0]-0.1) txt(String(k),540,975,210,C.chalk,{font:'Fraunces',weight:700});
+    shadowAt(540,1335,110); brick(540+Math.sin(u*45)*4,1270,1.2,{look:[0,-1]}); },
+  F02(u,d){ kick('F02'); const t1=cue('F02','nothing'), t2=cue('F02','this'); edHead(['Even the brick','*got it.*'],[-1,t2-0.1],u);
+    const tap=Math.abs(Math.sin(clamp(prog(u,t1-0.2,t1+0.8))*Math.PI*3)); shadowAt(540,1290,200);
+    brick(540,1150,2.2,{look:[0,-1],waveR:tap,glasses:clamp(prog(u,t2+0.3,t2+0.6))}); bulb(540,830,prog(u,t2-0.1,t2+0.35)); },
+  F03(u,d){ kick('F03'); const c1=cue('F03','small'), c2=cue('F03','long'); edHead(['Small check.','*Long story.*'],[c1-0.1,c2-0.1],u);
+    const sh=lerp(0.4,1,eo(prog(u,c1,c1+0.3))), lo=eo(prog(u,c2,c2+0.5)), back=eo(prog(u,cue('F03','choice'),cue('F03','choice')+0.3));
+    const L=back>0?lerp(Math.max(160*sh,640*lo),0,back):Math.max(160*sh,640*lo);
+    shadowAt(200,1110,90); tape(200,1040,1.2,{blade:L/1.2,bladeColor:lo>0.05?C.chalk:C.orange,look:[1,0]});
+    if(sh>0.5&&back<0.5) txt('CHECK',330,960,40,C.orange,{font:'Plex',weight:600,ls:4}); if(lo>0.5&&back<0.5) txt('STORY',830,960,40,C.chalk,{font:'Plex',weight:600,ls:4}); },
+});
+
 function renderAt(t){ const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start; const st=(typeof STYLE!=='undefined'&&STYLE[s.id])||'cast';
   if(st==='nb') nbGround(); else if(st==='bp') bpGround(); else if(st==='db') dbGround(); else ground();
   const ed=EDITORIAL.has(s.id); const cam=ed?camera(s.id,u,s.dur):{k:1,sx:0,sy:0};

@@ -15,11 +15,13 @@ lines = json.load(open(os.path.join(HERE, f'lines_all_{lang}.json')))
 def ff(*a): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 VENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', '30']
-def badge(src, dst, text, w):
-    # dark label, white border, top-left corner: readable on navy, cream, blueprint and cork; clear of headlines and captions
-    vf = (f"drawbox=x=76:y=66:w={w}+8:h=104:color=white@0.95:t=fill,drawbox=x=80:y=70:w={w}:h=96:color=0x1b2533@1:t=fill,"
-          f"drawtext=fontfile='{FONT}':text='{text}':fontsize=60:fontcolor=white:x=80+({w}-tw)/2:y=86")
+def badge(src, dst, text, w, y=70):
+    sm = y != 70; h, fs, ww = (72, 44, int(w * 0.75)) if sm else (96, 60, w)   # smaller on notebook pages (clear of the pad header and headline)
+    vf = (f"drawbox=x=76:y={y-4}:w={ww}+8:h={h}+8:color=white@0.95:t=fill,drawbox=x=80:y={y}:w={ww}:h={h}:color=0x1b2533@1:t=fill,"
+          f"drawtext=fontfile='{FONT}':text='{text}':fontsize={fs}:fontcolor=white:x=80+({ww}-tw)/2:y={y}+({h}-{fs})/2+2")
     ff('-i', src, '-vf', vf, *VENC, '-c:a', 'copy', dst)
+NB_TOPICS = {'T02', 'T06', 'T11', 'T14'}
+def BY(sid): return 236 if sid[:3] in NB_TOPICS else 70
 def trim_end(src, dst, t=4.0):
     ff('-i', src, '-t', str(t), '-vf', f'fade=out:st={t-0.25}:d=0.25', '-af', f'afade=out:st={t-0.3}:d=0.3', *VENC, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', dst)
 def music_bed(total, gaps, g_start):
@@ -97,8 +99,8 @@ for r in rows:
     ids = [x.strip() for x in seq.split('·')]; clips = []
     for x in ids:
         sid = x.rstrip('?*'); src = os.path.join(SC, f'{sid}.mp4')
-        if x.endswith('?'): dst = os.path.join(TMP, f'{sid}_quiz.mp4'); badge(src, dst, 'YES / NO ?', 400) if not os.path.exists(dst) else None; src = dst
-        elif x.endswith('*'): dst = os.path.join(TMP, f'{sid}_answer.mp4'); badge(src, dst, 'ANSWER', 300) if not os.path.exists(dst) else None; src = dst
+        if x.endswith('?'): dst = os.path.join(TMP, f'{sid}_quiz.mp4'); badge(src, dst, 'YES / NO ?', 400, BY(sid)) if not os.path.exists(dst) else None; src = dst
+        elif x.endswith('*'): dst = os.path.join(TMP, f'{sid}_answer.mp4'); badge(src, dst, 'ANSWER', 300, BY(sid)) if not os.path.exists(dst) else None; src = dst
         clips.append((sid, src, dur(src)))
     lst = os.path.join(TMP, f'{S}.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for _, p, _ in clips))
     vid = os.path.join(TMP, f'{S}_v.mp4'); ff('-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid)

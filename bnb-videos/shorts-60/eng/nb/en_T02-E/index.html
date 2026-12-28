@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>BNB Shorts · notebook scene</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../../../../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../../../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../../../../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'MISTAKE OF THE WEEK', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK · CURING' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../../../../style-samples/tools/lib.js"></script>
+<script src="../../../../tools/notebook/engine.js"></script>
+<script>
+// One notebook page per Short scene, using the shared engine untouched (same overrides as R37): header + BNB mark from frame 0,
+// reel caption slip, no flips (one page), no end card (the Short's own end card follows).
+const END = T.total;
+header = function (t) {
+  ctx.save(); ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = .92; ctx.drawImage(IMG_MARK, 900, 160, w, h); ctx.restore();
+};
+captions = function (t) {
+  const line = T.lines[0]; if (t < line.start - .15 || t > END) return;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = line.start < .35 ? 1 : L.prog(t, line.start - .15, line.start + .05); if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => { const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; } });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+const w_ = (word, k = 0) => wt('L01', word, k);
+const L0 = () => T.lines[0].start;
+function build(){ scene(0, () => {
+  pre(() => { Wr(-4, 'KEEP IT', 148, 420, { size: 112, cps: 40 }); Wr(-3.6, 'WET', 148, 556, { size: 112, cps: 40 });
+    rect(-3, .3, 520, 640, 400, 150, { w: 8 }); for (let i = 0; i < 6; i++) S(-2.6 + i * .03, -2.5 + i * .03, [[570 + i * 60, 560], [562 + i * 60, 612]], { col: BLUE, w: 6, quiet: true }); });
+  const tw = w_('wet'), ta = w_('ask'), td = w_('days'), tn = w_('who'), tq = w_('when');
+  S(tw - .1, tw + .3, [[540, 820], [720, 826], [900, 818]], { w: 7 });
+  Wr(ta - .05, 'Ask your engineer:', 148, 900, { size: 70, cps: 24 }); hl(ta + .4, .5, 148, 885, 600, 40);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) rect(td - .3 + (r * 5 + c) * .02, .08, 170 + c * 120, 980 + r * 100, 100, 80, { w: 4, quiet: true });
+  Wr(td + .1, 'how long?', 800, 1060, { size: 54, cps: 22 });
+  Wr(tn - .05, 'who waters it?', 160, 1280, { size: 60, cps: 24 }); Wr(tq - .1, 'when?', 700, 1280, { size: 60, cps: 20 });
+}); }
+window.ready = boot(build);
+</script></body></html>
