@@ -1,0 +1,230 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R88 Draw the wardrobes on the plan</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'PLOT TO PLAN', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R88 "Draw the wardrobes on the plan" (Plot to Plan, engineer's-notebook). Local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). Slam: see p1.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) { const k = words.findIndex((w, i) => i > 4 && w.w === 'before'); best = k > 0 ? k - 1 : Math.floor(words.length / 2) - 1; } const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+function block(t0, x, y, w, h) { X(t0, () => { ctx.save(); ctx.fillStyle = '#e3cfa6'; ctx.fillRect(x, y, w, h); ctx.restore(); }); rect(t0, .2, x, y, w, h, { w: 6 }); S(t0 + .2, t0 + .25, [[x + 12, y + h * .4], [x + w - 12, y + h * .36]], { w: 2.5, quiet: true }); S(t0 + .22, t0 + .27, [[x + 16, y + h * .7], [x + w - 20, y + h * .72]], { w: 2.5, quiet: true }); }
+
+// ---- floor-plan kit (reel only): walls with real openings, window = triple line, door = leaf + quarter arc hinged at the jamb ----
+const WALL = '#cdc3ae', WOOD = '#e3cfa6', BED = '#e4e6ea', FLOOR = '#f1e8d3';
+function poly(t0, pts, c) { X(t0, () => { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const box = (t0, x, y, w, h, c) => poly(t0, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], c);
+// room: outer box x,y,w,h; wall thickness th; open = [[side, from, to]] along the wall in page coords
+function room(t0, d, x, y, w, h, th, open, o = {}) {
+  const lw = o.w || 6; box(t0, x + th, y + th, w - 2 * th, h - 2 * th, FLOOR);
+  const sides = { t: [x, x + w, x + th, x + w - th, y, y + th], b: [x, x + w, x + th, x + w - th, y + h, y + h - th], l: [y, y + h, y + th, y + h - th, x, x + th], r: [y, y + h, y + th, y + h - th, x + w, x + w - th] };
+  Object.entries(sides).forEach(([s, [a, b, ia, ib, po, pi]], k) => {
+    const hz = s === 't' || s === 'b', pt = (u, v) => hz ? [u, v] : [v, u], ops = open.filter(q => q[0] === s).sort((p, q) => p[1] - q[1]), tt = t0 + d * k / 4, dt = d / 4;
+    let ca = a, cia = ia; const segs = [];
+    ops.forEach(q => { segs.push([ca, q[1], cia, q[1]]); ca = cia = q[2]; }); segs.push([ca, b, cia, ib]);
+    segs.forEach(([p, q, ip, iq]) => { poly(tt, [pt(p, po), pt(q, po), pt(iq, pi), pt(ip, pi)], WALL);
+      S(tt, tt + dt, [pt(p, po), pt(q, po)], { w: lw, smooth: false }); S(tt, tt + dt, [pt(ip, pi), pt(iq, pi)], { w: lw, smooth: false, quiet: true }); });
+    ops.forEach(q => [q[1], q[2]].forEach(u => S(tt + dt * .6, tt + dt, [pt(u, po), pt(u, pi)], { w: lw * .8, smooth: false, quiet: true })));
+  });
+}
+function win(t0, d, side, a, b, po, pi, o = {}) { // three lines across the opening
+  const hz = side === 't' || side === 'b', pt = (u, v) => hz ? [u, v] : [v, u];
+  poly(t0, [pt(a, po), pt(b, po), pt(b, pi), pt(a, pi)], '#dfe9f2');
+  [po, (po + pi) / 2, pi].forEach((v, i) => S(t0 + d * i / 4, t0 + d * (i + 2) / 4, [pt(a, v), pt(b, v)], Object.assign({ w: 5, smooth: false, quiet: i > 0 }, o)));
+}
+// door leaf hinged at (hx, hy): closed at angle a0, opens to a1; the arc is drawn by the free edge as it swings
+function door(t0, d, hx, hy, r, a0, a1, o = {}) {
+  const at = a => [hx + Math.cos(a) * r, hy + Math.sin(a) * r], sw = o.w || 5, col = o.col || INK;
+  if (o.sweep) X(t0, td => { const a = a0 + (a1 - a0) * L.eio(L.prog(td, t0, t0 + d)); ctx.save(); ctx.globalAlpha = .26; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.arc(hx, hy, r, a0, a, a1 < a0); ctx.closePath(); ctx.fill(); ctx.restore(); });
+  X(o.from ?? t0, td => { const u = L.eio(L.prog(td, t0, t0 + d)), a = a0 + (a1 - a0) * u; ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = sw * .75;
+    if (u > 0) { ctx.setLineDash(o.dash || []); ctx.beginPath(); ctx.arc(hx, hy, r, a0, a, a1 < a0); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = INK; ctx.lineWidth = sw * 1.7; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(...at(a)); ctx.stroke(); ctx.restore(); });
+  if (!o.mute) EV.push({ t: +t0.toFixed(3), d, kind: 'stroke', x: hx / W, col: 'k' });
+}
+// wardrobe seen from above: carcass, hanging rail, hangers
+function wardrobe(t0, d, x, y, w, h, o = {}) {
+  box(t0, x, y, w, h, o.c || WOOD); rect(t0, d * .5, x, y, w, h, { w: o.w || 7, col: o.col || INK });
+  const n = o.n || 9; S(t0 + d * .5, t0 + d * .7, [[x + 10, y + h / 2], [x + w - 10, y + h / 2]], { w: (o.w || 7) * .7, smooth: false, quiet: true, col: o.col || INK });
+  for (let i = 0; i < n; i++) { const cx = x + w * (i + .7) / (n + .4), q = h * .33; S(t0 + d * (.7 + .3 * i / n), t0 + d * (.7 + .3 * (i + 1) / n), [[cx - q * .25, y + h / 2 - q], [cx + q * .25, y + h / 2 + q]], { w: (o.w || 7) * .55, smooth: false, quiet: true, col: o.col || INK }); }
+}
+function bedPlan(t0, x, y, w, h, s = 1) { // head end on the right wall
+  box(t0, x, y, w, h, BED); const q = { smooth: false, quiet: true };
+  rect(t0, .2, x, y, w, h, { w: 6 * s }); [0, 1].forEach(k => { const py = y + h * (.08 + .46 * k); box(t0, x + w * .77, py, w * .17, h * .38, '#fdfbf4'); rect(t0 + .1, .1, x + w * .77, py, w * .17, h * .38, { w: 4 * s, quiet: true }); });
+  S(t0 + .2, t0 + .3, [[x + w * .66, y], [x + w * .66, y + h]], Object.assign({ w: 4.5 * s }, q)); S(t0 + .25, t0 + .35, [[x + w * .58, y], [x + w * .58, y + h]], Object.assign({ w: 3 * s }, q));
+}
+function plate(t0, x, y, s = 1) { // switchboard seen from the front
+  box(t0, x, y, 150 * s, 92 * s, '#fdfbf4'); rect(t0, .12, x, y, 150 * s, 92 * s, { w: 6 });
+  [0, 1, 2].forEach(i => { rect(t0 + .1 + i * .03, .05, x + (16 + i * 42) * s, y + 18 * s, 32 * s, 56 * s, { w: 4, quiet: true }); S(t0 + .2, t0 + .24, [[x + (20 + i * 42) * s, y + 46 * s], [x + (44 + i * 42) * s, y + 46 * s]], Object.assign({}, Q, { w: 3 })); });
+}
+// the planned bedroom (pages 4, 5, 6): clear wall at the top, window left, door bottom-left opening into the room, bed on the right wall
+function planned(t0, ox, oy, s, o = {}) {
+  const x = v => ox + v * s, y = v => oy + v * s, lw = Math.max(3.4, 6 * s), P0 = Math.PI;
+  room(t0, .5, ox, oy, 760 * s, 640 * s, 36 * s, [['l', y(230), y(420)], ['b', x(66), x(221)]], { w: lw });
+  win(t0 + .3, .1, 'l', y(230), y(420), ox, ox + 36 * s, { w: lw * .8 });
+  bedPlan(t0 + .3, x(385), y(296), 339 * s, 262 * s, Math.max(.6, s));
+  if (!o.nodoor) door(t0 + .3, .1, x(66), y(604), 155 * s, 0, -P0 / 2, { w: lw * .8, mute: true });
+}
+// isometric room for the hook
+const IS = 112, ISO = (x, y, z = 0) => [574 + (x - y) * .866 * IS, 730 + (x + y) * .5 * IS - z * IS];
+function isoPath(t0, d, a, o = {}) { S(t0, t0 + d, a.map(p => ISO(...p)), Object.assign({ w: 6, smooth: false, quiet: true }, o)); }
+function isoFace(t0, a, c) { poly(t0, a.map(p => ISO(...p)), c); }
+function course(t0, d, i) { // one brick course on both back walls
+  const z = i * .16, z1 = z + .16, T0 = -.22, LX = 4, LY = 3.7, st = i % 2 ? .22 : .44;
+  isoFace(t0, [[0, 0, z], [LX, 0, z], [LX, 0, z1], [0, 0, z1]], '#dccbb0'); isoFace(t0, [[0, 0, z], [0, LY, z], [0, LY, z1], [0, 0, z1]], '#cdbb9d');
+  isoFace(t0, [[T0, T0, z1], [LX, T0, z1], [LX, 0, z1], [0, 0, z1], [0, LY, z1], [T0, LY, z1]], '#efe5d0');
+  isoFace(t0, [[T0, LY, z], [0, LY, z], [0, LY, z1], [T0, LY, z1]], '#dccbb0'); isoFace(t0, [[LX, T0, z], [LX, 0, z], [LX, 0, z1], [LX, T0, z1]], '#cdbb9d');
+  isoPath(t0, d, [[0, LY, z1], [0, 0, z1], [LX, 0, z1]], { w: 4.5, quiet: false }); isoPath(t0, d, [[T0, LY, z1], [T0, T0, z1], [LX, T0, z1], [LX, 0, z1], [LX, 0, z]], { w: 4.5 }); isoPath(t0, d, [[T0, LY, z], [T0, LY, z1], [0, LY, z1], [0, LY, z]], { w: 4.5 }); isoPath(t0, d, [[LX, T0, z1], [LX, T0, z]], { w: 4.5 });
+  for (let v = st; v < LX - .05; v += .44) isoPath(t0 + d * .5, d * .5, [[v, 0, z], [v, 0, z1]], { w: 3 }); for (let v = st; v < LY - .05; v += .44) isoPath(t0 + d * .5, d * .5, [[0, v, z], [0, v, z1]], { w: 3 });
+}
+
+function build() {
+  const PI = Math.PI;
+  // p1 · L01 HOOK: a bedroom with its brick walls only started, and nobody knows where the wardrobe goes. THE SLAM: DRAW THE STORAGE. on "Decide".
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'Where will the', 146, 392, { size: 98, cps: 40 }); Wr(-3.6, 'wardrobe go?', 146, 492, { size: 98, cps: 40 });
+      isoFace(-3.5, [[0, 0], [4, 0], [4, 3.7], [0, 3.7]], FLOOR); isoPath(-3.5, .3, [[4, 0], [4, 3.7], [0, 3.7]], { w: 6 }); isoPath(-3.5, .3, [[4.22, 0], [4.22, 3.92], [0, 3.92]], { w: 3.5 });
+      for (let i = 0; i < 4; i++) course(-3.2 + i * .1, .1, i);
+    });
+    [4, 5, 6, 7].forEach((i, k) => course(wt('L01', 'walls') - .05 + k * .17, .16, i));
+    pre(() => {
+      // bed
+      isoFace(-2.5, [[2.1, 1.85, 0], [2.1, 3.35, 0], [2.1, 3.35, .45], [2.1, 1.85, .45]], '#d3d6dc'); isoFace(-2.5, [[.06, 3.35, 0], [2.1, 3.35, 0], [2.1, 3.35, .45], [.06, 3.35, .45]], '#e4e6ea'); isoFace(-2.5, [[.06, 1.85, .45], [2.1, 1.85, .45], [2.1, 3.35, .45], [.06, 3.35, .45]], '#f7f6f1');
+      isoPath(-2.5, .2, [[.06, 3.35, 0], [2.1, 3.35, 0], [2.1, 1.85, 0], [2.1, 1.85, .45], [.06, 1.85, .45], [.06, 3.35, .45], [.06, 3.35, 0]]); isoPath(-2.4, .2, [[.06, 3.35, .45], [2.1, 3.35, .45], [2.1, 1.85, .45]]); isoPath(-2.4, .1, [[2.1, 3.35, .45], [2.1, 3.35, 0]]);
+      [[1.98, 2.52], [2.68, 3.22]].forEach(([a, b]) => { isoFace(-2.3, [[.16, a, .52], [.6, a, .52], [.6, b, .52], [.16, b, .52]], '#ffffff'); isoPath(-2.3, .1, [[.16, a, .52], [.6, a, .52], [.6, b, .52], [.16, b, .52], [.16, a, .52]], { w: 4 }); });
+      isoPath(-2.3, .1, [[.95, 1.85, .45], [.95, 3.35, .45], [.95, 3.35, .05]], { w: 4 });
+      // wardrobe: only an idea so far (dashed)
+      const a = 1.5, b = 3.3, f = .62, h = 2.05; X(-2, () => { ctx.save(); ctx.globalAlpha = .82; ctx.fillStyle = '#eef0ee'; ctx.beginPath(); [[a, 0, h], [b, 0, h], [b, 0, 0], [b, f, 0], [a, f, 0], [a, f, h]].forEach((p, i) => i ? ctx.lineTo(...ISO(...p)) : ctx.moveTo(...ISO(...p))); ctx.closePath(); ctx.fill(); ctx.restore(); });
+      [[[a, f, 0], [b, f, 0], 7], [[a, f, h], [b, f, h], 7], [[a, f, 0], [a, f, h], 8], [[b, f, 0], [b, f, h], 8], [[b, f, 0], [b, 0, 0], 3], [[b, f, h], [b, 0, h], 3], [[b, 0, 0], [b, 0, h], 8], [[a, f, h], [a, 0, h], 3], [[a, 0, h], [b, 0, h], 7]].forEach(([p, q, n]) => dashed(-1.9, .1, ISO(...p), ISO(...q), { n, col: BLUE, w: 7 }));
+      const c = ISO((a + b) / 2, f, h / 2); Wr(-1.8, '?', c[0] - 4, c[1] + 62, { size: 190, align: 'center', col: BLUE });
+    });
+    stamp(wt('L01', 'decide') + .02, 'DRAW THE STORAGE.', 540, 1262, { size: 100, rot: -.04 });
+  });
+
+  // the unplanned room of pages 2 and 3: every wall is broken by something
+  const RX = 160, RY = 500, RW = 780, RH = 690, TH = 38, IX = RX + TH, IX2 = RX + RW - TH, IY = RY + TH, IY2 = RY + RH - TH;
+  const OPEN = [['t', 390, 710], ['l', 640, 880], ['r', 780, 935], ['b', 214, 369]];
+  const badRoom = t0 => { room(t0, .5, RX, RY, RW, RH, TH, OPEN); };
+  // p2 · L02: a big room where the wardrobe finds no wall. Orange: the wardrobe looking for its place.
+  scene(TW(ls('L02') - .3), () => {
+    const t0 = ls('L02'), tb = wt('L02', 'big'), ts = wt('L02', 'still'), tn = wt('L02', 'no'), tc = wt('L02', 'clear'), tw = wt('L02', 'wall'), tg = wt('L02', 'storage');
+    Wr(t0 - .15, 'Big room,', 146, 416, { size: 112, cps: 30 });
+    pre(() => { badRoom(-3); win(-2, .1, 't', 390, 710, RY, IY); win(-2, .1, 'l', 640, 880, RX, IX); door(-2, .1, IX2, 780, 155, PI / 2, PI, { mute: true }); door(-2, .1, 214, IY2, 155, 0, -PI / 2, { mute: true }); });
+    dblArrow(tb - .3, .25, [IX + 14, 968], [IX2 - 14, 968], { col: BLUE, w: 7 }); dblArrow(tb - .1, .25, [388, IY + 14], [388, IY2 - 14], { col: BLUE, w: 7 });
+    // it tries the window wall, then the door wall, then gives up in the middle
+    const K = [[-9, 575, 850, 0], [ts - .1, 575, 850, 0], [ts + .3, 550, 592, 0], [tn, 550, 592, 0], [tc - .05, 848, 800, 1], [tw, 848, 800, 1], [tg - .2, 575, 850, 0], [99, 575, 850, 0]];
+    X(-9, td => { let i = 0; while (i < K.length - 2 && td >= K[i + 1][0]) i++; const A = K[i], B = K[i + 1], u = L.eio(L.prog(td, A[0], B[0])), m = j => A[j] + (B[j] - A[j]) * u, w = 340, h = 104;
+      ctx.save(); ctx.translate(m(1), m(2)); ctx.rotate(m(3) * PI / 2); ctx.globalAlpha = .93; ctx.fillStyle = OR; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.globalAlpha = 1; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeRect(-w / 2, -h / 2, w, h);
+      ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(-w / 2 + 10, 0); ctx.lineTo(w / 2 - 10, 0); for (let k = 0; k < 8; k++) { const x = -w / 2 + 30 + k * 40; ctx.moveTo(x - 8, -34); ctx.lineTo(x + 8, 34); } ctx.stroke(); ctx.restore(); });
+    cross(ts + .32, 290, 602, 1.5, { w: 11 }); cross(tc + .02, 752, 704, 1.5, { w: 11 });
+    Wr(tn - .1, 'no clear wall.', 934, 1300, { size: 100, cps: 26, align: 'right' });
+    Wr(tg - .02, 'where?', 575, 778, { size: 72, cps: 26, align: 'center' });
+  });
+  // p3 · L03: windows, doors, switches: each takes a wall. Orange: the walls that are taken.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), tw = wt('L03', 'windows'), td = wt('L03', 'doors'), ts = wt('L03', 'switches'), tk = wt('L03', 'take'), te = wt('L03', 'every');
+    Wr(t0 - .3, 'What takes the walls?', 146, 410, { size: 76, cps: 36 });
+    pre(() => badRoom(-3));
+    win(tw - .08, .2, 't', 390, 710, RY, IY); win(tw + .08, .2, 'l', 640, 880, RX, IX); Wr(tw, 'windows', 420, 660, { size: 68, cps: 30 });
+    arrow(tw + .2, .12, [[540, 596], [542, 552]], { w: 6, head: 20 }); arrow(tw + .24, .14, [[404, 668], [320, 704], [214, 730]], { w: 6, head: 20 });
+    door(td - .1, .25, IX2, 780, 155, PI / 2, PI); door(td + .02, .25, 214, IY2, 155, 0, -PI / 2); Wr(td, 'doors', 470, 880, { size: 68, cps: 26 });
+    arrow(td + .2, .12, [[640, 860], [676, 854], [716, 838]], { w: 6, head: 20 }); arrow(td + .24, .14, [[456, 884], [410, 922], [368, 984]], { w: 6, head: 20 });
+    plate(ts - .06, 716, 1022); S(ts + .06, ts + .14, [[791, 1116], [791, IY2]], { w: 5, smooth: false, quiet: true }); Wr(ts, 'switches', 418, 1100, { size: 68, cps: 28 });
+    [[[RX, RY + 19], [RX + RW, RY + 19]], [[IX2 + 19, RY + TH], [IX2 + 19, IY2]], [[RX + RW, IY2 + 19], [RX, IY2 + 19]], [[RX + 19, IY2], [RX + 19, RY + TH]]].forEach(([a, b], i) => S(tk - .05 + i * .16, tk + .13 + i * .16, [a, b], { w: TH + 8, col: OR, hl: true, wob: .8, boil: .3, smooth: false, step: 4, quiet: i % 2 > 0 }));
+    Wr(te - .1, 'every wall taken', 550, 1292, { size: 84, cps: 28, align: 'center' });
+  });
+  // p4 · L04: the wardrobe is on the plan, its wall stays free. Orange: the wardrobe.
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), td = wt('L04', 'wardrobes'), tk = wt('L04', 'keep'), tw = wt('L04', 'windows'), tp = wt('L04', 'points');
+    heading(t0 - .2, '1', 'Draw it on the plan', wt('L04', 'plan') + .1, 71);
+    pre(() => planned(-3, 160, 690, 1));
+    wardrobe(td - .1, .55, 230, 728, 620, 106, { c: '#f39a6b', n: 12 });
+    Wr(wt('L04', 'that') - .15, 'keep this wall free', 250, 910, { size: 58, cps: 34 });
+    // struck off, waiting above the wall
+    const gx = 176, gy = 548;
+    ghost(() => { rect(tw - .3, .15, gx, gy, 190, 100, { w: 6 }); S(tw - .2, tw - .1, [[gx + 95, gy], [gx + 95, gy + 100]], { w: 5, smooth: false, quiet: true }); S(tw - .15, tw - .05, [[gx - 14, gy + 104], [gx + 204, gy + 104]], { w: 7, smooth: false, quiet: true }); });
+    Wr(tw - .08, 'window', gx + 214, 610, { size: 56, cps: 30 }); cross(tw + .22, gx + 95, gy + 50, 2.1, { w: 13 });
+    ghost(() => { rect(tp - .28, .12, 596, gy + 6, 150, 92, { w: 6 }); [0, 1, 2].forEach(i => rect(tp - .2 + i * .03, .05, 612 + i * 42, gy + 24, 32, 56, { w: 4, quiet: true })); });
+    Wr(tp - .08, 'points', 768, 610, { size: 56, cps: 30 }); cross(tp + .04, 671, gy + 52, 2.1, { w: 13 });
+  });
+  // p5 · L05: both kinds of doors open fully. Orange: the swing of the doors.
+  scene(TW(ls('L05') - .3), () => {
+    const t0 = ls('L05'), td = wt('L05', 'doors'), to = wt('L05', 'open'), tf = wt('L05', 'fully'), tr = wt('L05', 'front');
+    heading(t0 - .2, '2', 'Check the doors', le('L05') - .15);
+    pre(() => { planned(-3, 160, 500, 1, { nodoor: true }); wardrobe(-2, .3, 230, 538, 620, 106, { n: 12 }); });
+    const r = 620 / 8; for (let i = 0; i < 8; i++) { const L0 = i % 2 === 0, hx = 230 + (L0 ? i : i + 1) * r; door(to - .05 + (i >> 1) * .05, .45, hx, 648, r - 2, L0 ? 0 : PI, PI / 2, { from: -9, sweep: true, col: OR, w: 5, mute: i > 0 }); }
+    door(td - .05, .45, 226, 1104, 155, 0, -PI / 2, { from: -9, sweep: true, col: OR, w: 6 });
+    Wr(tf - .05, 'open fully,', 550, 1218, { size: 76, cps: 30, align: 'center' }); Wr(tr - .2, 'nothing in the way', 550, 1302, { size: 76, cps: 38, align: 'center' });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 120, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 760, q = a => a.map(([x, y]) => [cx + x, cy + y]), s = .51;
+    pre(() => { planned(-3, 540 - 380 * s, 545, s); wardrobe(-2, .2, 540 - 380 * s + 70 * s, 545 + 38 * s, 620 * s, 106 * s, { w: 5, n: 8 }); });
+    ghost(() => S(tb - .15, tb + .4, q([[-215, -270], [215, -270], [215, 310], [0, 190], [-215, 310], [-215, -270]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'before') - .1, 'before you finalise', 540, 1200, { size: 80, cps: 30, align: 'center' }); Wr(wt('L06', 'your') - .1, 'your plan', 540, 1296, { size: 80, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
