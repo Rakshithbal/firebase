@@ -1,0 +1,208 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R97 Skirting: the strip that saves your walls</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'FINISH LINE', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R97 "Skirting: the strip that saves your walls" (Finish Line, engineer's-notebook). Local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). Slam: see p1.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) { const k = words.findIndex((w, i) => i > 4 && w.w === 'before'); best = k > 0 ? k - 1 : Math.floor(words.length / 2) - 1; } const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+function block(t0, x, y, w, h) { X(t0, () => { ctx.save(); ctx.fillStyle = '#e3cfa6'; ctx.fillRect(x, y, w, h); ctx.restore(); }); rect(t0, .2, x, y, w, h, { w: 6 }); S(t0 + .2, t0 + .25, [[x + 12, y + h * .4], [x + w - 12, y + h * .36]], { w: 2.5, quiet: true }); S(t0 + .22, t0 + .27, [[x + 16, y + h * .7], [x + w - 20, y + h * .72]], { w: 2.5, quiet: true }); }
+
+// ---- room kit (reel only): painted wall, skirting strip, tiled floor, mop, chair, corner ----
+const PAINT = '#dfe9df', TILE = '#ece7dc', STRIP = '#c9a679';
+function poly(t0, pts, c) { X(t0, () => { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const box = (t0, x, y, w, h, c) => poly(t0, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], c);
+const L2 = (t0, d, a, b, w = 6, o = {}) => S(t0, t0 + d, [a, b], Object.assign({ w, smooth: false, quiet: true }, o));
+// tiled floor running away from us: x0..x1 at the wall (y0), wider at the front (y1)
+function floorTiles(t0, x0, x1, y0, y1, n = 7) {
+  box(t0, x0, y0, x1 - x0, y1 - y0, TILE); const cx = (x0 + x1) / 2, k = 1.55;
+  for (let i = -n; i <= n; i++) { const a = cx + i * (x1 - x0) / n, b = cx + (a - cx) * k; let p = [a, y0], q = [b, y1];
+    if (Math.abs(a - cx) > (x1 - x0) / 2) continue; const lim = a < cx ? x0 : x1; if ((a < cx && b < x0) || (a > cx && b > x1)) q = [lim, y0 + (y1 - y0) * (lim - a) / (b - a)]; if (Math.abs(q[1] - p[1]) > 6) L2(t0, .15, p, q, 3); }
+  const m = y0 + (y1 - y0) * .4; L2(t0, .15, [x0, m], [x1, m], 3); L2(t0, .15, [x0, y1], [x1, y1], 5);
+}
+function skirt(t0, d, x0, x1, y, h, o = {}) { // strip on a wall seen from the front, y = floor line
+  box(t0, x0, y - h, x1 - x0, h, o.c || STRIP); rect(t0, d, x0, y - h, x1 - x0, h, { w: o.w || 6 }); L2(t0 + d * .7, d * .3, [x0 + 4, y - h * .78], [x1 - 4, y - h * .78], 3);
+  (o.joints || []).forEach(x => L2(t0 + d * .8, d * .2, [x, y - h], [x, y], 3.5));
+}
+function chair(t0, x, y, s = 1) { // wooden chair from the front; y = feet of the front legs
+  const q = (a, b) => [x + a * s, y + b * s], w = 7 * Math.max(.7, s), g = '#e3cfa6', r = (a, b, c, d) => { box(t0, x + a * s, y + b * s, c * s, d * s, g); rect(t0, .15, x + a * s, y + b * s, c * s, d * s, { w: w * .8, quiet: true }); };
+  r(-84, -400, 18, 390); r(66, -400, 18, 390); r(-66, -390, 132, 44); r(-66, -318, 132, 26);
+  poly(t0, [q(-92, -226), q(92, -226), q(110, -176), q(-110, -176)], g); S(t0, t0 + .15, [q(-92, -226), q(92, -226), q(110, -176), q(-110, -176), q(-92, -226)], { w, smooth: false, quiet: true });
+  r(-110, -176, 220, 24); r(-104, -152, 20, 152); r(84, -152, 20, 152);
+}
+function mop(t0, x, y) { // cotton mop leaning on the wall, strands pushed up against the strip
+  poly(t0, [[x + 66, y - 520], [x + 82, y - 517], [x + 9, y - 104], [x - 9, y - 106]], '#e3cfa6'); S(t0, t0 + .15, [[x - 9, y - 106], [x + 66, y - 520], [x + 82, y - 517], [x + 9, y - 104]], { w: 5, smooth: false });
+  poly(t0, [[x - 30, y - 108], [x + 30, y - 104], [x + 86, y + 2], [x + 40, y + 14], [x, y + 6], [x - 44, y + 14], [x - 86, y]], '#fbf8f0');
+  for (let i = 0; i < 9; i++) { const u = (i - 4) / 4; S(t0 + .1 + i * .01, t0 + .2 + i * .01, [[x + u * 28, y - 100], [x + u * 62, y - 48], [x + u * 84, y + (i % 2 ? 12 : 2)]], { w: 5, quiet: true }); }
+  box(t0, x - 40, y - 126, 80, 26, '#9fb4cf'); rect(t0 + .1, .1, x - 40, y - 126, 80, 26, { w: 5, quiet: true });
+}
+function drop(t0, x, y, r, a = 0) { X(t0, td => { const u = L.eo(L.prog(td, t0, t0 + .18)); ctx.save(); ctx.translate(x, y + (1 - u) * 26); ctx.rotate(a); ctx.scale(u, u); ctx.beginPath(); ctx.moveTo(0, -r * 1.7); ctx.quadraticCurveTo(r * 1.15, -r * .1, r * .9, r * .35); ctx.arc(0, r * .3, r * .9, .05, PI_); ctx.quadraticCurveTo(-r * 1.15, -r * .1, 0, -r * 1.7); ctx.closePath(); ctx.fillStyle = '#8fb4ec'; ctx.fill(); ctx.strokeStyle = BLUE; ctx.lineWidth = 4.5; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore(); }); }
+const PI_ = Math.PI;
+// inside corner of a room: two painted walls, strip on both, tiled floor in front. bad = strips don't meet
+function corner(t0, cx, cy, w, h, sh, bad, o = {}) {
+  const k = .42, d = .3, lw = o.w || 6; // cy = floor point in the corner
+  const Lb = [cx - w, cy + w * k], Rb = [cx + w, cy + w * k], up = (p, v) => [p[0], p[1] - v], yb = cy + w * k;
+  poly(t0, [up([cx, cy], h), [cx - w, yb - h], Lb, [cx, cy]], PAINT); poly(t0, [up([cx, cy], h), [cx + w, yb - h], Rb, [cx, cy]], '#d2dfd3');
+  poly(t0, [[cx, cy], Lb, Rb], TILE); // floor
+  for (const f of [.33, .66]) { L2(t0 + .1, .1, [cx - w * f, cy + w * k * f], [cx + w * (1 - 2 * f + .0) + 0, yb], 3); L2(t0 + .1, .1, [cx + w * f, cy + w * k * f], [cx - w * (1 - 2 * f), yb], 3); }
+  S(t0, t0 + d, [[cx - w, yb - h], up([cx, cy], h), [cx + w, yb - h]], { w: lw, smooth: false }); L2(t0, d, up([cx, cy], h), up([cx, cy], bad ? 0 : sh), lw * .8); L2(t0, d, Lb, Rb, lw * .8);
+  const strip = (pts) => { poly(t0, pts, STRIP); S(t0 + .1, t0 + d + .1, pts.concat([pts[0]]), { w: lw, smooth: false }); };
+  if (!bad) { strip([up(Lb, sh), up([cx, cy], sh), [cx, cy], Lb]); strip([up(Rb, sh), up([cx, cy], sh), [cx, cy], Rb]); }
+  else { const g = w * .1; poly(t0, [up([cx - g, cy + g * k], sh * 1.1), up([cx + g, cy + g * k], sh * 1.3), [cx + g, cy + g * k], [cx, cy], [cx - g, cy + g * k]], '#4a453c');
+    strip([up(Lb, sh), up([cx - g, cy + g * k], sh * .92), [cx - g * .7, cy + g * k], Lb]); strip([up(Rb, sh * .86), up([cx + g * .6, cy + g * k], sh * 1.42), up([cx + g * 1.1, cy + g * k], sh * .3), Rb]); }
+}
+
+function build() {
+  // p1 · L01 HOOK: a finished room; the strip runs along the bottom of the wall. THE SLAM: DON'T SKIP THE SKIRTING. on "bottom".
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'Small strip,', 146, 392, { size: 108, cps: 40 }); Wr(-3.6, 'big job.', 146, 500, { size: 108, cps: 40 });
+      box(-3.5, 150, 576, 790, 434, PAINT); floorTiles(-3.4, 150, 940, 1010, 1160); S(-3.4, -3.2, [[150, 1010], [150, 576], [940, 576], [940, 1010]], { w: 6, smooth: false });
+      box(-3.2, 706, 640, 170, 370, '#e3cfa6'); rect(-3.2, .2, 692, 626, 198, 384, { w: 6 }); rect(-3.2, .2, 712, 646, 158, 364, { w: 5 }); rect(-3.1, .1, 738, 676, 106, 120, { w: 4 }); rect(-3.1, .1, 738, 834, 106, 130, { w: 4 }); ell(-3, .1, 852, 826, 8, 8, { w: 5 });
+      skirt(-3, .2, 150, 692, 1010, 50, { joints: [330, 510] }); skirt(-3, .2, 890, 940, 1010, 50);
+      chair(-2.8, 270, 1062, .72);
+    });
+    const ts = wt('L01', 'strip');
+    Wr(ts - .15, 'this strip', 384, 780, { size: 64, cps: 30 }); arrow(ts + .1, .18, [[520, 806], [540, 870], [544, 946]], { w: 8, col: BLUE });
+    S(wt('L01', 'big') - .05, wt('L01', 'big') + .2, [[146, 545], [300, 541], [500, 546]], { w: 10, col: BLUE });
+    stamp(wt('L01', 'bottom') + .02, 'DON’T SKIP THE SKIRTING.', 540, 1258, { size: 78, rot: -.035 });
+  });
+  // p2 · L02: mop, water, chair all meet the strip, the paint above stays clean. Orange: the strip.
+  scene(TW(ls('L02') - .3), () => {
+    const t0 = ls('L02'), tp = wt('L02', 'protects'), ta = wt('L02', 'paint'), tm = wt('L02', 'mops'), tw = wt('L02', 'water'), tf = wt('L02', 'furniture'), Y = 1090;
+    Wr(t0 - .25, 'It protects the paint', 146, 404, { size: 82, cps: 36 });
+    pre(() => { box(-3, 150, 460, 790, Y - 460, PAINT); floorTiles(-3, 150, 940, Y, 1226); S(-3, -2.8, [[150, Y], [150, 460], [940, 460], [940, Y]], { w: 6, smooth: false }); skirt(-2.8, .2, 150, 940, Y, 84, { joints: [410, 680] });
+      box(-2.7, 420, 640, 210, 170, '#fbf8f0'); rect(-2.7, .2, 420, 640, 210, 170, { w: 7 }); rect(-2.6, .1, 442, 662, 166, 126, { w: 4 }); S(-2.6, -2.5, [[444, 764], [490, 712], [524, 744], [562, 700], [606, 758]], { w: 5 }); });
+    X(t0 - .1, td => { ctx.save(); const u = 153 + 784 * L.eio(L.prog(td, t0 - .1, tp + .3)); ctx.fillStyle = OR; ctx.fillRect(153, Y - 81, u - 153, 79); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(153, Y - 65); ctx.lineTo(u, Y - 65); [410, 680].forEach(x => { if (x < u) { ctx.moveTo(x, Y - 82); ctx.lineTo(x, Y); } }); ctx.stroke(); ctx.restore(); });
+    Wr(ta - .1, 'paint stays clean', 545, 560, { size: 72, cps: 34, align: 'center' });
+    mop(tm - .08, 262, 1120); Wr(tm, 'mop', 262, 1306, { size: 66, cps: 24, align: 'center' });
+    X(tw - .08, td => { const u = L.eo(L.prog(td, tw - .08, tw + .15)); ctx.save(); ctx.fillStyle = '#a9c6f0'; ctx.strokeStyle = BLUE; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(520, 1146, 104 * u, 26 * u, 0, 0, 6.3); ctx.fill(); ctx.stroke(); ctx.restore(); });
+    [[448, 1072, 13, -.5], [488, 1040, 17, -.2], [536, 1056, 14, .1], [588, 1068, 14, .5]].forEach(([x, y, r, a], i) => drop(tw + i * .04, x, y, r, a)); Wr(tw, 'water', 520, 1306, { size: 66, cps: 26, align: 'center' });
+    chair(tf - .08, 796, 1150, 1); Wr(tf - .08, 'furniture', 796, 1306, { size: 66, cps: 40, align: 'center' });
+  });
+  // p3 · L03: cut through the wall and the floor. Orange: the gap.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), th = wt('L03', 'hides'), tg = wt('L03', 'gap'), tf = wt('L03', 'floor'), tw = wt('L03', 'wall'), Y = 1000, PX = 420, TX = 448;
+    Wr(t0 - .25, 'It hides the gap', 146, 404, { size: 96, cps: 34 });
+    pre(() => {
+      box(-3, 150, Y + 116, 790, 190, '#d8d2c5'); // concrete floor slab, runs under the wall
+      box(-3, 150, 480, 220, Y + 116 - 480, '#dccbb0'); for (let i = 0, y = 480; y < Y + 116; y += 106, i++) { L2(-3, .1, [150, y], [370, y], 4.5); L2(-3, .1, [i % 2 ? 224 : 296, y], [i % 2 ? 224 : 296, Math.min(y + 106, Y + 116)], 4.5); }
+      box(-3, 370, 480, PX - 370, Y + 116 - 480, PAINT); S(-3, -2.8, [[370, 480], [PX, 480], [PX, Y + 116]], { w: 6, smooth: false }); L2(-3, .1, [370, 480], [370, Y + 116], 6); L2(-3, .1, [150, 480], [150, Y + 306], 6);
+      const r = L.rng(4); for (let i = 0; i < 26; i++) { const x = 380 + r() * 30, y = 492 + r() * 600; L2(-2.9, .05, [x, y], [x + 4, y + 2], 3.5); }
+      box(-3, TX, Y + 52, 940 - TX, 64, '#cfc6b4'); box(-3, TX, Y, 940 - TX, 52, '#f6f3ea'); // mortar bed, tile
+      S(-3, -2.8, [[940, Y], [TX, Y], [TX, Y + 116]], { w: 6, smooth: false }); L2(-3, .1, [TX, Y + 52], [940, Y + 52], 6); L2(-3, .1, [150, Y + 116], [940, Y + 116], 6); L2(-3, .1, [150, Y + 306], [940, Y + 306], 6); L2(-3, .1, [760, Y], [760, Y + 52], 5);
+      for (let i = 0; i < 40; i++) { const x = TX + 12 + r() * 450, y = Y + 62 + r() * 44; L2(-2.9, .05, [x, y], [x + 4, y + 2], 3.5); }
+      for (let i = 0; i < 9; i++) { const x = 170 + (i % 3) * 70 + r() * 20, y = Y + 150 + (i / 3 | 0) * 50; S(-2.9, -2.8, [[x, y], [x + 18, y - 12], [x + 26, y + 6], [x, y]], { w: 3.5, smooth: false }); } for (let i = 0; i < 4; i++) { const x = 846 + (i % 2) * 46, y = Y + 160 + (i >> 1) * 80; S(-2.9, -2.8, [[x, y], [x + 18, y - 12], [x + 26, y + 6], [x, y]], { w: 3.5, smooth: false }); }
+      box(-2.5, PX + 3, Y - 3, TX - PX - 6, 116, OR); // the gap
+    });
+    // the strip comes down and covers it
+    X(-9, td => { const u = L.eio(L.prog(td, th - .15, th + .3)), y = L.lerp(-330, 0, u); ctx.save(); ctx.translate(0, y); ctx.fillStyle = STRIP; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(PX + 5, Y - 4); ctx.lineTo(PX + 5, Y - 190); ctx.lineTo(PX + 40, Y - 190); ctx.quadraticCurveTo(PX + 64, Y - 184, PX + 66, Y - 150); ctx.lineTo(PX + 66, Y - 4); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); });
+    EV.push({ t: +(th - .15).toFixed(3), d: .45, kind: 'stroke', x: .45, col: 'k' });
+    Wr(th + .1, 'skirting', 600, 880, { size: 76, cps: 28 }); arrow(th + .3, .15, [[588, 860], [550, 862], [506, 874]], { w: 7 });
+    Wr(tg - .05, 'the gap', 500, 1250, { size: 84, cps: 26 }); arrow(tg + .1, .15, [[488, 1224], [446, 1210], [434, 1128]], { w: 8 });
+    Wr(tf - .05, 'floor tile', 640, 976, { size: 62, cps: 30 });
+    Wr(tw - .25, 'wall', 494, 580, { size: 76, cps: 26 }); arrow(tw - .1, .12, [[486, 560], [460, 560], [430, 562]], { w: 7, head: 20 });
+  });
+  // p4 · L04: three things to look for in the quote. Orange: the ticks.
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), tq = wt('L04', 'quote'), te = wt('L04', 'every'), th = wt('L04', 'tall');
+    heading(t0 - .2, '1', 'Check your quote', le('L04') - .3, 78);
+    pre(() => { sheet(-3, .3, 160, 470, 770, 850); Wr(-2.6, 'Sample · for illustration', 200, 554, { size: 54, cps: 40 }); L2(-2.4, .1, [196, 584], [894, 584], 5);
+      [0, 1].forEach(i => L2(-2.4, .1, [196, 826 + i * 240], [894, 826 + i * 240], 3)); [0, 1, 2].forEach(i => cbox(-2.3, 206, 676 + i * 240, 70, { w: 6 })); });
+    const tk = (t, i) => tick(t, 238, 706 + i * 240, 1.7, { col: OR, w: 13 });
+    // drawings on the right of each row
+    ghost(() => { rect(tq - .2, .2, 690, 640, 200, 110, { w: 5 }); });
+    X(tq - .1, () => { ctx.save(); ctx.fillStyle = PAINT; ctx.fillRect(693, 643, 194, 107); ctx.fillStyle = STRIP; ctx.fillRect(693, 750, 194, 36); ctx.restore(); }); rect(tq - .1, .15, 690, 750, 200, 36, { w: 6 }); 
+    ghost(() => { rect(te - .15, .2, 700, 866, 180, 160, { w: 7 }); S(te, te + .1, [[790, 866], [790, 1026]], { w: 6, smooth: false, quiet: true }); S(te + .05, te + .15, [[700, 940], [880, 940]], { w: 6, smooth: false, quiet: true }); });
+    [[707, 873, 76, 60], [797, 873, 76, 60], [707, 947, 76, 72], [797, 947, 76, 72]].forEach(([x, y, w, h], i) => { X(te + .1 + i * .07, () => { ctx.save(); ctx.strokeStyle = '#a97f4c'; ctx.lineWidth = 9; ctx.strokeRect(x + 5, y + 5, w - 10, h - 10); ctx.restore(); }); });
+ghost(() => { rect(th - .15, .15, 720, 1130, 170, 140, { w: 5 }); }); X(th - .1, () => { ctx.save(); ctx.fillStyle = PAINT; ctx.fillRect(723, 1133, 164, 60); ctx.fillStyle = STRIP; ctx.fillRect(723, 1190, 164, 78); ctx.restore(); }); rect(th - .1, .1, 720, 1190, 170, 80, { w: 6, quiet: true }); dblArrow(th, .15, [692, 1194], [692, 1268], { col: BLUE, w: 7, head: 18 });
+    Wr(tq - .1, 'skirting', 310, 736, { size: 82, cps: 28 }); tk(tq + .3, 0);
+    Wr(te - .1, 'every room', 310, 976, { size: 72, cps: 30 }); tk(te + .45, 1);
+    Wr(wt('L04', 'how') - .1, 'how tall?', 310, 1216, { size: 76, cps: 28 }); tk(th + .35, 2);
+  });
+  // p5 · L05: straight along a string, corners that meet. Orange: the string.
+  scene(TW(ls('L05') - .3), () => {
+    const t0 = ls('L05'), tx = wt('L05', 'fixed'), ts = wt('L05', 'straight'), tn = wt('L05', 'neat'), tc = wt('L05', 'corners');
+    heading(t0 - .2, '2', 'Check the work', le('L05') - .25);
+    pre(() => { box(-3, 150, 460, 790, 236, PAINT); L2(-3, .1, [150, 460], [940, 460], 5); box(-3, 150, 696, 790, 70, TILE); [[250, 200], [397, 372], [545, 545], [693, 718], [840, 890]].forEach(([a, b]) => L2(-3, .1, [a, 696], [b, 766], 3.5)); L2(-3, .1, [150, 766], [940, 766], 5); skirt(-2.8, .2, 150, 940, 696, 74, { joints: [345, 545, 745] });
+      corner(-3, 340, 1006, 190, 180, 66, false); corner(-3, 750, 1006, 190, 180, 66, true); });
+    Wr(tx - .1, 'fixed straight', 545, 562, { size: 76, cps: 28, align: 'center' });
+    [[168, 612], [922, 612]].forEach(([x, y], i) => { S(tx + i * .06, tx + .08 + i * .06, [[x, y - 16], [x, y + 12]], { w: 9, smooth: false }); });
+    S(ts - .1, ts + .3, [[168, 610], [922, 610]], { w: 8, col: OR, smooth: false });
+    Wr(tn - .1, 'neat corner', 340, 1192, { size: 62, cps: 30, align: 'center' }); tick(tn + .15, 330, 1272, 1.7, { w: 12 });
+    Wr(tc - .2, 'not like this', 750, 1192, { size: 62, cps: 44, align: 'center' }); cross(tc + .02, 750, 1270, 1.5, { w: 12 });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 120, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 760, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    pre(() => corner(-3, 540, 780, 184, 240, 78, false));
+    ghost(() => S(tb - .15, tb + .4, q([[-215, -270], [215, -270], [215, 310], [0, 190], [-215, 310], [-215, -270]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'before') - .1, 'before the flooring', 540, 1200, { size: 80, cps: 30, align: 'center' }); Wr(wt('L06', 'starts') - .15, 'starts', 540, 1296, { size: 80, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
