@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 24.63 s (target 24.65: voice end 21.845 + 2.8) · 739 frames · 1080x1920 30 fps H.264 + AAC · -14.1 LUFS · true peak -1.8 dBTP
+- Slam: on "look" (2.79 s), card cuts to LOOK UP FIRST.
+- For the reviewer: the good prop is drawn on a timber sole plank, the bad prop on loose stacked bricks; the sagging form has its middle prop missing. The ground is hidden while looking up from below. "Shuttering check" list is a drawn illustration, not a real form.
+- Not verified: word times are estimated by length; audio was measured, not listened to.

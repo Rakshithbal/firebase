@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 26.05 s (target: voice end 23.25 + 2.8 = 26.05; script guide ~27 s) · 781 frames (26.05 x 30 = 781.5) · 1080x1920, 30 fps, H.264 + AAC
+- Loudness -14.05 LUFS · true peak -1.87 dBTP
+- Notes: checked on stills and the contact sheet; I have not listened to the audio. The script has no [VERIFY] items.
+- The sample snags (bath tile, bedroom switch, kitchen paint, utility drain) are my illustrations, not script text; both lists are marked SAMPLE. The date boxes say DATE, with no real dates.

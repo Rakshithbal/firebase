@@ -45,3 +45,14 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- 24.97 s (target: voice end 22.17 + 2.8 = 24.97) · 749 frames · 1080x1920, 30 fps, H.264 + AAC · -14.0 LUFS · peak -1.7 dBFS
+- Frame 0 headline is "Looks straight?"; the script's on-screen hook PLUMB IT. arrives as the slam stamp at 2.3 s.
+- The hook page is held about 0.4 s into L02 so the stamp stays readable for about a second.
+- Lean is exaggerated for clarity. No tolerance, angle or size is shown.
+- During page flips the old page's headline passes behind the fixed header for a few frames, as in every notebook reel (shared engine).
+- I checked stills and the contact sheet. I did not listen to the audio; loudness and peak are measured only.
+- Word times are estimated, not forced-aligned.
+- Engineer still has to confirm the plumb check description ([VERIFY]).

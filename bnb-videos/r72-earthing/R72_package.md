@@ -46,3 +46,11 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 25.70 s (target 25.70: voice end 22.896 + 2.8) · 771 frames · 1080x1920 30 fps H.264 + AAC · -14.0 LUFS · true peak -1.8 dBTP
+- Slam: on "house" (2.29 s), card cuts to ASK ABOUT EARTHING.
+- For the reviewer: the earth wire is green (the usual earth colour), so green appears next to the orange accent. Panel 3 shows an earth tester with two test spikes and no reading.
+- Imperfect: before the slam the soft floor shadow of the ground block runs off the right frame edge (the object itself is fully in frame).
+- Not verified: word times are estimated by length; audio was measured, not listened to.

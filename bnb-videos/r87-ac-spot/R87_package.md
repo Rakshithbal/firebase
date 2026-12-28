@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 26.53 s (target voice end 23.73 + 2.8 = 26.53) · 795 frames (26.53 x 30 = 795.9) · -14.0 LUFS · peak -1.9 dBFS (ebur128 on the MP4) · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: PLAN THE AC SPOT. Slam on "one" (2.02 s): the indoor AC lands in the dashed spot.
+- For the reviewer (electrician, [VERIFY] AC point requirements): the wall section shows the hole sloping down to the outside, with the drain hose sharing it and running down to a gully. The power point is a generic 3-pin socket beside the unit. The outdoor unit is drawn on a balcony floor; the script only says "a spot outside". No rating, size, height or distance is shown.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

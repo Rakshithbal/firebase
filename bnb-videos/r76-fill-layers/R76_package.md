@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 28.47 s (target voice end 25.67 + 2.8 = 28.47) · 854 frames in the MP4 (expected 854.1) · -13.9 LUFS (ebur128) · true peak -1.71 dBTP · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: LAYER BY LAYER. Slam on "sink" (1.56 s): the floor drops and cracks.
+- For the reviewer: four layers are drawn as an example; no layer count or thickness is stated. The sag, gap and cracks are exaggerated to be readable. L04 shows a gap opening under the floor before it cracks ("Gap opens up" is on screen, not in the voice). The rammer is a generic machine, working on its own (no person). Watering the soil is not shown or mentioned.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

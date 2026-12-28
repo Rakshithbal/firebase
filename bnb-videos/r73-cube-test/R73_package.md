@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 25.63 s (target voice end 22.83 + 2.8 = 25.63) · 768 frames in the MP4 (expected 768.9) · -13.9 LUFS (ebur128) · true peak -1.72 dBTP · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: WHERE ARE THE CUBES? Slam on "where" (1.92 s): the three missing cubes turn orange.
+- For the reviewer: a set is drawn as three cubes; the voice gives no number. The gauge has no figures; the cube cracks as the load climbs to an unlabelled mark. The small lines "From this pour" and "Which lab will do it?" are on screen but not in the voice. The sample label uses "Roof slab" as its example.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

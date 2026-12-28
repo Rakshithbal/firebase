@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 24.26 s (target: voice end 21.46 + 2.8 = 24.26; script guide ~25 s) · 727 frames (24.26 x 30 = 727.8) · 1080x1920, 30 fps, H.264 + AAC
+- Loudness -14.05 LUFS · true peak -1.98 dBTP
+- Notes: checked on stills and the contact sheet; I have not listened to the audio. The script's [VERIFY] items (common sources of damp; let the wall dry before painting) still need the engineer.
+- The section drawings are simplified and marked not to scale. The L04 fix panel shows a pipe joint as the example source.

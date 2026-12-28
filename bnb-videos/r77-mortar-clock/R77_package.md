@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 24.13 s (target 24.14), 724 frames, 1080x1920, 30 fps. -14.0 LUFS, peak -1.8 dBFS (ebur128 true peak on the MP4). Voice am_michael, ends 21.34 s.
+- No usable time is stated: on the "how long" page the clock has a question mark and no hands. In the hook the clock hands run on to show time passing; it has no numerals.
+- Reviewer (engineer) please check: re-mixed mortar loses strength and bonds poorly; usable time depends on conditions. The mortar joints on page 2 are drawn thicker than real so the crack and the gap can be seen.
+- Word timings are estimated by length, not forced-aligned. Not checked by ear.

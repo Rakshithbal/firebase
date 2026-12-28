@@ -46,3 +46,14 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- 25.05 s (target: voice end 22.25 + 2.8 = 25.05) · 751 frames (25.05 x 30 = 751.5) · 1080x1920, 30 fps, H.264 + AAC · -14.0 LUFS · peak -1.8 dBFS
+- Frame 0 headline is "Where are your cement bags?"; the script's on-screen hook OFF THE FLOOR. arrives as the slam stamp at 2.1 s.
+- The hook page is held about 0.4 s into L02 so the stamp stays readable for about a second.
+- The bags say only "CEMENT", no brand. No stack height, wall distance or shelf life is stated; the number of bags drawn means nothing.
+- During page flips the old page's headline passes behind the fixed header for a few frames, as in every notebook reel (shared engine).
+- I checked stills and the contact sheet. I did not listen to the audio; loudness and peak are measured only.
+- Word times are estimated, not forced-aligned.
+- Engineer still has to confirm the storage advice and that lumpy cement should be checked before use ([VERIFY]).

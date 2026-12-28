@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 24.63 s (target voice end 21.84 + 2.8 = 24.64) · 739 frames (expected 739) · -14.0 LUFS · peak -1.7 dBFS (ebur128) · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: TEST, THEN TILE. Slam on "Test" (2.18 s).
+- For the reviewer: panel 2 shows a hand pump hosed to the lower outlet, the other outlet plugged and the riser valve shut. Panel 4 closes the chase with mortar before the tiles go up; the voice does not mention that step, or waterproofing. No pressure value or test duration is shown.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

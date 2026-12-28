@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 26.16 s (target voice end 23.36 + 2.8 = 26.16) · 784 frames (26.16 x 30 = 784.8) · -14.0 LUFS · peak -2.0 dBFS (ebur128 on the MP4) · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: GIVE IT A SPOT. Slam on "inverter" (2.42 s); the room goes dark on "cuts".
+- For the reviewer (electrician, [VERIFY] placement and backup circuits): the wiring scene is an idea diagram (mains feeds the inverter and a mains-only group; the inverter feeds the backup group), not a wiring drawing. Which points are orange on the plan and ticked on the list (hall, bedrooms, kitchen light) is only a sample. "Kids" is shown with toys, no child. No rating, backup time or clearance is shown.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

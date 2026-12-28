@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 26.83 s (target voice end 24.03 + 2.8 = 26.83) · 804 frames (26.83 x 30 = 804.9) · -14.0 LUFS · peak -1.8 dBFS (ebur128 on the MP4) · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: OPEN THE BOX FIRST. Slam on "open" (2.91 s): the box flaps burst open.
+- For the reviewer: "hot and cold on the right side" is drawn as hot on the left and cold on the right, the usual convention; the script does not say which side. Small parts named on screen but not in the script: flange, washers, screws, aerator, hose, cartridge. Bill and warranty card are marked SAMPLE with blank lines, no prices or periods.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

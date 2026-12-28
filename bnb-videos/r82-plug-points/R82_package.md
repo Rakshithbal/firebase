@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 29.07 s (target 29.07), 872 frames, 1080x1920, 30 fps. -13.9 LUFS, peak -1.7 dBFS (ebur128 true peak on the MP4). Voice am_michael, ends 26.27 s.
+- Longer than the script's rough "~25 s" because of the voice; it still meets the voice end + 2.8 s rule.
+- The list page adds four example items not in the voice (phone charger, table lamp, laptop, iron). The plan is a sketch: the points on it are examples, not a recommended count or height.
+- Word timings are estimated by length, not forced-aligned. Not checked by ear.

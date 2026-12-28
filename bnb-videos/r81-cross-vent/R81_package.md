@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 27.32 s (target 27.32: voice end 24.52 + 2.8) · 820 frames · 1080x1920, 30 fps, H.264 + AAC · -13.9 LUFS · true peak -1.8 dBTP
+- Slam: the far wall turns orange, NO WAY OUT, on "enough".
+- Notes: air streams are illustrative, not a flow calculation. The room door is drawn and labelled DOOR SHUT so that "openings on only one wall" is true in the drawing. L04 says "a wardrobe in front of it": shown as a wardrobe sliding in front of the far (outlet) window. The script estimates ~25 s; the voice makes it 27.3 s.
+- Checked: probe stills of every scene and the final contact sheet. Not verified: I did not listen to the audio (levels measured only).

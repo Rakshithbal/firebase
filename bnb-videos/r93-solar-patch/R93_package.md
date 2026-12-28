@@ -45,3 +45,11 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Sun and shadows are calculated for a latitude of about 15 degrees north, with north marked on every terrace drawing. Panels tilt to face south. Scene 2 is a March/September day (sun rises east, crosses slightly south, sets west). Scenes 3, 4 and 6 use a low December afternoon sun, the long-shadow case, labelled "Low sun" on screen without the month.
+- Around May to July the midday sun in Karnataka is slightly north, so a tank or stair room on the north side can throw a short shadow south at noon. The reel does not show this; the voice only says "one side". The solar installer should confirm the side for each house.
+- The number of panels, the row gap, the tilt and the terrace size are drawing choices only. Nothing on screen or in the voice states them.
+- The orange pipe is an idea drawing: panels, a sleeve through the slab by the parapet, then down the wall to a small box with a lightning mark. Pipe size, waterproofing round the opening, earthing and the real route are not shown.
+- Scene 5 shows three checks (shade, space, pipe). They sum up the script; the voice does not list them.

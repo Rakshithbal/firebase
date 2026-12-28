@@ -47,3 +47,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 25.23 s (target voice end 22.44 + 2.8 = 25.24) · 757 frames (expected 757) · -13.9 LUFS (ebur128) · peak -1.8 dBFS · 1080x1920, 30 fps, H.264 + AAC
+- On-screen hook: ASK ABOUT WETTING. Slam on "Ask" (3.42 s).
+- For the reviewer: panel 1 is a diagram (a dry brick pulls the water up, the mortar pales and cracks; a wetted brick leaves it there). Panel 3 names three generic types not in the script (AAC block, clay brick, concrete block), each with only a question mark. Panel 4 shows clay bricks wetted with a hose; the script does not name a method. No soaking time or mix is shown.
+- Not verified: the mix was measured, not listened to. Word times are estimated by length, not forced-aligned.

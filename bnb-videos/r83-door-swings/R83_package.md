@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 26.93 s (target 26.94: voice end 24.14 + 2.8) · 808 frames · 1080x1920, 30 fps, H.264 + AAC · -13.9 LUFS · true peak -1.7 dBTP
+- Slam: two door leaves meet, THEY HIT, on "hit".
+- Notes: the first full build peaked at -0.9 dBTP after AAC (one door swish on top of the first word). I softened that sound in audio/make_audio.py and swapped only the audio track; the picture was stream-copied, and build.sh with the current sources gives the same mix settings. L04 only says to think about where the switch sits; the drawing goes one step further and shows it on the handle side, with the spot behind the door crossed out (common practice, worth a glance from the reviewer). The script has no [VERIFY] items. The script estimates ~24 s; the voice makes it 26.9 s.
+- Checked: probe stills of every scene and the final contact sheet. Not verified: I did not listen to the audio (levels measured only).

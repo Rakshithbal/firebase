@@ -45,3 +45,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 28.05 s (target 28.05: voice end 25.251 + 2.8) · 841 frames · 1080x1920 30 fps H.264 + AAC · -14.0 LUFS · true peak -1.8 dBTP
+- Slam: on "decide" (3.77 s), card cuts to DECIDE BEFORE THE POUR.
+- For the reviewer: the conduit is orange only as a highlight; it lies on the bottom steel (no top steel drawn). In panel 4 one point is missing around 21.7-22.1 s ("ONE IS MISSING"), then it is filled in; the contact sheet does not catch that moment.
+- Not verified: word times are estimated by length; audio was measured, not listened to.

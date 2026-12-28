@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 25.26 s (target 25.26: voice end 22.46 + 2.8) · 758 frames · 1080x1920, 30 fps, H.264 + AAC · -14.0 LUFS · true peak -1.8 dBTP
+- Slam: the septic tank drops in beside the sump, SEPTIC TANK?, on the second "where" (word times are estimated).
+- Notes: no distance is shown anywhere; the minimum gap carries a question mark. The septic tank drawing is simplified: two chambers, inlet and vent, with no outlet or soak pit, because the script does not mention one. The engineer may want to know that. The seepage path in L02 is illustrative, not to scale. Scene 3: rebuilt once to remove a brief double image of the moving tank.
+- Checked: probe stills of every scene and the final contact sheet. Not verified: I did not listen to the audio (levels measured only).

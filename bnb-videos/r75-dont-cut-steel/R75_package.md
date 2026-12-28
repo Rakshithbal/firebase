@@ -46,3 +46,10 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- Duration 23.80 s (target 23.81), 714 frames, 1080x1920, 30 fps. -14.0 LUFS, peak -1.8 dBFS (ebur128 true peak on the MP4). Voice am_michael, ends 21.01 s.
+- On-screen hook is split: "MOVE THE PIPE," is written from frame 0 and "NOT THE STEEL." is the stamp.
+- Reviewer (engineer) please check: that cutting or bending bars can weaken a member; planning routes before tying steel. The drawings are sketches: no bar sizes, spacing or cover shown; the plan page is labelled "sample".
+- Word timings are estimated by length, not forced-aligned. Not checked by ear.
