@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Fraunces;src:url(../../r60-40x60-plot/fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(../../r60-40x60-plot/fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
 @font-face{font-family:Inter;src:url(../../r60-40x60-plot/fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
 @font-face{font-family:Kalam;src:url(../../style-samples/fonts/Kalam-700.woff);font-weight:700}
 @font-face{font-family:SpecialElite;src:url(../../style-samples/fonts/SpecialElite-Regular.ttf)}
@@ -15,7 +16,7 @@ html,body{margin:0;background:#000}canvas{display:block}
 window.T = __TIMING__;
 window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
 window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
-window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(), document.fonts.load('700 100px Fraunces'),
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(), document.fonts.load('700 100px Fraunces'), document.fonts.load('italic 500 100px Fraunces'), document.fonts.load('600 100px Fraunces'),
   document.fonts.load('600 50px Inter'), document.fonts.load('800 50px Inter'), document.fonts.load('600 28px Plex'), document.fonts.load('700 60px Kalam'), document.fonts.load('400 60px SpecialElite')]);
 
 const C = { bg:'#0b2139', bg2:'#10294a', grid:'rgba(238,243,250,0.05)', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.72)', chalk3:'rgba(238,243,250,0.38)',
@@ -658,7 +659,71 @@ Object.assign(SCENES,{
     tape(540,1450,0.9,{look:[0,-1+Math.abs(Math.sin(u*5))*0.6]}); },
 });
 
-function renderAt(t){ const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start; const st=(typeof STYLE!=='undefined'&&STYLE[s.id])||'cast'; if(st==='nb') nbGround(); else if(st==='bp') bpGround(); else if(st==='db') dbGround(); else ground();
-  ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur,s.id); SCENES[s.id](u,s.dur); ctx.restore();
+// ================= premium editorial layer =================
+// kicker + rule, left-aligned Fraunces headlines with one italic accent, grain, vignette, soft shadows, camera push + punch-ins.
+const ED = { x:72, kickY:290, h1:440, lh:108 };
+const KICK = { T01:'MISTAKE OF THE WEEK · PAYMENTS', T02:'MISTAKE OF THE WEEK · CURING', T03:'MISTAKE OF THE WEEK · QUOTES', T04:'MISTAKE OF THE WEEK · SOIL',
+  T05:'MISTAKE OF THE WEEK · PLANNING', T06:'MISTAKE OF THE WEEK · PLASTER', T07:'MISTAKE OF THE WEEK · MATERIALS', T08:'MISTAKE OF THE WEEK · MONSOON',
+  T09:'MISTAKE OF THE WEEK · SITE VISITS', T10:'MISTAKE OF THE WEEK · APPROVALS', T11:'MISTAKE OF THE WEEK · KITCHEN', T12:'MISTAKE OF THE WEEK · CARPENTRY',
+  T13:'MISTAKE OF THE WEEK · ADVANCES', T14:'MISTAKE OF THE WEEK · TERRACE', T15:'MISTAKE OF THE WEEK · QUOTES', T16:'MISTAKE OF THE WEEK · PAPERS', T17:'MISTAKE OF THE WEEK · BATHROOM',
+  A:'BNB · SITE LESSON', D:'BNB · SITE LESSON', F:'BNB · THE MORAL' };
+function kick(id){ const k=KICK[id.slice(0,3)]||KICK[id[0]]; if(!k) return; txt(k,ED.x,ED.kickY,26,'rgba(238,243,250,0.62)',{font:'Plex',weight:600,align:'left',ls:4});
+  ctx.fillStyle='rgba(238,243,250,0.18)'; ctx.fillRect(ED.x,ED.kickY+22,1080-2*ED.x,2); }
+// edHead(['Walls look done.','Pay *today?*'],[t1,t2],u): each line rises in on its time; *word* = italic accent
+function edHead(lines,times,u,{y=ED.h1,size=100,color=C.chalk,accent=C.chalk}={}){ lines.forEach((L,i)=>{ const t0=times[i]; const p=t0<=-0.5?1:eo(prog(u,t0,t0+0.4)); if(p<=0) return;
+  const runs=L.split(/(\*[^*]+\*)/).filter(Boolean).map(r=>({t:r.replace(/\*/g,''),it:r.startsWith('*')}));
+  ctx.save(); let sz=size; const fnt=(it)=>`${it?'italic ':''}${it?500:600} ${sz}px Fraunces`; let w=0; for(const r of runs){ ctx.font=fnt(r.it); w+=ctx.measureText(r.t).width; }
+  if(w>1080-2*ED.x){ sz*= (1080-2*ED.x)/w; } const yy=y+i*sz*1.08; ctx.beginPath(); ctx.rect(0,yy-sz*1.05,1080,sz*1.4); ctx.clip();
+  ctx.globalAlpha*=p; let x=ED.x; ctx.textBaseline='alphabetic'; ctx.letterSpacing='-1px';
+  for(const r of runs){ ctx.font=fnt(r.it); ctx.fillStyle=r.it?accent:color; ctx.fillText(r.t,x,yy+(1-p)*sz*0.5); x+=ctx.measureText(r.t).width; } ctx.restore(); }); }
+let _grain=null; function grain(t){ if(!_grain){ _grain=document.createElement('canvas'); _grain.width=540; _grain.height=960; const g=_grain.getContext('2d'); const im=g.createImageData(540,960); const r=rng(9);
+    for(let i=0;i<im.data.length;i+=4){ const v=Math.floor(r()*255); im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); }
+  ctx.save(); ctx.globalAlpha=0.05; ctx.globalCompositeOperation='overlay'; const f=Math.floor(t*30)%8; ctx.drawImage(_grain,-(f%4)*20,-Math.floor(f/4)*30,1160,2000); ctx.restore(); }
+function vignette(k=0.5){ const g=ctx.createRadialGradient(540,860,380,540,960,1250); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,`rgba(0,0,0,${k})`); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); }
+function shadowAt(x,y,rx,a=0.32){ ctx.save(); ctx.globalAlpha*=a; const g=ctx.createRadialGradient(x,y,2,x,y,rx); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,rx,rx*0.18,0,0,7); ctx.fill(); ctx.restore(); }
+// camera: slow push across the scene + punch-ins on key words (decaying), tiny shake on impacts
+const PUNCH = { A01:[[0,0.055,0.3,1]], 'T01-B':[['pay',0.04,0.18,0]], 'T01-C':[['plaster',0.05,0.2,1],['whats',0.05,0.18,0]], D01:[[0,0.05,0.22,1]], 'T01-E':[['pay',0.05,0.18,1]], F01:[['fixing',0.05,0.18,0]] };
+function camera(id,u,d){ let k=1+0.035*clamp(u/d), sx=0, sy=0;
+  for(const [w,amp,dec,shake] of (PUNCH[id]||[])){ const pt=typeof w==='number'?w:cue(id,w); if(u>=pt){ const e=Math.exp(-(u-pt)/dec); k+=amp*e; if(shake&&u-pt<0.16){ const j=Math.floor((u-pt)*60); sx=[0,10,-8,6,-4,2,0,0,0,0][j]||0; sy=[0,-7,5,-3,2,0,0,0,0,0][j]||0; } } }
+  return {k,sx,sy}; }
+const EDITORIAL = new Set(['A01','T01-B','T01-C','D01','T01-E','F01']);
+// --- S01 scenes rebuilt in the editorial frame (layout moved down to sit under the kicker + headline) ---
+Object.assign(SCENES,{
+  A01(u,d){ kick('A01'); edHead(['A very costly','*mistake.*'],[-1,-1],u,{size:118});
+    const p=lerp(0.2,1,eo(prog(u,0.1,2.8))); rr(ED.x,ED.h1+230,1080-2*ED.x,14,7,'rgba(238,243,250,0.16)'); rr(ED.x,ED.h1+230,(1080-2*ED.x)*p,14,7,C.orange);
+    txt('LOADING…',ED.x,ED.h1+285,26,C.chalk2,{font:'Plex',weight:600,align:'left',ls:4});
+    at(540,1060,1,0,()=>{ ctx.beginPath(); ctx.moveTo(0,-260); ctx.lineTo(270,200); ctx.lineTo(-270,200); ctx.closePath(); ctx.lineWidth=12; ctx.strokeStyle='rgba(238,243,250,0.30)'; ctx.lineJoin='round'; ctx.stroke(); });
+    const sh=Math.sin(u*46)*6*(1-prog(u,0,0.35)); shadowAt(540,1230,230); brick(540+sh,1140,2.3,{look:[Math.sin(u*2)*0.8,-0.3],sweat:prog(u,0.4,d),rot:-0.05+sh*0.004}); },
+  'T01-B'(u,d){ kick('T01-B'); edHead(['Walls look done.','Pay *today?*'],[-1,cue('T01-B','pay')-0.1],u);
+    const wy=700; ctx.save(); ctx.beginPath(); ctx.rect(110,wy,860,390); ctx.clip(); wall(110,wy,6,5,150,78); ctx.restore(); shadowAt(540,wy+400,440,0.4);
+    const ph=lerp(0.6,1,eo(prog(u,0,0.5))), bob=Math.sin(u*5)*5; hand(400,lerp(1400,1180,ph)+bob,1.0,0.15,1); hand(680,lerp(1400,1180,ph)+bob,1.0,-0.15,-1);
+    const pe=pop(prog(u,cue('T01-B','pay')-0.15,cue('T01-B','pay')+0.25)); envelope(540,lerp(1300,1090,ph),300,190,C.orange,lerp(0.92,1.06,pe),Math.sin(u*3)*0.04); },
+  'T01-C'(u,d){ kick('T01-C'); const q=cue('T01-C','whats'); edHead(['Case closed.','*Literally.*'],[cue('T01-C','plaster'),q],u);
+    const wy=700, wh=390, pl=eio(prog(u,cue('T01-C','plaster')-0.1,cue('T01-C','everything')+0.2));
+    ctx.save(); ctx.beginPath(); ctx.rect(110,wy,860,wh); ctx.clip(); wall(110,wy,6,5,150,78); brick(540,wy+190,1.1,{wave:Math.abs(Math.sin(u*9)),look:[0,-1]});
+    rr(110,wy,860,wh*pl,0,C.plaster); for(let i=0;i<4;i++) ln([[140,wy+wh*pl-20-i*90],[940,wy+wh*pl-34-i*90]],C.plasterDk,3,pl>0.05?1:0); ctx.restore(); rr(110,wy,860,wh,10,null,'rgba(238,243,250,0.3)',4); shadowAt(540,wy+wh+12,440,0.4);
+    const pb=eo(prog(u,q-0.1,q+0.4)); shadowAt(lerp(-200,250,pb),1325,110); bag(lerp(-200,250,pb),1210,0.95,{look:[1,0],arms:true,armR:-60});
+    const pp=pop(prog(u,q+0.1,q+0.5)); if(pp>0) at(600,1170,lerp(0.5,1,pp),0.06,()=>{ ctx.save(); ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=24; ctx.shadowOffsetY=10; rr(-140,-170,280,260,8,C.paper); ctx.restore(); rr(-140,-170,280,58,8,C.orange);
+      txt('MISSING',0,-128,40,'#fff',{font:'Inter',weight:800,ls:4}); ctx.save(); ctx.beginPath(); ctx.rect(-110,-96,220,160); ctx.clip(); wall(-110,-96,4,4,60,40); ctx.restore(); txt('?',0,40,96,C.ink,{font:'Fraunces',weight:700}); }); },
+  D01(u,d){ ctx.save(); ctx.fillStyle='rgba(0,0,0,0.3)'; ctx.fillRect(0,0,1080,1920); ctx.restore(); kick('D01');
+    edHead(['*Wait.*'],[-1],u,{y:720,size:250}); shadowAt(200,1170,120); tape(200,1090,1.5,{blade:lerp(120,430,eo(prog(u,0,0.25))),bladeColor:C.orange,look:[1,0]}); },
+  'T01-E'(u,d){ kick('T01-E'); edHead(['Check first.','*Then* pay.'],[-1,cue('T01-E','pay')-0.1],u);
+    ctx.save(); ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=30; ctx.shadowOffsetY=14; rr(170,660,740,690,26,C.paper); ctx.restore();
+    const rows=[['CHECK','walk'],['MATCH','match'],['NOTE','note'],['PAY','pay']];
+    rows.forEach(([lab,w],i)=>{ const y=770+i*158, tc=cue('T01-E',w); rr(240,y-52,96,96,16,null,'#9aa6b5',5); txt(lab,380,y+20,58,C.ink,{align:'left'});
+      ln([[258,y-4],[282,y+24],[324,y-34]], i===0?C.orange:C.ink, 11, prog(u,tc,tc+0.3)); });
+    const ps=pop(prog(u,cue('T01-E','pay')+0.1,cue('T01-E','pay')+0.4)); if(ps>0) at(760,1250,lerp(1.8,1,clamp(ps)),-0.18,()=>{ rr(-125,-52,250,104,14,null,C.ink,8); txt('PAID ✓',0,20,54,C.ink); });
+    shadowAt(950,1352,60); tape(950,1300,0.75,{look:[-1,-1],blade:0}); },
+  F01(u,d){ kick('F01'); edHead(['Checking: free.','Fixing: *not.*'],[cue('F01','checking')-0.1,cue('F01','fixing')-0.1],u);
+    const p=lerp(0.9,1,eo(prog(u,0,0.3))); bag(540,lerp(1380,1050,p),1.3,{blink:(u%2.2>2.05)?1:0,look:[0,0]});
+    ctx.save(); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=30; ctx.shadowOffsetY=12; rr(130,1150,820,230,18,'#173a63'); ctx.restore(); rr(130,1150,820,22,10,'#22507f');
+    rr(130,1110,820,80,10,C.bg2); rr(130,1110,260,80,10,C.orange); txt('BREAKING',260,1165,36,'#fff',{font:'Plex',weight:600,ls:4});
+    for(let i=0;i<3;i++) rr(560+i*8,1220+i*10,300,10,4,'rgba(255,255,255,0.12)'); },
+});
+function renderAt(t){ const s=T.scenes.find(x=>t>=x.start&&t<x.start+x.dur)||T.scenes[T.scenes.length-1]; const u=t-s.start; const st=(typeof STYLE!=='undefined'&&STYLE[s.id])||'cast';
+  if(st==='nb') nbGround(); else if(st==='bp') bpGround(); else if(st==='db') dbGround(); else ground();
+  const ed=EDITORIAL.has(s.id); const cam=ed?camera(s.id,u,s.dur):{k:1,sx:0,sy:0};
+  ctx.save(); ctx.globalAlpha=sceneAlpha(u,s.dur,s.id); ctx.translate(540+cam.sx,900+cam.sy); ctx.scale(cam.k,cam.k); ctx.translate(-540,-900); SCENES[s.id](u,s.dur); ctx.restore();
+  if(ed){ vignette(0.55); grain(t); }
   if(s.id[0]==='G') return; caption(s,t,st); if(st==='nb'||st==='db'){ ctx.save(); ctx.filter='invert(1) brightness(0.25)'; mark(); ctx.restore(); } else mark(); }
 </script></body></html>

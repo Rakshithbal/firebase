@@ -14,7 +14,7 @@ def rewind():
     d = .9; t = np.arange(int(d * SR)) / SR; f = 300 + 2600 * (t / d) ** 2
     return .4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - t / d) + .15 * A.noise(d) * np.exp(-t * 2)
 S = {  # id: [(sound, cue-word or seconds, gain)]
- 'A01': [*[(lambda k=k: A.s_tick(2600 + 120 * k), .35 + k * .42, .45) for k in range(6)], (A.s_drop, 2.1, .5)],
+ 'A01': [(A.s_stamp, .0, 1.0), (A.s_crack, .02, .5), *[(lambda k=k: A.s_tick(2600 + 120 * k), .55 + k * .4, .35) for k in range(5)], (A.s_drop, 2.0, .45)],
  'A02': [(A.s_pop, .2, .5), (A.s_paper, 'doesnt', .5)], 'A03': [(A.s_swish, .3, .7), (A.s_click, .6, .6)],
  'A04': [(A.s_whoosh, .15, .5), (A.s_pop, 'yes', .6), (A.s_pop, 'no', .6)],
  'D01': [(scratch, .02, .9), (A.s_click, .02, .8)], 'D02': [(rewind, .02, .8)],

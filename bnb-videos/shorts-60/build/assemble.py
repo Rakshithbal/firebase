@@ -39,8 +39,25 @@ def music_bed(total, gaps, g_start):
             add(A.soft_pluck(MEL[i % 16], B * .7, .30), t, pan=.15); add(A.shaker(.35), t + B / 2, pan=-.2)
             if i % 4 == 0: add(A.soft_kick(.5), t)
         i += 1; t = i * B / 2
+    # warm bed: soft sustained pad chords under the loop (not during stingers)
+    bar = B * 4; tb = 0.0; j = 0
+    while tb < g_start - 0.5:
+        if not any(a - 0.05 <= tb < b + 0.1 for a, b in gaps):
+            for mm in [x - 12 for x in CH[j % 4][1]]: add(A.pad_voice(mm, bar * 0.95, .4, .9), tb, .10)
+        j += 1; tb = j * bar
     for mm in (60, 64, 67, 72): add(A.pad_voice(mm, max(1.0, total - g_start - .4), .3, 1.5), g_start + .2, .25)
     return m
+def cut_sfx(total, starts, ids):
+    N = int(round(total * SR)); x = np.zeros((N, 2))
+    def put(sig, at, g):
+        if sig.ndim == 1: sig = np.stack([sig, sig], 1) * .7
+        s = int(round(at * SR)); e = min(N, s + len(sig)); x[s:e] += sig[:e - s] * g
+    for st, sid in zip(starts[1:], ids[1:]): put(A.s_whoosh(.45, 400, 3000), max(0, st - .22), .55)    # whoosh into every cut
+    for st, sid in zip(starts, ids):
+        if sid.endswith('-E'):   # short riser into the fix
+            d = .9; t = np.arange(int(d * SR)) / SR; r = np.sin(2 * np.pi * np.cumsum(300 + 900 * (t / d) ** 2) / SR) * (t / d) ** 2 * .3 + A.noise(d) * (t / d) ** 3 * .08
+            put(r, max(0, st - d), .5)
+    return x
 FINAL = {}
 _tf = os.path.join(HERE, '..', 'review', f'titles_descriptions_{lang}.md')
 if os.path.exists(_tf):
@@ -89,8 +106,8 @@ for r in rows:
     total = sum(d for _, _, d in clips); starts = np.cumsum([0] + [d for _, _, d in clips])[:-1]
     gaps = [(s, s + d) for (sid, _, d), s in zip(clips, starts) if sid.startswith('D')]
     g_start = [s for (sid, _, _), s in zip(clips, starts) if sid.startswith('G')][0]
-    mus = music_bed(total, gaps, g_start)
-    mix = os.path.join(TMP, f'{S}_mix.wav'); A.master(va, mus, np.zeros_like(mus), mix, total, music_lu=-15, sfx_lu=-30, duck_db=7)
+    mus = music_bed(total, gaps, g_start); sfx = cut_sfx(total, list(starts), [c[0] for c in clips])
+    mix = os.path.join(TMP, f'{S}_mix.wav'); A.master(va, mus, sfx, mix, total, music_lu=-15, sfx_lu=-19, duck_db=7)
     name = re.sub(r'[^A-Za-z0-9]+', '_', topic.split(' ', 1)[1]).strip('_').lower()[:32]
     out = os.path.join(OUT, f'{S}_{topic.split()[0]}_{order}_{name}.mp4')
     ff('-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out)
