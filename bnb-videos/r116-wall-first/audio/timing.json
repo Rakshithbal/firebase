@@ -1,0 +1,41 @@
+{
+ "total_duration": 29.18,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 5.088,
+   "vo": "\"Should I build the compound wall first?\" It can help, if you check two things."
+  },
+  {
+   "id": 2,
+   "start": 5.438,
+   "end": 9.601,
+   "vo": "A wall early can protect materials and mark your boundary clearly."
+  },
+  {
+   "id": 3,
+   "start": 10.001,
+   "end": 14.214,
+   "vo": "But make sure trucks and machines can still get in, through a wide enough gate."
+  },
+  {
+   "id": 4,
+   "start": 14.664,
+   "end": 19.28,
+   "vo": "And confirm the boundary is marked correctly before the wall goes up."
+  },
+  {
+   "id": 5,
+   "start": 19.58,
+   "end": 22.801,
+   "vo": "Ask your engineer what suits your plot and your schedule."
+  },
+  {
+   "id": 6,
+   "start": 23.301,
+   "end": 26.381,
+   "vo": "Got a question? Comment it. We might answer it next."
+  }
+ ]
+}

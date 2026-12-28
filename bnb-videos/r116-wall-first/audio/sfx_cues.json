@@ -1,0 +1,181 @@
+[
+ {
+  "type": "slam",
+  "t": 4.037,
+  "gain": 1.0
+ },
+ {
+  "type": "whoosh",
+  "t": 5.133,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 5.288,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 5.484,
+  "gain": 0.7,
+  "dur": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 6.959,
+  "gain": 0.9
+ },
+ {
+  "type": "slide",
+  "t": 7.089,
+  "gain": 0.6
+ },
+ {
+  "type": "pencil",
+  "t": 8.453,
+  "gain": 0.7,
+  "dur": 0.6
+ },
+ {
+  "type": "slide",
+  "t": 8.653,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 9.567,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 9.851,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 10.715,
+  "gain": 0.6
+ },
+ {
+  "type": "slide",
+  "t": 11.306,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 11.996,
+  "gain": 1.0
+ },
+ {
+  "type": "whoosh",
+  "t": 12.616,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 13.252,
+  "gain": 0.6,
+  "dur": 0.4
+ },
+ {
+  "type": "slide",
+  "t": 13.302,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 14.2,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 14.514,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 15.641,
+  "gain": 0.7,
+  "dur": 0.7
+ },
+ {
+  "type": "tick",
+  "t": 16.541,
+  "gain": 0.8
+ },
+ {
+  "type": "tick",
+  "t": 16.761,
+  "gain": 0.8
+ },
+ {
+  "type": "tick",
+  "t": 16.981,
+  "gain": 0.8
+ },
+ {
+  "type": "tick",
+  "t": 17.201,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 17.599,
+  "gain": 0.6
+ },
+ {
+  "type": "tab",
+  "t": 18.338,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 18.578,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 18.818,
+  "gain": 0.7
+ },
+ {
+  "type": "whoosh",
+  "t": 19.267,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 19.43,
+  "gain": 0.8
+ },
+ {
+  "type": "whoosh",
+  "t": 20.7,
+  "gain": 0.48
+ },
+ {
+  "type": "pop",
+  "t": 20.929,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 21.942,
+  "gain": 0.8
+ },
+ {
+  "type": "whoosh",
+  "t": 22.8,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 23.001,
+  "gain": 0.9
+ },
+ {
+  "type": "tab",
+  "t": 24.175,
+  "gain": 1.0
+ }
+]
