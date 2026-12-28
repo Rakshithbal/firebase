@@ -45,3 +45,8 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## 6. Notes
+
+- No heights, riser or tread sizes are shown; the stair section is illustrative, not a design to copy.
+- The person climbing is drawn as a hard hat, a dashed line and a shoe: no figure or face.
