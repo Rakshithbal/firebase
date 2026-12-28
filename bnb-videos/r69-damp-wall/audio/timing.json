@@ -1,0 +1,41 @@
+{
+ "total_duration": 24.26,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.745,
+   "vo": "Painting over that damp patch? It usually comes back."
+  },
+  {
+   "id": 2,
+   "start": 4.095,
+   "end": 7.782,
+   "vo": "Paint covers the stain. It doesn't stop the water behind it."
+  },
+  {
+   "id": 3,
+   "start": 8.182,
+   "end": 12.778,
+   "vo": "Find where the water comes from first: a pipe, the terrace, or the ground."
+  },
+  {
+   "id": 4,
+   "start": 13.228,
+   "end": 15.523,
+   "vo": "Fix that, let the wall dry, then paint."
+  },
+  {
+   "id": 5,
+   "start": 15.823,
+   "end": 19.24,
+   "vo": "Ask your engineer to find the source before you call the painter."
+  },
+  {
+   "id": 6,
+   "start": 19.74,
+   "end": 21.464,
+   "vo": "Save this before you repaint."
+  }
+ ]
+}
