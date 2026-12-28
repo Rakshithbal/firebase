@@ -1,0 +1,203 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R100 Why putty comes before paint</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CAPSPLIT = { L05: 8 };
+window.CFG = { series: 'FINISH LINE', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R100 "Why putty comes before paint" (FINISH LINE, engineer's-notebook). The slam: the orange THEN PAINT. stamp on "paint". Orange after that: the even surface, every bump, the open question marks, "side light", the bookmark.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words; const SPL = (window.CAPSPLIT || {})[line.id];
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (SPL) best = SPL - 1; if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  if (wr.rows.length === 2) for (let m = 760; m > 380; m -= 20) { const q = wrapWords(words, size, m); if (q.rows.length > 2) break; wr = q; } // balance the two rows
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+// ---------- local kit: tinted fills, moving sprites, steel bars, pipes ----------
+const STEEL = '#b9b2a2', PIPE = '#dfe5ee';
+function poly(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + d); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const circ = (cx, cy, rx, ry = rx, n = 40) => L.arcPts(cx, cy, rx, ry, -2.6, 3.72, n);
+// a group of strokes in local coords, moved by tf(td) -> {x, y, r, s}; parts: [pts, w, col, smooth, fillColour]
+function sprite(t0, parts, tf) { const st = parts.map(([p, w, col, sm, f]) => ({ s: new L.Stroke(p, { w, smooth: !!sm, seed: seed++ }), col: col || INK, f, p }));
+  X(t0, (td, b) => { const m = tf(td); ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r || 0); ctx.scale(m.s || 1, m.s || 1);
+    for (const q of st) { if (q.f) { ctx.fillStyle = q.f; q.s.path(ctx, 1, b); ctx.fill(); } if (q.s.o.w) ink(q.s, 1, q.col, b); } ctx.restore(); }); }
+// ribbed steel bar from a to b, revealed along its length; o.ghost shows it faintly before t0
+function bar(t0, d, a, b, o = {}) { const w = o.w || 24, len = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const mk = y => new L.Stroke([[0, y], [len, y]], { w: o.lw || 5, smooth: false, seed: seed++, wob: 1 }), A = mk(-w / 2), B = mk(w / 2);
+  X(o.ghost ? -99 : t0, (td, bo) => { if (o.until && td >= o.until) return; const p = L.eio(L.prog(td, t0, t0 + d)); ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(an);
+    if (p < 1 && o.ghost) { ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068'; ctx.lineWidth = 3; ctx.strokeRect(0, -w / 2, len, w); ctx.globalAlpha = 1; }
+    if (p > 0) { const l = len * p; ctx.fillStyle = o.fill || STEEL; ctx.fillRect(0, -w / 2, l, w); ctx.strokeStyle = 'rgba(27,28,32,.62)'; ctx.lineWidth = o.rw || 3; ctx.lineCap = 'round';
+      const st = o.rib || w * .8; for (let x = st * .6; x < l - st * .4; x += st) { ctx.beginPath(); ctx.moveTo(x - w * .16, w * .34); ctx.lineTo(x + w * .16, -w * .34); ctx.stroke(); }
+      ink(A, p, INK, bo); ink(B, p, INK, bo); ctx.globalAlpha = .88; ctx.strokeStyle = INK; ctx.lineWidth = o.lw || 5; ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(0, w / 2); if (p > .98) { ctx.moveTo(len, -w / 2); ctx.lineTo(len, w / 2); } ctx.stroke(); }
+    ctx.restore(); });
+  if (!o.quiet) EV.push({ t: +t0.toFixed(3), d, kind: 'stroke', x: +(a[0] / W).toFixed(3), col: 'k' }); }
+// pipe seen from above: a blue ring
+function ring(t0, cx, cy, r, o = {}) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + .2); ctx.fillStyle = PIPE; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.fill(); ctx.fillStyle = '#8b98b4'; ctx.beginPath(); ctx.arc(cx, cy, r * .72, 0, 6.3); ctx.fill(); ctx.restore(); });
+  S(t0, t0 + .25, circ(cx, cy, r), Object.assign({ w: 9, col: BLUE }, o)); S(t0 + .15, t0 + .3, circ(cx, cy, r * .72), Object.assign({ w: 6, col: BLUE, quiet: true }, o)); }
+// pipe standing up: cylinder with an open top
+function pipeV(t0, cx, y0, y1, r) { poly(t0, [[cx - r, y0], [cx + r, y0], [cx + r, y1], [cx + r * .6, y1 + r * .26], [cx, y1 + r * .34], [cx - r * .6, y1 + r * .26], [cx - r, y1]], PIPE);
+  poly(t0, circ(cx, y0, r, r * .34), '#8b98b4');
+  S(t0, t0 + .2, [[cx - r, y0], [cx - r, y1]], { w: 9, col: BLUE, smooth: false }); S(t0, t0 + .2, [[cx + r, y0], [cx + r, y1]], { w: 9, col: BLUE, smooth: false, quiet: true });
+  S(t0, t0 + .2, circ(cx, y0, r, r * .34), { w: 8, col: BLUE, quiet: true }); S(t0 + .1, t0 + .2, L.arcPts(cx, y1, r, r * .34, 3.14, 0, 20), { w: 8, col: BLUE, quiet: true });
+  S(t0 + .1, t0 + .2, [[cx - r * .45, y0 + r * .9], [cx - r * .45, y1 - r * .6]], { w: 5, col: BLUE, smooth: false, quiet: true }); }
+const TIE = (t0, x, y, s = 11) => { S(t0, t0 + .05, [[x - s, y - s], [x + s, y + s]], { w: 4, smooth: false, quiet: true }); S(t0, t0 + .05, [[x + s, y - s], [x - s, y + s]], { w: 4, smooth: false, quiet: true }); };
+const SAW = [[[[-150, 0], [150, 0], [150, 13], [-150, 13], [-150, 0]], 5, INK, false, '#d9d3c4'], [Array.from({ length: 31 }, (_, i) => [-150 + i * 10, i % 2 ? 24 : 13]), 4], [[[-150, 14], [-166, -8], [-166, -92], [-146, -108], [146, -108], [160, -92], [160, 6]], 13],
+  [[[158, -100], [216, -92], [236, -30], [222, 34], [186, 44], [164, 22], [158, -100]], 9, INK, true, '#cbbf9f'], [[[184, -62], [204, -50], [208, -10], [190, 8], [180, -20], [184, -62]], 6, INK, true, PAPER]];
+
+// ---------- reel kit: plaster, putty, blade, roller, hand ----------
+const PLAS = '#cdc5b5', PUTTY = '#fbfaf5', PAINT = '#b9cbe6', WOOD = '#cdb98f';
+const oval = (x, y, rx, ry) => L.arcPts(x, y, rx, ry, 0, 6.4, 26);
+const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+// putty blade seen flat: steel edge along x = 0, handle to the right
+const BLADE = [[[[0, -120], [0, 120], [104, 44], [104, -44], [0, -120]], 8, INK, false, '#dcdcd8'], [box(104, -26, 30, 52), 6, INK, false, '#a9a498'], [box(134, -32, 132, 64), 8, INK, false, WOOD]];
+// the same blade seen from its side: edge at the origin, handle down and out
+const BLADE_S = [[[[0, 0], [104, 62], [98, 76], [0, 0]], 7, INK, false, '#dcdcd8'], [[[100, 50], [224, 128], [206, 164], [84, 84], [100, 50]], 8, INK, false, WOOD]];
+const ROLL = [[[[126, 0], [152, 0], [152, 84], [0, 84], [0, 124]], 9, INK, false], [box(-126, -44, 252, 88), 8, INK, false, '#dbe5f4'], [box(-22, 124, 44, 146), 8, INK, false, WOOD]];
+const HAND = [[[[-46, 210], [-50, 120], [-70, 60], [-110, 20], [-128, -20], [-112, -38], [-86, -16], [-60, 8], [-58, -70], [-62, -130], [-44, -146], [-28, -130], [-24, -56], [-20, -56], [-20, -150], [-2, -168], [16, -150], [17, -54], [21, -54], [24, -138], [42, -154], [58, -136], [54, -44], [58, -42], [66, -104], [82, -116], [95, -100], [88, -10], [74, 70], [58, 130], [54, 210]], 8, INK, true, '#e6cfa9'], [[[-66, 196], [70, 196], [78, 300], [-74, 300], [-66, 196]], 8, INK, false, '#c3cfe4']];
+// a small bump or dent on a wall face: shadow crescent + light edge
+function bump(t0, x, y, r, o = {}) { X(t0, () => { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(27,28,32,.55)'; ctx.lineWidth = r * .3; ctx.beginPath(); ctx.ellipse(x, y, r, r * .8, 0, o.a0 ?? -.3, o.a1 ?? 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = r * .22; ctx.beginPath(); ctx.ellipse(x, y, r, r * .8, 0, (o.a0 ?? -.3) + 3.14, (o.a1 ?? 2) + 3.14); ctx.stroke(); ctx.restore(); }); }
+function specks(x, y, w, h, n, s) { const r = L.rng(s); for (let i = 0; i < n; i++) { const a = x + 14 + r() * (w - 28), b = y + 14 + r() * (h - 28); S(-3, -2.9, [[a, b], [a + 5, b + 3]], { w: 4, quiet: true }); } }
+const mix = (td, a, b, x, y) => L.lerp(x, y, L.eio(L.prog(td, a, b)));
+
+function build() {
+  // p1 · L01 HOOK: a rough wall being made smooth with a putty blade, the paint waiting. THE SLAM: THEN PAINT. on "paint".
+  const p2 = ls('L02') + .14;
+  scene(TW(0), () => {
+    const tp = wt('L01', 'paint'), x0 = 150, y0 = 520, w = 780, h = 540, bx = td => mix(td, -.35, tp - .1, x0 + 60, x0 + 500);
+    pre(() => { Wr(-4, 'SMOOTH FIRST,', 146, 426, { size: 118, cps: 40 }); poly(-4, box(x0, y0, w, h), PLAS); specks(x0, y0, w, h, 90, 5); });
+    [[210, 590, 20], [300, 700, 15], [230, 880, 22], [360, 960, 17], [420, 600, 21], [470, 800, 16], [560, 930, 21], [600, 660, 17], [680, 570, 15], [720, 780, 20], [830, 610, 22], [870, 740, 15], [340, 830, 13], [650, 850, 14]].forEach(q => bump(-3, ...q));
+    X(-2, td => { const x = bx(td); ctx.save(); ctx.fillStyle = PUTTY; ctx.fillRect(x0, y0, x - x0, h); ctx.restore(); });
+    pre(() => { rect(-2, .1, x0, y0, w, h, { w: 8 }); ground(-2, 130, 950, 1064); });
+    sprite(-1, BLADE, td => ({ x: bx(td), y: 760 + Math.sin(td * 5) * 26, r: 0 }));
+    pre(() => { poly(-1, box(724, 930, 150, 132), '#dbe5f4'); S(-1, -.9, box(724, 930, 150, 132), { w: 8, smooth: false }); poly(-1, oval(799, 930, 75, 20), PAINT); S(-1, -.9, oval(799, 930, 75, 20), { w: 7 }); S(-1, -.9, L.arcPts(799, 932, 76, 74, 3.2, 6.2, 24), { w: 5 }); Wr(-1, 'paint', 799, 1024, { size: 52, cps: 60, align: 'center' }); });
+    EV.push({ t: .4, d: 1.5, kind: 'stroke', x: .4, col: 'k' });
+    stamp(tp + .02, 'THEN PAINT.', 540, 1246, { size: 116, rot: -.05 });
+  });
+  // p2 · L02: the wall cut through: putty fills the dents and pores in the plaster. Orange: the even surface.
+  scene(TW(p2), () => {
+    const tf = wt('L02', 'fills'), td0 = wt('L02', 'dents'), tq = wt('L02', 'pores'), tl = wt('L02', 'plaster'), te = wt('L02', 'even'), ya = 490, yb = 1170, X1 = 500;
+    heading(p2 + .12, '1', 'Putty fills it', le('L02') - .05);
+    const prof = [[0, 14], [50, 10], [84, 14], [120, 62], [168, 74], [206, 20], [250, 12], [276, 16], [286, 50], [300, 50], [310, 14], [344, 10], [356, 44], [372, 42], [382, 12], [430, 14], [466, 50], [512, 82], [560, 56], [590, 14], [614, 12], [626, 46], [640, 44], [650, 12], [680, 14]].map(([y, d]) => [X1 - d, ya + y]);
+    pre(() => {
+      poly(-4, box(150, ya, 150, yb - ya), '#ddb9a2'); poly(-4, [[300, ya]].concat(prof, [[300, yb]]), PLAS); specks(306, ya, 118, yb - ya, 60, 8);
+      for (let i = 0; i <= 5; i++) S(-3, -2.9, [[150, ya + i * 136], [300, ya + i * 136 + 1]], { w: 6, smooth: false }); S(-3, -2.9, [[300, ya], [300, yb]], { w: 6, smooth: false }); S(-3, -2.9, [[150, ya], [150, yb]], { w: 6, smooth: false });
+      [300].forEach(() => { S(-3, -2.9, [[300, ya], [X1 - 14, ya]], { w: 6, smooth: false }); S(-3, -2.9, [[300, yb], [X1 - 14, yb]], { w: 6, smooth: false }); });
+      Wr(-3, 'wall', 225, 1236, { size: 54, cps: 60, align: 'center' }); Wr(-3, 'plaster', 400, 1236, { size: 54, cps: 60, align: 'center' });
+    });
+    const by = td => mix(td, tf + .2, tl + .3, ya + 10, yb - 2);
+    X(-2, td => { const y = by(td); ctx.save(); ctx.beginPath(); ctx.rect(X1 - 100, ya, 120, y - ya); ctx.clip(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(X1 + 8, ya); prof.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(X1 + 8, yb); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(27,28,32,.7)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(X1 + 8, ya); ctx.lineTo(X1 + 8, yb); ctx.stroke(); ctx.restore(); });
+    pre(() => S(-1.9, -1.8, prof, { w: 7, smooth: false }));
+    sprite(-1, BLADE_S, td => ({ x: X1 + 10, y: by(td), r: 0 })); EV.push({ t: tf, d: 2.4, kind: 'stroke', x: .5, col: 'k' });
+    Wr(td0 - .15, 'dents', 740, 628, { size: 76, cps: 24 }); arrow(td0 + .05, .2, [[724, 604], [620, 612], [486, 632]], { w: 6 });
+    Wr(tq - .1, 'pores', 740, 768, { size: 76, cps: 24 }); arrow(tq + .1, .2, [[724, 746], [620, 760], [498, 780]], { w: 6 });
+    S(te - .35, te + .1, [[X1 + 12, ya - 6], [X1 + 13, yb + 6]], { col: OR, w: 15, smooth: false }); Wr(te - .2, 'even', 588, 1000, { size: 112, cps: 20 });
+  });
+  // p3 · L03: paint rolled straight onto a rough wall. Orange: every bump.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), tr = wt('L03', 'rough'), tw = wt('L03', 'wall'), ts = wt('L03', 'shows'), te = wt('L03', 'every'), x0 = 150, y0 = 500, w = 780, h = 640;
+    heading(t0 - .1, '2', 'Rough wall, painted', le('L03') + .02, 74);
+    const ry = td => mix(td, t0 - .2, tw + .1, 1030, 560);
+    pre(() => poly(-4, box(x0, y0, w, h), PLAS)); X(-3.5, td => { ctx.save(); ctx.fillStyle = PAINT; ctx.fillRect(x0, y0, 516, h); ctx.fillRect(x0 + 516, ry(td), 264, y0 + h - ry(td)); ctx.restore(); });
+    const B = [[250, 620, 30], [440, 580, 24], [570, 740, 32], [320, 830, 26], [470, 960, 34], [240, 1040, 28], [740, 1030, 32], [860, 900, 27]];
+    B.forEach(q => bump(-3, ...q)); pre(() => rect(-2, .1, x0, y0, w, h, { w: 8 }));
+    sprite(-1, ROLL, td => ({ x: 798, y: ry(td), r: 0 })); EV.push({ t: t0 - .15, d: 1, kind: 'stroke', x: .7, col: 'b' });
+    B.forEach(([x, y, r], i) => { const q = new L.Stroke(circ(x, y, r + 24), { w: 12, seed: seed++ }), a = ts + i * .1; EV.push({ t: +a.toFixed(3), d: .14, kind: 'stroke', x: x / W, col: 'o' }); X(a, (td, b) => { ctx.save(); ctx.strokeStyle = OR; ctx.lineWidth = 12; ctx.lineCap = 'round'; q.path(ctx, L.prog(td, a - .02, a + .14), b); ctx.stroke(); ctx.restore(); }); });
+    Wr(te - .35, 'every bump shows', 540, 1270, { size: 92, cps: 28, align: 'center' });
+  });
+  // p4 · L04: a sample quote with the coats left open, and the wall being sanded. Orange: the open question marks.
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), tm = wt('L04', 'many'), tp = wt('L04', 'putty'), tr = wt('L04', 'primer'), tc = wt('L04', 'check'), ts = wt('L04', 'sanded');
+    heading(t0 - .1, '3', 'How many coats?', le('L04') - .05, 76);
+    pre(() => { sheet(-3, .1, 150, 470, 790, 400, { w: 8 }); Wr(-3, 'Quote', 190, 560, { size: 72, cps: 60 }); txt(-3, .1, 'Sample for illustration · not a real document', 546, 844, { font: '500 23px Inter' });
+      S(-3, -2.9, [[190, 590], [900, 591]], { w: 5, smooth: false }); S(-3, -2.9, [[190, 700], [900, 701]], { w: 4, smooth: false }); S(-3, -2.9, [[190, 804], [900, 805]], { w: 4, smooth: false }); });
+    [[tp, 'putty', 670], [tr, 'primer', 776]].forEach(([q, s, y]) => { pre(() => Wr(-2, s, 196, y, { size: 70, cps: 60 })); pre(() => { S(-2, -1.9, [[500, y + 6], [610, y + 7]], { w: 5, smooth: false }); Wr(-2, 'coats', 636, y, { size: 58, cps: 60 }); }); Wr(q - .05, '?', 530, y - 4, { size: 92, cps: 18, col: OR }); });
+    const wy = 930, wh = 170, px = td => td > tc - .1 ? mix(td, tc - .1, ts + .2, 250, 780) + Math.sin((td - tc) * 16) * 34 * (1 - L.prog(td, ts, ts + .3)) : 250;
+    X(-4, td => { const x = px(td); ctx.save(); ctx.fillStyle = '#e4dfd2'; ctx.fillRect(150, wy, 780, wh); ctx.fillStyle = PUTTY; ctx.fillRect(150, wy, x - 150, wh); ctx.restore(); });
+    pre(() => { rect(-3, .1, 150, wy, 780, wh, { w: 8 }); });
+    const r = L.rng(6), mk = Array.from({ length: 26 }, () => [330 + r() * 570, wy + 20 + r() * 120, 16 + r() * 22]);
+    X(-2, td => { const x = px(td); ctx.save(); ctx.strokeStyle = 'rgba(27,28,32,.45)'; ctx.lineWidth = 4; ctx.lineCap = 'round'; mk.forEach(([a, b, l]) => { if (a > x + 40) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(a + l, b - 8); ctx.stroke(); } }); ctx.restore(); });
+    sprite(-1, [[box(-84, -10, 168, 40), 7, INK, false, '#a98f6a'], [box(-74, -52, 148, 44), 8, INK, false, WOOD]], td => ({ x: px(td), y: wy + 96, r: 0 })); EV.push({ t: tc, d: .5, kind: 'stroke', x: .4, col: 'k' }); EV.push({ t: tc + .55, d: .5, kind: 'stroke', x: .6, col: 'k' });
+    Wr(tc - .15, 'and is the wall sanded?', 150, 1236, { size: 74, cps: 24 });
+  });
+  // p5 · L05: a lamp held to the side, a hand run over the wall: the light picks out what is left. Orange: "side light".
+  scene(TW(ls('L05') - .22), () => {
+    const t0 = ls('L05'), tl = wt('L05', 'side'), tb = wt('L05', 'before'), tg = wt('L05', 'goes'), x0 = 330, y0 = 480, w = 600, h = 620;
+    heading(t0 - .1, '4', 'Feel the wall', le('L05') - .05);
+    pre(() => poly(-4, box(x0, y0, w, h), '#d9d2c2'));
+    X(tl - .1, td => { ctx.save(); ctx.globalAlpha = L.prog(td, tl - .1, tl + .15); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip(); const g = ctx.createLinearGradient(x0, 0, x0 + w, 0); g.addColorStop(0, '#fffdf0'); g.addColorStop(1, '#efe8d2'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(280, 720); ctx.lineTo(x0 + w, 470); ctx.lineTo(x0 + w, 1110); ctx.lineTo(280, 850); ctx.closePath(); ctx.fill(); ctx.restore(); });
+    [[470, 700, 17], [860, 640, 20], [840, 900, 18]].forEach(([x, y, r]) => { X(tl, td => { ctx.save(); ctx.globalAlpha = .3 * L.prog(td, tl, tl + .2); ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(x + r * 1.8, y, r * 2, r * .7, 0, 0, 6.3); ctx.fill(); ctx.restore(); }); bump(tl, x, y, r, { a0: -1, a1: 1 }); });
+    pre(() => { rect(-2, .1, x0, y0, w, h, { w: 8 }); poly(-2, [[150, 748], [218, 748], [280, 712], [280, 858], [218, 822], [150, 822]], '#a9a498'); S(-2, -1.9, [[150, 748], [218, 748], [280, 712], [280, 858], [218, 822], [150, 822], [150, 748]], { w: 8, smooth: false }); S(-2, -1.9, [[218, 748], [218, 822]], { w: 6, smooth: false }); });
+    const rh = wt('L05', 'run'); sprite(-1, HAND, td => ({ x: mix(td, rh - .1, tl + .2, 470, 700), y: 752 + Math.sin((td - rh) * 2.2) * 24, r: .06 })); EV.push({ t: rh, d: 1.4, kind: 'stroke', x: .5, col: 'k' });
+    Wr(tl - .15, 'in side light', 150, 1202, { size: 88, cps: 26 }); hl(tl + .15, .35, 232, 1174, 394, 84);
+    Wr(tb - .1, 'before the paint goes on', 150, 1306, { size: 70, cps: 26 });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 124, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 780, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    sprite(-1, BLADE, () => ({ x: 540, y: 580, r: Math.PI / 2 }));
+    ghost(() => S(tb - .15, tb + .4, q([[-200, -290], [200, -290], [200, 310], [0, 190], [-200, 310], [-200, -290]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'painting') - .5, 'before the painting', 540, 1218, { size: 84, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+
+window.ready = boot(build);
+</script></body></html>
