@@ -1,0 +1,178 @@
+[
+ {
+  "type": "paper_slide",
+  "t": 0.606,
+  "gain": 1.0
+ },
+ {
+  "type": "slam",
+  "t": 1.156,
+  "gain": 1.0
+ },
+ {
+  "type": "marker",
+  "t": 4.016,
+  "gain": 1.0
+ },
+ {
+  "type": "whoosh",
+  "t": 4.667,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 4.777,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 5.047,
+  "gain": 0.8
+ },
+ {
+  "type": "tab",
+  "t": 7.588,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 7.788,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 7.988,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 8.188,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 8.388,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 8.588,
+  "gain": 0.7
+ },
+ {
+  "type": "whoosh",
+  "t": 9.367,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 9.653,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 9.923,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 10.922,
+  "gain": 0.8,
+  "dur": 0.6
+ },
+ {
+  "type": "marker",
+  "t": 12.544,
+  "gain": 0.9
+ },
+ {
+  "type": "whoosh",
+  "t": 13.267,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 13.593,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 13.863,
+  "gain": 0.8
+ },
+ {
+  "type": "tape",
+  "t": 15.218,
+  "gain": 1.0
+ },
+ {
+  "type": "tick",
+  "t": 15.468,
+  "gain": 1
+ },
+ {
+  "type": "tick",
+  "t": 16.242,
+  "gain": 1
+ },
+ {
+  "type": "whoosh",
+  "t": 17.033,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 17.209,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 17.459,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 17.609,
+  "gain": 0.8
+ },
+ {
+  "type": "tick",
+  "t": 18.85,
+  "gain": 0.9
+ },
+ {
+  "type": "tick",
+  "t": 19.1,
+  "gain": 0.9
+ },
+ {
+  "type": "tick",
+  "t": 19.35,
+  "gain": 0.9
+ },
+ {
+  "type": "slide",
+  "t": 19.548,
+  "gain": 0.8
+ },
+ {
+  "type": "tick",
+  "t": 19.6,
+  "gain": 0.9
+ },
+ {
+  "type": "whoosh",
+  "t": 20.433,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 20.613,
+  "gain": 0.7
+ },
+ {
+  "type": "bookmark",
+  "t": 21.113,
+  "gain": 1.0
+ }
+]

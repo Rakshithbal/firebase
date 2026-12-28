@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.62,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.577,
+   "vo": "One small word in your quote can change the final bill: \"approx\"."
+  },
+  {
+   "id": 2,
+   "start": 4.927,
+   "end": 9.403,
+   "vo": "When quantities say approximate, the bill follows what's actually used."
+  },
+  {
+   "id": 3,
+   "start": 9.803,
+   "end": 13.293,
+   "vo": "Ask how each quantity was worked out, and from which drawing."
+  },
+  {
+   "id": 4,
+   "start": 13.743,
+   "end": 17.059,
+   "vo": "Agree how changes will be measured, and who checks them."
+  },
+  {
+   "id": 5,
+   "start": 17.359,
+   "end": 20.463,
+   "vo": "Your engineer can check the quantities against the drawing."
+  },
+  {
+   "id": 6,
+   "start": 20.963,
+   "end": 22.822,
+   "vo": "Save this before you sign a quote."
+  }
+ ]
+}
