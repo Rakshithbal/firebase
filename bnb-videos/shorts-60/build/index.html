@@ -745,7 +745,7 @@ Object.assign(SCENES,{
   F02(u,d){ kick('F02'); const t1=cue('F02','nothing'), t2=cue('F02','this'); edHead(['Even the brick','*got it.*'],[-1,t2-0.1],u);
     const tap=Math.abs(Math.sin(clamp(prog(u,t1-0.2,t1+0.8))*Math.PI*3)); shadowAt(540,1290,200);
     brick(540,1150,2.2,{look:[0,-1],waveR:tap,glasses:clamp(prog(u,t2+0.3,t2+0.6))}); bulb(540,830,prog(u,t2-0.1,t2+0.35)); },
-  F03(u,d){ kick('F03'); const c1=cue('F03','small'), c2=cue('F03','long'); edHead(['Small check.','*Long story.*'],[c1-0.1,c2-0.1],u);
+  F03(u,d){ kick('F03'); const c1=cue('F03','small'), c2=cue('F03','long'); edHead(['Small check.','*Long story.*'],[-1,c2-0.1],u);
     const sh=lerp(0.4,1,eo(prog(u,c1,c1+0.3))), lo=eo(prog(u,c2,c2+0.5)), back=eo(prog(u,cue('F03','choice'),cue('F03','choice')+0.3));
     const L=back>0?lerp(Math.max(160*sh,640*lo),0,back):Math.max(160*sh,640*lo);
     shadowAt(200,1110,90); tape(200,1040,1.2,{blade:L/1.2,bladeColor:lo>0.05?C.chalk:C.orange,look:[1,0]});
