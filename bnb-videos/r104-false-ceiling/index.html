@@ -1,0 +1,350 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R104 · "Draw the lights before the false ceiling goes up" (series: Finish Line). No sizes, drops, wattages or counts are shown.
+// BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
+// one orange (#EF4B06) idea per scene, ONE slam (s1, the orange DRAW THE LIGHTS tag on "lights").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+
+
+// ---------- section / plan kit (local) ----------
+const G=(a,f)=>{ if(a<=0) return; ctx.save(); ctx.globalAlpha*=clamp(a); f(); ctx.restore(); };   // group with alpha
+const at=(t,w,d=0.35,lead=0.1)=>prog(t,w-lead,w-lead+d);                                            // cue progress
+function poly(pts,fill,stroke,lw=3,dash=null,close=true){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); if(close) ctx.closePath(); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function box(x,y,w,h,fill,stroke,lw=3,dash=null){ poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw,dash); }
+function masonry(x,y,w,h,course=26){ box(x,y,w,h,C.ground2,null); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); const o=k%2? w*0.36 : w*0.68; ctx.moveTo(x+o,yy); ctx.lineTo(x+o,yy+course); } ctx.stroke(); ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function concrete(x,y,w,h,seed=5){ box(x,y,w,h,'#5c6c80',null); const r=rng(seed); ctx.save(); ctx.fillStyle='rgba(238,243,250,0.42)'; const n=w*h/520; for(let i=0;i<n;i++){ const a=x+6+r()*(w-12), b=y+5+r()*(h-10), s=1.5+r()*3; ctx.beginPath(); ctx.moveTo(a,b-s); ctx.lineTo(a+s,b+s); ctx.lineTo(a-s,b+s); ctx.fill(); } ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function sheet(x,y,w,h,title,a=1,fold=44){ G(a,()=>{ poly([[x,y],[x+w-fold,y],[x+w,y+fold],[x+w,y+h],[x,y+h]],'#12304f',C.chalk,4); poly([[x+w-fold,y],[x+w-fold,y+fold],[x+w,y+fold]],C.ground2,C.chalk,3); if(title) mono(title,x+26,y+44,22,C.chalk,'left',1,600); }); }
+function qmark(x,y,size,color,a=1){ txt('?',x,y,`italic 600 ${size}px ${SERIF}`,color,'center',0,a); }
+// label on a textured ground: navy halo behind the letters
+function lab(s,x,y,size=22,color=C.chalk,a=1){ G(a,()=>{ ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; ctx.textAlign='center'; ctx.lineJoin='round'; ctx.strokeStyle='#163655'; ctx.lineWidth=12; ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); }); }
+function bookmark(t,x,y,a0){ const ts=W('L06','save'), p=eo(prog(t,ts-0.1,ts+0.35)); if(p<=0) return; G(p,()=>{ ctx.translate(x,y); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); poly([[-66,-100],[66,-100],[66,100],[0,54],[-66,100]],C.point,null); }); }
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L06').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, T.total];
+// ---------- R104 drawings ----------
+const TOPIC='FALSE CEILING';
+window.BRK={L02:[6],L03:[6],L04:[7],L05:[5]};
+const SLAM = W('L01','lights')+0.04;
+const OR=a=>`rgba(239,75,6,${a})`, STEEL='#aebccb', BOARD='#d3dce6';
+function dot(x,y,r,fill,stroke=C.ground,lw=4){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } ctx.restore(); }
+function rr(x,y,w,h,r,fill,stroke,lw=3){ ctx.save(); ctx.beginPath(); ctx.roundRect(x,y,w,h,r); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } ctx.restore(); }
+// room shell in section: RCC slab on two walls, tiled floor
+function shell(ys,hs,yf){ box(104,ys+hs,872,yf-ys-hs,'rgba(143,179,218,0.09)',null); masonry(60,ys+hs,44,yf-ys-hs); masonry(976,ys+hs,44,yf-ys-hs); concrete(60,ys,960,hs,7);
+  box(60,yf,960,1346-yf,C.ground2,C.chalk,4); for(let x=168;x<1000;x+=108) line([[x,yf],[x,1346]],C.chalk3,2); }
+// metal grid: hangers fixed to the slab, main channel, cross channels seen end-on
+function grid(ys,yc,xs,x0=104,x1=976){ for(const x of xs){ box(x-13,ys,26,9,STEEL,C.chalk,2); line([[x,ys+9],[x,yc]],C.chalk,5); box(x-11,yc-9,22,31,STEEL,C.chalk,2); }
+  box(x0,yc,x1-x0,14,STEEL,C.chalk,2); line([[x0+4,yc+5],[x1-4,yc+5]],C.ground,2);
+  for(let x=x0+34;x<x1-20;x+=80) poly([[x-20,yc+14],[x-11,yc+14],[x-9,yc+24],[x+9,yc+24],[x+11,yc+14],[x+20,yc+14],[x+14,yc+31],[x-14,yc+31]],'#8595a8',C.chalk,2); }
+function board(x0,x1,y,h=18){ box(x0,y,x1-x0,h,BOARD,C.chalk,3); line([[x0+6,y+h/2],[x1-6,y+h/2]],'rgba(11,33,57,0.28)',3); }
+// board lifter: tripod base on castors, telescopic mast, cradle with the board resting on it
+function lifter(x,yt,yf,hw=120,cs=1){ const y=yt+8; for(const k of [-1,1]){ line([[x,yf-70],[x+k*84,yf-18]],C.chalk,9); dot(x+k*84,yf-10,9,STEEL,C.chalk,3); }
+  box(x-6,y+16,12,yf-90-y-16,STEEL,C.chalk,2); box(x-13,Math.max(y+40,yf-210),26,yf-14-Math.max(y+40,yf-210),'#8595a8',C.chalk,3); dot(x+cs*25,yf-100,12,null,C.chalk,4); line([[x+cs*25,yf-100],[x+cs*43,yf-118]],C.chalk,5);
+  line([[x-hw,y],[x+hw,y]],C.chalk,8); line([[x-hw*.55,y],[x,y+34],[x+hw*.55,y]],C.chalk,5); }
+function door(x,y,w,h){ box(x,y,w,h,C.ink,C.chalk,4); box(x+14,y+18,w-28,h*.36,null,C.chalk3,2); box(x+14,y+h*.5,w-28,h*.4,null,C.chalk3,2); dot(x+w-16,y+h*.5,5,C.chalk,null); }
+// recessed light: can above the ceiling line y, bezel under it
+function downlight(x,y,h,col,a=1){ G(a,()=>{ rr(x-24,y-26,48,26+h,5,col,C.chalk,3); box(x-34,y+h,68,7,col,C.chalk,2); }); }
+function beam(x,y,h,w,a=1){ G(a,()=>{ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,OR(.42)); g.addColorStop(1,OR(0)); poly([[x-26,y],[x+26,y],[x+w,y+h],[x-w,y+h]],g,null); }); }
+
+// s1 — HOOK. Section: slab, hangers, metal grid; one side boarded, the next board is being lifted, no light marked. On "lights" the orange tag slams and the light points appear.
+S('s1',B[0],B[1],t=>{
+  kicker('Before it goes up',t,-0.4);
+  headline([['Lights |',false],['first.',true]],t,-0.7,116,110,476,'600');
+  const yb=862, LX=[250,540,830], sp=eo(prog(t,SLAM-0.05,SLAM+0.12));
+  shell(640,64,1306);
+  door(150,1090,120,216); box(330,1100,170,120,C.ink,C.chalk2,4); line([[415,1100],[415,1220]],C.chalk2,4); box(320,1220,190,10,STEEL,C.chalk2,2);
+  grid(704,yb-31,[170,395,620,900]);
+  mono('METAL GRID',508,790,22,C.chalk2,'center',1,600);
+  board(104,440,yb);
+  // the next board is cranked up, then waits: nobody has drawn the lights yet
+  const up=eio(prog(t,0,W('L01','draw')+.1)), y=lerp(1150,1040,up)+ (sp>0? 34*sp:0);
+  lifter(700,y+18,1306,150); board(520,880,y);
+  LX.forEach((x,i)=>{ const p=eo(prog(t,SLAM+.02+i*.07,SLAM+.2+i*.07)); if(p>0){ beam(x,yb+26,i?118:100,66,p); downlight(x,yb,18,C.point,p); } else { G(.55+.25*Math.sin(t*6+i),()=>qmark(x,yb+92,66,C.chalk2)); } });
+  tagBox('DRAW THE LIGHTS',316,1024,C.point,C.chalk,32,prog(t,SLAM-0.04,SLAM+0.18));
+});
+
+// s2 — L02. Section: wiring clipped to the slab, light holes cut in the waiting boards, the fan hook cast in the slab. Only then are the boards cranked up and closed.
+S('s2',B[1],B[2],t=>{
+  kicker('Above the boards',t,B[1]+0.1);
+  headline([['All this |',false],['goes in first.',true]],t,B[1]+0.12,96,96);
+  const yS=632,hS=66,yc=868,yb=yc+31, tw=W('L02','wiring'),th=W('L02','holes'),tl=W('L02','light'),tf=W('L02','fan'),tb=W('L02','boards'),tc=W('L02','closed');
+  const pw=eio(prog(t,tw-.15,tw+.6)), ph=eo(at(t,tl)), pf=eo(at(t,tf));
+  shell(yS,hS,1306); box(462,1140,156,104,C.ink,C.chalk2,4); line([[540,1140],[540,1244]],C.chalk2,4); box(452,1244,176,10,STEEL,C.chalk2,2);
+  grid(yS+hS,yc,[144,410,724,936]);
+  const sl=yS+hS;
+  // wiring: conduit along the slab, a drop to every light point
+  const cy=sl+24, drops=[200,880];
+  const wire=(col,lw,p)=>{ line([[104,cy],[976,cy]],col,lw,p); drops.forEach((x,i)=>{ const q=prog(p,(x-104)/872*.8,(x-104)/872*.8+.2); line([[x,cy],[x,cy+50],[x-16,cy+78],[x+12,cy+104],[x,cy+128]],col,lw*.7,q); }); };
+  G(.5,()=>wire(C.chalk2,8,1)); wire(C.point,11,pw);
+  for(const x of [270,350,460,640,770,822]) box(x-7,cy-12,14,20,STEEL,C.chalk,2);
+  drops.forEach((x,i)=>rr(x-19,cy-15,38,30,5,C.ground2,pw>.15+i*.7?C.point:C.chalk2,4));
+  // fan hook: a bent bar inside the slab, its loop hanging below; the rod is hung from it
+  G(lerp(.5,1,pf),()=>{ for(const [k,g] of [['#1d3f63',19],[pf>0?C.point:C.chalk2,9]]){ if(g>9){ ctx.save(); ctx.strokeStyle=k; ctx.lineWidth=g; ctx.beginPath(); ctx.moveTo(540,sl+6); ctx.lineTo(540,sl+22); ctx.arc(540,sl+44,22,-1.57,2.7); ctx.stroke(); ctx.restore(); continue; } line([[470,sl-26],[540,sl-26],[540,sl+22]],k,9); line([[540,sl-26],[610,sl-26]],k,9); ctx.save(); ctx.strokeStyle=k; ctx.lineWidth=9; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(540,sl+44,22,-1.57,2.7); ctx.stroke(); ctx.restore(); } });
+  // boards wait on the lifters with their holes cut, then go up
+  const up=eio(prog(t,tb-.35,tc+.12)), y=lerp(1112,yb,up);
+  for(const x of [330,750]) lifter(x,y+18,1306,85,x<540?1:-1);
+  const pieces=[[104,166],[234,524],[556,846],[914,976]]; pieces.forEach(([a,b])=>board(a,b,y));
+  drops.forEach(x=>{ G(lerp(.45,1,ph),()=>{ const c=ph>0?C.point:C.chalk2; box(x-34,y,68,18,OR(ph>0?.25:0),null); line([[x-34,y-8],[x-34,y+26]],c,7); line([[x+34,y-8],[x+34,y+26]],c,7); }); });
+  // after closing: light in its hole, fan on its rod
+  const z=eo(prog(t,tc+.02,tc+.32));
+  const rodE=lerp(sl+66,yb+70,eo(prog(t,tc-.1,tc+.2))); if(t>tc-.1){ line([[540,sl+62],[540,rodE]],C.chalk,9); }
+  if(z>0){ drops.forEach(x=>{ G(z,()=>{ line([[x,cy+128],[x-6,cy+146],[x,yb-12]],C.point,7.7); box(x-34,yb+18,68,8,C.chalk,C.chalk,2); rr(x-22,yb-14,44,32,4,STEEL,C.chalk,3); }); });
+    G(z,()=>{ poly([[518,yb+18],[562,yb+18],[552,yb+38],[528,yb+38]],STEEL,C.chalk,3); rr(500,yb+70,80,34,14,STEEL,C.chalk,3); for(const k of [-1,1]) poly([[540+k*40,yb+82],[540+k*166,yb+76],[540+k*166,yb+92],[540+k*40,yb+94]],BOARD,C.chalk,3); }); }
+  lab('WIRING',312,cy+66,22,C.chalk,lerp(.45,1,eo(at(t,tw,.3,.15))));
+  G(lerp(.45,1,pf),()=>{ lab('FAN HOOK',638,cy+66,22,C.chalk); });
+  G(lerp(.45,1,ph),()=>drops.forEach(x=>lab('LIGHT HOLE',x,y+62,22,C.chalk)));
+});
+
+// s3 — L03. The finished ceiling from below, and the same spot in section. One light moves: a new hole is cut, the old one is patched.
+S('s3',B[2],B[3],t=>{
+  kicker('After it is closed',t,B[2]+0.1);
+  headline([['One light moves. |',false],['Cut, then patch.',true]],t,B[2]+0.12,96,96);
+  const tm=W('L03','moving'), tc=W('L03','cutting'), tp=W('L03','patching'), te=W('L03','ceiling'), XA=350,XB=720,Y=842;
+  const mv=eio(prog(t,tm+.05,W('L03','can')+.1)), cut=prog(t,tc-.15,tc+.42), drop=eo(prog(t,tc+.42,tc+.62)), pt=eo(prog(t,tp-.05,tp+.35)), sm=eio(prog(t,tp+.3,te+.35));
+  // ceiling seen from below
+  box(60,650,960,356,'#33506e',C.chalk,4); ctx.save(); ctx.beginPath(); ctx.rect(62,652,956,352); ctx.clip(); const r=rng(31); ctx.fillStyle='rgba(238,243,250,0.13)'; for(let i=0;i<420;i++){ ctx.beginPath(); ctx.arc(62+r()*956,652+r()*352,1+r()*2,0,7); ctx.fill(); } ctx.restore();
+  box(82,672,916,312,null,C.chalk3,2); mono('CEILING, SEEN FROM BELOW',106,722,22,C.chalk,'left',1,600);
+  const lamp=(x,y,a=1)=>G(a,()=>{ dot(x,y,50,'rgba(238,243,250,0.16)',null); dot(x,y,37,STEEL,C.chalk,4); dot(x,y,25,'#f3f6fa',C.ground,3); });
+  lamp(150,Y); lamp(930,Y);
+  const hole=(x,y,rad=37)=>{ dot(x,y,rad,C.ink,C.chalk,4); line([[x-18,y-14],[x+6,y+2],[x-4,y+16]],C.chalk2,4); };
+  if(mv>0.02) hole(XA,Y);
+  // path
+  if(mv>0) { line([[XA+76,Y],[lerp(XA+76,XB-56,mv),Y]],C.chalk,4,1,[16,12]); if(mv>.9) arrow(XB-74,Y,XB-54,Y,C.chalk,4,1); }
+  // new hole being cut: orange saw line runs round
+  if(cut>0){ dot(XB,Y,42,OR(.22),null); ctx.save(); ctx.strokeStyle=C.point; ctx.lineWidth=9; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(XB,Y,42,-1.57,-1.57+6.283*cut); ctx.stroke(); ctx.restore();
+    if(cut>=1&&drop<1) dot(XB,Y,37,C.ink,C.point,6);
+    if(cut<1){ const a=-1.57+6.283*cut; ctx.save(); ctx.translate(XB+42*Math.cos(a),Y+42*Math.sin(a)); ctx.rotate(.5+Math.sin(t*50)*.05); poly([[-6,0],[6,0],[9,-74],[-9,-74]],STEEL,C.chalk,3); rr(-15,-150,30,78,10,C.ground2,C.chalk,4); ctx.restore(); } }
+  const lx=lerp(XA,XB,mv); if(drop<=0) lamp(lx,Y,cut>0?.35:1); else { lamp(XB,Y,drop); ctx.save(); ctx.strokeStyle=C.point; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(XB,Y,47,0,7); ctx.stroke(); ctx.restore(); }
+  // patch over the old hole, screws, then filler dragged across with a blade
+  if(pt>0) G(pt,()=>{ const k=lerp(1.35,1,pt); ctx.save(); ctx.translate(XA,Y); ctx.scale(k,k); box(-62,-62,124,124,'#33506e',C.point,7); hatch(-62,-62,124,124,OR(.5),18,1,3); for(const [a,b] of [[-46,-46],[46,-46],[46,46],[-46,46]]) dot(a,b,6,C.chalk,C.ground,2); ctx.restore(); });
+  if(sm>0){ const w=170*sm; G(.8,()=>rr(XA-85,Y-34,w,68,22,'#c3cedb',null)); ctx.save(); ctx.translate(XA-85+w,Y); poly([[-4,-48],[10,-48],[10,48],[-4,48]],STEEL,C.chalk,3); poly([[10,-20],[44,-9],[44,9],[10,20]],STEEL,C.chalk,3); rr(44,-13,64,26,9,C.ground2,C.chalk,4); ctx.restore(); }
+  G(at(t,tc,.3),()=>mono('NEW HOLE',XB,944,24,C.chalk,'center',1,600)); G(at(t,tp,.3),()=>mono('PATCH',XA,944,24,C.chalk,'center',1,600));
+  // the same place in section
+  concrete(60,1040,960,44,9); grid(1084,1168,[100,250,535,820,985],60,1020); const yb=1199;
+  line([[60,1104],[1020,1104]],C.chalk2,6); 
+  const cutB=cut>=1, segs=cutB?[[60,120],[180,XA-30],[XA+30,XB-30],[XB+30,900],[960,1020]]:[[60,120],[180,XA-30],[XA+30,900],[960,1020]]; segs.forEach(([a,b])=>board(a,b,yb));
+  const can=(x,y=0,a=1)=>G(a,()=>{ line([[x,1104],[x-9,1130],[x+7,1150],[x,1172+y]],C.chalk2,5); rr(x-22,1170+y,44,47,4,STEEL,C.chalk,3); box(x-34,yb+18+y,68,8,C.chalk,C.chalk,2); });
+  can(150); can(930); if(mv<.05) can(XA); if(drop>0) can(XB,(1-drop)*46,drop);
+  if(mv>.05&&pt<=0){ line([[XA,1104],[XA-9,1130],[XA+7,1150],[XA,1168]],C.chalk2,5); }
+  if(cut>0&&cut<1) { line([[XB-30,yb-4],[XB-30,yb+24]],C.point,7); line([[XB+30,yb-4],[XB+30,yb+24]],C.point,7,cut); }
+  if(cutB){ line([[XB-32,yb-3],[XB-32,yb+21]],C.point,7); line([[XB+32,yb-3],[XB+32,yb+21]],C.point,7); }
+  // backing piece above, plug in the hole
+  if(pt>0) G(pt,()=>{ box(XA-58,yb-12+(1-pt)*-14,116,11,STEEL,C.chalk,2); box(XA-29,yb+(1-pt)*30,58,18,C.point,C.chalk,3); });
+  // gypsum dust falls from the saw and settles on the floor
+  const dr=rng(8); if(cut>0) for(let i=0;i<46;i++){ const t0=tc-.12+dr()*.55, x0=XB+(dr()-.5)*70, v=dr(), rest=1326-v*v*10*(1-Math.abs(x0-XB)/60), d=t-t0; if(d<0) {dr();continue;} const y=Math.min(rest,yb+22+ 60*d+ 520*d*d); dot(x0+(dr()-.5)*30*Math.min(1,d*2),y,2+v*2.4,C.chalk2,null); }
+  box(60,1328,960,18,C.ground2,C.chalk,3); for(let x=168;x<1000;x+=108) line([[x,1328],[x,1346]],C.chalk3,2);
+  mono('SAME SPOT, CUT THROUGH',84,1294,20,C.chalk2,'left',1,600);
+});
+
+// ---- reflected ceiling plan, 950 x 590 units ----
+function symLight(x,y,r,col){ dot(x,y,r,C.ground,col,4); line([[x-r,y],[x+r,y]],col,3); line([[x,y-r],[x,y+r]],col,3); }
+function symFan(x,y,r,col,ang=0){ dot(x,y,r,null,col,2.5); for(let k=0;k<3;k++){ const a=ang+k*2.0944-1.57; ctx.save(); ctx.translate(x,y); ctx.rotate(a); poly([[7,-5],[r-5,-10],[r-3,9],[7,5]],col,null); ctx.restore(); } dot(x,y,9,C.ground,col,4); }
+function symVent(x,y,w,h,col){ box(x-w/2,y-h/2,w,h,C.ground,col,4); if(w>h) for(let k=1;k<6;k++) line([[x-w/2+w*k/6-5,y+h/2-5],[x-w/2+w*k/6+5,y-h/2+5]],col,3); else for(let k=1;k<6;k++) line([[x-w/2+5,y-h/2+h*k/6+5],[x+w/2-5,y-h/2+h*k/6-5]],col,3); }
+const RM={ living:{r:[18,18,500,554],n:'LIVING',at:[268,420],L:[[110,120],[426,120],[110,438],[426,438]],F:[[268,280,66]],V:[[268,46,150,30]]},
+  bed:{r:[532,18,400,300],n:'BEDROOM',at:[732,246],L:[[640,80],[824,80],[640,272],[824,272]],F:[[732,146,58]],V:[[906,170,28,120]]},
+  kit:{r:[532,332,400,240],n:'KITCHEN',at:[732,506],L:[[620,410],[732,410],[844,410]],F:[],V:[]} };
+// lit(room,type,i) -> 0..1; walls are always drawn
+function rcp(lit,o={}){ const W0=C.chalk; ctx.save();
+  for(const k in RM){ const [x,y,w,h]=RM[k].r; box(x,y,w,h,`rgba(143,179,218,${lerp(.10,.22,o.hl?o.hl(k):0)})`,null); box(x+14,y+14,w-28,h-28,null,C.chalk4,2,[8,8]); }
+  // walls: outer, partition, cross wall, with door and window gaps
+  const wall=(x,y,w,h)=>{ box(x,y,w,h,'#5c6c80',null); hatch(x,y,w,h,'rgba(238,243,250,0.35)',9); box(x,y,w,h,null,W0,3); };
+  wall(0,0,950,18); wall(0,572,120,18); wall(230,572,720,18); wall(0,18,18,554); wall(932,18,18,554); wall(518,18,14,192); wall(518,296,14,120); wall(518,500,14,72); wall(532,318,400,14);
+  const win=(x,y,w,h)=>{ box(x,y,w,h,C.ground,W0,3); w>h?line([[x,y+h/2],[x+w,y+h/2]],W0,2):line([[x+w/2,y],[x+w/2,y+h]],W0,2); };
+  win(160,0,220,18); win(650,0,160,18); win(0,200,18,170); win(932,400,18,110);
+  // doors (drawn faint: they are below the ceiling)
+  const dr=(hx,hy,r,a0,a1)=>{ ctx.save(); ctx.strokeStyle=C.chalk3; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(hx,hy); ctx.arc(hx,hy,r,a0,a1); ctx.closePath(); ctx.stroke(); ctx.restore(); };
+  dr(120,572,108,-1.5708,0); dr(532,210,84,0,1.5708);
+  for(const k in RM){ const R=RM[k]; const ghost=(f)=>G(o.ghost??.38,()=>f(C.chalk2));
+    const put=(ty,i,f)=>{ const p=lit(k,ty,i); if(p<1) ghost(f); if(p>0){ G(p*1.6,()=>f(o.col||C.point)); } return p; };
+    const pop=(x,y,p)=>{ if(p>0&&p<1&&!o.nopop){ ctx.save(); ctx.globalAlpha*=1-p; ctx.strokeStyle=C.point; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(x,y,20+p*30,0,7); ctx.stroke(); ctx.restore(); } };
+    R.L.forEach(([x,y],i)=>pop(x,y,put('L',i,c=>symLight(x,y,16,c)))); R.F.forEach(([x,y,r],i)=>pop(x,y,put('F',i,c=>symFan(x,y,r,c,o.spin||0)))); R.V.forEach(([x,y,w,h],i)=>put('V',i,c=>symVent(x,y,w,h,c)));
+    if(!o.nonames) mono(R.n,R.at[0],R.at[1]+8,o.ns||24,C.chalk,'center',1,600); }
+  ctx.restore(); }
+
+// s4 — L04. Ceiling plan of three rooms: living first on "light", "fan", "AC vent", then bedroom and kitchen "room by room"; the legend lights with the words.
+S('s4',B[3],B[4],t=>{
+  kicker('Looking up',t,B[3]+0.1);
+  headline([['Mark it on |',false],['a ceiling plan.',true]],t,B[3]+0.12,96,96);
+  const tl=W('L04','light'), tf=W('L04','fan'), tv=W('L04','ac'), tb=W('L04','ceiling'), tr=W('L04','room'), tr2=W('L04','room',1);
+  const lit=(r,ty,i)=>{ const w= r==='living'? {L:tl-.2+i*.1,F:tf,V:tv+.1}[ty] : r==='bed'? tb-.1+({L:i*.1,F:.42,V:.56})[ty] : tr+.12+i*.13; return prog(t,w-.08,w+.32); };
+  const hl=k=>{ const a={living:[B[3]+.1,tb-.15],bed:[tb-.15,tr],kit:[tr,B[4]+1]}[k]; return Math.min(eo(prog(t,a[0],a[0]+.2)),1-prog(t,a[1],a[1]+.2)); };
+  ctx.save(); ctx.translate(65,640); rcp(lit,{hl,spin:prog(t,tf,tf+1.2)*2.0944}); ctx.restore();
+  // legend
+  box(65,1252,950,64,C.ground2,C.chalk3,3); [['LIGHT',tl,130,(c)=>symLight(110,1284,16,c)],['FAN',tf,430,(c)=>symFan(400,1284,24,c)],['AC VENT',tv,740,(c)=>symVent(696,1284,72,26,c)]].forEach(([n,w,x,f])=>{ const p=eo(at(t,w)); G(lerp(.4,1,p),()=>{ f(p>0?C.point:C.chalk2); mono(n,x+ (n==='LIGHT'?14:n==='FAN'?12:14),1293,26,C.chalk,'left',1,600); }); });
+  txt('Sample, for illustration · not a real document',540,1344,`400 20px ${SANS}`,C.chalk2,'center');
+});
+
+// ---- tools ----
+function coil(x,y,r,a=1){ G(a,()=>{ for(let k=0;k<5;k++){ ctx.save(); ctx.strokeStyle=k%2?STEEL:C.chalk; ctx.lineWidth=6; ctx.beginPath(); ctx.ellipse(x+k*1.5,y-k*2,r-k*8,(r-k*8)*.86,0,0,7); ctx.stroke(); ctx.restore(); } line([[x+r-3,y+10],[x+r+10,y+44],[x+r-22,y+66]],C.chalk,6); for(const an of [-2.3,-.6]){ ctx.save(); ctx.translate(x+Math.cos(an)*(r-14),y+Math.sin(an)*(r-14)*.86); ctx.rotate(an); box(-26,-8,52,16,C.ground2,C.chalk,3); ctx.restore(); } }); }
+function tester(x,y,L){ ctx.save(); ctx.translate(x,y); box(-4,0,8,L*.46,STEEL,C.chalk,2); poly([[-7,L*.46],[7,L*.46],[4,L*.54],[-4,L*.54]],STEEL,C.chalk,2); rr(-15,-L*.44,30,L*.46,9,C.ground2,C.chalk,4); rr(-7,-L*.36,14,L*.28,5,'rgba(238,243,250,0.35)',C.chalk2,2); box(-8,-L*.49,16,L*.05,STEEL,C.chalk,2); ctx.restore(); }
+function pliers(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); for(const k of [-1,1]){ ctx.save(); ctx.scale(k,1); ctx.lineCap='round'; ctx.strokeStyle=C.chalk; ctx.lineWidth=26; ctx.beginPath(); ctx.moveTo(6,8); ctx.bezierCurveTo(46,50,50,90,30,150); ctx.stroke(); ctx.strokeStyle='#3a5a7d'; ctx.lineWidth=17; ctx.stroke(); poly([[1,-86],[16,-80],[26,-20],[20,10],[1,14]],STEEL,C.chalk,4); ctx.restore(); } line([[0,-84],[0,-28]],C.ground,4); dot(0,0,12,STEEL,C.chalk,4); ctx.restore(); }
+function driver(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); poly([[-26,8],[22,8],[34,104],[-16,104]],'#3a5a7d',C.chalk,5); rr(-34,102,82,32,7,STEEL,C.chalk,5); rr(-60,-40,122,52,14,C.ground2,C.chalk,5); poly([[-60,-32],[-92,-22],[-92,-4],[-60,4]],STEEL,C.chalk,5); box(-126,-17,34,8,STEEL,C.chalk,3); line([[-36,14],[-44,36]],C.chalk,8); for(const k of [18,32,46]) line([[k,-26],[k,-2]],C.chalk3,4); ctx.restore(); }
+function channelBar(x,y,w){ box(x,y,w,13,STEEL,C.chalk,3); poly([[x,y],[x+14,y-13],[x+w+14,y-13],[x+w,y]],'#8595a8',C.chalk,3); poly([[x+w,y],[x+w+14,y-13],[x+w+14,y],[x+w,y+13]],'#6d7e92',C.chalk,3); for(let k=20;k<w-8;k+=30) dot(x+k+7,y-6,3,C.ground,null); }
+function squig(x,y,w,p,col){ const pts=[]; for(let i=0;i<=46;i++){ const u=i/46; pts.push([x+u*w,y-Math.sin(u*19)*15*(1-.55*u)-Math.sin(u*7)*5]); } line(pts,col,5,p); }
+
+// s5 — L05. One plan on the site table, the electrician's tools on one side, the ceiling contractor's on the other; both sign the same plan.
+S('s5',B[4],B[5],t=>{
+  kicker('Before the first board',t,B[4]+0.1);
+  headline([['Two trades. |',false],['One plan.',true]],t,B[4]+0.12,96,96);
+  const tA=W('L05','agree'), te=W('L05','electrician'), tc=W('L05','ceiling'), tk=W('L05','contractor'), tt=W('L05','together');
+  const pe=eo(at(t,te)), pc=eo(at(t,tc)), pt=eo(at(t,tt));
+  // table top
+  box(60,650,960,664,'rgba(143,179,218,0.10)',C.chalk3,3); for(let y=783;y<1300;y+=133) line([[62,y],[1018,y]],C.chalk4,3); for(const [x,y] of [[250,650],[840,783],[150,1049],[930,1182]]) line([[x,y],[x,y+(y>1150?132:133)]],C.chalk4,3); box(60,1314,960,28,C.ground2,C.chalk,4);
+  // the plan
+  poly([[312,684],[796,684],[796,1282],[312,1282]],C.ink,null); sheet(300,672,480,598,'CEILING PLAN',1,36); txt('Sample, for illustration · not a real document',326,744,`400 20px ${SANS}`,C.chalk2);
+  ctx.save(); ctx.translate(326,768); ctx.scale(.4505,.4505*1.12); rcp(()=>1,{nonames:true,col:C.chalk,nopop:true}); ctx.restore();
+  symLight(342,1096,11,C.chalk); mono('LIGHT',362,1103,20,C.chalk2,'left',1,600); G(1,()=>{ ctx.translate(484,1096); ctx.scale(.4,.4); symFan(0,0,42,C.chalk); }); mono('FAN',508,1103,20,C.chalk2,'left',1,600); G(1,()=>{ ctx.translate(612,1096); ctx.scale(.55,.55); symVent(0,0,76,32,C.chalk); }); mono('AC VENT',642,1103,20,C.chalk2,'left',1,600);
+  const sg=[[326,te+.2,'ELECTRICIAN'],[556,tk,'CONTRACTOR']]; sg.forEach(([x,w,n])=>{ line([[x,1188],[x+198,1188]],C.chalk2,3); mono(n,x,1220,20,C.chalk2,'left',1,600); squig(x+8,1168,130,eio(prog(t,w,w+.45)),C.chalk); });
+  sg.forEach(([x],i)=>check(x+172,1160,38,C.point,8,eo(prog(t,tt-.1+i*.14,tt+.16+i*.14))));
+  if(pt>0) G(pt,()=>poly([[300,672],[744,672],[780,708],[780,1270],[300,1270]],null,C.point,8));
+  // electrician's side
+  const sl=(1-pe)*-26; G(lerp(.45,1,pe),()=>{ ctx.translate(sl*0,0); coil(180,790,70); ctx.save(); ctx.translate(112,1020); ctx.rotate(-.16); tester(0,0,210); ctx.restore(); pliers(212,1000,.92); mono('ELECTRICIAN',180,1224,20,C.chalk,'center',1,600); });
+  // ceiling contractor's side: driver, channels, a cut of board
+  G(lerp(.45,1,pc),()=>{ driver(918,756,.86); channelBar(812,946,176); channelBar(824,986,176); poly([[816,1048],[996,1036],[1002,1132],[822,1146]],BOARD,C.chalk,4); poly([[822,1146],[1002,1132],[1002,1144],[822,1158]],'#8595a8',C.chalk,3); for(const [x,y] of [[840,1066],[974,1056],[844,1124],[978,1114]]) dot(x,y,5,C.ground,null); mono('CEILING',904,1224,20,C.chalk,'center',1,600); mono('CONTRACTOR',904,1252,20,C.chalk,'center',1,600); });
+});
+
+// s6 — save card on the ceiling plan
+S('s6',B[5],B[6],t=>{
+  headline([['Save this before the |',false],['ceiling starts.',true]],t,B[5]+0.1,100,106,470);
+  const a=eo(prog(t,B[5],B[5]+0.3)); G(a*.5,()=>{ ctx.translate(65,668); rcp(()=>1,{nonames:true,col:C.chalk,nopop:true,spin:t*.5}); });
+  bookmark(t,540,962);
+  G(a,()=>txt('Education only. Check with your electrician and ceiling contractor.',540,1322,`400 28px ${SANS}`,C.chalk2,'center'));
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono('FINISH LINE',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('FINISH LINE',22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>
