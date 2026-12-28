@@ -1,0 +1,41 @@
+{
+ "total_duration": 26.53,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 2.919,
+   "vo": "No AC now? Plan for one anyway."
+  },
+  {
+   "id": 2,
+   "start": 3.269,
+   "end": 8.149,
+   "vo": "It needs a power point, a pipe hole to the outside, and a drain for the water."
+  },
+  {
+   "id": 3,
+   "start": 8.549,
+   "end": 12.719,
+   "vo": "Plus a spot outside for the outdoor unit, that someone can reach."
+  },
+  {
+   "id": 4,
+   "start": 13.169,
+   "end": 17.178,
+   "vo": "Mark the wall in each bedroom, and leave the sleeve and point ready."
+  },
+  {
+   "id": 5,
+   "start": 17.478,
+   "end": 21.065,
+   "vo": "Tell your electrician and plumber before the walls are plastered."
+  },
+  {
+   "id": 6,
+   "start": 21.565,
+   "end": 23.732,
+   "vo": "Save this before the wiring starts."
+  }
+ ]
+}
