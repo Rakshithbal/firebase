@@ -1,0 +1,197 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R77 Mortar has a clock</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CAPSPLIT = { L02: 6, L05: 5 };
+window.CFG = { series: 'SITE CHECK', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R77 "Mortar has a clock" (Site Check, engineer's-notebook). The single slam: the orange MIX WHAT YOU USE. stamp on "ask".
+// No usable-time, hours or mix ratio is shown: the clock has no numerals and the engineer sets the time.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words; const SPL = (window.CAPSPLIT || {})[line.id];
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (SPL) best = SPL - 1; if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  if (wr.rows.length === 2) for (let m = 760; m > 380; m -= 20) { const q = wrapWords(words, size, m); if (q.rows.length > 2) break; wr = q; } // balance the two rows
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+// ---------- local kit: tinted fills, moving sprites, steel bars, pipes ----------
+const STEEL = '#b9b2a2', PIPE = '#dfe5ee';
+function poly(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + d); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const circ = (cx, cy, rx, ry = rx, n = 40) => L.arcPts(cx, cy, rx, ry, -2.6, 3.72, n);
+// a group of strokes in local coords, moved by tf(td) -> {x, y, r, s}; parts: [pts, w, col, smooth, fillColour]
+function sprite(t0, parts, tf) { const st = parts.map(([p, w, col, sm, f]) => ({ s: new L.Stroke(p, { w, smooth: !!sm, seed: seed++ }), col: col || INK, f, p }));
+  X(t0, (td, b) => { const m = tf(td); ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r || 0); ctx.scale(m.s || 1, m.s || 1);
+    for (const q of st) { if (q.f) { ctx.fillStyle = q.f; q.s.path(ctx, 1, b); ctx.fill(); } if (q.s.o.w) ink(q.s, 1, q.col, b); } ctx.restore(); }); }
+// ribbed steel bar from a to b, revealed along its length; o.ghost shows it faintly before t0
+function bar(t0, d, a, b, o = {}) { const w = o.w || 24, len = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const mk = y => new L.Stroke([[0, y], [len, y]], { w: o.lw || 5, smooth: false, seed: seed++, wob: 1 }), A = mk(-w / 2), B = mk(w / 2);
+  X(o.ghost ? -99 : t0, (td, bo) => { if (o.until && td >= o.until) return; const p = L.eio(L.prog(td, t0, t0 + d)); ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(an);
+    if (p < 1 && o.ghost) { ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068'; ctx.lineWidth = 3; ctx.strokeRect(0, -w / 2, len, w); ctx.globalAlpha = 1; }
+    if (p > 0) { const l = len * p; ctx.fillStyle = o.fill || STEEL; ctx.fillRect(0, -w / 2, l, w); ctx.strokeStyle = 'rgba(27,28,32,.62)'; ctx.lineWidth = o.rw || 3; ctx.lineCap = 'round';
+      const st = o.rib || w * .8; for (let x = st * .6; x < l - st * .4; x += st) { ctx.beginPath(); ctx.moveTo(x - w * .16, w * .34); ctx.lineTo(x + w * .16, -w * .34); ctx.stroke(); }
+      ink(A, p, INK, bo); ink(B, p, INK, bo); ctx.globalAlpha = .88; ctx.strokeStyle = INK; ctx.lineWidth = o.lw || 5; ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(0, w / 2); if (p > .98) { ctx.moveTo(len, -w / 2); ctx.lineTo(len, w / 2); } ctx.stroke(); }
+    ctx.restore(); });
+  if (!o.quiet) EV.push({ t: +t0.toFixed(3), d, kind: 'stroke', x: +(a[0] / W).toFixed(3), col: 'k' }); }
+const MORT = '#a9a294', MORT2 = '#c9bfa6', BRICK = '#d9c3a8', PAN = '#dcd6c8';
+// the iron mortar pan (ghamela): wide shallow bowl; load = heap height 0..1 as a function of time; old = stiff, cracked
+function pan(cx, cy, s, load, o = {}) { const q = (x, y) => [cx + x * s, cy + y * s];
+  const rim = new L.Stroke(circ(0, 0, 200, 34), { w: 9, seed: seed++ }), bowl = new L.Stroke([[-200, 4], [-176, 70], [-120, 116], [0, 128], [120, 116], [176, 70], [200, 4]], { w: 10, seed: seed++ });
+  const H = o.shape || [[-168, 0], [-120, -.62], [-52, -.9], [20, -1], [88, -.78], [138, -.42], [168, 0]];
+  X(o.t0 ?? -99, (td, b) => { const k = load(td); ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+    bowl.path(ctx, 1, b); ctx.fillStyle = PAN; ctx.fill(); rim.path(ctx, 1, b); ctx.fillStyle = '#c4bdac'; ctx.fill(); ink(rim, 1, INK, b);
+    if (k > .02) { const p = L.smooth(H.map(([x, y]) => [x * (.72 + .28 * k), y * 104 * k + 4]), 8); ctx.beginPath(); p.forEach((u, i) => i ? ctx.lineTo(u[0], u[1]) : ctx.moveTo(u[0], u[1])); ctx.bezierCurveTo(110, 30, -110, 30, p[0][0], p[0][1]); ctx.closePath(); ctx.fillStyle = MORT; ctx.fill(); ctx.globalAlpha = .88; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(); ctx.globalAlpha = 1;
+      const g = L.rng(9); ctx.fillStyle = 'rgba(27,28,32,.5)'; for (let i = 0; i < 26 * k; i++) { const x = (g() - .5) * 230 * k, y = -g() * 60 * k + 4; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.3); ctx.fill(); } }
+    ink(bowl, 1, INK, b); ctx.restore(); });
+  [[-1], [1]].forEach(([d]) => pre(() => S((o.t0 ?? -99), (o.t0 ?? -99) + .1, [q(d * 198, 6), q(d * 226, 0), q(d * 232, 26), q(d * 190, 36)], { w: 8 * Math.max(.7, s) }))); }
+const cracks = (t0, cx, cy, s, o = {}) => [[[-90, -34], [-62, -20], [-70, 2], [-44, 16]], [[-10, -92], [-22, -60], [4, -44], [-8, -14], [14, 6]], [[78, -62], [60, -38], [80, -18], [66, 6]]].forEach((p, i) => S(t0 + i * .1, t0 + .2 + i * .1, p.map(([x, y]) => [cx + x * s, cy + y * s]), Object.assign({ w: 7, smooth: false, quiet: i > 0 }, o)));
+// clock without numerals: ha / ma give the hand angles in turns at time td
+function clock(cx, cy, r, ha, ma, o = {}) { poly(-3, circ(cx, cy, r), '#fbf7ec'); pre(() => { S(-3, -2.9, circ(cx, cy, r), { w: 12 }); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, k = i % 3 ? .88 : .8; S(-3, -2.9, [[cx + r * k * Math.sin(a), cy - r * k * Math.cos(a)], [cx + r * .94 * Math.sin(a), cy - r * .94 * Math.cos(a)]], { w: i % 3 ? 5 : 8, smooth: false }); } });
+  if (ha) X(-99, (td, b) => { ctx.save(); ctx.translate(cx, cy); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.globalAlpha = .9; [[ha(td), .5, 13], [ma(td), .74, 8]].forEach(([u, l, w]) => { const a = u * 6.283; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-Math.sin(a) * r * .1, Math.cos(a) * r * .1); ctx.lineTo(Math.sin(a) * r * l, -Math.cos(a) * r * l); ctx.stroke(); }); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0, 0, 13, 0, 6.3); ctx.fill(); ctx.restore(); }); }
+// mason's trowel, blade tip at the origin pointing left-down
+const TROWEL = [[[[0, 0], [86, -58], [170, -22], [120, 40], [0, 0]], 9, INK, false, '#cfccc3'], [[[146, 8], [186, 4], [206, -34]], 11], [[[200, -30], [226, -44], [330, -66], [340, -40], [236, -12], [204, -14], [200, -30]], 8, INK, true, '#cbb088']];
+function brk(t0, x, y, w, h, o = {}) { poly(t0, rectPts(x, y, w, h), o.fill || BRICK); rect(t0, .12, x, y, w, h, Object.assign({ w: 8, quiet: true }, o)); }
+function drip(t0, x, y, s = 1, o = {}) { S(t0, t0 + .12, [[x, y - 24 * s], [x + 13 * s, y + 4 * s], [x, y + 16 * s], [x - 13 * s, y + 4 * s], [x, y - 24 * s]], Object.assign({ w: 7, col: BLUE, quiet: true }, o)); }
+
+function build() {
+  // p1 · L01 HOOK: a pan of mortar and a clock running on. THE SLAM: MIX WHAT YOU USE. on "ask".
+  const p2 = le('L01') + .3;
+  scene(TW(0), () => {
+    const th = wt('L01', 'hours'), tu = wt('L01', 'used'), run = td => L.eio(L.prog(td, .3, tu + .3));
+    Wr(-4, 'Mixed hours ago?', 146, 426, { size: 108, cps: 40 }); EV.pop();
+    clock(796, 668, 150, td => -.14 + .34 * run(td), td => .02 + 4 * run(td));
+    pre(() => ground(-3, 130, 950, 1122));
+    pan(400, 984, 1.02, () => 1);
+    cracks(tu - .5, 400, 968, .95);
+    sprite(-1, TROWEL, td => ({ x: 474, y: 926 + Math.sin(Math.min(td, tu) * 5) * 5, r: -.1, s: .9 }));
+    arrow(th - .1, .5, L.arcPts(796, 668, 186, 186, -2.3, -.5, 24), { w: 8, col: BLUE });
+    Wr(tu - .55, 'still in use?', 170, 690, { size: 72, cps: 24 });
+    stamp(wt('L01', 'ask') + .02, 'MIX WHAT YOU USE.', 540, 1244, { size: 104, rot: -.05 });
+  });
+  // p2 · L02: once it starts to set: water and re-mixing don't bring it back. Orange: the line through FRESH.
+  scene(TW(p2), () => {
+    const ts = wt('L02', 'starts'), tm = wt('L02', 'mixing'), ta = wt('L02', 'again'), tw = wt('L02', 'water'), tn = wt('L02', "doesn't"), tf = wt('L02', 'fresh');
+    heading(p2 + .2, '1', 'Starting to set', le('L02') + .05);
+    pre(() => ground(-3, 130, 950, 1112));
+    // tilted water bucket, mouth down to the right
+    const B = a => a.map(([x, y]) => { const r = 2; return [286 + x * Math.cos(r) - y * Math.sin(r), 640 + x * Math.sin(r) + y * Math.cos(r)]; });
+    pan(500, 974, 1.12, () => 1); cracks(ts - .1, 490, 958, 1.0);
+    sprite(-1, TROWEL, td => { const k = L.prog(td, tm - .1, tm + .1) * (1 - L.prog(td, tn, tn + .2)); return { x: 556 + Math.sin(td * 11) * 34 * k, y: 896 + Math.cos(td * 11) * 8 * k, r: -.05, s: 1.02 }; });
+    Wr(ts, 'going stiff', 610, 740, { size: 72, cps: 24 });
+    ghost(() => { S(tw - .5, tw - .2, B([[-78, -90], [-60, 90], [60, 90], [78, -90]]), { w: 9, smooth: false, col: BLUE }); S(tw - .35, tw - .15, B(circ(0, -90, 78, 22)), { w: 7, col: BLUE, quiet: true }); });
+    [0, 15, -13].forEach((dx, i) => S(tw + i * .05, tw + .3 + i * .05, [[340 + dx * .4, 744], [372 + dx * .8, 772], [392 + dx, 820], [398 + dx, 874]], { w: 8, col: BLUE, quiet: i > 0 }));
+    Wr(tw - .1, '+ water', 470, 610, { size: 76, cps: 22 });
+    Wr(tn, 'fresh again', 540, 1270, { size: 116, cps: 24, align: 'center' });
+    S(tf - .08, tf + .14, [[230, 1236], [540, 1226], [856, 1238]], { col: OR, w: 17 });
+  });
+  // p3 · L03: two mortar joints: one crumbles, one lets go of the brick. Orange: the failed joint.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), ts = wt('L03', 'strength'), tb = wt('L03', 'bond'), tl = wt('L03', 'lose');
+    heading(t0 - .15, '2', 'What goes wrong', le('L03') + .1);
+    const Y = 640, m = Y + 178;
+    pre(() => ground(-3, 130, 960, Y + 462));
+    [[150, 0], [560, 1]].forEach(([x, k]) => { const lift = k ? 40 : 0;
+      brk(-3, x, Y + 268, 380, 186); poly(-3, rectPts(x + 8, m, 364, 88), MORT); pre(() => { S(-3, -2.9, [[x + 8, m + 2], [x, m + 44], [x + 8, m + 86]], { w: 7 }); S(-3, -2.9, [[x + 372, m + 2], [x + 380, m + 44], [x + 372, m + 86]], { w: 7 }); S(-3, -2.9, [[x + 8, m + 1], [x + 372, m]], { w: 7, smooth: false }); });
+      brk(-3, x - 4, Y - 10 - lift, 380, 186);
+      pre(() => { const g = L.rng(4 + k); for (let i = 0; i < 30; i++) { const a = x + 24 + g() * 330, b = m + 14 + g() * 60; S(-3, -2.9, [[a, b], [a + 5, b + 3]], { w: 4 }); } }); });
+    [0, 116, 232, 322].forEach((a, i) => S(tl + i * .07, tl + .16 + i * .07, [[176 + a, m + 4], [196 + a, m + 32], [174 + a, m + 54], [198 + a, m + 86]], { col: OR, w: 12, smooth: false, quiet: i > 0 }));
+    Wr(tl + .1, 'less strength', 156, 1214, { size: 68, cps: 28 });
+    S(tb - .1, tb + .2, [[562, m - 20], [660, m - 16], [780, m - 21], [930, m - 17]], { col: OR, w: 14 });
+    arrow(tb, .18, [[746, 574], [746, 540], [746, 500]], { w: 9, head: 26 });
+    Wr(tb - .1, 'poor bond', 616, 1214, { size: 76, cps: 26 });
+  });
+  // p4 · L04: not one big heap: small pans, each used up on the wall. Orange: "small batches".
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), ts = wt('L04', 'smaller'), tb = wt('L04', 'batches'), tu = wt('L04', 'used'), tq = wt('L04', 'quickly');
+    heading(t0 - .1, '3', 'Mix less at a time', le('L04') + .05, 76);
+    // the big heap, on a board
+    const hp = [[180, 690], [230, 610], [300, 540], [372, 506], [440, 540], [510, 616], [566, 690]]; poly(-3, L.smooth(hp, 8), MORT);
+    pre(() => { S(-3, -2.9, hp, { w: 9 }); rect(-3, .1, 150, 692, 450, 26, { w: 8 }); const g = L.rng(8); for (let i = 0; i < 30; i++) { const x = 270 + g() * 210, y = 600 + g() * 76; S(-3, -2.9, [[x, y], [x + 5, y + 3]], { w: 4 }); } });
+    Wr(t0 + .1, 'one big mix', 632, 640, { size: 60, cps: 28 }); cross(ts - .1, 372, 616, 3.4, { w: 17 });
+    // three small pans that empty one after the other
+    pre(() => ground(-3, 130, 950, 1108));
+    [250, 530, 810].forEach((x, i) => { const a = tu - .15 + i * .32; pan(x, 1030, .58, td => 1 - L.prog(td, a, a + .28)); tick(a + .2, x + 2, 934, 1.4, { w: 11 }); });
+    Wr(ts + .02, 'small batches', 150, 852, { size: 86, cps: 26 }); hl(tb + .1, .3, 140, 826, 560, 82);
+    Wr(tu - .1, 'used up, then mix again', 540, 1290, { size: 76, cps: 32, align: 'center' });
+  });
+  // p5 · L05: how long? the engineer says, for your site. Orange: the highlight on ENGINEER.
+  scene(TW(ls('L05') - .25), () => {
+    const t0 = ls('L05'), te = wt('L05', 'engineer'), tl = wt('L05', 'long'), ts = wt('L05', 'site'), ty = wt('L05', 'your', 1);
+    Wr(t0 - .1, 'ASK YOUR', 146, 410, { size: 84, cps: 28 }); Wr(te - .15, 'ENGINEER', 566, 410, { size: 84, cps: 26 }); hl(te + .1, .3, 554, 382, 392, 88);
+    clock(330, 720, 180, null, null); // no hands: the time is the engineer's call
+    Wr(tl - .25, '?', 330, 804, { size: 240, cps: 4, align: 'center', col: BLUE });
+    Wr(tl - .15, 'how long', 590, 690, { size: 88, cps: 24 }); Wr(tl + .2, 'can it be used?', 566, 790, { size: 62, cps: 28 });
+    // your site: a wall going up, sun over it
+    pre(() => { ground(-3, 130, 950, 1190); });
+    [[0, 4], [1, 4], [2, 3], [3, 2]].forEach(([r, n]) => { for (let c = 0; c < n; c++) brk(-3, 520 + c * 104 + (r % 2 ? 26 : 0) - (r % 2 && c === 0 ? 0 : 0), 1130 - r * 58, 98, 50, { w: 6 }); });
+    pan(300, 1116, .62, () => .9);
+    Wr(ty - .1, 'on your site', 540, 1312, { size: 88, cps: 24, align: 'center' });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 124, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 780, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    clock(540, 612, 76, () => .02, () => .3); pan(540, 806, .66, () => 1);
+    ghost(() => S(tb - .15, tb + .4, q([[-200, -290], [200, -290], [200, 310], [0, 190], [-200, 310], [-200, -290]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'next') - .35, 'for your next site visit', 540, 1220, { size: 78, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+
+window.ready = boot(build);
+</script></body></html>
