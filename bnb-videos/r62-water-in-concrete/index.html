@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R62 More water makes concrete easy, not strong</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'SITE CHECK', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R62 "More water makes concrete easy, not strong" (Site Check, engineer's-notebook). R14/R28/R35/R46 local overrides: header on
+// from frame 0, captions cleared before the end card, a clean end card (logo only). The single slam: the orange A TRADE stamp on "trade".
+// No water-cement ratio or number is shown: the mix card says "as your engineer set".
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 76) { cbox(t0, 150, 344, 56); Wr(t0 + .05, num + '. ' + text, 232, 392, { size, cps: 24 }); tick(tickT, 176, 366, 1.15); }
+function drops(t0, x, y, n, o = {}) { for (let i = 0; i < n; i++) { const dx = x + (i % 3) * 40, dy = y + Math.floor(i / 3) * 50 + (i % 2) * 18; S(t0 + i * .05, t0 + i * .05 + .15, [[dx, dy - 22], [dx + 12, dy + 4], [dx, dy + 14], [dx - 12, dy + 4], [dx, dy - 22]], Object.assign({ w: 5, col: BLUE, quiet: i > 0 }, o)); } }
+function bucket(t0, x, y, o = {}) { S(t0, t0 + .3, [[x, y], [x + 30, y + 220], [x + 230, y + 220], [x + 260, y]], Object.assign({ w: 7, smooth: false }, o)); S(t0 + .3, t0 + .45, [[x - 10, y], [x + 270, y]], { w: 7, smooth: false, quiet: true }); }
+function build() {
+  // p1 · L01 HOOK: EASY / isn't STRONG from frame 0; a bucket of mix and a hose dripping in. THE SLAM: A TRADE stamp on "trade".
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'EASY', 148, 430, { size: 120, cps: 40 });
+      Wr(-3.6, "isn't STRONG", 148, 570, { size: 96, cps: 40 });
+      bucket(-3.2, 300, 760, { quiet: true });
+      S(-2.8, -2.6, [[820, 700], [760, 640], [640, 660], [560, 740]], { w: 9, quiet: true });
+      S(-2.6, -2.5, [[300, 840], [560, 840]], { w: 4, quiet: true });
+    });
+    drops(wt('L01', 'extra') - .1, 520, 790, 3);
+    Wr(wt('L01', 'easier') - .1, 'easier to pour?', 520, 1120, { size: 58, cps: 24 });
+    stamp(wt('L01', 'trade') + .02, 'A TRADE', 540, 1260, { size: 120, rot: -.06 });
+  });
+  // p2 · L02: 1. Wetter mix: flows easily, can end up weaker. Orange: "weaker".
+  scene(TW(ls('L02') - .3), () => {
+    heading(ls('L02'), '1', 'A wetter mix', le('L02'));
+    const t0 = ls('L02') + .2;
+    rect(t0, .25, 180, 560, 300, 300, { w: 6, quiet: true });
+    for (let k = 0; k < 3; k++) S(t0 + .3 + k * .08, t0 + .5 + k * .08, [[200, 640 + k * 70], [260, 625 + k * 70], [330, 655 + k * 70], [400, 630 + k * 70], [460, 650 + k * 70]], { w: 5, col: BLUE, quiet: true });
+    const tf = wt('L02', 'flows'), tw = wt('L02', 'weaker');
+    Wr(tf - .1, 'flows easily', 180, 960, { size: 56, cps: 24 });
+    rect(tw - .4, .25, 600, 560, 300, 300, { w: 6, quiet: true });
+    S(tw - .1, tw + .15, [[660, 600], [700, 680], [680, 740], [730, 820]], { w: 5, quiet: true });
+    S(tw, tw + .2, [[800, 620], [780, 700], [820, 780]], { w: 5, quiet: true });
+    Wr(tw - .05, 'can be weaker', 600, 960, { size: 56, cps: 24 });
+    S(tw + .2, tw + .5, [[600, 990], [840, 996], [940, 986]], { col: OR, w: 10 });
+  });
+  // p3 · L03: 2. Water as your engineer set, not what's easiest. Orange: the water line on the mix card.
+  scene(TW(ls('L03') - .3), () => {
+    heading(ls('L03'), '2', 'Follow the mix', le('L03'));
+    const t0 = ls('L03') + .2;
+    rect(t0, .3, 180, 520, 720, 520, { w: 7 });
+    ['cement', 'sand', 'aggregate'].forEach((s, i) => { Wr(t0 + .3 + i * .15, s, 230, 610 + i * 90, { size: 50, cps: 30 }); S(t0 + .4 + i * .15, t0 + .55 + i * .15, [[560, 600 + i * 90], [840, 602 + i * 90]], { w: 4, quiet: true }); });
+    const te = wt('L03', 'engineer');
+    Wr(te - .25, 'water: as set', 230, 880, { size: 54, cps: 24 });
+    hl(te + .05, .35, 220, 868, 440, 56);
+    const tz = wt('L03', 'easiest');
+    Wr(tz - .2, "not what's easiest", 200, 1180, { size: 56, cps: 26 });
+    S(tz + .15, tz + .4, [[190, 1166], [640, 1162]], { w: 7, smooth: false });
+  });
+  // p4 · L04: 3. Too runny, or water from a hose? Ask why. Orange: ASK WHY.
+  scene(TW(ls('L04') - .3), () => {
+    heading(ls('L04'), '3', 'Watch for this', le('L04'));
+    const t0 = ls('L04') + .2;
+    bucket(t0, 200, 620, { quiet: true });
+    const tr = wt('L04', 'runny'), th = wt('L04', 'hose'), ty = wt('L04', 'why');
+    for (let k = 0; k < 3; k++) S(tr - .2 + k * .06, tr + k * .06, [[240, 700 + k * 40], [300, 690 + k * 40], [360, 710 + k * 40], [420, 692 + k * 40]], { w: 5, col: BLUE, quiet: true });
+    Wr(tr - .1, 'too runny?', 200, 960, { size: 54, cps: 24 });
+    S(th - .3, th, [[920, 560], [860, 520], [720, 560], [600, 640], [520, 660]], { w: 9, quiet: true });
+    drops(th, 460, 700, 3, { quiet: true });
+    Wr(th - .05, 'a hose?', 620, 960, { size: 54, cps: 24 });
+    Wr(ty - .2, 'ASK WHY', 200, 1160, { size: 96, cps: 18 });
+    hl(ty + .05, .3, 190, 1140, 420, 70);
+  });
+  // p5 · L05: before slab day: agree the mix, and who checks it. Orange: the last tick.
+  scene(TW(ls('L05') - .3), () => {
+    Wr(ls('L05') - .05, 'Before slab day', 150, 420, { size: 84, cps: 26 });
+    const tm = wt('L05', 'mix'), tc = wt('L05', 'checks');
+    const t5 = ls('L05') + .25; cbox(t5, 200, 600, 60); Wr(t5 + .05, 'agree the mix', 300, 652, { size: 60, cps: 24 }); tick(tm + .05, 230, 625, 1.2);
+    cbox(t5 + .5, 200, 780, 60); Wr(t5 + .55, 'who checks it', 300, 832, { size: 60, cps: 24 }); tick(tc + .05, 230, 805, 1.2, { col: OR });
+    S(ls('L05') + .4, ls('L05') + .8, [[200, 1040], [880, 1042]], { w: 6, smooth: false, quiet: true });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .1, 'Save this', 150, 400, { size: 96, cps: 18 });
+    const tb = wt('L06', 'this');
+    const cx = 540, cy = 790, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    S(tb - .05, tb + .45, q([[-140, -250], [140, -250], [140, 240], [0, 130], [-140, 240], [-140, -250]]), { col: OR, w: 14, smooth: false });
+    Wr(wt('L06', 'slab') - .3, 'before slab day', 540, 1170, { size: 70, cps: 24, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
