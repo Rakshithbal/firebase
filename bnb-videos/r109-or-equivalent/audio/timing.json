@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.39,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 4.339,
+   "vo": "Two words in your quote can swap your materials: \"or equivalent\"."
+  },
+  {
+   "id": 2,
+   "start": 4.689,
+   "end": 7.872,
+   "vo": "It means a different product can be used, if it's \"similar\"."
+  },
+  {
+   "id": 3,
+   "start": 8.272,
+   "end": 12.142,
+   "vo": "But similar to whom? Agree on what counts, before work starts."
+  },
+  {
+   "id": 4,
+   "start": 12.592,
+   "end": 16.495,
+   "vo": "Ask that any swap is shown to you first, and agreed in writing."
+  },
+  {
+   "id": 5,
+   "start": 16.795,
+   "end": 20.233,
+   "vo": "Your engineer can tell you if the swap is really equal."
+  },
+  {
+   "id": 6,
+   "start": 20.733,
+   "end": 22.592,
+   "vo": "Save this before you sign a quote."
+  }
+ ]
+}
