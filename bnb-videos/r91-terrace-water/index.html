@@ -1,0 +1,407 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R91 Where does the terrace water go?</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R91 · "Where does the terrace water go?" · style 10 (instruction manual + 3D teardown), R47/R48/R61 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word). No count, size or distance is stated as advice.
+// 3D house: walls, parapet, a terrace floor falling to the front, outlets, downpipes, a channel and a chamber at the bottom, rain.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  pipe: '#F0E6CB', fit: '#DDCFA8', wall: '#E3DCCD', soil: '#B9AE9C', water: '#7FB3D9' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+
+// ---------------- beats ----------------
+const T = {
+  where: W('L01', 'where'), L1e: LN.L01.end,
+  L2: LN.L02.start, outlets: W('L02', 'outlets'), pipes: W('L02', 'pipes'), place: W('L02', 'place'), bottom: W('L02', 'bottom'), L2e: LN.L02.end,
+  L3: LN.L03.start, wall: W('L03', 'wall'), nb: W('L03', "neighbour's"), stains: W('L03', 'stains'), args: W('L03', 'arguments'), L3e: LN.L03.end,
+  L4: LN.L04.start, mOut: W('L04', 'outlets'), routes: W('L04', 'routes'), plan: W('L04', 'plan'), drain: W('L04', 'drain'), pit: W('L04', 'rain'), L4e: LN.L04.end,
+  L5: LN.L05.start, eng: W('L05', 'engineer'), many: W('L05', 'many'), L5e: LN.L05.end,
+  L7: LN.L06.start, save: W('L06', 'save'), L7e: LN.L06.end,
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.slam = T.where;
+T.hookOut = [T.L1e + .02, T.L1e + .22];
+T.pageIn = [T.L1e + .22, T.L2 + .2];
+const done = [T.L2e + .02, T.L3e + .02, T.L4e - .05, T.L5e - .1];
+const CFG = { lab: ['ROOF TO GROUND', 'WRONG ENDINGS', 'ON THE PLAN', 'YOUR TERRACE'], kick: 'TERRACE WATER', title: 'PLAN THE DOWNPIPES',
+  k1: 'ON THE TERRACE', h1: [['WHEN IT', -32], ['RAINS HARD?', 72]], k2: 'TERRACE WATER', h2: [['PLAN THE', -32], ['DOWNPIPES.', 72, 1]],
+  hot: { L01: ['where'], L02: ['place'], L03: ['stains'], L04: ['plan'], L05: ['many'], L06: ['save'] },
+  sk: 'BEFORE THE PLAN IS FIXED', s1: 'Save this before', s2: 'you plan your terrace.', items: ['Outlets', 'Pipe routes', 'Drain or pit'], gap: 240, foot: 'Your engineer confirms the count.' };
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = CFG.lab, NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [
+  [T.L2 + .4, T.L2 + 1.0, ST.z(0), 0],
+  [T.L3 - .45, T.L3 + .2, ST.z(1), .26],
+  [T.L4 - .45, T.L4 + .2, ST.z(2), .26],
+  [T.L5 - .3, T.L5 + .25, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+
+// ---------------- 3D ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.3));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.3); key.position.set(-3, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 25 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(26, RW / RHh, .1, 60);
+const FY = -1.5;                                                       // floor level
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = FY - .35; floor.receiveShadow = true; scene.add(floor);
+const rig = new THREE.Group(); scene.add(rig);
+const std = (c, r = .9, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const mk = (geo, mat, x, y, z, par = rig) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+const yax = new THREE.Vector3(0, 1, 0);
+function seg(a, b, r, mat, par = rig) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), l = d.length(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 20), mat); m.scale.y = l; m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(yax, d.normalize()); m.castShadow = m.receiveShadow = true; par.add(m); m.userData = { A, B, l }; return m; }
+const grow = (m, q) => { m.visible = q > .01; if (!m.visible) return; m.scale.y = m.userData.l * q; m.position.copy(m.userData.A).lerp(m.userData.B, q / 2); };
+const box = (w, h, d, mat, x, y, z, par) => mk(new THREE.BoxGeometry(w, h, d), mat, x, y, z, par);
+// house: HX/HZ half sizes, TY terrace level, front is +z
+const HX = 1.5, HZ = 1.1, TY = .55, PT = .11, PHt = .42, OX = 1.12, IZ = HZ - PT;
+const wallM = std(0xe0d6c4, 1), parM = std(0xe6ddcd, 1), copM = std(0xc9bfae, 1), gndM = std(0xb6b0a4, 1), GLM = std(0x6f8794, .35), FRM = std(0x6d5a48, .8), kerbM = std(0x9d988d, 1);
+const gndL = box(4.6, .34, 3.5, gndM, .15, FY - .17, .3), gndS = box(4.0, .34, 3.05, gndM, .1, FY - .17, .1);   // wide with the drain, compact without
+box(2 * HX, TY - FY, 2 * HZ, wallM, 0, (TY + FY) / 2, 0); box(2 * HX + .06, .16, 2 * HZ + .06, kerbM, 0, FY + .08, 0);
+const win = (x, y, z, w, h, ry) => { const G = new THREE.Group(); G.position.set(x, y, z); G.rotation.y = ry; rig.add(G); box(w, h, .05, FRM, 0, 0, 0, G); for (const k of [-1, 1]) box(w / 2 - .07, h - .1, .06, GLM, k * w / 4, 0, .005, G); box(w + .2, .06, .26, copM, 0, h / 2 + .1, .13, G); };
+win(-.45, -.35, HZ, .58, .66, 0); win(.45, -.35, HZ, .58, .66, 0); win(HX, -.35, .45, .5, .66, Math.PI / 2);
+box(.05, 1.25, .56, FRM, HX, FY + .75, -.5); box(.06, 1.1, .42, std(0x86684a, .8), HX + .005, FY + .72, -.5); box(.34, .1, .7, kerbM, HX + .18, FY + .05, -.5);
+// parapet: back and sides, and two front versions (solid, or with an opening at each outlet)
+const PY = TY + PHt / 2; const par = (w, d, x, z) => { box(w, PHt, d, parM, x, PY, z); box(w + .03, .045, d + .05, copM, x, TY + PHt + .02, z); };
+par(2 * HX, PT, 0, -HZ + PT / 2); par(PT, 2 * HZ - 2 * PT, -HX + PT / 2, 0); par(PT, 2 * HZ - 2 * PT, HX - PT / 2, 0);
+box(2 * HX + .03, .045, PT + .05, copM, 0, TY + PHt + .02, HZ - PT / 2);
+const frontS = box(2 * HX, PHt, PT, parM, 0, PY, HZ - PT / 2), frontO = new THREE.Group(); rig.add(frontO);
+const OH = .17, OW = .2; box(2 * HX, PHt - OH, PT, parM, 0, TY + OH + (PHt - OH) / 2, HZ - PT / 2, frontO);
+[[-HX, -OX - OW / 2], [-OX + OW / 2, OX - OW / 2], [OX + OW / 2, HX]].forEach(([a, b]) => box(b - a, OH, PT, parM, (a + b) / 2, TY + OH / 2, HZ - PT / 2, frontO));
+// terrace floor: high at the back, falling to the front parapet
+const fy = z => TY + .012 + .14 * (IZ - z) / (2 * IZ);
+const slope = (dy, mat, par2 = rig) => { const q = new THREE.BufferGeometry(), X = HX - PT; q.setAttribute('position', new THREE.Float32BufferAttribute([-X, fy(-IZ) + dy, -IZ, X, fy(-IZ) + dy, -IZ, X, fy(IZ) + dy, IZ, -X, fy(IZ) + dy, IZ], 3)); q.setIndex([0, 2, 1, 0, 3, 2]); q.computeVertexNormals(); const m = new THREE.Mesh(q, mat); m.receiveShadow = true; par2.add(m); return m; };
+slope(0, std(0xc5a48c, 1));
+const clear = (c, o, r = .2) => { const m = std(c, r); m.transparent = true; m.opacity = o; m.depthWrite = false; return m; };
+const film = slope(.008, clear(0x5f9fd0, .5));
+const pond = new THREE.Mesh(new THREE.BoxGeometry(2 * (HX - PT), .02, 2 * IZ), clear(0x4f93c8, .82)); pond.receiveShadow = true; rig.add(pond);
+// water running over the terrace to the two outlets
+const M4 = new THREE.Matrix4(), V = new THREE.Vector3(), Q = new THREE.Quaternion(), S3 = new THREE.Vector3(), E = new THREE.Euler();
+const streams = []; for (const sd of [-1, 1]) for (const x0 of [.12, .42, .74, 1.02, 1.3]) streams.push([sd * x0, sd * OX]);
+const ND = 5, runs = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .008, .04), std(0x2C66AC, .5), streams.length * ND); rig.add(runs);
+function setRuns(t, k) { runs.visible = k > .01; let n = 0; streams.forEach(([a, b], i) => { for (let j = 0; j < ND; j++) { const u = (t * .42 + j / ND + i * .137) % 1, x = v => a + (b - a) * v * v * v, z = v => -IZ + .12 + (2 * IZ - .14) * v; const e = Math.min(1, u + .02);
+  const dx = x(e) - x(u), dz = z(e) - z(u); E.set(0, -Math.atan2(dz, dx), 0); Q.setFromEuler(E); const on = u < k * 1.05 ? Math.min(1, u * 8, (1 - u) * 10 + .3) : 0; V.set(x(u), fy(z(u)) + .022, z(u)); S3.set(Math.max(.0001, .19 * on), on ? 1 : .0001, on ? 1 : .0001); runs.setMatrixAt(n++, M4.compose(V, Q, S3)); } }); runs.instanceMatrix.needsUpdate = true; }
+// outlets, downpipes with clips, a shoe over the channel
+const PM = std(0xf0e6cb, .55), FM = std(0xcdbd91, .55), GM = std(0x4a4844, .6), WM = std(0x3f8acb, .35), DK = std(0x34322f, 1);
+const pipes = new THREE.Group(); rig.add(pipes); const PZ = HZ + .13, CZ = HZ + .42, CY = FY + .05; const wet = [];
+for (const x of [-OX, OX]) {
+  box(OW - .01, .012, PT + .06, DK, x, TY + .012, HZ - PT / 2, pipes); box(.24, .17, .2, FM, x, TY - .03, HZ + .11, pipes); box(.18, .012, .14, DK, x, TY + .056, HZ + .11, pipes);
+  seg([x, TY - .1, PZ], [x, FY + .3, PZ], .068, PM, pipes); seg([x, FY + .31, PZ], [x, FY + .17, CZ - .1], .068, PM, pipes); mk(new THREE.SphereGeometry(.082, 18, 14), FM, x, FY + .31, PZ, pipes);
+  for (const y of [.2, -.4, -.95]) { mk(new THREE.CylinderGeometry(.083, .083, .06, 20), GM, x, y, PZ, pipes); box(.24, .06, .03, GM, x, y, HZ + .02, pipes); }
+  const f = PZ + .034; wet.push([seg([x, TY + .02, IZ - .04], [x, TY + .062, PZ + .07], .03, WM, pipes), 0, .1], [seg([x, TY - .11, f], [x, FY + .33, f], .046, WM, pipes), .1, .8], [seg([x, FY + .34, f], [x, FY + .2, CZ - .07], .046, WM, pipes), .8, .92], [seg([x, FY + .17, CZ - .09], [x, CY, CZ], .045, WM, pipes), .92, 1]);
+}
+const setWet = k => wet.forEach(([m, a, b]) => grow(m, lin(k, a, b)));
+// surface channel along the wall to an open chamber; the outgoing pipe shows on the cut face
+const drainG = new THREE.Group(); rig.add(drainG); const CX0 = -1.35, CHX = 1.92;
+for (const dz of [-.14, .14]) box(CHX - .27 - CX0, .09, .06, kerbM, (CX0 + CHX - .27) / 2, FY + .045, CZ + dz, drainG); box(.06, .09, .34, kerbM, CX0, FY + .045, CZ, drainG); box(CHX - .27 - CX0, .01, .22, DK, (CX0 + CHX - .27) / 2, FY + .006, CZ, drainG);
+for (const s of [-1, 1]) box(.6, .16, .07, kerbM, CHX, FY + .08, CZ + s * .27, drainG); box(.07, .16, .6, kerbM, CHX + .27, FY + .08, CZ, drainG); for (const s of [-1, 1]) box(.07, .16, .17, kerbM, CHX - .27, FY + .08, CZ + s * .2, drainG);
+box(.48, .01, .48, DK, CHX, FY + .006, CZ, drainG);
+{ const r = mk(new THREE.CylinderGeometry(.1, .1, .05, 24), PM, 2.455, FY - .17, CZ, drainG); r.rotation.z = Math.PI / 2; const h = mk(new THREE.CylinderGeometry(.072, .072, .06, 24), WM, 2.455, FY - .17, CZ, drainG); h.rotation.z = Math.PI / 2; }
+const chW = new THREE.Mesh(new THREE.BoxGeometry(1, .012, .2), WM); drainG.add(chW); const pitW = box(.48, .012, .48, WM, CHX, FY + .02, CZ, drainG); const pitR = new THREE.Mesh(new THREE.TorusGeometry(.1, .008, 8, 30), std(0xd8ecfa, .4)); pitR.rotation.x = Math.PI / 2; drainG.add(pitR);
+const dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(.16, .008, .035), std(0xcfe6f7, .4), 10); drainG.add(dashes);
+function setDrain(t, k) { const L = CHX - .25 - CX0, q = lin(k, 0, .6); chW.visible = q > .01; chW.scale.x = Math.max(.001, L * q); chW.position.set(CX0 + L * q / 2, FY + .035, CZ); const p = lin(k, .45, 1); pitW.visible = p > .01; pitW.position.y = FY + .012 + .03 * p; pitR.visible = p > .5; const u = (t * .9) % 1; pitR.position.set(CHX, FY + .055, CZ); pitR.scale.setScalar(.3 + 1.7 * u);
+  for (let i = 0; i < 10; i++) { const v = (i / 10 + t * .22) % 1, on = v < q * 1.0 && v > .02 && v < .95; Q.identity(); dashes.setMatrixAt(i, M4.compose(V.set(CX0 + L * v, FY + .045, CZ), Q, S3.setScalar(on ? 1 : .0001))); } dashes.instanceMatrix.needsUpdate = true; }
+// where the missing downpipes should be (hook, after the slam)
+const missM = std(0xEF4B06, .6); missM.emissive = new THREE.Color(0xEF4B06); missM.emissiveIntensity = .35; const miss = []; for (const x of [-OX, OX]) for (let k = 0; k < 9; k++) { const y = TY + .1 - k * .235; miss.push([seg([x, y, PZ], [x, y - .15, PZ], .05, missM), k]); }
+// rain, and rings where it lands on the terrace
+const NR = 190, rain = new THREE.InstancedMesh(new THREE.BoxGeometry(.014, 1, .014), clear(0x5d8fbd, .72, .6), NR); rain.frustumCulled = false; rig.add(rain); const RS = []; { let s = 91; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < NR; i++) RS.push([-1.95 + r() * 4.0, -1.35 + r() * 2.95, r(), .8 + r() * .4]); }
+const NS = 16, rings = new THREE.InstancedMesh(new THREE.TorusGeometry(.1, .009, 6, 24), std(0xe4f1fa, .5), NS); rings.frustumCulled = false; rig.add(rings);
+function setRain(t, on, top, lvl) { rain.visible = rings.visible = !!on; if (!on) return; Q.identity(); RS.forEach(([x, z, p, v], i) => { const inn = Math.abs(x) < HX && Math.abs(z) < HZ, bot = inn ? lvl : FY, H = top - bot, y = top - ((t * 5.2 * v + p * H) % H), len = Math.min(.34, top - y, y - bot); rain.setMatrixAt(i, M4.compose(V.set(x, y + len / 2 - .1 * 0, z), Q, S3.set(1, Math.max(.001, len), 1))); }); rain.instanceMatrix.needsUpdate = true;
+  E.set(Math.PI / 2, 0, 0); Q.setFromEuler(E); for (let i = 0; i < NS; i++) { const u0 = t * 1.7 + i * .391, n = Math.floor(u0), u = u0 - n, h = (a) => { const v = Math.sin(a * 91.7 + n * 37.3 + i * 12.9) * 4375.5; return v - Math.floor(v); }; const x = (h(1) * 2 - 1) * (HX - .35), z = -IZ + .2 + h(2) * (2 * IZ - .4); rings.setMatrixAt(i, M4.compose(V.set(x, (lvl > TY + .17 ? lvl : fy(z)) + .012, z), Q, S3.set(.25 + 1.2 * u, .25 + 1.2 * u, u > .92 ? .001 : 1))); } rings.instanceMatrix.needsUpdate = true; }
+function common(o) { pipes.visible = frontO.visible = !!o.pipes; frontS.visible = !o.pipes; drainG.visible = gndL.visible = !!o.pipes; gndS.visible = !o.pipes; film.visible = !!o.film; if (o.film) film.material.opacity = .5 * o.film; pond.visible = !!o.pond; if (o.pond) pond.position.y = o.pond; miss.forEach(m => m[0].visible = false); setRuns(o.t, o.runs || 0); if (o.pipes) { setWet(o.wet || 0); setDrain(o.t, o.drain || 0); } setRain(o.t, o.rain, o.top || 2.3, o.pond || TY + .1); }
+function poseHook(t) {
+  const u = lin(t, 0, T.L1e); common({ t: t + 3, rain: 1, top: 2.55, pond: TY + .19 + .08 * u }); rig.rotation.set(0, -.5, 0);
+  const k = lin(t, T.slam, T.slam + .55); miss.forEach(([m, i]) => { m.visible = k * 9 > i; });
+  camH.position.set(.3, 11.6 - .3 * u, 18.6 - .4 * u); camH.lookAt(new THREE.Vector3(.02, -.36, 0)); camH.updateProjectionMatrix(); camH.updateMatrixWorld();
+}
+function aimP(x, y, z, a, b, c) { camP.position.set(x, y, z); camP.lookAt(new THREE.Vector3(a, b, c)); camP.updateProjectionMatrix(); camP.updateMatrixWorld(); }
+const POSE = {
+  0: t => { common({ t, pipes: 1, rain: 1, top: 1.9, film: 1, runs: eo(lin(t, T.L2, T.outlets + .1)), wet: lin(t, T.pipes - .35, T.place - .2), drain: lin(t, T.place - .25, T.bottom + .1) }); rig.rotation.set(0, -.5, 0); aimP(.2, 7.35, 11.8, .06, -.62, .0); },
+  3: t => { common({ t, rain: 1, top: 1.9, film: .8 }); rig.rotation.set(0, -.5, 0); aimP(.2, 8.3, 10.9, .04, -.56, .0); },
+};
+// a point on the house, in panel space (valid right after that panel's 3D is drawn)
+const pj = (x, y, z) => { V.set(x, y, z).applyMatrix4(rig.matrixWorld).project(camP); return [(V.x + 1) / 2 * PW, 62 + (1 - V.y) / 2 * (PH - 64)]; };
+
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+function drop(x, y, s, a = 1) { g.save(); g.globalAlpha *= a; g.fillStyle = PAL.water; g.beginPath(); g.moveTo(x, y - 12 * s); g.quadraticCurveTo(x + 9 * s, y + 2 * s, x, y + 8 * s); g.quadraticCurveTo(x - 9 * s, y + 2 * s, x, y - 12 * s); g.fill(); g.restore(); }
+// 2D downpipe: dark outline, cream body, optional water core
+function pipe2(pts, wat = 0, w = 18) { const path = () => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); }; g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
+  g.strokeStyle = PAL.ink; g.lineWidth = w; path(); g.stroke(); g.strokeStyle = PAL.pipe; g.lineWidth = w - 5; path(); g.stroke(); if (wat > 0) { g.globalAlpha *= wat; g.strokeStyle = PAL.water; g.lineWidth = w - 11; path(); g.stroke(); } g.restore(); }
+function cross(x, y, r, p) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const k = eback(cl(p)); g.translate(x, y); g.scale(k, k); g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.6; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 3.4; g.lineCap = 'round'; const q = r * .4; g.beginPath(); g.moveTo(-q, -q); g.lineTo(q, q); g.moveTo(q, -q); g.lineTo(-q, q); g.stroke(); g.restore(); }
+function leader(a, b, p) { if (p <= 0) return; g.save(); g.globalAlpha *= p; line(a, b, PAL.ink, 1.8); g.fillStyle = PAL.ink; g.beginPath(); g.arc(b[0], b[1], 3.6, 0, 7); g.fill(); g.restore(); }
+// ---- panel 1 · ROOF TO GROUND (3D: outlets, pipes, then the chamber) ----
+function art1(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  if (live(0, t)) { const a = lin(t, T.outlets - .1, T.outlets + .2), b = lin(t, T.pipes - .05, T.pipes + .25), c = lin(t, T.place - .05, T.place + .25);
+    const o = pj(-OX, TY + .1, HZ + .02); leader([70, 128], o, a); plateAt(24, 116, 'OUTLETS', 15, false, a);
+    const q = pj(-OX, -.62, PZ); leader([58, 352], q, b); plateAt(24, 364, 'PIPES', 15, false, b);
+    const d = pj(CHX, FY + .06, CZ); leader([190, 412], d, c); }
+  plateAt(24, 416, 'A PLACE TO GO', 18, true, lin(t, T.place - .05, T.place + .3));
+  g.restore();
+}
+// ---- panel 2 · WRONG ENDINGS (a pipe that stops on the wall, a pipe over the boundary wall) ----
+const FA = [24, 84, 177, 264], FB = [214, 84, 177, 264];
+function frame2(f, draw) { g.save(); g.beginPath(); g.rect(...f); g.clip(); g.fillStyle = '#F3F1EC'; g.fillRect(...f); draw(); g.restore(); g.strokeStyle = PAL.ink; g.lineWidth = 2.2; g.strokeRect(...f); }
+function hatch(x, y, w, h) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#D9CDB9'; g.fillRect(x, y, w, h); g.strokeStyle = 'rgba(30,29,27,.28)'; g.lineWidth = 1.3; for (let k = -h; k < w + h; k += 9) { g.beginPath(); g.moveTo(x + k, y + h); g.lineTo(x + k + h, y); g.stroke(); } g.restore(); g.strokeStyle = PAL.ink; g.lineWidth = 2; g.strokeRect(x, y, w, h); }
+function art2(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  const wa = lin(t, T.wall - .45, T.wall), st = eo(lin(t, T.wall - .2, T.stains + .2)), nb = lin(t, T.nb - .15, T.nb + .3), hi = lin(t, T.nb - .3, T.nb);
+  frame2(FA, () => { g.fillStyle = PAL.wall; g.fillRect(24, 120, 177, 210); g.fillStyle = '#CFC4B2'; g.fillRect(24, 110, 177, 12); line([24, 122], [201, 122], PAL.ink, 1.8); line([24, 110], [201, 110], PAL.ink, 1.8);
+    g.fillStyle = PAL.soil; g.fillRect(24, 328, 177, 24); line([24, 328], [201, 328], PAL.ink, 2.2);
+    g.fillStyle = '#6D5A48'; g.fillRect(131, 176, 52, 66); g.fillStyle = '#A9BCC6'; g.fillRect(136, 181, 19, 56); g.fillRect(159, 181, 19, 56); g.fillStyle = '#CFC4B2'; g.fillRect(124, 166, 66, 8); g.strokeStyle = PAL.ink; g.lineWidth = 1.6; g.strokeRect(124, 166, 66, 8);
+    if (st > 0) { const blob = (w, c) => { const H = 98 * st; g.fillStyle = c; g.beginPath(); g.moveTo(76 - 8, 226); g.bezierCurveTo(76 - w * .5, 250, 76 - w, 226 + H * .7, 76 - w * .9, 230 + H); for (let k = 0; k <= 8; k++) g.lineTo(76 - w * .9 + w * 1.8 * k / 8, 230 + H - (k % 2 ? 12 : 0) * st * (1 - .6 * (st > .95))); g.bezierCurveTo(76 + w, 226 + H * .7, 76 + w * .5, 250, 84, 226); g.closePath(); g.fill(); }; g.save(); g.beginPath(); g.rect(24, 122, 177, 205); g.clip(); blob(44, 'rgba(120,98,66,.34)'); blob(29, 'rgba(96,82,60,.36)'); blob(15, 'rgba(70,72,66,.34)'); g.restore(); }
+    if (wa > 0) { g.save(); g.globalAlpha *= wa; for (let k = 0; k < 5; k++) { const u = (t * .9 + k / 5) % 1; drop(76 + [-7, 5, 0, 9, -3][k], 232 + 92 * u, .95, Math.min(1, (1 - u) * 4)); } g.restore(); }
+    g.fillStyle = PAL.fit; g.strokeStyle = PAL.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(60, 134); g.lineTo(92, 134); g.lineTo(86, 156); g.lineTo(66, 156); g.closePath(); g.fill(); g.stroke();
+    pipe2([[76, 156], [76, 222]], wa); for (const y of [170, 204]) { g.fillStyle = PAL.ink; g.fillRect(63, y, 26, 6); } line([66, 222], [86, 222], PAL.ink, 2.4); });
+  g.save(); g.globalAlpha *= .4 + .6 * hi;
+  frame2(FB, () => { g.fillStyle = PAL.soil; g.fillRect(214, 326, 177, 24); line([214, 326], [391, 326], PAL.ink, 2.2);
+    hatch(210, 98, 26, 228); hatch(376, 98, 26, 228); hatch(298, 232, 16, 94); g.fillStyle = '#CFC4B2'; g.strokeStyle = PAL.ink; g.lineWidth = 2; g.fillRect(294, 225, 24, 8); g.strokeRect(294, 225, 24, 8);
+    if (nb > 0) { g.save(); g.globalAlpha *= nb; g.fillStyle = 'rgba(110,92,64,.4)'; g.beginPath(); g.moveTo(376, 326); g.quadraticCurveTo(384, 270, 391, 262 + 20 * (1 - nb)); g.lineTo(391, 326); g.fill();
+      g.strokeStyle = PAL.water; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(330, 211); g.quadraticCurveTo(349, 220, 350, 211 + 112 * nb); g.stroke(); g.fillStyle = PAL.water; g.beginPath(); g.ellipse(348, 326, 26 * nb, 6, 0, 0, 7); g.fill(); for (let k = 0; k < 4; k++) { const u = (t * 1.4 + k / 4) % 1; drop(350 + (k - 1.5) * 13 * u, 318 - 34 * u * (1 - u) * 2, .7, 1 - u); } g.restore(); }
+    pipe2([[250, 104], [250, 190], [332, 209]], hi, 17); for (const y of [122, 164]) { g.fillStyle = PAL.ink; g.fillRect(236, y, 24, 6); } line([334, 201], [330, 217], PAL.ink, 2.4);
+    txt('YOURS', 267, 339, F(500, 11, 'Plex'), PAL.ink, 'center', .5); txt('THEIRS', 347, 341, F(500, 11, 'Plex'), PAL.ink, 'center', .5);
+    const bub = (x, y, dir, p) => { if (p <= 0) return; g.save(); g.globalAlpha *= eo(p); const k = eback(p); g.translate(x, y); g.scale(k, k); g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; rr(-19, -16, 38, 30, 8); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-6, 14); g.lineTo(dir * 14, 27); g.lineTo(6, 14); g.fill(); g.stroke(); g.fillRect(-5, 10, 10, 5.2); txt('!', 0, 0, F(800, 20), PAL.ink, 'center'); g.restore(); };
+    bub(288, 128, -1, lin(t, T.args - .1, T.args + .15)); bub(346, 128, 1, lin(t, T.args + .1, T.args + .35)); });
+  g.restore();
+  cross(108, 214, 12, lin(t, T.stains - .5, T.stains - .2)); cross(330, 181, 13, lin(t, T.stains - .4, T.stains - .1));
+  plateAt(112, 371, 'ENDS ON THE WALL', 13.5, false, lin(t, T.wall - .1, T.wall + .2), 'center');
+  plateAt(302, 371, "NEIGHBOUR'S SIDE", 13.5, false, lin(t, T.nb - .05, T.nb + .25), 'center');
+  plateAt(200, 416, 'STAINS AND ARGUMENTS', 18, true, lin(t, T.stains - .05, T.stains + .3), 'center');
+  g.restore();
+}
+// ---- panel 3 · ON THE PLAN (site plan: outlets, routes, then the drain or a rain pit) ----
+function route(pts, k, dash) { if (k <= 0) return; let L = 0; const ls = pts.slice(1).map((p, i) => { const l = Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]); L += l; return l; }); let rem = L * k; g.save(); g.strokeStyle = PAL.blue; g.lineWidth = 6; g.lineJoin = 'round'; g.lineCap = dash ? 'butt' : 'round'; if (dash) g.setLineDash([11, 7]); g.beginPath(); g.moveTo(...pts[0]); let end = pts[0], dir = [0, 1];
+  for (let i = 0; i < ls.length && rem > 0; i++) { const q = Math.min(1, rem / ls[i]); dir = [(pts[i + 1][0] - pts[i][0]) / ls[i], (pts[i + 1][1] - pts[i][1]) / ls[i]]; end = [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * q, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * q]; g.lineTo(...end); rem -= ls[i]; } g.stroke(); g.restore(); }
+function tip(x, y, a, s = 8, col = PAL.blue) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = col; g.beginPath(); g.moveTo(s, 0); g.lineTo(-s * .7, -s * .8); g.lineTo(-s * .7, s * .8); g.closePath(); g.fill(); g.restore(); }
+function art3(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.g1; g.lineWidth = 1.6; g.fillRect(22, 82, 371, 310); g.strokeRect(22, 82, 371, 310);
+  g.strokeStyle = 'rgba(44,102,172,.09)'; g.lineWidth = 1; for (let x = 42; x < 390; x += 20) line([x, 82], [x, 392], 'rgba(44,102,172,.09)', 1); for (let y = 102; y < 390; y += 20) line([22, y], [393, y], 'rgba(44,102,172,.09)', 1);
+  g.strokeStyle = PAL.ink; g.lineWidth = 3; g.strokeRect(36, 96, 343, 240);                       // plot boundary
+  g.fillStyle = '#E9E4DA'; g.fillRect(212, 112, 152, 124); g.lineWidth = 2.6; g.strokeRect(212, 112, 152, 124); g.lineWidth = 1.4; g.strokeRect(220, 120, 136, 108);   // terrace + parapet
+  txt('TERRACE', 288, 142, F(500, 14, 'Plex'), PAL.ink, 'center', 1.5);
+  const D = lin(t, T.drain - .1, T.drain + .2);                                                   // road-side drain
+  g.fillStyle = D > 0 ? `rgba(127,179,217,${.25 + .75 * D})` : 'rgba(127,179,217,.25)'; g.fillRect(24, 350, 367, 16); line([24, 350], [391, 350], PAL.ink, 1.8); line([24, 366], [391, 366], PAL.ink, 1.8);
+  txt('ROAD', 60, 380, F(500, 12, 'Plex'), PAL.g2, 'center', 1.5);
+  const P = lin(t, T.pit - .1, T.pit + .25); g.save(); g.globalAlpha *= .3 + .7 * P; g.fillStyle = '#C9DFEE'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.beginPath(); g.arc(88, 172, 27, 0, 7); g.fill(); g.stroke(); g.save(); g.clip(); for (let k = 0; k < 14; k++) { g.fillStyle = 'rgba(107,104,98,.45)'; g.beginPath(); g.arc(88 + 22 * Math.cos(k * 2.4) * Math.sqrt(k / 14), 172 + 22 * Math.sin(k * 2.4) * Math.sqrt(k / 14), 3.4, 0, 7); g.fill(); } g.restore(); g.restore();
+  // outlets, fall arrows, routes
+  const O = [[242, 232], [334, 232]], om = lin(t, T.mOut - .1, T.mOut + .25), rt = eio(lin(t, T.routes - .35, T.drain)), rp = eio(lin(t, T.drain + .15, T.pit + .2));
+  [[256, 172, 242], [288, 172, 262], [288, 172, 314], [320, 172, 334]].forEach(([x, y, x2]) => { const a = Math.atan2(36, x2 - x), n = [x2, y + 36]; g.save(); g.globalAlpha *= om; line([x, y], [n[0] - 6 * Math.cos(a), n[1] - 6 * Math.sin(a)], PAL.g2, 2); tip(n[0] - 4 * Math.cos(a), n[1] - 4 * Math.sin(a), a, 6, PAL.g2); g.restore(); });
+  route([[242, 236], [242, 284], [334, 284]], lin(rt, 0, .7)); route([[334, 236], [334, 284], [334, 352]], rt); if (rt > .97) tip(334, 346, Math.PI / 2, 10);
+  route([[242, 284], [88, 284], [88, 206]], rp, true); if (rp > .97) tip(88, 208, -Math.PI / 2, 10);
+  if (rt > .5) { g.save(); g.globalAlpha *= lin(rt, .5, .7); g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.2; g.fillRect(325, 275, 18, 18); g.strokeRect(325, 275, 18, 18); g.restore(); }
+  O.forEach(([x, y], i) => { const k = lin(om, i * .3, .7 + i * .3); g.save(); g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.globalAlpha *= .35 + .65 * k; g.lineWidth = 2.6; const r = 9 * (k > 0 ? eback(k) : 1); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); g.fillStyle = PAL.blue; g.beginPath(); g.arc(x, y, r * .5, 0, 7); g.fill(); g.restore(); });
+  plateAt(288, 254, 'OUTLETS', 12.5, false, om, 'center');
+  plateAt(262, 306, 'PIPE ROUTE', 12.5, false, lin(t, T.routes, T.routes + .3), 'center');
+  plateAt(334, 380, 'DRAIN', 12.5, false, D, 'center');
+  plateAt(88, 124, 'RAIN PIT', 12.5, false, P, 'center'); plateAt(150, 262, 'OR', 12.5, false, lin(t, T.drain + .15, T.drain + .4), 'center');
+  plateAt(200, 416, 'MARK IT ON THE PLAN', 18, true, lin(t, T.plan - .05, T.plan + .3), 'center');
+  g.restore();
+}
+// ---- panel 4 · YOUR TERRACE (3D: every possible outlet place is only a question) ----
+const QP = [[-OX, TY + .1, HZ], [0, TY + .1, HZ], [OX, TY + .1, HZ], [HX, TY + .1, -.1], [-HX + PT, TY + .28, .1], [-.7, TY + .28, -IZ], [.55, TY + .28, -IZ]];
+function art4(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  if (live(3, t)) QP.forEach((p, i) => { const k = lin(t, T.L5 - .25 + i * .13, T.L5 + .05 + i * .13); if (k <= 0) return; const [x, y] = pj(...p), s = eback(k) * (1 + .1 * Math.sin(t * 5 - i * .9)); g.save(); g.globalAlpha *= eo(k); g.translate(x, y); g.scale(s, s); g.fillStyle = 'rgba(255,255,255,.94)'; g.strokeStyle = PAL.blue; g.lineWidth = 2.4; g.setLineDash([5, 3.4]); g.beginPath(); g.arc(0, 0, 14, 0, 7); g.fill(); g.stroke(); g.setLineDash([]); txt('?', 0, 1, F(800, 19), PAL.blue, 'center'); g.restore(); });
+  plateAt(207, 92, 'ASK YOUR ENGINEER', 15, false, lin(t, T.eng - .05, T.eng + .25), 'center');
+  plateAt(200, 416, 'ASK: HOW MANY?', 18, true, lin(t, T.many - .05, T.many + .3), 'center');
+  g.restore();
+}
+const ART = [art1, art2, art3, art4];
+
+
+function inkOf(i, t) { const k = [T.pageIn[1] - .3, T.pageIn[1] - .2, T.pageIn[1] - .1, T.pageIn[1]][i]; return lin(t, k, k + .25); }
+// 3D panels: rendered live while in focus or panning; a still of the first pose stands in on the overview page
+const THUMB = {};
+function live(i, t) { if (active(t) === i) return true; for (const m of [1, 2, 3]) if (i === m - 1 && t > MOVES[m][0] && t < MOVES[m][1]) return true; return false; }
+function draw3D(i, t) { POSE[i](t); scene.updateMatrixWorld(true); RP.render(scene, camP); return RP.domElement; }
+function page(t) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt(CFG.kick, 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  txt(CFG.title, 90, 312, F(800, 58), PAL.ink);
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64, 5); g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (POSE[i]) { g.save(); g.globalAlpha *= ghost(ik); g.drawImage(live(i, t) ? draw3D(i, t) : THUMB[i], 0, 62, PW, PH - 64); g.restore(); }
+    ART[i](t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+// ---------------- captions (word-synced) ----------------
+const HOT = CFG.hot;
+const DISP = [];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0);
+  const slam = t >= T.slam - .02;
+  const pk = lin(t, T.slam - .02, T.slam + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(slam ? CFG.k2 : CFG.k1, -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  (slam ? CFG.h2 : CFG.h1).forEach(([s, y, c]) => txt(s, -372, y, F(800, 88), c ? PAL.org : PAL.ink));
+  g.restore();
+}
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(CFG.sk, 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt(CFG.s1, 170, cy + 230, F(800, 72), PAL.ink); txt(CFG.s2, 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = CFG.items;
+  items.forEach((s, i) => { const x = 170 + i * CFG.gap, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt(CFG.foot, 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.slam && t < T.slam + .17) { const f = Math.floor((t - T.slam) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+for (const i in POSE) { const c = document.createElement('canvas'); c.width = RP.domElement.width; c.height = RP.domElement.height; const src = draw3D(+i, MOVES[i][0]); c.getContext('2d').drawImage(src, 0, 0); THUMB[i] = c; }
+window.renderAt(0); window.READY = true;
+</script></body></html>
