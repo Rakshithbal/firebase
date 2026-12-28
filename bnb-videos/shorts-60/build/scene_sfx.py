@@ -22,7 +22,7 @@ S = {  # id: [(sound, cue-word or seconds, gain)]
  'F01': [*[(lambda m=m: A.s_chime(m, .6), .1 + k * .13, .35) for k, m in enumerate((79, 76, 72, 79))], (A.s_pop, 'fixing', .5)],
  'F02': [(A.s_click, 'nothing', .8), (lambda: A.s_chime(84, .7), 'this', .5), (A.s_swish, 'this', .4)],
  'F03': [(A.s_click, 'small', .6), (A.s_whoosh, 'long', .6), (A.s_click, 'choice', .9)],
- 'G01': [(A.s_shimmer, .1, .6)], 'G02': [(A.s_shimmer, .1, .6), (A.s_pop, 'follow', .5)],
+ 'G01': [(A.s_shimmer, .1, .6), (A.s_pop, .4, .5)], 'G02': [(A.s_shimmer, .1, .6), (A.s_pop, .4, .5)],
  'T01-B': [(A.s_pop, .15, .6), (A.s_paper, 'pay', .6)], 'T01-C': [(A.s_whoosh, 'plaster', .7), (A.s_pop, 'whats', .6), (A.s_paper, 'whats', .5)],
  'T01-E': [(A.s_tick, 'walk', .7), (A.s_tick, 'match', .7), (A.s_tick, 'note', .7), (A.s_stamp, 'pay', .9)],
  'T03-B': [(A.s_pop, .3, .5), (A.s_pop, 'everythings', .6)], 'T03-C': [(A.s_pop, 'everything', .5), (A.s_pop, 'new', .5), (A.s_pop, 'name', .5), (A.s_drop, 'thats', .5)],

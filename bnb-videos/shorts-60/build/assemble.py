@@ -41,7 +41,17 @@ def music_bed(total, gaps, g_start):
         i += 1; t = i * B / 2
     for mm in (60, 64, 67, 72): add(A.pad_voice(mm, max(1.0, total - g_start - .4), .3, 1.5), g_start + .2, .25)
     return m
+FINAL = {}
+_tf = os.path.join(HERE, '..', 'review', f'titles_descriptions_{lang}.md')
+if os.path.exists(_tf):
+    for blk in re.split(r'\n## ', open(_tf, encoding='utf-8').read())[1:]:
+        m = re.search(r'\*\*Title:\*\* (.+)', blk); dsc = re.search(r'```\n(.*?)\n```', blk, re.S)
+        if m and dsc: FINAL[blk.split(' ', 1)[0]] = (m.group(1).strip(), dsc.group(1))
 def caption(S, topic, order, ids):
+    if S in FINAL:
+        t, dsc = FINAL[S]; return f"=== YOUTUBE SHORTS · {S} · {topic.split()[0]} · {order} ===\nTitle: {t}\n\nDescription:\n{dsc}\n\nScenes: {' · '.join(ids)}\n"
+    return caption_auto(S, topic, order, ids)
+def caption_auto(S, topic, order, ids):
     T = topic.split(' ', 1); tid, name = T[0], T[1]; b, c, e = lines[f'{tid}-B'], lines[f'{tid}-C'], lines[f'{tid}-E']
     title = {'CL': f'{name}: the mistake to avoid', 'QZ': f'Quick quiz: would you do this? ({name})', 'CO': f'How did this happen? {name}'}[order]
     title = (title if len(title) <= 60 else title[:57].rstrip() + '…') + ' #Shorts'
@@ -72,7 +82,6 @@ for r in rows:
         sid = x.rstrip('?*'); src = os.path.join(SC, f'{sid}.mp4')
         if x.endswith('?'): dst = os.path.join(TMP, f'{sid}_quiz.mp4'); badge(src, dst, 'YES / NO ?', 400) if not os.path.exists(dst) else None; src = dst
         elif x.endswith('*'): dst = os.path.join(TMP, f'{sid}_answer.mp4'); badge(src, dst, 'ANSWER', 300) if not os.path.exists(dst) else None; src = dst
-        elif sid.startswith('G') and order != 'CO': dst = os.path.join(TMP, f'{sid}_4s.mp4'); trim_end(src, dst) if not os.path.exists(dst) else None; src = dst
         clips.append((sid, src, dur(src)))
     lst = os.path.join(TMP, f'{S}.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for _, p, _ in clips))
     vid = os.path.join(TMP, f'{S}_v.mp4'); ff('-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid)

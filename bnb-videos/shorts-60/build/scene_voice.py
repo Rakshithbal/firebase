@@ -8,7 +8,7 @@ lang = sys.argv[1]; ids = sys.argv[2:]
 lines = json.load(open(f'lines_all_{lang}.json'))
 if ids == ['all']: ids = list(lines)
 ENG = {'en': ('kokoro', 'am_michael')}[lang]
-NOM = {'A': 3.0, 'B': 4.0, 'C': 5.0, 'D': 2.0, 'E': 8.0, 'F': 4.0, 'G': 4.5}
+NOM = {'A': 3.0, 'B': 4.0, 'C': 5.0, 'D': 2.0, 'E': 8.0, 'F': 4.0, 'G': 3.2}
 LEAD, TAIL = .15, .45
 D = f'scenes_{lang}'; os.makedirs(f'{D}/audio', exist_ok=True); os.makedirs(f'{D}/timing', exist_ok=True)
 for sid in ids:
@@ -16,7 +16,7 @@ for sid in ids:
     a = resample_poly(a, 48000, sr).astype(np.float32); vd = len(a) / 48000
     slot = sid[-1] if '-' in sid else sid[0]
     tail = .15 if slot == 'D' else TAIL      # stingers: no dead air at the join
-    dur = max(NOM[slot] if slot != 'D' else 0, LEAD + vd + tail) if slot != 'G' else max(NOM[slot], LEAD + vd + 1.6)
+    dur = max(NOM[slot] if slot != 'D' else 0, LEAD + vd + tail) if slot != 'G' else max(NOM[slot], LEAD + vd + 1.4)
     dur = round(np.ceil(dur * 30) / 30, 3)
     words = []; toks = text.split(); k = 0
     for ph, s0, s1 in spans:
