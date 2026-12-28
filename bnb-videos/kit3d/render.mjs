@@ -12,7 +12,7 @@ const b = await chromium.launch(gpu ? { executablePath: process.env.CHROME || 'C
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = [];
 p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errs.push(m.text()); });
 await p.goto(url); await p.waitForFunction(() => window.READY === true, null, { timeout: 180000 }); console.log('GPU:', await p.evaluate(() => window.GPU));
-const shot = async (t, file) => { const d = await p.evaluate((t) => { renderAt(t); return document.getElementById('c').toDataURL(JPG ? 'image/jpeg' : 'image/png', JPG ? 0.96 : undefined); }, t); fs.writeFileSync(file, Buffer.from(d.split(',')[1], 'base64')); };
+const shot = async (t, file) => { const d = await p.evaluate(([t, jpg]) => { renderAt(t); return document.getElementById('c').toDataURL(jpg ? 'image/jpeg' : 'image/png', jpg ? 0.96 : undefined); }, [t, JPG]); fs.writeFileSync(file, Buffer.from(d.split(',')[1], 'base64')); };
 const t0 = Date.now(); let n = 0;
 if (get('--stills')) { const sd = get('--out'); fs.mkdirSync(sd, { recursive: true }); for (const s of get('--stills').split(',')) { await shot(+s, path.join(sd, `s${String(s).padStart(6, '0')}.png`)); n++; } }
 else { const FR = get('--frames') || 'frames'; fs.mkdirSync(FR, { recursive: true }); const from = +(get('--from') ?? 0), to = +get('--to');
