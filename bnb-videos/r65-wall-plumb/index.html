@@ -1,0 +1,174 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R65 Is your wall straight? Check it with a string</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'SITE CHECK', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R65 "Is your wall straight? Check it with a string" (Site Check, engineer's-notebook). Same local overrides as the reference
+// notebook reels: header on from frame 0, captions cleared before the end card, a clean end card (logo only).
+// The single slam: the orange PLUMB IT. stamp on "lean". No tolerance or number is shown.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) { const k = words.findIndex((w, i) => i > 4 && w.w === 'before'); best = k > 0 ? k - 1 : Math.floor(words.length / 2) - 1; } const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+// a wall seen from its END (brick courses, one line of joints per course); lean = how far the top is out, in px
+function wallSide(t0, d, x, yb, w, h, rows, lean = 0, o = {}) {
+  const at = y => lean * (yb - y) / h, yt = yb - h;
+  S(t0, t0 + d * .5, [[x, yb], [x + lean, yt], [x + w + lean, yt], [x + w, yb], [x, yb]], Object.assign({ w: 8, smooth: false }, o));
+  for (let r = 1; r < rows; r++) { const y = yb - h * r / rows; S(t0 + d * (.4 + .5 * r / rows), t0 + d * (.5 + .5 * r / rows), [[x + at(y), y], [x + w + at(y), y]], Q); }
+  for (let r = 0; r < rows; r += 2) { const y0 = yb - h * r / rows, y1 = yb - h * (r + 1) / rows; S(t0 + d * .9, t0 + d, [[x + w / 2 + at(y0), y0], [x + w / 2 + at(y1), y1]], Q); }
+}
+// a wall seen from the FRONT in running bond; tops[r] optional = x where course r starts (racked end)
+function wallFace(t0, d, x, yb, w, rows, rh, bw, starts) {
+  for (let r = 0; r < rows; r++) { const xs = starts ? starts[r] : x, y0 = yb - r * rh, y1 = y0 - rh, tt = t0 + d * r / rows, dt = d / rows;
+    S(tt, tt + dt, [[xs, y0], [xs, y1], [x + w, y1], [x + w, y0], [xs, y0]], { w: 5.5, smooth: false, quiet: r % 2 > 0 });
+    for (let xx = x + (r % 2 ? bw / 2 : bw); xx < x + w - 6; xx += bw) if (xx > xs + 10) S(tt + dt * .5, tt + dt, [[xx, y0], [xx, y1]], Q); }
+}
+function bobShape(x, y, r, a, orange) { // pointed plumb weight hanging from (x, y), rotated with the string
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineWidth = Math.max(5, r * .13); ctx.lineJoin = 'round'; ctx.strokeStyle = INK;
+  ctx.fillStyle = '#fbf6ea'; ctx.fillRect(-r * .22, 0, r * .44, r * .4); ctx.strokeRect(-r * .22, 0, r * .44, r * .4);
+  const body = () => { ctx.beginPath(); ctx.moveTo(-r * .8, r * .4); ctx.lineTo(r * .8, r * .4); ctx.quadraticCurveTo(r, r * .42, r, r * .62); ctx.lineTo(r, r * 1.6); ctx.lineTo(r * .1, r * 3); ctx.lineTo(-r * .1, r * 3); ctx.lineTo(-r, r * 1.6); ctx.lineTo(-r, r * .62); ctx.quadraticCurveTo(-r, r * .42, -r * .8, r * .4); ctx.closePath(); };
+  body(); ctx.fillStyle = '#d9d2c2'; ctx.fill(); if (orange > 0) { ctx.globalAlpha = orange * .92; ctx.fillStyle = OR; ctx.fill(); ctx.globalAlpha = 1; } ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-r, r * 1.6); ctx.lineTo(r, r * 1.6); ctx.lineWidth *= .7; ctx.stroke();
+  ctx.globalAlpha = .55; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-r * .6, r * .75); ctx.lineTo(-r * .6, r * 1.4); ctx.stroke(); ctx.restore();
+}
+// string + weight, swinging and settling to true vertical (it always hangs straight down)
+function plumb(t0, x, y, len, r, o = {}) {
+  X(t0, td => { const u = Math.max(0, td - t0), a = (o.amp || 0) * Math.exp(-u / (o.tau || .9)) * Math.cos(u * (o.w || 5.2)), ex = x + Math.sin(a) * -len, ey = y + Math.cos(a) * len;
+    ctx.save(); ctx.globalAlpha = L.prog(td, t0, t0 + .15) || (o.amp || t0 < 0 ? 1 : 0); ctx.strokeStyle = INK; ctx.lineWidth = o.sw || 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+    bobShape(ex, ey, r, a, o.orT ? L.eo(L.prog(td, o.orT, o.orT + .3)) : 0); ctx.restore(); });
+}
+function block(t0, x, y, w, h) { X(t0, () => { ctx.save(); ctx.fillStyle = '#e3cfa6'; ctx.fillRect(x, y, w, h); ctx.restore(); }); rect(t0, .2, x, y, w, h, { w: 6 }); S(t0 + .2, t0 + .25, [[x + 12, y + h * .4], [x + w - 12, y + h * .36]], { w: 2.5, quiet: true }); S(t0 + .22, t0 + .27, [[x + 16, y + h * .7], [x + w - 20, y + h * .72]], { w: 2.5, quiet: true }); }
+
+function build() {
+  // p1 · L01 HOOK: the same wall from the front (looks straight) and from the side (leans). THE SLAM: PLUMB IT. on "lean".
+  const p2 = wt('L02', 'check') - .08;   // held a little into L02 so the stamp can be read
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'Looks straight?', 146, 426, { size: 112, cps: 40 });
+      wallFace(-3.4, .5, 160, 1058, 380, 8, 66, 95);
+      wallSide(-2.8, .5, 660, 1058, 130, 528, 8, 62);
+      ground(-2.2, 130, 950, 1062);
+      Wr(-2, 'front', 292, 1140, { size: 52, cps: 40 }); Wr(-2, 'side', 678, 1140, { size: 52, cps: 40 });
+    });
+    tick(wt('L01', 'straight') + .02, 350, 780, 3.2, { w: 17 });
+    dashed(wt('L01', 'still') - .1, .3, [650, 1050], [650, 510], { n: 12, col: BLUE, w: 7 });
+    stamp(wt('L01', 'lean') + .02, 'PLUMB IT.', 540, 1254, { size: 112, rot: -.05 });
+  });
+  // p2 · L02: the tool: a weight on a string, swinging then settling straight down. Orange: the weight.
+  scene(TW(p2), () => {
+    heading(p2 + .25, '1', 'The plumb', le('L02') - .2);
+    pre(() => block(-3, 270, 500, 260, 78));
+    plumb(p2, 400, 578, 420, 92, { amp: .2, tau: .8, orT: wt('L02', 'weight') - .05, sw: 7 });
+    const tw = wt('L02', 'weight'), ts = wt('L02', 'string');
+    Wr(tw - .05, 'a weight', 640, 1160, { size: 76, cps: 26 }); arrow(tw + .15, .2, [[626, 1140], [570, 1136], [512, 1126]], { w: 7 });
+    Wr(ts - .25, 'on a string', 560, 770, { size: 76, cps: 30 }); arrow(ts - .1, .18, [[546, 752], [490, 752], [424, 760]], { w: 7 });
+  });
+  // p3 · L03: hold it near the wall; same gap top to bottom. Orange: the gap arrows.
+  scene(TW(ls('L03') - .3), () => {
+    heading(ls('L03') - .1, '2', 'Check the gap', le('L03') - .1);
+    ghost(() => { wallSide(ls('L03') - .1, .6, 180, 1290, 220, 780, 10); });
+    pre(() => ground(-2, 130, 950, 1294));
+    const tn = wt('L03', 'near'), tg = wt('L03', 'gap'), tt = wt('L03', 'from'), tb = wt('L03', 'to');
+    ghost(() => block(tn - .1, 404, 540, 190, 56));
+    plumb(tn, 540, 596, 470, 62, { amp: .07, tau: .4, w: 6, sw: 6 });
+    dblArrow(tg - .05, .18, [410, 850], [530, 850], { col: OR, w: 10 }); Wr(tg, 'same gap', 604, 872, { size: 78, cps: 22 });
+    dblArrow(tt - .02, .15, [410, 690], [530, 690], { col: OR, w: 10 }); Wr(tt, 'at the top', 604, 708, { size: 54, cps: 30 });
+    dblArrow(tb - .02, .15, [410, 1015], [530, 1015], { col: OR, w: 10 }); Wr(tb, 'at the bottom', 604, 1034, { size: 54, cps: 32 });
+  });
+  // p4 · L04: while the wall goes up (tick), not after the plaster (cross). Orange: "going up".
+  scene(TW(ls('L04') - .3), () => {
+    heading(ls('L04') - .1, '3', 'Check it early', le('L04') - .1);
+    const t0 = ls('L04'), tw = wt('L04', 'while'), tu = wt('L04', 'going'), ta = wt('L04', 'after'), tp = wt('L04', 'plaster');
+    const st = [160, 160, 160, 160, 160, 160, 232, 304]; // racked: the end being checked is built up first
+    ghost(() => wallFace(t0, .8, 160, 1130, 288, 8, 64, 72, st));
+    pre(() => ground(-2, 130, 950, 1134));
+    plumb(t0 + .5, 490, 640, 370, 28, { amp: .06, tau: .5, sw: 5 }); ghost(() => block(t0 + .4, 430, 602, 82, 36));
+    tick(tw + .05, 200, 596, 2.1, { w: 14 });
+    Wr(tu - .15, 'going up', 180, 1238, { size: 72, cps: 24 }); hl(tu + .1, .3, 170, 1216, 312, 66);
+    ghost(() => rect(t0 + .5, .4, 610, 620, 300, 510, { w: 8 }));
+    const r = L.rng(5); for (let i = 0; i < 46; i++) { const x = 634 + r() * 250, y = 645 + r() * 460; pre(() => S(t0 + .7 + i * .008, t0 + .74 + i * .008, [[x, y], [x + 5, y + 3]], { w: 4, quiet: true })); }
+    [[640, 760], [650, 930], [660, 1050]].forEach(([x, y], i) => S(t0 + .8 + i * .06, t0 + .95 + i * .06, [[x, y], [x + 80, y - 46], [x + 200, y - 30]], { w: 4, quiet: true }));
+    Wr(ta - .1, 'after plaster', 580, 1238, { size: 60, cps: 28 }); cross(tp - .05, 760, 870, 3.6, { w: 16 });
+  });
+  // p5 · L05: gap not the same: ask the engineer before more courses. Orange: ASK YOUR ENGINEER.
+  scene(TW(ls('L05') - .25), () => {
+    const t0 = ls('L05'); Wr(t0 - .1, 'Gap not the same?', 146, 400, { size: 96, cps: 34 });
+    pre(() => { ground(-2, 130, 950, 1294); wallSide(-3, .5, 170, 1290, 180, 600, 8, 96); block(-2.4, 450, 700, 92, 40); }); plumb(-2, 520, 740, 370, 40, { sw: 6 });
+    const te = wt('L05', 'engineer'), ta = wt('L05', 'ask'), tb = wt('L05', 'before'), tc = wt('L05', 'courses'), tf = wt('L05', 'off');
+    dblArrow(tf - .15, .12, [446, 800], [514, 800], { col: BLUE, w: 7, head: 16 }); dblArrow(tf + .02, .15, [394, 1050], [514, 1050], { col: BLUE, w: 7, head: 16 });
+    Wr(ta - .05, 'ASK YOUR', 590, 830, { size: 84, cps: 22 }); Wr(te - .15, 'ENGINEER', 590, 930, { size: 84, cps: 22 }); hl(te + .1, .35, 580, 902, 392, 84);
+    Wr(tb - .05, 'before more', 590, 1080, { size: 62, cps: 26 }); Wr(tc - .15, 'courses', 590, 1156, { size: 62, cps: 24 });
+    [0, 1].forEach(k => { const y = 684 - k * 75, x = 268 + k * 12; dashed(tb + .2 + k * .2, .2, [x, y], [x + 12, y - 75], { n: 3, w: 5 }); dashed(tb + .25 + k * .2, .2, [x + 12, y - 75], [x + 192, y - 75], { n: 6, w: 5 }); dashed(tb + .3 + k * .2, .2, [x + 180, y], [x + 192, y - 75], { n: 3, w: 5 }); });
+    cross(tc + .1, 370, 610, 2.2, { w: 13 });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 120, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 780, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    pre(() => block(-3, 460, 560, 160, 48)); plumb(ls('L06') - .3, 540, 608, 150, 50, { amp: .12, tau: .7, sw: 6 });
+    ghost(() => S(tb - .15, tb + .4, q([[-190, -280], [190, -280], [190, 300], [0, 180], [-190, 300], [-190, -280]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'next') - .35, 'for your next site visit', 540, 1220, { size: 78, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
