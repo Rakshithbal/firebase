@@ -14,6 +14,7 @@ Read BRIEF_R63-R120.md first (rules, metrics, past problems). This page adds wha
 - Full builds go through `tools/reel-helpers/render_slot.sh bash build.sh`, in the background with a long timeout. Write the next reel's scenes meanwhile.
 - The contact sheet must include the slam and the save card. Read it before shipping.
 - If the audio script came from a reel with a different number of lines, check it names no line id that doesn't exist.
+- Manual reels read `video_total` from timing_michael.json, and make_vo_voice.py does not write it: add it yourself as voice end + 2.8 s.
 - If a script line is unclear or a style can't show it well, skip that reel and report it. Never guess, never invent numbers.
 
 ## Board framing facts
