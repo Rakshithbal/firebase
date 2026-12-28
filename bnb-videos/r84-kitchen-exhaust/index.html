@@ -1,0 +1,213 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R84 Plan the kitchen exhaust before the walls go up</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'PLOT TO PLAN', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R84 "Plan the kitchen exhaust before the walls go up" (Plot to Plan, engineer's-notebook). Local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). Slam: see p1.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) { const k = words.findIndex((w, i) => i > 4 && w.w === 'before'); best = k > 0 ? k - 1 : Math.floor(words.length / 2) - 1; } const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+function block(t0, x, y, w, h) { X(t0, () => { ctx.save(); ctx.fillStyle = '#e3cfa6'; ctx.fillRect(x, y, w, h); ctx.restore(); }); rect(t0, .2, x, y, w, h, { w: 6 }); S(t0 + .2, t0 + .25, [[x + 12, y + h * .4], [x + w - 12, y + h * .36]], { w: 2.5, quiet: true }); S(t0 + .22, t0 + .27, [[x + 16, y + h * .7], [x + w - 20, y + h * .72]], { w: 2.5, quiet: true }); }
+
+
+// flat pale fill (fades in with the drawing); drawn in order, so it also covers what is behind it
+function poly(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = t0 < 0 ? 1 : L.eo(L.prog(td, t0, t0 + d)); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+function box(t0, d, x, y, w, h, c, o = {}) { if (c) poly(t0, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], c); return rect(t0, d, x, y, w, h, o); }
+function disc(t0, cx, cy, rx, ry, c) { poly(t0, L.arcPts(cx, cy, rx, ry, 0, 6.283, 40), c); }
+function closed(t0, d, pts, c, o = {}) { if (c) poly(t0, pts, c); return S(t0, t0 + d, pts.concat([pts[0]]), Object.assign({ w: 7, smooth: false }, o)); }
+// Indian power point: switch on the left, three round pins on the right
+function socket(t0, cx, cy, s = 1, o = {}) { const w = 150 * s, h = 104 * s, x = cx - w / 2, y = cy - h / 2; box(t0, .2, x, y, w, h, '#fbf6ea', Object.assign({ w: 7 }, o));
+  box(t0 + .12, .1, x + 18 * s, y + 24 * s, 34 * s, 56 * s, null, Object.assign({}, Q, o, { w: 4.5, quiet: true }));
+  [[0, -22, 9], [-20, 18, 7], [20, 18, 7]].forEach(([dx, dy, r], i) => { const px = cx + 34 * s + dx * s, py = cy + dy * s; S(t0 + .18 + i * .03, t0 + .24 + i * .03, L.arcPts(px, py, r * s, r * s, 0, 6.3, 14), Object.assign({}, Q, o, { w: 5, quiet: true })); }); }
+// brick wall seen from the FRONT in running bond
+function wallFace(t0, d, x, yb, w, rows, rh, bw, c) {
+  if (c) poly(t0, [[x, yb], [x, yb - rows * rh], [x + w, yb - rows * rh], [x + w, yb]], c);
+  for (let r = 0; r < rows; r++) { const y0 = yb - r * rh, y1 = y0 - rh, tt = t0 + d * r / rows, dt = d / rows;
+    S(tt, tt + dt, [[x, y0], [x, y1], [x + w, y1], [x + w, y0], [x, y0]], { w: 5.5, smooth: false, quiet: r % 2 > 0 });
+    for (let xx = x + (r % 2 ? bw / 2 : bw); xx < x + w - 6; xx += bw) S(tt + dt * .5, tt + dt, [[xx, y0], [xx, y1]], Q); }
+}
+function pot(t0, cx, yb, s = 1) { const q = (x, y) => [cx + x * s, yb + y * s]; // cooking pot with two handles, on blue flames
+  [-34, -12, 12, 34].forEach((x, i) => S(t0 + .02 * i, t0 + .1 + .02 * i, [q(x - 7, 18), q(x, 2), q(x + 7, 18)], { w: 5 * s, col: BLUE, quiet: true, smooth: false }));
+  closed(t0, .25, [q(-66, -78), q(66, -78), q(60, -8), q(48, 0), q(-48, 0), q(-60, -8)], '#d5d3cc', { w: 7 * s });
+  S(t0 + .2, t0 + .25, [q(-78, -78), q(78, -78)], { w: 8 * s, smooth: false, quiet: true });
+  [-1, 1].forEach(k => S(t0 + .22, t0 + .28, [q(66 * k, -58), q(92 * k, -58), q(92 * k, -38), q(63 * k, -38)], { w: 6 * s, smooth: false, quiet: true })); }
+function stove(t0, cx, y, s = 1, w = 260) { // gas hob standing on the counter (y = counter top)
+  const x = cx - w * s / 2; box(t0, .2, x, y - 36 * s, w * s, 36 * s, '#c9c4b8', { w: 7 * s });
+  [-.3, .3].forEach(k => S(t0 + .15, t0 + .22, L.arcPts(cx + k * w * s, y - 18 * s, 8 * s, 8 * s, 0, 6.3, 14), { w: 5 * s, smooth: false, quiet: true }));
+  S(t0 + .18, t0 + .24, [[cx - 60 * s, y - 44 * s], [cx + 60 * s, y - 44 * s]], { w: 6 * s, smooth: false, quiet: true }); }
+// a curl of smoke that keeps rising from (x, y0) to y1, slowly waving
+function wisp(t0, x, y0, y1, ph, o = {}) { X(t0, td => { const g = t0 < 0 ? 1 : L.eo(L.prog(td, t0, t0 + (o.d || .6))), n = 40; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = '#77736b'; ctx.globalAlpha = .8; ctx.lineWidth = o.w || 9; ctx.beginPath();
+  for (let i = 0; i <= n * g; i++) { const u = i / n, a = (o.a || 26) * (.35 + u), px = x + Math.sin(u * (o.k || 9) - td * 2.2 + ph) * a + (o.dx || 0) * u * u, py = y0 + (y1 - y0) * u; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); ctx.restore(); }); }
+function hoodFront(t0, cx, y, s = 1, top = -190) { const q = (x, yy) => [cx + x * s, y + yy * s]; // chimney hood from the front; y = its bottom edge
+  closed(t0, .2, [q(-34, top), q(34, top), q(34, -80), q(-34, -80)], '#dfe3e4', { w: 7 * s });
+  closed(t0 + .1, .25, [q(-34, -80), q(34, -80), q(130, -26), q(130, 0), q(-130, 0), q(-130, -26)], '#cfd5d8', { w: 8 * s });
+  S(t0 + .3, t0 + .35, [q(-130, -26), q(130, -26)], { w: 5 * s, smooth: false, quiet: true }); }
+function outletCap(t0, cx, cy, r, col) { disc(t0, cx, cy, r, r, '#fbf6ea'); ell(t0, .3, cx, cy, r, r, { col, w: 13 }); [-.45, 0, .45].forEach((k, i) => { const h = Math.sqrt(1 - k * k) * r * .78; S(t0 + .25 + i * .04, t0 + .31 + i * .04, [[cx - h, cy + k * r], [cx + h, cy + k * r]], { w: 7, col, smooth: false, quiet: true }); }); }
+function tree(t0, x, y, s = 1) { const q = (a, b) => [x + a * s, y + b * s]; closed(t0, .15, [q(-9, 0), q(-7, -90), q(7, -90), q(9, 0)], '#d9c39a', { w: 5 * s, quiet: true });
+  const p = []; for (let i = 0; i < 48; i++) { const a = 6.283 * i / 48, b = 1 + .1 * Math.abs(Math.sin(a * 4)); p.push(q(Math.cos(a) * 66 * b, -150 + Math.sin(a) * 76 * b)); } closed(t0 + .1, .3, p, '#d3dbbd', { w: 6 * s, quiet: true }); }
+
+function build() {
+  // p1 · L01 HOOK: smoke rises off the stove and collects under a closed ceiling. THE SLAM: PLAN THE EXHAUST. on "smoke".
+  const p2 = wt('L02', 'chimney') + .23;   // held a little into L02 so the stamp can be read
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'Where will it go?', 146, 420, { size: 102, cps: 40 });
+      poly(-4, [[170, 508], [910, 508], [910, 1130], [170, 1130]], '#f6eedb');
+      for (let y = 700; y < 890; y += 60) S(-3.6, -3.5, [[172, y], [908, y]], { w: 2.5, smooth: false }); for (let x = 230; x < 900; x += 60) S(-3.6, -3.5, [[x, 700], [x, 880]], { w: 2.5, smooth: false });
+      box(-3.5, .3, 140, 474, 800, 34, '#d8d0bf', { w: 8 }); box(-3.5, .3, 140, 508, 30, 624, '#d8d0bf', { w: 8 }); box(-3.5, .3, 910, 508, 30, 624, '#d8d0bf', { w: 8 });
+      box(-3.2, .3, 236, 904, 608, 226, '#e3cfa6', { w: 7 }); [388, 540, 692].forEach(x => S(-3, -2.9, [[x, 910], [x, 1126]], { w: 5, smooth: false })); [366, 410, 670, 714].forEach(x => S(-2.9, -2.8, [[x, 960], [x, 1000]], { w: 6, smooth: false }));
+      box(-3.1, .2, 216, 878, 648, 28, '#cfc8b8', { w: 8 });
+      stove(-3, 540, 878, 1); pot(-2.8, 540, 818, 1);
+      ground(-2.2, 130, 950, 1134);
+      wisp(-2, 505, 730, 560, 0, { dx: -90 }); wisp(-2, 575, 730, 560, 2, { dx: 90 });
+    });
+    const ts = wt('L01', 'smoke'), k = wt('L01', 'your');
+    X(-3, td => { const g = .35 + .65 * L.eio(L.prog(td, .3, ts + .6)), hw = 368 * g; ctx.save(); ctx.globalAlpha = .5; ctx.fillStyle = '#a8a49a'; ctx.beginPath(); ctx.moveTo(540 - hw, 513); ctx.lineTo(540 + hw, 513); for (let i = 0; i <= 24; i++) { const u = i / 24; ctx.lineTo(540 + hw * (1 - 2 * u), 535 + Math.sin(u * Math.PI) * 58 * g + Math.abs(Math.sin(u * 14 + td * .9)) * 24); } ctx.closePath(); ctx.fill(); ctx.restore(); });
+    wisp(k - .1, 540, 724, 540, 4, { a: 30 }); wisp(k + .15, 470, 720, 570, 1, { dx: -100, w: 8 }); wisp(k + .3, 610, 720, 570, 3, { dx: 100, w: 8 });
+    Wr(wt('L01', 'where') + .1, '?', 200, 690, { size: 130, cps: 20, col: BLUE }); Wr(wt('L01', 'will') + .15, '?', 818, 690, { size: 130, cps: 20, col: BLUE });
+    stamp(ts, 'PLAN THE EXHAUST.', 540, 1252, { size: 100, rot: -.04 });
+  });
+  // p2 · L02: a section through the outside wall: hood, duct, opening, and a power point to the side. Orange: the way out.
+  scene(TW(p2), () => {
+    heading(p2 + .2, '1', 'What it needs', le('L02') - .1);
+    const to = wt('L02', 'opening'), tx = wt('L02', 'outside'), tp = wt('L02', 'power'), tf = wt('L02', 'exhaust');
+    pre(() => {
+      poly(-4, [[700, 474], [950, 474], [950, 1290], [700, 1290]], '#dce7ee'); tree(-3.6, 838, 1290, 1.5); ground(-3.5, 130, 950, 1294);
+      box(-3.4, .3, 140, 470, 610, 36, '#d8d0bf', { w: 8 });
+      box(-3.4, .3, 620, 506, 72, 786, '#ecd2b4', { w: 8 }); for (let i = 1; i < 15; i++) S(-3, -2.9, [[622, 506 + i * 52], [690, 506 + i * 52]], { w: 4, smooth: false });
+      box(-3, .2, 404, 990, 216, 300, '#e3cfa6', { w: 7 }); box(-3, .2, 384, 962, 236, 28, '#cfc8b8', { w: 8 });
+      stove(-2.8, 505, 962, .8, 230); pot(-2.7, 505, 914, .8);
+      closed(-2.6, .2, [[430, 776], [430, 746], [530, 664], [620, 664], [620, 776]], '#cfd5d8', { w: 8 }); S(-2.5, -2.4, [[430, 746], [620, 746]], { w: 5, smooth: false });
+    });
+    wisp(-2, 480, 842, 784, 0, { a: 12, w: 7 }); wisp(-2, 530, 842, 784, 2, { a: 12, w: 7 });
+    Wr(p2 + .3, 'chimney', 156, 850, { size: 62, cps: 26 }); arrow(p2 + .5, .15, [[322, 786], [364, 768], [416, 762]], { w: 6, head: 20 });
+    ell(tf - .1, .25, 268, 996, 78, 78, { w: 7 }); disc(tf - .1, 268, 996, 74, 74, '#eef0ee');
+    X(tf, td => { ctx.save(); ctx.translate(268, 996); ctx.rotate((td - tf) * 3); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillStyle = '#cfd5d8'; for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(6, 0); ctx.quadraticCurveTo(30, -34, 62, -16); ctx.quadraticCurveTo(58, 8, 6, 0); ctx.fill(); ctx.stroke(); } ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0, 0, 11, 0, 6.3); ctx.fill(); ctx.restore(); });
+    Wr(tf + .15, 'or a fan', 166, 1138, { size: 56, cps: 24 });
+    // the opening through the wall, then the duct
+    poly(to - .15, [[616, 560], [697, 560], [697, 640], [616, 640]], '#dce7ee');
+    poly(to - .1, [[540, 664], [540, 566], [752, 566], [752, 634], [604, 634], [604, 664]], '#dfe3e4');
+    ghost(() => { S(to - .15, to + .35, [[540, 662], [540, 566], [752, 566]], { w: 8, smooth: false }); S(to, to + .35, [[604, 662], [604, 634], [752, 634]], { w: 8, smooth: false }); rect(to + .3, .15, 752, 548, 22, 104, { w: 7 }); });
+    arrow(tx - .1, .25, [[792, 600], [860, 600], [932, 600]], { col: OR, w: 14, head: 36 }); Wr(tx, 'outside', 730, 740, { size: 60, cps: 24 });
+    Wr(tp - .1, 'power point', 156, 572, { size: 58, cps: 30 }); socket(tp, 262, 656, .95); S(tp + .3, tp + .5, [[334, 662], [380, 700], [430, 716], [472, 712]], { w: 6, col: BLUE });
+  });
+  // p3 · L03: early = a neat hole in bare brick; later = broken tiles. Orange: the neat hole.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), th = wt('L03', 'neat'), tl = wt('L03', 'later'), tb = wt('L03', 'breaking');
+    heading(t0 - .1, '2', 'Plan it early', wt('L03', 'wall') + .1);
+    pre(() => { wallFace(-4, .4, 150, 1100, 360, 9, 66, 90, '#ecd2b4'); box(-3.5, .3, 570, 506, 360, 594, '#e6edf0', { w: 7 });
+      for (let i = 1; i < 4; i++) S(-3, -2.9, [[570 + i * 90, 508], [570 + i * 90, 1098]], { w: 4, smooth: false }); for (let i = 1; i < 6; i++) S(-3, -2.9, [[572, 506 + i * 99], [928, 506 + i * 99]], { w: 4, smooth: false });
+      ground(-2.5, 130, 950, 1104); });
+    Wr(wt('L03', 'early') - .1, 'early', 330, 1222, { size: 80, cps: 22, align: 'center' });
+    ghost(() => ell(th - .4, .3, 330, 770, 78, 78, { w: 5, quiet: true }));
+    disc(th - .1, 330, 770, 78, 78, '#cfe0ee'); X(th - .1, () => { ctx.save(); ctx.fillStyle = '#c9a988'; ctx.beginPath(); ctx.arc(330, 770, 76, 0, 6.3); ctx.arc(344, 778, 64, 0, 6.3, true); ctx.fill('evenodd'); ctx.restore(); });
+    ell(th - .05, .4, 330, 770, 80, 80, { col: OR, w: 15 }); tick(wt('L03', 'hole') + .2, 330, 610, 1.9, { w: 13 });
+    Wr(tl, 'later', 750, 1222, { size: 80, cps: 22, align: 'center' });
+    // tiles knocked off round a rough hole
+    const R = L.rng(8), jag = (r, n, v) => { const p = []; for (let i = 0; i < n; i++) { const a = 6.283 * i / n; p.push([750 + Math.cos(a) * r * (1 - v / 2 + R() * v), 790 + Math.sin(a) * r * (1 - v / 2 + R() * v)]); } return p; };
+    const out = jag(140, 15, .42), inn = jag(72, 13, .5);
+    closed(tb - .25, .3, out, '#c9bda6', { w: 7 }); closed(tb - .05, .25, inn, '#cfe0ee', { w: 8 });
+    [[0, 215], [2, 200], [5, 205], [8, 210], [11, 205], [13, 195]].forEach(([i, r], j) => { const a = 6.283 * i / 15, p = out[i]; S(tb + .1 + j * .05, tb + .2 + j * .05, [p, [p[0] + Math.cos(a + .25) * 18, p[1] + Math.sin(a + .25) * 18], [p[0] + Math.cos(a) * 34, p[1] + Math.sin(a) * 34]], { w: 5, smooth: false, quiet: j > 1 }); });
+    const td = wt('L03', 'tiles'); [[610, 1100, 1], [690, 1100, .8], [790, 1100, 1.1], [875, 1100, .8]].forEach(([x, y, s], i) => closed(td - .2 + i * .07, .12, [[x - 34 * s, y], [x - 22 * s, y - 34 * s], [x + 12 * s, y - 44 * s], [x + 36 * s, y - 4]], '#e6edf0', { w: 6, quiet: i > 1 }));
+  });
+  // p4 · L04: the outside wall (its window shows the garden): stove marked, outlet straight above it. Orange: the outlet.
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), tm = wt('L04', 'mark'), tv = wt('L04', 'stove'), to = wt('L04', 'outlet'), tx = wt('L04', 'outside'), ta = wt('L04', 'above');
+    heading(t0 - .1, '3', 'Mark the stove', le('L04') - .1);
+    pre(() => { box(-4, .3, 150, 476, 780, 776, '#f6eedb', { w: 8 });
+      box(-3.8, .3, 200, 540, 250, 250, '#dce7ee', { w: 8 }); tree(-3.6, 335, 786, 1.05); poly(-3.6, [[204, 776], [446, 776], [446, 787], [204, 787]], '#d3dbbd'); [262, 325, 388].forEach(x => S(-3.5, -3.4, [[x, 544], [x, 786]], { w: 4, smooth: false })); box(-3.4, .2, 186, 790, 278, 20, '#cfc8b8', { w: 6 });
+      box(-3.2, .3, 170, 966, 740, 284, '#e3cfa6', { w: 7 }); [300, 430].forEach(x => S(-3, -2.9, [[x, 970], [x, 1248]], { w: 5, smooth: false })); box(-3.1, .2, 150, 938, 780, 28, '#cfc8b8', { w: 8 }); ground(-2.5, 130, 950, 1254); });
+    ghost(() => stove(tv - .3, 650, 938, 1.05));
+    dashed(tm - .05, .3, [490, 846], [810, 846], { n: 8, col: BLUE, w: 7 }); dashed(tm + .1, .15, [490, 846], [490, 930], { n: 3, col: BLUE, w: 7 }); dashed(tm + .2, .15, [810, 846], [810, 930], { n: 3, col: BLUE, w: 7 });
+    Wr(tv, 'stove here', 650, 1130, { size: 68, cps: 26, align: 'center' }); arrow(tv + .25, .12, [[650, 1066], [650, 1030], [650, 984]], { w: 7 });
+    ghost(() => ell(to - .3, .2, 650, 596, 62, 62, { w: 5, quiet: true })); outletCap(to - .05, 650, 596, 62, OR); Wr(to + .05, 'outlet', 736, 616, { size: 62, cps: 24 });
+    Wr(tx - .05, 'outside wall', 176, 896, { size: 54, cps: 28 });
+    arrow(ta - .05, .3, [[650, 826], [650, 750], [650, 682]], { w: 8, col: BLUE });
+  });
+  // p5 · L05: opening marked on bare brick before the plaster gets there. Orange: the chalk mark.
+  scene(TW(ls('L05') - .25), () => {
+    const t0 = ls('L05'), tc = wt('L05', 'contractor'), tb = wt('L05', 'before'), tp = wt('L05', 'plastered'), tw = wt('L05', 'walls');
+    Wr(t0 - .15, 'Tell your contractor', 146, 404, { size: 85, cps: 30 });
+    pre(() => { wallFace(-4, .4, 150, 1180, 780, 11, 62, 120, '#ecd2b4'); ground(-3, 130, 950, 1184); });
+    const edge = (y, td) => 800 - 90 * L.eio(L.prog(td, tw - .1, tp + .35)) + Math.sin(y * .021) * 16 + Math.sin(y * .05 + 1) * 8;
+    X(-2, td => { ctx.save(); ctx.fillStyle = '#d6cfbf'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.beginPath(); for (let y = 500; y <= 1178; y += 12) y === 500 ? ctx.moveTo(edge(y, td), y) : ctx.lineTo(edge(y, td), y); ctx.stroke(); ctx.lineTo(928, 1178); ctx.lineTo(928, 500); ctx.closePath(); ctx.fill();
+      ctx.lineWidth = 3; ctx.globalAlpha = .4; [560, 680, 800, 920, 1040, 1130].forEach((y, i) => { ctx.beginPath(); ctx.moveTo(edge(y, td) + 34, y + 10); ctx.quadraticCurveTo(860, y - 34, 912, y - 6); ctx.stroke(); }); ctx.restore();
+      // trowel at the wet edge
+      const y = 840 - 60 * Math.sin(L.prog(td, tw - .1, tp + .35) * Math.PI), x = edge(y, td); ctx.save(); ctx.translate(x + 26, y); ctx.rotate(.1); ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.fillStyle = '#e4e8ea'; ctx.beginPath(); ctx.rect(-28, -110, 62, 220); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#d2ac72'; ctx.beginPath(); ctx.roundRect(-10, -66, 28, 132, 12); ctx.fill(); ctx.stroke(); ctx.restore(); });
+    ghost(() => ell(tc - .2, .4, 400, 700, 92, 92, { col: OR, w: 14 })); S(tc + .15, tc + .25, [[400, 580], [400, 820]], { col: OR, w: 9, smooth: false }); S(tc + .25, tc + .35, [[280, 700], [520, 700]], { col: OR, w: 9, smooth: false });
+    pre(() => sheet(-2, .2, 226, 888, 372, 116)); Wr(t0 + .1, 'opening here', 412, 964, { size: 54, cps: 26, align: 'center' });
+    Wr(tb - .05, 'before the plaster', 540, 1294, { size: 78, cps: 22, align: 'center' });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 120, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 780, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    pre(() => { hoodFront(-3, 540, 700, .85); stove(-3, 540, 906, .8); pot(-2.8, 540, 858, .75); }); wisp(-2, 515, 790, 712, 0, { a: 12, w: 7 }); wisp(-2, 565, 790, 712, 2, { a: 12, w: 7 });
+    ghost(() => S(tb - .15, tb + .4, q([[-190, -280], [190, -280], [190, 300], [0, 180], [-190, 300], [-190, -280]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'before') - .1, 'before you plan', 540, 1190, { size: 78, cps: 30, align: 'center' }); Wr(wt('L06', 'your') - .1, 'your kitchen', 540, 1284, { size: 78, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
