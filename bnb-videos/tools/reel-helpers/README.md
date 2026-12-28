@@ -1,5 +1,7 @@
 # Reel helpers (BNB R22–R120)
 
+**Start with `BRIEF_R63-R120.md` in this folder:** the full context, references, past fixes, styles and the metrics each reel is judged on.
+
 Small scripts used to build and ship the reels. Run everything from `bnb-videos/`. The tool setup (Lemo-Opuscar Kokoro voice, skia venv, ffmpeg, Playwright) is in `../HANDOFF.md`.
 
 | File | What it does |
