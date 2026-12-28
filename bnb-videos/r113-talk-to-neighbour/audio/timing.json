@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.12,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.937,
+   "vo": "Building right next to your neighbour's wall? Talk to them first."
+  },
+  {
+   "id": 2,
+   "start": 4.287,
+   "end": 7.786,
+   "vo": "Digging, dust and water can affect their side, and tempers."
+  },
+  {
+   "id": 3,
+   "start": 8.186,
+   "end": 11.4,
+   "vo": "Agree where your boundary is, and whose wall is whose."
+  },
+  {
+   "id": 4,
+   "start": 11.85,
+   "end": 15.163,
+   "vo": "Take photos of their wall before you start, and share them."
+  },
+  {
+   "id": 5,
+   "start": 15.463,
+   "end": 19.871,
+   "vo": "If anything is unclear, ask an advocate or your local authority."
+  },
+  {
+   "id": 6,
+   "start": 20.371,
+   "end": 22.322,
+   "vo": "Save this before you start digging."
+  }
+ ]
+}
