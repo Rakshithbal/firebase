@@ -1,0 +1,379 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R64 Test the Pipes</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R64 · "Test the pipes before you tile" · style 10 (instruction manual + 3D teardown), R47/R48/R61 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word). No pressure value or test duration is shown.
+// 3D bathroom wall: plaster with an open chase, the water lines inside it, a hand test pump with a gauge, and wall tiles.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  pipe: '#F0E6CB', fit: '#DDCFA8', tile: '#E3E8E8', water: '#7FB3D9' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+
+// ---------------- beats ----------------
+const T = {
+  test: W('L01', 'test'), L1e: LN.L01.end,
+  L2: LN.L02.start, on: W('L02', 'on'), leak: W('L02', 'leak'), hidden: W('L02', 'hidden'), until: W('L02', 'until'), isnt: W('L02', "isn't"), L2e: LN.L02.end,
+  L3: LN.L03.start, plumber: W('L03', 'plumber'), press: W('L03', 'pressuretest'), open: W('L03', 'open'), L3e: LN.L03.end,
+  L4: LN.L04.start, gauge: W('L04', 'gauge'), check: W('L04', 'check'), joint: W('L04', 'joint'), drips: W('L04', 'drips'), L4e: LN.L04.end,
+  L5: LN.L05.start, holds: W('L05', 'holds'), let: W('L05', 'let'), tiling: W('L05', 'tiling'), start: W('L05', 'start'), L5e: LN.L05.end,
+  L7: LN.L06.start, save: W('L06', 'save'), L7e: LN.L06.end,
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.slam = T.test;
+T.hookOut = [T.L1e + .02, T.L1e + .22];
+T.pageIn = [T.L1e + .22, T.L2 + .2];
+const done = [T.L2e + .02, T.L3e + .02, T.L4e - .05, T.L5e - .1];
+const CFG = { lab: ['HIDDEN LEAK', 'PRESSURE TEST', 'LOOK + CHECK', 'THEN TILE'], kick: 'BEFORE THE TILES', title: 'TEST, THEN TILE',
+  k1: 'BATHROOM WALL', h1: [['TILING THIS', -32], ['WEEK?', 72]], k2: 'PIPES FIRST', h2: [['TEST,', -32, 1], ['THEN TILE.', 72]],
+  hot: { L01: ['test'], L02: ['hidden'], L03: ['pressuretest'], L04: ['joint'], L05: ['tiling'], L06: ['save'] },
+  sk: 'BEFORE THE TILES ARRIVE', s1: 'Save this before', s2: 'the tiles arrive.', items: ['Open lines', 'Gauge', 'Joints'], gap: 250, foot: 'Your plumber or engineer confirms the test.' };
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = CFG.lab, NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [
+  [T.L2 + .4, T.L2 + 1.0, ST.z(0), 0],
+  [T.L3 - .45, T.L3 + .2, ST.z(1), .26],
+  [T.L4 - .45, T.L4 + .2, ST.z(2), .26],
+  [T.L5 - .3, T.L5 + .25, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+
+// ---------------- 3D ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.3));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.3); key.position.set(-3, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 25 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(26, RW / RHh, .1, 60);
+const FY = -1.5;                                                       // floor level
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = FY - .19; floor.receiveShadow = true; scene.add(floor);
+const rig = new THREE.Group(); scene.add(rig);
+const std = (c, r = .9, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const mk = (geo, mat, x, y, z, par = rig) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+const WW = 3.7, WH = 3.0, X1 = -1.3, X2 = -.35, X3 = .95, YM = .05, YT = 1.0, YB = -.72, HC = .16;
+// brickwork behind, seen only inside the chase
+{ const c = document.createElement('canvas'); c.width = 512; c.height = 416; const q = c.getContext('2d'); q.fillStyle = '#b9ae9c'; q.fillRect(0, 0, 512, 416);
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let j = 0; j < 13; j++) for (let i = -1; i < 7; i++) { q.fillStyle = `hsl(${16 + r() * 5},${42 + r() * 8}%,${44 + r() * 8}%)`; q.fillRect(i * 80 + (j % 2) * 40 + 3, j * 32 + 3, 74, 26); }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const bm = new THREE.MeshStandardMaterial({ map: tx, roughness: 1 }); mk(new THREE.BoxGeometry(WW, WH, .34), [std(0xa66a4c), std(0xa66a4c), std(0xb9ae9c), std(0xb9ae9c), bm, bm], 0, 0, -.19); }
+// plaster coat with the open chase cut through it
+{ const w = WW / 2, h = WH / 2, S = new THREE.Shape();
+  [[-w, -h], [w, -h], [w, h], [X1 + HC, h], [X1 + HC, YM + HC], [X3 - HC, YM + HC], [X3 - HC, YT + HC], [X3 + HC, YT + HC], [X3 + HC, YM - HC], [X2 + HC, YM - HC], [X2 + HC, YB - HC], [X2 - HC, YB - HC], [X2 - HC, YM - HC], [X1 - HC, YM - HC], [X1 - HC, h], [-w, h]]
+    .forEach(([x, y], i) => i ? S.lineTo(x, y) : S.moveTo(x, y)); S.closePath();
+  mk(new THREE.ExtrudeGeometry(S, { depth: .13, bevelEnabled: false }), std(0xd8d1c2, 1), 0, 0, -.02); }
+const slabF = mk(new THREE.BoxGeometry(WW + .2, .18, 2.1), std(0xb6b0a4, 1), 0, FY - .09, .7);
+// chase filled with mortar once the test has held
+const fillM = std(0xb9b2a4, 1); fillM.transparent = true; const patch = mk(new THREE.BoxGeometry(WW - .02, WH - .02, .1), fillM, 0, 0, .052); patch.castShadow = false;
+// water lines: plain cream pipe, fittings, a stop valve on the riser, plugs on the open outlets
+const PM = std(0xf0e6cb, .55), FM = std(0xdccda3, .55), GM = std(0x4a4844, .6), WM = std(0x4f93cf, .35); const PZ = .01, PR = .055;
+const pipes = new THREE.Group(); rig.add(pipes);
+const yax = new THREE.Vector3(0, 1, 0);
+function seg(a, b, r, mat, par = pipes) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), l = d.length(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 20), mat); m.scale.y = l; m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(yax, d.normalize()); m.castShadow = m.receiveShadow = true; par.add(m); m.userData = { A, B, l }; return m; }
+[[[X1, 1.64, PZ], [X1, YM, PZ]], [[X1, YM, PZ], [X2, YM, PZ]], [[X2, YM, PZ], [X3, YM, PZ]], [[X3, YM, PZ], [X3, YT, PZ]], [[X2, YM, PZ], [X2, YB, PZ]], [[X3, YT, PZ], [X3, YT, .27]], [[X2, YB, PZ], [X2, YB, .27]]].forEach(([a, b]) => seg(a, b, PR, PM));
+const fit = (x, y, arms) => { mk(new THREE.SphereGeometry(.085, 20, 16), FM, x, y, PZ, pipes); arms.forEach(([dx, dy, dz]) => seg([x, y, PZ], [x + dx * .16, y + dy * .16, PZ + dz * .16], .08, FM)); };
+fit(X1, YM, [[0, 1, 0], [1, 0, 0]]); fit(X2, YM, [[1, 0, 0], [-1, 0, 0], [0, -1, 0]]); fit(X3, YM, [[-1, 0, 0], [0, 1, 0]]); fit(X3, YT, [[0, -1, 0], [0, 0, 1]]); fit(X2, YB, [[0, 1, 0], [0, 0, 1]]);
+{ const v = mk(new THREE.CylinderGeometry(.1, .1, .22, 20), GM, X1, .98, PZ, pipes); mk(new THREE.BoxGeometry(.3, .05, .05), GM, X1 + .08, .98, PZ + .13, pipes); mk(new THREE.CylinderGeometry(.03, .03, .1, 12), GM, X1, .98, PZ + .09, pipes).rotation.x = Math.PI / 2; }
+const plugT = mk(new THREE.CylinderGeometry(.075, .075, .08, 20), GM, X3, YT, .3, pipes); plugT.rotation.x = Math.PI / 2;
+const plugB = mk(new THREE.CylinderGeometry(.075, .075, .08, 20), GM, X2, YB, .3, pipes); plugB.rotation.x = Math.PI / 2;
+// water filling the lines from the pump end, up to the stop valve
+const water = [[[X2, YB, PZ], [X2, YM, PZ], 0, .3], [[X2, YM, PZ], [X1, YM, PZ], .3, .6], [[X2, YM, PZ], [X3, YM, PZ], .3, .65], [[X1, YM, PZ], [X1, .9, PZ], .6, 1], [[X3, YM, PZ], [X3, YT, PZ], .65, 1]].map(([a, b, u, v]) => { const m = seg(a, b, .064, WM); m.userData.u = u; m.userData.v = v; return m; });
+function setWater(k) { water.forEach(m => { const q = lin(k, m.userData.u, m.userData.v); m.visible = q > .01; if (!m.visible) return; m.scale.y = m.userData.l * q; m.position.copy(m.userData.A).lerp(m.userData.B, q / 2); }); }
+// hand test pump: tank, lever, gauge, hose to the lower outlet
+const pump = new THREE.Group(); rig.add(pump); const PX = .95, PZ0 = 1.2;
+mk(new THREE.BoxGeometry(.95, .42, .5), std(0x56718f, .6), PX, FY + .23, PZ0, pump); mk(new THREE.BoxGeometry(1.0, .05, .55), std(0x3f5670, .6), PX, FY + .46, PZ0, pump);
+mk(new THREE.CylinderGeometry(.075, .075, .34, 20), std(0xa8a49c, .4, .5), PX + .1, FY + .63, PZ0, pump);
+const lever = new THREE.Group(); lever.position.set(PX + .1, FY + .84, PZ0); pump.add(lever); { const m = mk(new THREE.CylinderGeometry(.032, .032, .95, 14), GM, .38, 0, 0, lever); m.rotation.z = Math.PI / 2; const h = mk(new THREE.CylinderGeometry(.048, .048, .26, 14), std(0x2C66AC, .6), .76, 0, 0, lever); h.rotation.z = Math.PI / 2; }
+mk(new THREE.CylinderGeometry(.03, .03, .3, 12), std(0xa8a49c, .4, .5), PX - .33, FY + .6, PZ0 + .1, pump);
+const dialG = new THREE.Group(); dialG.position.set(PX - .33, FY + .93, PZ0 + .1); pump.add(dialG);
+{ const d = mk(new THREE.CylinderGeometry(.25, .25, .09, 40), GM, 0, 0, 0, dialG); d.rotation.x = Math.PI / 2; const f = mk(new THREE.CylinderGeometry(.215, .215, .1, 40), std(0xffffff, .6), 0, 0, 0, dialG); f.rotation.x = Math.PI / 2; f.castShadow = false;
+  for (let k = 0; k <= 8; k++) { const a = (225 - k * 33.75) * Math.PI / 180; const q = mk(new THREE.BoxGeometry(.045, .012, .01), GM, Math.cos(a) * .175, Math.sin(a) * .175, .052, dialG); q.rotation.z = a; q.castShadow = false; } }
+const needle = new THREE.Group(); needle.position.z = .062; dialG.add(needle); mk(new THREE.BoxGeometry(.17, .022, .012), std(0x1E1D1B), .06, 0, 0, needle).castShadow = false; dialG.rotation.y = .35;
+const setNeedle = v => { needle.rotation.z = (225 - 270 * v) * Math.PI / 180; };
+{ const cv3 = new THREE.CatmullRomCurve3([[PX - .47, FY + .2, PZ0 + .05], [PX - .85, FY + .1, PZ0 + .15], [X2 - .1, FY + .22, 1.0], [X2 - .05, -1.0, .75], [X2, YB, .5], [X2, YB, .27]].map(p => new THREE.Vector3(...p))); mk(new THREE.TubeGeometry(cv3, 60, .04, 12), std(0x33312e, .7), 0, 0, 0, pump); }
+// wall tiles, laid from the bottom row up, and a loose stack on the floor
+const TS = .6, tiles = []; const TM3 = std(0xd6e0e3, .35);
+for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { const m = mk(new THREE.BoxGeometry(TS - .018, TS - .018, .04), TM3, (c - 2.5) * TS, FY + TS * (r + .5), .13); m.userData = { r, c, z: .13 }; tiles.push(m); }
+const stack = new THREE.Group(); rig.add(stack); for (let k = 0; k < 7; k++) mk(new THREE.BoxGeometry(.8, .055, .8), k % 2 ? std(0xc9d5d9, .4) : TM3, (k % 3) * .012, FY + .03 + k * .062, 0, stack); stack.position.set(-1.2, 0, .95); stack.rotation.y = .25;
+const flyT = mk(new THREE.BoxGeometry(.95, .95, .055), TM3, 0, 0, 0);
+function common(o) { pump.visible = !!o.pump; stack.visible = !!o.stack; flyT.visible = !!o.fly; plugB.visible = !o.pump; patch.visible = o.patch > .01; fillM.opacity = o.patch || 0; tiles.forEach(m => m.visible = false); setWater(o.water || 0); }
+function poseHook(t) {
+  common({ stack: 1, fly: 1 }); rig.rotation.set(0, -.42, 0);
+  const go = eio(lin(t, .15, T.slam - .02)), bk = t >= T.slam - .02 ? eo(lin(t, T.slam - .02, T.slam + .5)) : 0;
+  flyT.position.set(.12 + .35 * (1 - go) + .75 * bk, .02 + .1 * (1 - go) - .75 * bk, 1.75 - 1.35 * go + 1.15 * bk); flyT.rotation.set(-.12 * (1 - go) - .5 * bk, .25 * (1 - go) + .5 * bk, .06 - .3 * bk);
+  const u = eio(lin(t, 0, T.L1e));
+  camH.position.set(1.2 - .3 * u, 3.1, 18.4 - .5 * u); camH.lookAt(new THREE.Vector3(.02, -.12, .2)); camH.updateProjectionMatrix(); camH.updateMatrixWorld();
+}
+const pumpK = t => lin(t, T.press - .15, T.L3e - .15);
+function aimP(x, y, z, a, b, c) { camP.position.set(x, y, z); camP.lookAt(new THREE.Vector3(a, b, c)); camP.updateProjectionMatrix(); camP.updateMatrixWorld(); }
+const POSE = {
+  1: t => { const k = pumpK(t); common({ pump: 1, water: eio(lin(k, 0, .8)) }); rig.rotation.set(0, -.36, 0); lever.rotation.z = .25 + .3 * Math.sin(k * Math.PI * 7) * (k > 0 && k < 1 ? 1 : 0); setNeedle(.68 * eo(k)); aimP(1.4, 2.2, 11.6, .06, -.3, .2); },
+  3: t => { const f = lin(t, T.holds, T.let + .1); common({ patch: f, water: 1 }); rig.rotation.set(0, -.36, 0);
+    tiles.forEach(m => { const { r, c } = m.userData, a = T.let + .12 + r * .2 + c * .035, k = lin(t, a, a + .26); m.visible = k > 0; m.position.z = m.userData.z + .7 * (1 - eo(k)); });
+    aimP(1.2, 2.2, 11.6, -.14, -.3, .2); },
+};
+
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+function drop(x, y, s, a = 1) { g.save(); g.globalAlpha *= a; g.fillStyle = PAL.water; g.beginPath(); g.moveTo(x, y - 12 * s); g.quadraticCurveTo(x + 9 * s, y + 2 * s, x, y + 8 * s); g.quadraticCurveTo(x - 9 * s, y + 2 * s, x, y - 12 * s); g.fill(); g.restore(); }
+// front view of the wall lines (2D): dark outline, cream pipe, optional water core
+function pipe2(pts, wat = 0, w = 24) { const path = () => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); }; g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
+  g.strokeStyle = PAL.ink; g.lineWidth = w; path(); g.stroke(); g.strokeStyle = PAL.pipe; g.lineWidth = w - 5; path(); g.stroke(); if (wat > 0) { g.globalAlpha *= wat; g.strokeStyle = PAL.water; g.lineWidth = w - 14; path(); g.stroke(); } g.restore(); }
+function joint2(x, y, s = 19) { g.save(); g.fillStyle = PAL.fit; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x - s, y - s, 2 * s, 2 * s, 7); g.fill(); g.stroke(); g.restore(); }
+// pressure gauge, no figures on the dial
+function gauge(cx, cy, r, v, lab = true) { g.save(); g.fillStyle = PAL.ink; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, r * .87, 0, 7); g.fill();
+  for (let k = 0; k <= 10; k++) { const a = (135 + k * 27) * Math.PI / 180, q = k % 5 ? .7 : .62; line([cx + Math.cos(a) * r * q, cy + Math.sin(a) * r * q], [cx + Math.cos(a) * r * .79, cy + Math.sin(a) * r * .79], PAL.ink, k % 5 ? 1.8 : 3); }
+  const a = (135 + 270 * v) * Math.PI / 180; g.lineCap = 'round'; line([cx - Math.cos(a) * r * .16, cy - Math.sin(a) * r * .16], [cx + Math.cos(a) * r * .6, cy + Math.sin(a) * r * .6], PAL.blue, r * .075); g.fillStyle = PAL.ink; g.beginPath(); g.arc(cx, cy, r * .09, 0, 7); g.fill();
+  if (lab) txt('PRESSURE', cx, cy + r * .46, F(500, r * .15, 'Plex'), PAL.g2, 'center', .5); g.restore(); }
+// ---- panel 1 · HIDDEN LEAK (tiles cover the wall, the leak stays behind them, then the damp shows) ----
+const G1 = { x: 32, y: 84, s: 58.5, c: 6, r: 5 };
+function wallOpen(t) { g.fillStyle = '#E3DCCD'; g.fillRect(G1.x, G1.y, G1.s * G1.c, G1.s * G1.r);
+  g.save(); g.lineJoin = 'miter'; g.strokeStyle = '#B98468'; g.lineWidth = 54; const p = [[32, 178], [215, 178], [215, 300], [383, 300]]; const pa = () => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }; pa(); g.strokeStyle = 'rgba(30,29,27,.14)'; g.lineWidth = 54; g.setLineDash([2, 24]); pa(); g.restore();
+  pipe2(p, .8); joint2(215, 178); joint2(215, 300);
+  const lk = lin(t, T.leak - .35, T.leak); if (lk > 0) { g.save(); g.globalAlpha *= lk; for (let k = 0; k < 3; k++) { const u = ((t - T.leak) * .9 + k / 3 + 2) % 1; drop(246 + 3 * k, 202 + 100 * u * u, 1.6, Math.sin(Math.PI * Math.min(1, u * 1.15 + .12)) || 0); } g.fillStyle = PAL.water; g.beginPath(); g.ellipse(236, 199, 15, 9, .6, 0, 7); g.fill(); g.restore(); } }
+function art1(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK); const W0 = G1.s * G1.c, H0 = G1.s * G1.r;
+  g.save(); g.beginPath(); g.rect(G1.x, G1.y, W0, H0); g.clip(); wallOpen(t); g.restore();
+  // tiles go on, bottom row first
+  const tl = (r, c) => lin(t, T.on - .1 + r * .13 + c * .03, T.on + .12 + r * .13 + c * .03);
+  const tilesOn = () => { for (let r = 0; r < G1.r; r++) for (let c = 0; c < G1.c; c++) { const k = eo(tl(r, c)); if (k <= 0) continue; const x = G1.x + c * G1.s, y = G1.y + (G1.r - 1 - r) * G1.s; g.save(); g.globalAlpha *= Math.min(1, k * 1.4); g.translate(x + G1.s / 2, y + G1.s / 2); const sc = 1 + .3 * (1 - k); g.scale(sc, sc); g.fillStyle = PAL.tile; g.strokeStyle = '#A9AFAE'; g.lineWidth = 2; g.fillRect(-G1.s / 2, -G1.s / 2, G1.s, G1.s); g.strokeRect(-G1.s / 2, -G1.s / 2, G1.s, G1.s); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-18, 6); g.lineTo(-4, -18); g.stroke(); g.restore(); } };
+  // see-through circle on the leak: open on "leak", shut on "hidden"
+  const xr = 90 * eback(lin(t, T.leak - .15, T.leak + .3)) * (1 - eio(lin(t, T.hidden - .15, T.hidden + .3)));
+  g.save(); g.beginPath(); g.rect(G1.x, G1.y, W0, H0); if (xr > 1) { g.moveTo(228 + xr, 236); g.arc(228, 236, xr, 0, 2 * Math.PI); g.closePath(); } g.clip('evenodd'); tilesOn();
+  const dm = eo(lin(t, T.until + .1, T.isnt + .3)); if (dm > 0) { const blob = (k, a) => { g.save(); g.lineJoin = 'round'; g.translate(228, 282); g.scale(k * dm, k * dm); g.globalAlpha *= a; g.beginPath(); for (let q = 0; q <= 60; q++) { const an = q / 60 * 6.2832, rd = 82 + 11 * Math.sin(an * 3 + .6) + 7 * Math.sin(an * 5 + 2); q ? g.lineTo(Math.cos(an) * rd * 1.18, Math.sin(an) * rd * .86) : g.moveTo(Math.cos(an) * rd * 1.18, Math.sin(an) * rd * .86); } g.closePath(); };
+    blob(1, 1); g.fillStyle = 'rgba(86,112,124,.34)'; g.fill(); g.strokeStyle = 'rgba(62,84,95,.42)'; g.lineWidth = 3.5; g.stroke(); g.restore(); blob(.66, 1); g.fillStyle = 'rgba(70,98,112,.3)'; g.fill(); g.restore();
+    [[190, 284], [232, 316], [270, 288]].forEach(([x, y], k) => drop(x, y, 1.5, lin(t, T.isnt - .1 + k * .1, T.isnt + .15 + k * .1))); }
+  g.restore();
+  if (xr > 1) { g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 3; g.setLineDash([9, 6]); g.beginPath(); g.arc(228, 236, xr, 0, 7); g.stroke(); g.restore(); }
+  g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.strokeRect(G1.x, G1.y, W0, H0);
+  plateAt(44, 114, 'INSIDE THE WALL', 15, false, lin(t, T.leak + .3, T.leak + .6) * (1 - lin(t, T.hidden - .1, T.hidden + .15)));
+  plateAt(207, 414, 'THE LEAK STAYS HIDDEN', 18, true, lin(t, T.hidden - .05, T.hidden + .3), 'center');
+  plateAt(44, 114, 'UNTIL THE DAMP SHOWS', 15, false, lin(t, T.isnt - .15, T.isnt + .15));
+  g.restore();
+}
+// ---- panel 2 · PRESSURE TEST (3D: pump on the open lines) ----
+function art2(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  plateAt(385, 92, 'PIPES STILL OPEN', 15, false, lin(t, T.open - .35, T.open), 'right');
+  plateAt(207, 418, 'PRESSURE-TEST THE LINES', 18, true, lin(t, T.press - .05, T.press + .3), 'center');
+  g.restore();
+}
+// ---- panel 3 · LOOK + CHECK (watch the gauge, then every joint) ----
+const J3 = [[108, 322], [236, 322], [236, 186], [352, 322], [352, 186]];
+function art3(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  pipe2([[30, 322], [385, 322]], .9); pipe2([[108, 322], [108, 200]], .9, 18); pipe2([[236, 322], [236, 176]], .9); pipe2([[352, 322], [352, 176]], .9);
+  J3.forEach(([x, y]) => joint2(x, y));
+  const sw = eo(lin(t, T.L4 - .1, T.gauge + .1)); gauge(108, 158, 72, .62 * sw + .012 * Math.sin(t * 9) * (1 - lin(t, T.gauge, T.gauge + .5)));
+  plateAt(200, 112, 'WATCH THE GAUGE', 15, false, lin(t, T.gauge - .05, T.gauge + .3));
+  // magnifier walks the joints
+  const a0 = T.check - .1, st = (T.drips - .05 - a0) / 4, u = cl((t - a0) / st, 0, 4), i = Math.min(3, Math.floor(u)), f = eio(cl((u - i - .3) / .7)), A = J3[i], B = J3[i + 1], mx = A[0] + (B[0] - A[0]) * f, my = A[1] + (B[1] - A[1]) * f;
+  J3.forEach(([x, y], k) => check(x + 25, y + 25, 12, PAL.blue, lin(t, a0 + st * k + .22, a0 + st * k + .45)));
+  const mk = lin(t, a0 - .25, a0); if (mk > 0) { g.save(); g.globalAlpha *= mk; g.lineCap = 'round'; line([mx - 25, my + 25], [mx - 50, my + 50], PAL.ink, 11); g.strokeStyle = PAL.org; g.lineWidth = 6; g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.arc(mx, my, 35, 0, 7); g.fill(); g.stroke(); g.restore(); }
+  plateAt(186, 414, 'CHECK EVERY JOINT FOR DRIPS', 16, true, lin(t, T.joint - .25, T.joint + .1), 'center');
+  g.restore();
+}
+// ---- panel 4 · THEN TILE (3D: chase closed, tiles go up; the gauge stays steady) ----
+function art4(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  gauge(56, 122, 36, .62, false);
+  const h = lin(t, T.holds - .1, T.holds + .2); check(86, 148, 13, PAL.blue, h); plateAt(385, 92, 'IT HOLDS', 15, false, h, 'right');
+  plateAt(207, 418, 'NOW THE TILING STARTS', 18, true, lin(t, T.tiling - .05, T.tiling + .3), 'center');
+  g.restore();
+}
+const ART = [art1, art2, art3, art4];
+
+
+function inkOf(i, t) { const k = [T.pageIn[1] - .3, T.pageIn[1] - .2, T.pageIn[1] - .1, T.pageIn[1]][i]; return lin(t, k, k + .25); }
+// 3D panels: rendered live while in focus or panning; a still of the first pose stands in on the overview page
+const THUMB = {};
+function live(i, t) { if (active(t) === i) return true; for (const m of [1, 2, 3]) if (i === m - 1 && t > MOVES[m][0] && t < MOVES[m][1]) return true; return false; }
+function draw3D(i, t) { POSE[i](t); scene.updateMatrixWorld(true); RP.render(scene, camP); return RP.domElement; }
+function page(t) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt(CFG.kick, 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  txt(CFG.title, 90, 312, F(800, 58), PAL.ink);
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64, 5); g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (POSE[i]) { g.save(); g.globalAlpha *= ghost(ik); g.drawImage(live(i, t) ? draw3D(i, t) : THUMB[i], 0, 62, PW, PH - 64); g.restore(); }
+    ART[i](t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+// ---------------- captions (word-synced) ----------------
+const HOT = CFG.hot;
+const DISP = [];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0);
+  const slam = t >= T.slam - .02;
+  const pk = lin(t, T.slam - .02, T.slam + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(slam ? CFG.k2 : CFG.k1, -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  (slam ? CFG.h2 : CFG.h1).forEach(([s, y, c]) => txt(s, -372, y, F(800, 88), c ? PAL.org : PAL.ink));
+  g.restore();
+}
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(CFG.sk, 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt(CFG.s1, 170, cy + 230, F(800, 72), PAL.ink); txt(CFG.s2, 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = CFG.items;
+  items.forEach((s, i) => { const x = 170 + i * CFG.gap, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt(CFG.foot, 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.slam && t < T.slam + .17) { const f = Math.floor((t - T.slam) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+for (const i in POSE) { const c = document.createElement('canvas'); c.width = RP.domElement.width; c.height = RP.domElement.height; const src = draw3D(+i, MOVES[i][0]); c.getContext('2d').drawImage(src, 0, 0); THUMB[i] = c; }
+window.renderAt(0); window.READY = true;
+</script></body></html>
