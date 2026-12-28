@@ -45,3 +45,7 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+- For the engineer: the cement-bag drawings (4 dashed outlines on the quote, 6 bags on the bill) are illustrative, not real quantities.
+- "Length x height x thickness" and "tape + note, together" are on-screen illustrations; they are not in the voice script.

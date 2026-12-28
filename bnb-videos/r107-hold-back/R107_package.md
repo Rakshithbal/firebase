@@ -45,3 +45,8 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+- For the advocate: please check the on-screen sample clause, "A small part is held back until the snags are fixed". It was written to match the script and is not legal wording.
+- The payment strip shows no amount or percentage and is marked not to scale.
+- The snag examples (chipped tile, dripping tap, wall crack) are illustrations.

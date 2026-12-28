@@ -45,3 +45,6 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+- For the engineer: the extras shown (one wall, kitchen shelf, kitchen window, switch) are illustrations. All rupee amounts are left blank.
