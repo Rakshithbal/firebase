@@ -1,0 +1,313 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R120 · "Sloped roof or flat roof?" (series: Honest Compare). Neither roof is favoured. No slopes, ratios, sizes or rules are shown.
+// BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
+// one orange (#EF4B06) idea per scene, ONE slam (s1, the orange SLOPED OR FLAT? tag on "depends").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+
+
+// ---------- section / plan kit (local) ----------
+const G=(a,f)=>{ if(a<=0) return; ctx.save(); ctx.globalAlpha*=clamp(a); f(); ctx.restore(); };   // group with alpha
+const at=(t,w,d=0.35,lead=0.1)=>prog(t,w-lead,w-lead+d);                                            // cue progress
+function poly(pts,fill,stroke,lw=3,dash=null,close=true){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); if(close) ctx.closePath(); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function box(x,y,w,h,fill,stroke,lw=3,dash=null){ poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw,dash); }
+function masonry(x,y,w,h,course=26){ box(x,y,w,h,C.ground2,null); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); const o=k%2? w*0.36 : w*0.68; ctx.moveTo(x+o,yy); ctx.lineTo(x+o,yy+course); } ctx.stroke(); ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function concrete(x,y,w,h,seed=5){ box(x,y,w,h,'#5c6c80',null); const r=rng(seed); ctx.save(); ctx.fillStyle='rgba(238,243,250,0.42)'; const n=w*h/520; for(let i=0;i<n;i++){ const a=x+6+r()*(w-12), b=y+5+r()*(h-10), s=1.5+r()*3; ctx.beginPath(); ctx.moveTo(a,b-s); ctx.lineTo(a+s,b+s); ctx.lineTo(a-s,b+s); ctx.fill(); } ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function sheet(x,y,w,h,title,a=1,fold=44){ G(a,()=>{ poly([[x,y],[x+w-fold,y],[x+w,y+fold],[x+w,y+h],[x,y+h]],'#12304f',C.chalk,4); poly([[x+w-fold,y],[x+w-fold,y+fold],[x+w,y+fold]],C.ground2,C.chalk,3); if(title) mono(title,x+26,y+44,22,C.chalk,'left',1,600); }); }
+// label on a textured ground: navy halo behind the letters
+function lab(s,x,y,size=22,color=C.chalk,a=1){ G(a,()=>{ ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; ctx.textAlign='center'; ctx.lineJoin='round'; ctx.strokeStyle='#163655'; ctx.lineWidth=12; ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); }); }
+function bookmark(t,x,y,a0){ const ts=W('L06','save'), p=eo(prog(t,ts-0.1,ts+0.35)); if(p<=0) return; G(p,()=>{ ctx.translate(x,y); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); poly([[-66,-100],[66,-100],[66,100],[0,54],[-66,100]],C.point,null); }); }
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L06').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, T.total];
+// ---------- R120 drawings ----------
+const TOPIC='ROOF TYPE';
+window.BRK={L04:[6,10]};
+const SLAM = W('L01','depends')+0.04;
+const OR=a=>`rgba(239,75,6,${a})`, STEEL='#aebccb', PALE='#d3dce6', WATER='#8fc4ee', TILE='#3a5878', PLAST='#24476b';
+function dot(x,y,r,fill,stroke=C.ground,lw=4){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } ctx.restore(); }
+function rr(x,y,w,h,r,fill,stroke,lw=3,dash=null){ ctx.save(); ctx.beginPath(); ctx.roundRect(x,y,w,h,r); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function clipPoly(pts,f){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.clip(); f(); ctx.restore(); }
+function win(x,y,w,h){ box(x,y,w,h,C.ink,C.chalk,4); line([[x+w/2,y],[x+w/2,y+h]],C.chalk,3); line([[x,y+h*.3],[x+w,y+h*.3]],C.chalk3,2); line([[x+8,y+h-10],[x+w/2-8,y+h*.42]],C.chalk4,3); box(x-10,y+h,w+20,9,STEEL,C.chalk,2); }
+// falling rain: each drop falls at a steady speed until yHit(x), then a small splash
+function rain(t,x0,x1,top,yHit,n,seed,a=1){ const r=rng(seed); for(let i=0;i<n;i++){ const x=lerp(x0,x1,(i+r())/n), yT=typeof top==='function'?top(x):top, yh=yHit(x), sp=760+r()*160, H=yh-yT, per=H/sp+.16, u=((t+r()*per)%per), y=yT+u*sp; G(a,()=>{ if(y<yh) line([[x,Math.max(yT,y-30)],[x,y]],WATER,3.5); else { const k=(u-H/sp)/.16; G(1-k,()=>{ line([[x-5-k*9,yh-4-k*8],[x-9-k*12,yh-7-k*9]],WATER,3); line([[x+5+k*9,yh-4-k*8],[x+9+k*12,yh-7-k*9]],WATER,3); }); } }); } }
+
+function bigArrow(x0,y0,x1,y1,col,p){ if(p<=0) return; const x=lerp(x0,x1,p),y=lerp(y0,y1,p),a=Math.atan2(y1-y0,x1-x0),c=Math.cos(a),n=Math.sin(a); line([[x0,y0],[x-c*18,y-n*18]],col,8); poly([[x+c*10,y+n*10],[x-c*24-n*17,y-n*24+c*17],[x-c*24+n*17,y-n*24-c*17]],col,null); }
+
+// ---- the house in front elevation; origin = centre of the front wall at ground level, y up is negative ----
+function houseWalls(){ box(-290,-300,580,300,PLAST,C.chalk,5); hatch(-290,-300,580,300,'rgba(238,243,250,0.05)',22);
+  box(-304,-26,608,26,'#5c6c80',C.chalk,3); box(-206,-216,104,190,C.ink,C.chalk,4); box(-192,-202,76,78,null,C.chalk3,2); box(-192,-112,76,74,null,C.chalk3,2); dot(-114,-114,5,C.chalk,null);
+  box(-226,-238,144,12,STEEL,C.chalk,2); box(-220,-13,132,13,STEEL,C.chalk,2); win(-34,-206,110,104); box(-50,-226,142,12,STEEL,C.chalk,2); win(140,-206,110,104); box(124,-226,142,12,STEEL,C.chalk,2); }
+function roofTiles(pts,step=27){ poly(pts,TILE,null); clipPoly(pts,()=>{ const ys=pts.map(p=>p[1]), xs=pts.map(p=>p[0]), y0=Math.min(...ys), y1=Math.max(...ys), x0=Math.min(...xs), x1=Math.max(...xs); ctx.strokeStyle='rgba(238,243,250,0.42)'; ctx.lineWidth=2.5; let k=0; for(let y=y1;y>y0-step;y-=step,k++){ ctx.beginPath(); for(let x=x0-step+(k%2)*step/2;x<x1+step;x+=step){ ctx.moveTo(x,y-step); ctx.lineTo(x,y-7); ctx.quadraticCurveTo(x+step/2,y+5,x+step,y-7); } ctx.stroke(); } }); poly(pts,null,C.chalk,5); }
+function roofSloped(){ roofTiles([[-150,-525],[150,-525],[346,-296],[-346,-296]]); line([[-150,-525],[-346,-296]],C.chalk,9); line([[150,-525],[346,-296]],C.chalk,9); rr(-160,-537,320,18,8,STEEL,C.chalk,3); box(-346,-300,692,13,STEEL,C.chalk,3); }
+function roofFlat(){ box(96,-478,128,90,PLAST,C.chalk,4); box(80,-494,160,18,'#5c6c80',C.chalk,3); box(140,-456,44,64,C.ink,C.chalk2,3); box(-300,-394,600,76,PLAST,C.chalk,5); for(let x=-272;x<280;x+=58) box(x,-374,38,34,C.ground2,C.chalk3,2); box(-310,-404,620,14,STEEL,C.chalk,3); box(-322,-322,644,26,'#5c6c80',C.chalk,4); }
+function groundStrip(y,y1=1346){ box(60,y,960,y1-y,'rgba(143,179,218,0.14)',null); line([[60,y],[1020,y]],C.chalk,5); const r=rng(23); for(let i=0;i<90;i++){ const x=66+r()*948, yy=y+10+r()*(y1-y-16); line([[x,yy],[x+7,yy-5]],C.chalk3,2); } }
+function palm(x,y,h,s=1){ ctx.save(); ctx.translate(x,y); line([[0,0],[4,-h*.4],[-4,-h*.75],[2,-h]],STEEL,13); line([[0,0],[4,-h*.4],[-4,-h*.75],[2,-h]],C.ground,3,1,[3,13]); for(const [dx,dy,b] of [[-74,18,-44],[-62,-34,-40],[-14,-62,-30],[50,-46,-44],[72,14,-44]]){ ctx.save(); ctx.strokeStyle=C.chalk2; ctx.lineWidth=7; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(2,-h); ctx.quadraticCurveTo(dx*.5*s,-h+b,dx*s,-h+dy); ctx.stroke(); ctx.restore(); } ctx.restore(); }
+function bush(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.beginPath(); ctx.moveTo(-60,0); ctx.arc(-38,-22,26,2.4,5.2); ctx.arc(0,-40,32,3.6,5.9); ctx.arc(38,-22,26,4.4,.8); ctx.lineTo(60,0); ctx.closePath(); ctx.fillStyle='#2c4f74'; ctx.fill(); ctx.strokeStyle=C.chalk2; ctx.lineWidth=4; ctx.stroke(); ctx.restore(); }
+
+// s1 — HOOK. One house, same walls: the roof is sloped, wipes to flat on "flat"; on "depends" it stands half and half and the orange tag slams.
+S('s1',B[0],B[1],t=>{
+  kicker('Same walls, two roofs',t,-0.4);
+  headline([['How will |',false],['you use it?',true]],t,-0.7,116,110,476,'600');
+  const tf=W('L01','flat'), sp=eo(prog(t,SLAM-0.05,SLAM+0.14)); let X=lerp(960,120,eio(prog(t,tf-.3,tf+.32))); if(t>=SLAM-.05) X=lerp(X,540,sp);
+  groundStrip(1286); palm(128,1286,400); palm(962,1286,330,-1); bush(212,1286,.8); bush(884,1286,.9);
+  ctx.save(); ctx.translate(540,1286);
+  ctx.save(); ctx.beginPath(); ctx.rect(X-540,-640,1080,346); ctx.clip(); roofFlat(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-540,-640,X,346); ctx.clip(); roofSloped(); ctx.restore();
+  houseWalls(); box(-322,-306,644,12,STEEL,C.chalk,3); ctx.restore();
+  if(X<950&&X>130) line([[X,sp>0?716:730],[X,984]],sp>.5?C.point:C.chalk,sp>.5?9:5,1,sp>.5?[22,14]:null);
+  tagBox('SLOPED OR FLAT?',540,676,C.point,C.chalk,34,prog(t,SLAM-0.04,SLAM+0.18));
+});
+
+// ---- terrace things; origin = where they stand ----
+function cloth(x,y,w,h,kind,sw,fill){ ctx.save(); ctx.translate(x,y); const k=sw; const q=kind==='shirt'?[[0,0],[w*.32,0],[w*.5,h*.12],[w*.68,0],[w,0],[w*1.2+k*.4,h*.36],[w*.98+k*.4,h*.44],[w*.88,h*.3],[w*.88+k,h],[w*.12+k,h],[w*.12,h*.3],[w*.02+k*.4,h*.44],[-w*.2+k*.4,h*.36]]:[[0,0],[w,0],[w+k,h],[k,h]]; poly(q,fill,C.chalk,3); if(kind==='saree'){ line([[k*.85,h*.86],[w+k*.85,h*.86]],C.ground,4); line([[k*.75,h*.76],[w+k*.75,h*.76]],C.ground,2); } for(const c of [w*.12,w*.88]) box(c-3,-9,6,16,C.chalk,C.ground,1); ctx.restore(); }
+function dryingLine(t,H=200,L=190){ for(const x of [0,L]){ line([[x,0],[x,-H]],C.chalk,8); line([[x-22,0],[x+22,0]],C.chalk,8); line([[x-16,-H+6],[x+16,-H+6]],C.chalk,6); } line([[0,-H+8],[L/2,-H+15],[L,-H+8]],C.chalk,3); const s=i=>Math.sin(t*2.6+i)*6; cloth(22,-H+12,58,92,'shirt',s(0),PALE); cloth(104,-H+13,70,128,'saree',s(1.2),'#7f9cbd'); }
+function tank(){ box(-60,-26,120,26,'#5c6c80',C.chalk,3); for(const x of [-52,28]) masonry(x,-100,24,76,19); box(-66,-114,132,15,'#5c6c80',C.chalk,3); rr(-54,-250,108,136,12,'#33506e',C.chalk,4); for(const y of [-224,-196,-168,-140]) line([[-52,y],[52,y]],C.chalk2,4); poly([[-46,-250],[-26,-270],[26,-270],[46,-250]],'#33506e',C.chalk,4); box(-20,-280,40,11,STEEL,C.chalk,2); line([[54,-126],[69,-126],[69,0]],C.chalk,6); }
+function solar(){ for(const x of [0,140]){ line([[x+16,0],[x+16,-46]],C.chalk,6); line([[x+106,0],[x+106,-106]],C.chalk,6); line([[x+16,-8],[x+106,-60]],C.chalk2,3); const p=[[x-4,-34],[x+118,-116],[x+126,-104],[x+4,-22]]; poly(p,'#1b3c66',C.chalk,4); for(let k=1;k<5;k++) line([[lerp(p[0][0],p[1][0],k/5),lerp(p[0][1],p[1][1],k/5)],[lerp(p[3][0],p[2][0],k/5),lerp(p[3][1],p[2][1],k/5)]],C.chalk2,2); } line([[0,0],[256,0]],C.chalk,5); }
+function starter(x,y){ box(x-17,y-30,34,30,'#5c6c80',C.chalk,3); for(const d of [-10,0,10]) line([[x+d,y-30],[x+d,y-74]],C.chalk,4); line([[x-13,y-52],[x+13,y-52]],C.chalk,3); }
+
+// s2 — L02. Section through a flat roof: parapets, slab, and what the terrace can hold, each landing on its word; the future floor is only dashed.
+S('s2',B[1],B[2],t=>{
+  kicker('Flat roof',t,B[1]+0.1);
+  headline([['It gives you |',false],['a terrace.',true]],t,B[1]+0.12,96,96);
+  const GY=1130, td=W('L02','drying'), tk=W('L02','water'), ts=W('L02','solar'), tf=W('L02','future'), tr=W('L02','terrace');
+  // the house below
+  box(104,GY+44,872,1346-GY-44,'rgba(143,179,218,0.10)',null); masonry(60,GY+44,44,1346-GY-44); masonry(976,GY+44,44,1346-GY-44); masonry(556,GY+44,32,1346-GY-44);
+  G(.75,()=>{ win(200,1220,130,84); win(700,1220,130,84); box(420,1206,88,140,C.ink,C.chalk,4); dot(496,1280,5,C.chalk,null); });
+  concrete(60,GY,960,44,17); masonry(60,GY-92,32,92); masonry(988,GY-92,32,92); box(54,GY-104,44,13,STEEL,C.chalk,3); box(982,GY-104,44,13,STEEL,C.chalk,3);
+  // terrace finish lights up on "terrace"
+  line([[94,GY-4],[986,GY-4]],C.chalk,9,lerp(0,1,eo(prog(t,tr-.25,tr+.25))));
+  for(const x of [124,572,956]) starter(x,GY);
+  const fl=eo(at(t,tf,.45)), dim=lerp(1,.62,fl);
+  const item=(x,w,label,lx,ly,f)=>{ const p=prog(t,w-.14,w+.2), q=eo(p); G(.32*(1-q),()=>{ ctx.translate(x,GY); f(); }); if(p>0) G(Math.min(1,p*2.5)*dim,()=>{ ctx.translate(x,GY-(1-q)*70); f(); }); G(lerp(.4,1,q)*lerp(1,.8,fl),()=>lab(label,lx,ly,20,C.chalk)); };
+  item(176,td,'DRYING CLOTHES',272,896,()=>dryingLine(t));
+  item(456,tk,'WATER TANK',456,826,()=>tank());
+  item(652,ts,'SOLAR',782,980,()=>solar());
+  // future floor: dashed columns rise from the starter bars, then the dashed slab
+  const c1=eio(prog(t,tf-.12,tf+.3)), c2=eio(prog(t,tf+.15,tf+.6)), T0=724;
+  G(.4*(1-fl),()=>{ for(const x of [124,572,956]) for(const s of [-17,17]) line([[x+s,GY-84],[x+s,T0+34]],C.chalk2,3,1,[14,11]); box(60,T0,960,34,null,C.chalk2,3,[14,11]); });
+  if(c1>0){ for(const x of [124,572,956]) for(const s of [-17,17]) line([[x+s,GY-84],[x+s,T0+34]],C.point,6,c1,[16,12]); if(c2>0){ G(c2,()=>box(60,T0,960,34,OR(.22),null)); line([[60,T0+34],[60,T0],[1020,T0],[1020,T0+34],[60,T0+34]],C.point,6,c2,[16,12]); } }
+  G(lerp(.45,1,fl),()=>mono('FUTURE FLOOR',540,694,28,C.chalk,'center',1,600));
+});
+
+// s3 — L03. The flat slab enlarged: sloped screed falls to the outlet in the parapet, rain runs down to it; the waterproof layer turns up the wall.
+S('s3',B[2],B[3],t=>{
+  kicker('Flat is not level',t,B[2]+0.1);
+  headline([['It needs a |',false],['good slope.',true]],t,B[2]+0.12,96,96);
+  const tg=W('L03','good'), ts=W('L03','slope'), td=W('L03','drains'), tc=W('L03','care'), tw=W('L03','water');
+  const X0=60,XP=838,SL=1072,SB=1146, ys=x=>lerp(916,1036,(x-X0)/(XP-X0));
+  // room below, wall under the slab, parapet above it
+  box(X0,SB,XP-X0,1346-SB,'rgba(143,179,218,0.08)',null); masonry(XP,SB,66,1346-SB); masonry(XP,726,66,SL-726+2);
+  box(XP-12,712,90,16,STEEL,C.chalk,3);
+  concrete(X0,SL,XP-X0+66,SB-SL,13); lab('SLAB',330,SL+46,24,C.chalk);
+  win(180,1204,190,100); line([[600,SB],[600,1206]],C.chalk2,4); poly([[600,1202],[650,1246],[550,1246]],PALE,C.chalk,3);
+  // sloped screed
+  const hi=eo(at(t,ts,.4)); poly([[X0,ys(X0)+20],[XP,ys(XP)+20],[XP,SL],[X0,SL]],'#6f8298',C.chalk,4); clipPoly([[X0,ys(X0)+20],[XP,ys(XP)+20],[XP,SL],[X0,SL]],()=>{ const r=rng(44); for(let i=0;i<220;i++) dot(X0+r()*(XP-X0),900+r()*180,1.6+r()*1.6,'rgba(238,243,250,0.5)',null); if(hi>0) G(hi*.5,()=>hatch(X0,900,XP-X0,180,C.chalk2,20,-1,3)); });
+  // waterproof layer: on the screed, up the parapet, tucked into a groove
+  const wp=eio(prog(t,tc-.1,tw+.25)), WL=[[X0,ys(X0)+17],[XP-26,ys(XP-26)+17],[XP-9,ys(XP)-2],[XP-7,ys(XP)-28],[XP-7,812],[XP+12,806]];
+  line(WL,C.ground,15); line(WL,'#8fa3b8',9); line(WL,C.point,12,wp);
+  // tiles on top
+  poly([[X0,ys(X0)],[XP-22,ys(XP-22)],[XP-22,ys(XP-22)+11],[X0,ys(X0)+11]],PALE,C.chalk,3); for(let x=X0+96;x<XP-40;x+=96) line([[x,ys(x)],[x,ys(x)+11]],C.ground,3);
+  // outlet through the parapet, hopper and downpipe outside
+  const oy=1016; poly([[XP-22,oy],[XP+84,oy+10],[XP+84,oy+42],[XP-22,oy+32]],C.ink,C.chalk,4); box(956,1090,34,256,'#33506e',C.chalk,4); poly([[922,1000],[1018,1000],[1006,1062],[990,1090],[956,1090],[934,1062]],'#33506e',C.chalk,4); for(const y of [1140,1280]) box(946,y,54,12,STEEL,C.chalk,2); for(const y of [1140,1280]) box(904,y+2,44,8,STEEL,C.chalk,2);
+  // rain and the water running down the slope to the outlet
+  rain(t,X0+20,XP-40,x=>x<520?800:x>590&&x<806?856:690,x=>ys(x)-6,20,91,.62);
+  const f=eo(prog(t,B[2],B[2]+.5)); line([[X0,ys(X0)-5],[XP-20,ys(XP-20)-5],[XP-14,oy+22],[XP+84,oy+34]],WATER,8,f);
+  for(let i=0;i<13;i++){ const u=((i/13)+t*.42*.9)%1, x=lerp(X0,XP-24,u*u*.35+u*.65); dot(x,ys(x)-8,5.5,'#e6f3fd',null); }
+  const n=9; for(let i=0;i<n;i++){ const u=((i/n)+t*1.1)%1; line([[973,lerp(1052,1330,u)],[973,Math.min(1344,lerp(1052,1330,u)+20)]],WATER,9); } line([[XP+84,oy+34],[962,1062],[973,1092]],WATER,8);
+  // slope arrow
+  const a0=ys(150)-66,a1=ys(690)-66; G(lerp(.4,1,hi),()=>bigArrow(150,a0,690,a1,C.chalk,lerp(.35,1,hi)));
+  G(lerp(.4,1,hi),()=>{ lab('SLOPE TO THE DRAIN',290,740,28,C.chalk); lab('Drawn steeper to show it',290,778,20,C.chalk2); });
+  const dp=eo(at(t,td)); G(lerp(.45,1,dp),()=>lab('DRAIN',972,972,24,C.chalk)); if(dp>0&&dp<1) G(1-dp,()=>dot(970,1040,30+dp*46,null,C.chalk,6));
+  const wl=eo(at(t,tc,.4)); G(lerp(.4,1,wl),()=>{ lab('WATERPROOF',690,806,22,C.chalk); lab('LAYER',690,836,22,C.chalk); line([[772,812],[XP-16,830]],C.chalk,3); });
+});
+
+// s4 — L04. Gable end of a sloped, tiled roof: rain runs off both sides into the gutters; a tank or a drying line finds no level place on it.
+S('s4',B[3],B[4],t=>{
+  kicker('Sloped roof',t,B[3]+0.1);
+  headline([['It sheds rain |',false],['quickly.',true]],t,B[3]+0.12,96,96);
+  const AP=[540,800],EL=[124,1030],ER=[956,1030], GY=1300, tq=W('L04','quickly'), tl=W('L04','less'), tu=W('L04','usable'), tsd=W('L04','sheds'); const k=(EL[1]-AP[1])/(AP[0]-EL[0]), yr=x=>AP[1]+Math.abs(x-AP[0])*k;
+  groundStrip(GY);
+  // gable wall
+  poly([[200,yr(200)+20],[540,824],[880,yr(880)+20],[880,GY],[200,GY]],PLAST,C.chalk,5); hatch(204,1010,672,GY-1012,'rgba(238,243,250,0.05)',22); box(186,GY-24,708,24,'#5c6c80',C.chalk,3);
+  dot(540,924,34,C.ink,C.chalk,4); for(const d of [-14,0,14]) line([[540-26,924+d],[540+26,924+d]],C.chalk2,4);
+  box(490,1092,100,184,C.ink,C.chalk,4); box(504,1106,72,74,null,C.chalk3,2); box(504,1192,72,70,null,C.chalk3,2); dot(578,1190,5,C.chalk,null); box(468,1068,144,12,STEEL,C.chalk,2); win(270,1100,130,104); win(680,1100,130,104); 
+  // roof: rafters band and tiles seen in section along both slopes
+  for(const s of [-1,1]){ const E=s<0?EL:ER; poly([AP,E,[E[0],E[1]+20],[540,AP[1]+22]],'#5c6c80',C.chalk,4); const n=15; for(let i=0;i<n;i++){ const u0=i/n,u1=(i+1.25)/n; const P=u=>[lerp(AP[0],E[0],u),lerp(AP[1],E[1],u)]; const a=P(u0),b=P(Math.min(1.02,u1)); poly([[a[0],a[1]-5],[b[0],b[1]-15],[b[0],b[1]-3],[a[0],a[1]+3]],TILE,C.chalk,3); } }
+  poly([[508,802],[540,776],[572,802],[562,812],[540,796],[518,812]],STEEL,C.chalk,4);
+  // gutters and downpipes
+  for(const s of [-1,1]){ const gx=s<0?104:976; ctx.save(); ctx.beginPath(); ctx.arc(gx,1040,26,0,Math.PI); ctx.closePath(); ctx.fillStyle='#33506e'; ctx.fill(); ctx.strokeStyle=C.chalk; ctx.lineWidth=5; ctx.stroke(); ctx.restore(); box(gx-11,1066,22,GY-1066,'#33506e',C.chalk,3); for(const y of [1130,1240]) box(gx-17,y,34,10,STEEL,C.chalk,2); }
+  // rain, runs down the tiles
+  const less=eo(at(t,tl,.4)), ra=lerp(.75,.32,less); rain(t,90,990,712,x=>x<124||x>956?1034:yr(x)-20,26,57,ra);
+  const run=eo(prog(t,B[3]+.1,tsd+.2)); for(const s of [-1,1]){ const E=s<0?EL:ER; G(lerp(1,.6,less),()=>{ line([[540,784],[E[0],E[1]-18],[E[0]+s*18,E[1]+6]],WATER,7,run); for(let i=0;i<9;i++){ const u=((i/9)+t*1.15)%1, v=u*(.4+.6*u); dot(lerp(540,E[0],v),lerp(784,E[1]-18,v),6.5,'#e6f3fd',null); }
+    const gx=s<0?104:976; for(let i=0;i<4;i++){ const y=lerp(1072,GY-24,((i/4)+t*1.6)%1); line([[gx,y],[gx,y+20]],WATER,8); } }); }
+  G(1-less,()=>{ for(const s of [-1,1]) bigArrow(540+s*150,yr(690)-72,540+s*310,yr(850)-72,C.chalk,eo(prog(t,tsd-.1,tq+.1))); });
+  // the same tank and drying line, dashed: their feet do not find a level place
+  if(less>0) G(less,()=>{ const D=[12,9];
+    rr(236,790,108,100,10,OR(.14),C.point,5,D); line([[238,824],[342,824]],C.point,3,1,D); line([[238,856],[342,856]],C.point,3,1,D); poly([[252,790],[270,774],[310,774],[328,790]],null,C.point,5,D); line([[228,896],[352,896]],C.point,6);
+    poly([[232,902],[350,902],[350,yr(350)-18],[232,yr(232)-18]],OR(.30),null);
+    const u=eo(at(t,tu,.4)); G(u,()=>{ for(const x of [712,868]) line([[x,760],[x,yr(x)-20]],C.point,6,1,D); line([[712,768],[790,776],[868,768]],C.point,4); poly([[732,772],[782,776],[782,850],[732,846]],OR(.14),C.point,4,D); poly([[800,776],[850,772],[850,888],[800,890]],OR(.14),C.point,4,D); }); });
+  G(lerp(.4,1,less),()=>lab('LESS USABLE SPACE ON TOP',540,686,26,C.chalk));
+});
+
+// s5 — L05. The architect's table: the same front with both roofs, and three things to weigh, lit on their words.
+S('s5',B[4],B[5],t=>{
+  kicker('Three things to weigh',t,B[4]+0.1);
+  headline([['Ask your |',false],['architect.',true]],t,B[4]+0.12,96,96);
+  const ta=W('L05','architect'), tw=W('L05','which'), tp=W('L05','plans'), te=W('L05','weather'), tr=W('L05','local');
+  // drawing sheet with the two elevations
+  poly([[72,656],[1020,656],[1020,1062],[72,1062]],C.ink,null); sheet(60,644,960,406,'FRONT ELEVATION',1,36); txt('Sample, for illustration · not a real document',372,688,`400 20px ${SANS}`,C.chalk2);
+  line([[86,1000],[994,1000]],C.chalk2,3);
+  const wh=eo(at(t,tw)); 
+  for(const [x,f,n,i] of [[296,roofSloped,'SLOPED',0],[784,roofFlat,'FLAT',1]]){ G(.92,()=>{ ctx.save(); ctx.translate(x,998); ctx.scale(.52,.52); f(); houseWalls(); box(-322,-306,644,12,STEEL,C.chalk,3); ctx.restore(); }); mono(n,x,1034,22,C.chalk,'center',1,600); }
+  // pencil writes the question mark between them
+  const qp=eo(prog(t,ta-.1,tw+.2)); G(lerp(.35,1,qp),()=>txt('?',524,890,`italic 600 128px ${SERIF}`,C.chalk,'center'));
+  const px=lerp(560,578,qp)+Math.sin(t*9)*(1-qp)*5, py=lerp(850,898,qp)+Math.cos(t*7)*(1-qp)*5; ctx.save(); ctx.translate(px,py); ctx.rotate(.16); ctx.scale(.72,.72); poly([[0,0],[-9,-24],[9,-24]],PALE,C.chalk,2); box(-9,-116,18,92,'#7f9cbd',C.chalk,3); line([[0,-112],[0,-28]],C.ground2,3); box(-9,-128,18,12,STEEL,C.chalk,2); ctx.restore();
+  // cards
+  const card=(x,w,n,f)=>{ const p=eo(at(t,w)); G(lerp(.45,1,p),()=>{ rr(x,1080,304,266,8,'#12304f',p>0?C.point:C.chalk3,p>0?7:3); ctx.save(); ctx.translate(x+152,1262); f(p); ctx.restore(); mono(n,x+152,1322,24,C.chalk,'center',1,600); }); if(p>0) check(x+266,1112,34,C.point,7,p); };
+  card(60,tp,'YOUR PLANS',p=>{ box(-84,-66,168,66,PLAST,C.chalk,4); box(-94,-78,188,13,'#5c6c80',C.chalk,3); box(-66,-46,30,46,C.ink,C.chalk,3); box(0,-46,56,28,C.ink,C.chalk,3); const q=Math.max(.001,p); G(.4+.6*p,()=>{ box(-84,-144,168,64,null,C.chalk,4,[12,9]); box(-20,-126,40,26,null,C.chalk2,3,[7,6]); }); });
+  card(388,te,'YOUR WEATHER',p=>{ dot(54,-112,28,PALE,C.chalk,4); for(let k=0;k<8;k++){ const a=k*.785+t*.4; line([[54+Math.cos(a)*38,-112+Math.sin(a)*38],[54+Math.cos(a)*50,-112+Math.sin(a)*50]],C.chalk,5); } ctx.save(); ctx.beginPath(); ctx.moveTo(-72,-50); ctx.arc(-68,-74,24,1.6,4.6); ctx.arc(-26,-96,36,3.5,5.9); ctx.arc(26,-74,24,4.6,1.55); ctx.closePath(); ctx.fillStyle='#33506e'; ctx.fill(); ctx.strokeStyle=C.chalk; ctx.lineWidth=5; ctx.stroke(); ctx.restore(); for(let i=0;i<5;i++){ const y=-40+((t*1.6+i*.37)%1)*32; line([[-66+i*22,y],[-66+i*22,y+12]],WATER,5); } });
+  card(716,tr,'LOCAL RULES',p=>{ for(const [dx,dy] of [[14,-8],[0,0]]){ poly([[-62+dx,-150+dy],[34+dx,-150+dy],[58+dx,-126+dy],[58+dx,0+dy],[-62+dx,0+dy]],C.ground2,C.chalk,4); } line([[34,-150],[34,-126],[58,-126]],C.chalk,3); mono('RULES',-2,-104,20,C.chalk,'center',1,600); for(let i=0;i<4;i++) line([[-42,-82+i*20],[i===3?0:38,-82+i*20]],C.chalk2,4,lerp(.5,1,p)); });
+});
+
+// s6 — save card on the front elevation, both roofs overlaid
+S('s6',B[5],B[6],t=>{
+  headline([['Save this before |',false],['the elevation.',true]],t,B[5]+0.1,100,106,470);
+  const a=eo(prog(t,B[5],B[5]+0.3)), sw=eio(prog(t,B[5]+.1,B[5]+.9)); G(a*.55,()=>{ groundStrip(1262,1284); palm(128,1262,370); bush(900,1262,.9); ctx.save(); ctx.translate(540,1262); ctx.save(); ctx.beginPath(); ctx.rect(0,-640,540,346); ctx.clip(); roofFlat(); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(-540,-640,540,346); ctx.clip(); roofSloped(); ctx.restore(); houseWalls(); box(-322,-306,644,12,STEEL,C.chalk,3); ctx.restore(); line([[540,704],[540,960]],C.chalk,5,sw,[18,12]); });
+  bookmark(t,540,1010);
+  G(a,()=>txt('Education only. Check with your architect and local authority.',540,1326,`400 28px ${SANS}`,C.chalk2,'center'));
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono('HONEST COMPARE',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('HONEST COMPARE',22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>
