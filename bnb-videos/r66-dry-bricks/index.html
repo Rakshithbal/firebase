@@ -1,0 +1,367 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R66 Dry Bricks</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R66 · "Dry bricks drink your mortar" · style 10 (instruction manual + 3D teardown), R47/R48/R61 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word). No soaking time or mix ratio is shown.
+// 3D: a brick pile and a half-built wall (hook), a mortar joint letting go, three kinds of block, a brick stack being wetted.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  water: '#5E9FD0' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+
+// ---------------- beats ----------------
+const T = {
+  pile: W('L01', 'pile'), wall: W('L01', 'wall'), ask: W('L01', 'ask'), L1e: LN.L01.end,
+  L2: LN.L02.start, wetted: W('L02', 'wetted'), pull: W('L02', 'pull'), water: W('L02', 'water'), mortar: W('L02', 'mortar'), L2e: LN.L02.end,
+  L3: LN.L03.start, dries: W('L03', 'dries'), fast: W('L03', 'fast'), may: W('L03', 'may'), bond: W('L03', 'bond'), L3e: LN.L03.end,
+  L4: LN.L04.start, every: W('L04', 'every'), block: W('L04', 'block'), needs: W('L04', 'needs'), same: W('L04', 'same'), ask4: W('L04', 'ask'), L4e: LN.L04.end,
+  L5: LN.L05.start, eng: W('L05', 'engineer'), check: W('L05', 'check'), done: W('L05', 'done'), site: W('L05', 'site'), L5e: LN.L05.end,
+  L7: LN.L06.start, save: W('L06', 'save'), L7e: LN.L06.end,
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.slam = T.ask;
+T.hookOut = [T.L1e + .02, T.L1e + .22];
+T.pageIn = [T.L1e + .22, T.L2 + .2];
+const done = [T.L2e + .02, T.L3e + .02, T.L4e - .1, T.L5e - .1];
+const CFG = { lab: ['WHY WET THEM', 'THE JOINT', 'NOT ALL THE SAME', 'ON SITE'], kick: 'BEFORE THE WALLS', title: 'ASK ABOUT WETTING',
+  k1: 'BRICKWORK', h1: [['FROM PILE', -32], ['TO WALL?', 72]], k2: 'ONE QUESTION', h2: [['ASK ABOUT', -32], ['WETTING.', 72, 1]],
+  hot: { L01: ['ask'], L02: ['wetted'], L03: ['bond'], L04: ['ask'], L05: ['engineer'], L06: ['save'] },
+  sk: 'BEFORE THE WALLS GO UP', s1: 'Save this before', s2: 'the walls go up.', items: ['Which block?', 'Wet it first?', 'Done on site'], gap: 262, foot: 'Your engineer confirms what yours need.' };
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = CFG.lab, NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [
+  [T.L2 + .4, T.L2 + 1.0, ST.z(0), 0],
+  [T.L3 - .45, T.L3 + .2, ST.z(1), .26],
+  [T.L4 - .45, T.L4 + .2, ST.z(2), .26],
+  [T.L5 - .3, T.L5 + .25, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+
+// ---------------- 3D ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.3));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.3); key.position.set(-3, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 25 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(26, RW / RHh, .1, 60);
+const FY = -1.2;                                                       // ground level
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = FY - .17; floor.receiveShadow = true; scene.add(floor);
+const rig = new THREE.Group(); scene.add(rig);
+const std = (c, r = .9, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const mk = (geo, mat, x, y, z, par = rig) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+// fired-clay grain, shared by every brick
+const grain = (n, lo, hi) => { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0, 0, 256, 128); for (let i = 0; i < n; i++) { const v = lo + rnd() * (hi - lo) | 0; q.fillStyle = `rgba(${v},${v - 8},${v - 14},.55)`; q.beginPath(); q.arc(rnd() * 256, rnd() * 128, .6 + rnd() * 2.2, 0, 7); q.fill(); } const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; };
+const clayTx = grain(420, 150, 235), blockTx = grain(900, 150, 225), aacTx = grain(700, 205, 240);
+const DRY = new THREE.Color(0xd08358), WET = new THREE.Color(0x9c5238);
+const brick = (l, h, d, x, y, z, par) => { const m = new THREE.MeshStandardMaterial({ map: clayTx, roughness: 1 }); const o = mk(new THREE.BoxGeometry(l, h, d), m, x, y, z, par); const j = .93 + rnd() * .12; o.userData.j = j; o.userData.wet = k => { m.color.copy(DRY).lerp(WET, k).multiplyScalar(j); m.roughness = 1 - .55 * k; }; o.userData.wet(0); return o; };
+const BL = .86, BH = .27, BD = .42, JT = .05, PIT = BL + JT, CP = BH + JT;
+// ---- hook: ground, the pile, a wall part-way up, one brick on its way
+const gHook = new THREE.Group(); rig.add(gHook);
+mk(new THREE.BoxGeometry(3.9, .16, 3.1), std(0xb9ab93, 1), 0, FY - .08, .15, gHook);
+const MW = std(0xa7a298, 1), wx = -.95, wz = -.75;                        // wall start x, wall z
+[[0, 3], [1, 3], [0, 3], [1, 2.5], [0, 1]].forEach(([half, ext], k) => { const y = FY + JT + BH / 2 + k * CP; let x = 0;
+  mk(new THREE.BoxGeometry(ext * PIT - JT, CP - .004, BD - .035), MW, wx + (ext * PIT - JT) / 2, y - JT / 2, wz, gHook);
+  if (half) { brick(BL / 2 - JT / 2, BH, BD, wx + (BL / 2 - JT / 2) / 2, y, wz, gHook); x = .5; }
+  for (; x + 1 <= ext + .001; x++) brick(BL, BH, BD, wx + x * PIT + BL / 2, y, wz, gHook);
+  if (ext - x > .4) brick(BL / 2 - JT / 2, BH, BD, wx + x * PIT + (BL / 2 - JT / 2) / 2, y, wz, gHook); });
+const SLOT = [wx + PIT + BL / 2, FY + JT + BH / 2 + 4 * CP, wz];
+mk(new THREE.BoxGeometry(BL, JT, BD - .03), MW, SLOT[0], SLOT[1] - BH / 2 - JT / 2, wz, gHook);
+{ const px = -1.0, pz = 1.05; for (let k = 0; k < 3; k++) for (let i = 0; i < 4 - (k === 2 ? 2 : 0); i++) { const alt = k % 2; const o = alt ? brick(BL, BH, BD, px + (i % 2 ? .46 : -.44), FY + BH / 2 + k * (BH + .006), pz + (i < 2 ? -.23 : .23), gHook) : brick(BD, BH, BL, px - .68 + i * .455, FY + BH / 2 + k * (BH + .006), pz, gHook); o.rotation.y = (rnd() - .5) * .09; }
+  const o = brick(BL, BH, BD, .55, FY + BH / 2, 1.15, gHook); o.rotation.y = .5; }
+const flyB = brick(BL, BH, BD, 0, 0, 0, gHook);
+// ---- panel 2: one mortar joint, close up
+const gJoint = new THREE.Group(); rig.add(gJoint);
+const L2_ = 1.5, H2 = .56, D2 = .8, J2 = .15; const bedM = std(0x77736b, 1), WETM = new THREE.Color(0x77736b), DRYM = new THREE.Color(0xd9d3c6);
+const topG = new THREE.Group(); gJoint.add(topG); const FW = 2 * L2_ + J2;
+brick(L2_, H2, D2, -(L2_ + J2) / 2, FY + H2 / 2, 0, gJoint); brick(L2_, H2, D2, (L2_ + J2) / 2, FY + H2 / 2, 0, gJoint);
+mk(new THREE.BoxGeometry(J2 + .01, H2, D2 - .05), bedM, 0, FY + H2 / 2, 0, gJoint);
+mk(new THREE.BoxGeometry(FW - .02, J2, D2 - .03), bedM, 0, FY + H2 + J2 / 2, 0, gJoint);
+const hl = (FW - L2_) / 2 - J2; topG.position.set(0, FY + H2 + J2 + H2 / 2, 0);
+brick(L2_, H2, D2, 0, 0, 0, topG); brick(hl, H2, D2, -(L2_ / 2 + J2 + hl / 2), 0, 0, topG); brick(hl, H2, D2, L2_ / 2 + J2 + hl / 2, 0, 0, topG);
+[-1, 1].forEach(s => mk(new THREE.BoxGeometry(J2 + .01, H2, D2 - .05), bedM, s * (L2_ + J2) / 2, 0, 0, topG));
+const crumbs = []; for (let i = 0; i < 12; i++) { const o = mk(new THREE.BoxGeometry(.05 + rnd() * .06, .04 + rnd() * .04, .05 + rnd() * .05), bedM, 0, 0, 0, gJoint); o.userData = { x: -1.4 + i * .25 + rnd() * .1, z: D2 / 2 + .08 + rnd() * .3, r: rnd() * 3, d: rnd() * .25 }; crumbs.push(o); }
+// ---- panel 3: three kinds of block (true relative sizes, generic)
+const gKinds = new THREE.Group(); rig.add(gKinds);
+const clayB = brick(.69, .225, .33, -1.05, FY + .1125, .95, gKinds);
+const concB = new THREE.Group(); gKinds.add(concB); { const m = new THREE.MeshStandardMaterial({ color: 0xa3a19b, map: blockTx, roughness: 1 }); const l = 1.2, h = .6, d = .6, w = .11; mk(new THREE.BoxGeometry(l, h, w), m, 0, 0, d / 2 - w / 2, concB); mk(new THREE.BoxGeometry(l, h, w), m, 0, 0, -d / 2 + w / 2, concB); [-l / 2 + w / 2, 0, l / 2 - w / 2].forEach(x => mk(new THREE.BoxGeometry(w, h - .002, d - 2 * w + .01), m, x, 0, 0, concB)); mk(new THREE.BoxGeometry(l - .02, .04, d - .02), std(0x5d5b56, 1), 0, -h / 2 + .03, 0, concB); concB.position.set(.75, FY + .3, .95); concB.rotation.y = -.12; }
+const aacB = mk(new THREE.BoxGeometry(1.8, .6, .6), new THREE.MeshStandardMaterial({ color: 0xf1efe9, map: aacTx, roughness: 1 }), -.1, FY + .3, -1.15, gKinds);
+// ---- panel 4: a stack wetted on site
+const gSite = new THREE.Group(); rig.add(gSite);
+mk(new THREE.BoxGeometry(3.5, .14, 2.6), std(0xb9ab93, 1), 0, FY - .07, 0, gSite);
+const wetB = []; for (let k = 0; k < 5; k++) for (let i = 0; i < 4; i++) { const alt = k % 2, y = FY + BH / 2 + k * (BH + .008); const o = alt ? brick(BL, BH, BD, i % 2 ? .02 : -.88, y, i < 2 ? -.23 : .23, gSite) : brick(BD, BH, BL, -1.1 + i * .455, y, 0, gSite); o.rotation.y = (rnd() - .5) * .05; o.userData.k = k; wetB.push(o); }
+const NZ = new THREE.Vector3(.98, .92, .55); const blueM = std(0x2C66AC, .5), metalM = std(0x6d6a64, .4, .5);
+{ const dir = new THREE.Vector3(-1, .12, -.32).normalize(); const nz = mk(new THREE.CylinderGeometry(.045, .085, .34, 20), metalM, NZ.x - dir.x * .17, NZ.y - dir.y * .17, NZ.z - dir.z * .17, gSite); nz.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  const e = NZ.clone().addScaledVector(dir, -.32); const c = new THREE.CatmullRomCurve3([e, new THREE.Vector3(1.5, .7, .85), new THREE.Vector3(1.55, -.3, 1.05), new THREE.Vector3(1.35, -1.0, 1.1), new THREE.Vector3(.9, FY + .05, 1.12), new THREE.Vector3(.1, FY + .05, 1.0), new THREE.Vector3(-.6, FY + .05, 1.15), new THREE.Vector3(-1.45, FY + .05, 1.05)]); mk(new THREE.TubeGeometry(c, 90, .055, 14), blueM, 0, 0, 0, gSite); }
+const dropM = new THREE.MeshStandardMaterial({ color: 0x4f97cf, roughness: .2, transparent: true, opacity: .9 }); const spray = [];
+for (let i = 0; i < 90; i++) { const o = mk(new THREE.SphereGeometry(.032, 8, 8), dropM, 0, 0, 0, gSite); o.castShadow = false; o.userData = { ph: rnd(), tx: -1.25 + rnd() * 1.75, tz: -.42 + rnd() * .84, up: .12 + rnd() * .25 }; spray.push(o); }
+const puddM = new THREE.MeshStandardMaterial({ color: 0x7a94a3, roughness: .15, transparent: true, opacity: .55 }); const pudd = mk(new THREE.CylinderGeometry(1, 1, .012, 48), puddM, -.42, FY + .008, 0, gSite); pudd.castShadow = false;
+const show = o => [gHook, gJoint, gKinds, gSite].forEach(q => q.visible = q === o);
+function poseHook(t) {
+  show(gHook); rig.rotation.set(0, -.45, 0);
+  const A = [-.95, FY + BH * 2.5 + .02, 1.05], go = eio(lin(t, .5, T.slam - .02)) * .86, bk = t >= T.slam - .02 ? eo(lin(t, T.slam - .02, T.slam + .4)) : 0, u = go;
+  flyB.position.set(A[0] + (SLOT[0] - A[0]) * u + .35 * bk, A[1] + (SLOT[1] - A[1]) * u + .95 * Math.sin(Math.PI * Math.min(1, u * 1.02)) + .3 * bk, A[2] + (SLOT[2] - A[2]) * u + .95 * bk); flyB.rotation.set(.18 * Math.sin(Math.PI * u) + .2 * bk, .3 * Math.sin(Math.PI * u) + .25 * bk, -.14 * Math.sin(Math.PI * u) + .12 * bk);
+  const q = eio(lin(t, 0, T.L1e));
+  camH.position.set(1.0 - .3 * q, 5.6, 17.5 - .5 * q); camH.lookAt(new THREE.Vector3(.03, -.45, .1)); camH.updateProjectionMatrix(); camH.updateMatrixWorld();
+}
+function aimP(x, y, z, a, b, c) { camP.position.set(x, y, z); camP.lookAt(new THREE.Vector3(a, b, c)); camP.updateProjectionMatrix(); camP.updateMatrixWorld(); }
+const liftK = t => eio(lin(t, T.bond - .3, T.bond + .3));
+const POSE = {
+  1: t => { show(gJoint); rig.rotation.set(0, -.42, 0); bedM.color.copy(WETM).lerp(DRYM, eio(lin(t, T.dries - .1, T.fast + .3))); const k = liftK(t); topG.position.y = FY + H2 + J2 + H2 / 2 + .2 * k; topG.rotation.z = .035 * k;
+    crumbs.forEach(o => { const u = o.userData, f = lin(t, T.bond - .1 + u.d, T.bond + .3 + u.d); o.visible = f > 0; o.position.set(u.x, (FY + H2 + .08) * (1 - f * f) + (FY + .025) * f * f, D2 / 2 + (u.z - D2 / 2) * f); o.rotation.set(u.r * f, u.r, 0); });
+    aimP(1.5, 2.3, 8.2, .02, -.4, 0); },
+  2: t => { show(gKinds); rig.rotation.set(0, -.42, 0); aimP(1.4, 5.2, 7.6, .02, -1.24, .12); },
+  3: t => { show(gSite); rig.rotation.set(0, -.42, 0); const a = T.eng + .1, on = t > a;
+    wetB.forEach(o => o.userData.wet(eio(lin(t, a + .3 + (4 - o.userData.k) * .24, a + .95 + (4 - o.userData.k) * .24))));
+    spray.forEach(o => { const u = o.userData, w = (t - a) * 1.7 - u.ph; o.visible = on && w > 0; if (!o.visible) return; const f = w % 1; o.position.set(NZ.x + (u.tx - NZ.x) * f, NZ.y + (FY + 5 * (BH + .008) - NZ.y) * f * f + u.up * 4 * f * (1 - f) * .5, NZ.z + (u.tz - NZ.z) * f); });
+    const pk = eo(lin(t, a + .9, T.L5e + .4)); pudd.visible = pk > 0; pudd.scale.set(1.12 * pk + .01, 1, .78 * pk + .01);
+    aimP(1.6, 3.4, 9.6, .02, -.5, 0); },
+};
+
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+function drop(x, y, s, a = 1) { g.save(); g.globalAlpha *= a; g.fillStyle = PAL.water; g.beginPath(); g.moveTo(x, y - 12 * s); g.quadraticCurveTo(x + 9 * s, y + 2 * s, x, y + 8 * s); g.quadraticCurveTo(x - 9 * s, y + 2 * s, x, y - 12 * s); g.fill(); g.restore(); }
+const PV = new THREE.Vector3();
+const scr = (cam, o, x, y, z, w, h) => { PV.set(x, y, z); o.localToWorld(PV); PV.project(cam); return [(PV.x + 1) / 2 * w, (1 - PV.y) / 2 * h]; };
+const PJ = (x, y, z) => { const p = scr(camP, rig, x, y, z, PW, PH - 64); return [p[0], p[1] + 62]; };   // 3D point -> panel coords
+function qmark(x, y, r, p) { if (p <= 0) return; g.save(); const s = eback(cl(p)); g.globalAlpha *= eo(cl(p)); g.translate(x, y); g.scale(s, s); g.fillStyle = '#fff'; g.strokeStyle = PAL.blue; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); txt('?', 0, 1.5, F(800, r * 1.35), PAL.blue, 'center'); g.restore(); }
+const mix = (a, b, k) => { const h = s => [1, 3, 5].map(i => parseInt(s.substr(i, 2), 16)); const A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; };
+// ---- panel 1 · WHY WET THEM (section: a dry brick and a wetted brick on the same mortar) ----
+const SP = []; { let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) SP.push([r(), r(), .8 + r() * 1.8]); }
+function brick2(x, y, w, h, wet) { g.save(); g.fillStyle = mix('#D99068', '#9C4E34', wet); g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(70,25,10,.2)'; SP.forEach(([a, b, r]) => { g.beginPath(); g.arc(x + 5 + a * (w - 10), y + 5 + b * (h - 10), r, 0, 7); g.fill(); }); g.strokeRect(x, y, w, h); g.restore(); }
+function art1(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  const wk = eio(lin(t, T.wetted, T.wetted + .8)), pk = eio(lin(t, T.pull - .15, T.mortar - .1)), Y = [138, 246, 290], H = [108, 44, 58], WW2 = 166;
+  [[32, 0], [217, 1]].forEach(([x, wet]) => {
+    brick2(x, Y[0], WW2, H[0], wet ? wk : 0); brick2(x, Y[2], WW2, H[2], wet ? wk : 0);
+    if (!wet && pk > 0) { g.save(); g.beginPath(); g.rect(x + 1.2, Y[0], WW2 - 2.4, H[0]); g.clip(); const gr = g.createLinearGradient(0, Y[1], 0, Y[1] - 84 * pk); gr.addColorStop(0, 'rgba(44,102,172,.62)'); gr.addColorStop(1, 'rgba(44,102,172,0)'); g.fillStyle = gr; g.fillRect(x, Y[1] - 84 * pk, WW2, 84 * pk); g.restore(); }
+    g.fillStyle = wet ? '#8F8B82' : mix('#8F8B82', '#DDD7CA', pk); g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.fillRect(x, Y[1], WW2, H[1]); g.strokeRect(x, Y[1], WW2, H[1]);
+    for (let k = 0; k < 7; k++) { const dx = x + 18 + k * 21.6, dy = Y[1] + 24 + (k % 2 ? 9 : -5); if (wet) drop(dx, dy, .95); else drop(dx, dy - (72 + (k % 3) * 10) * pk, .95, 1 - .35 * pk); }
+    if (!wet && pk > .5) { g.save(); g.globalAlpha *= (pk - .5) * 2; g.strokeStyle = PAL.ink; g.lineWidth = 1.8; [[40, 0], [92, 1], [134, 0]].forEach(([q, f]) => { g.beginPath(); g.moveTo(x + q, Y[1] + 2); g.lineTo(x + q + 6, Y[1] + 14); g.lineTo(x + q - 3, Y[1] + 26); g.lineTo(x + q + (f ? 5 : 2), Y[1] + 42); g.stroke(); }); g.restore(); }
+  });
+  if (t > T.wetted - .35) for (let k = 0; k < 9; k++) { const u = ((t - T.wetted) * 1.5 + k * .37 + 3) % 1; drop(232 + k * 17, 88 + 48 * u, 1.05, Math.sin(Math.PI * u) * lin(t, T.wetted - .35, T.wetted - .1) * (1 - lin(t, T.wetted + .75, T.wetted + .98))); }
+  if (pk > 0) [70, 115, 160].forEach(x => { const y1 = 178 + 8 * Math.sin(t * 5); g.save(); g.globalAlpha *= eo(pk); line([x, 236], [x, y1 + 12], '#fff', 9); line([x, 236], [x, y1 + 12], PAL.blue, 5); g.fillStyle = PAL.blue; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 12, y1 + 14); g.lineTo(x + 12, y1 + 14); g.lineTo(x, y1 - 5); g.closePath(); g.stroke(); g.fill(); g.restore(); });
+  plateAt(115, 112, 'DRY', 16, false, 1, 'center'); plateAt(300, 112, 'WETTED FIRST', 16, false, lin(t, T.wetted + 1.0, T.wetted + 1.3), 'center');
+  txt('MORTAR', 207.5, 366, F(500, 13, 'Plex'), PAL.g2, 'center', 2); line([174, 362], [150, 292], PAL.g2, 1.6); line([241, 362], [265, 292], PAL.g2, 1.6);
+  plateAt(200, 414, 'WETTED: MORTAR KEEPS ITS WATER', 14, true, lin(t, T.water - .05, T.water + .3), 'center');
+  g.restore();
+}
+// ---- panel 2 · THE JOINT (3D: the mortar pales, the bond lets go) ----
+function art2(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  const f = lin(t, T.dries - .1, T.fast + .5); if (f > 0 && f < 1 && active(t) === 1) for (let k = 0; k < 7; k++) { const u = cl(f * 1.5 - k * .07), [x, y] = PJ(-1.35 + k * .45, FY + H2 + J2 / 2, D2 / 2); drop(x, y - 46 * u, 1.5, Math.sin(Math.PI * u)); }
+  plateAt(385, 96, 'DRIES TOO FAST', 16, false, lin(t, T.fast - .1, T.fast + .2), 'right');
+  plateAt(207, 414, 'MAY NOT BOND WELL', 19, true, lin(t, T.bond - .05, T.bond + .3), 'center');
+  g.restore();
+}
+// ---- panel 3 · NOT ALL THE SAME (3D: three kinds of block, one open question each) ----
+function art3(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  if (live(2, t)) [[T.every, 'AAC BLOCK', [-.1, FY + .6, -1.15]], [T.block, 'CLAY BRICK', [-1.05, FY + .225, .95]], [T.needs, 'CONCRETE BLOCK', [.75, FY + .6, .95]]].forEach(([tt, s, p], i) => { const k = lin(t, tt - .1, tt + .2), [x, y] = PJ(...p); qmark(x, y - [22, 24, 6][i], 18, lin(t, T.same - .2 + i * .1, T.same + .15 + i * .1)); const [lx, ly] = [[x - 112, y + 4], [x, y + 54], [x, y + 92]][i]; plateAt(lx, ly, s, 13, false, k, 'center'); });
+  plateAt(200, 414, 'ASK WHAT YOURS NEED', 18, true, lin(t, T.ask4 - .05, T.ask4 + .3), 'center');
+  g.restore();
+}
+// ---- panel 4 · ON SITE (3D: the stack is wetted) ----
+function art4(t, inkK) {
+  g.save(); g.globalAlpha *= ghost(inkK);
+  plateAt(200, 414, 'ASK YOUR ENGINEER', 19, true, lin(t, T.eng - .05, T.eng + .3), 'center');
+  const k = lin(t, T.done - .15, T.done + .15); plateAt(356, 96, 'CHECK IT ON SITE', 15, false, k, 'right'); check(378, 96, 13, PAL.blue, lin(t, T.site - .05, T.site + .2));
+  g.restore();
+}
+const ART = [art1, art2, art3, art4];
+
+
+function inkOf(i, t) { const k = [T.pageIn[1] - .3, T.pageIn[1] - .2, T.pageIn[1] - .1, T.pageIn[1]][i]; return lin(t, k, k + .25); }
+// 3D panels: rendered live while in focus or panning; a still of the first pose stands in on the overview page
+const THUMB = {};
+function live(i, t) { if (active(t) === i) return true; for (const m of [1, 2, 3]) if (i === m - 1 && t > MOVES[m][0] && t < MOVES[m][1]) return true; return false; }
+function draw3D(i, t) { POSE[i](t); scene.updateMatrixWorld(true); RP.render(scene, camP); return RP.domElement; }
+function page(t) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt(CFG.kick, 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  txt(CFG.title, 90, 312, F(800, 58), PAL.ink);
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64, 5); g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (POSE[i]) { g.save(); g.globalAlpha *= ghost(ik); g.drawImage(live(i, t) ? draw3D(i, t) : THUMB[i], 0, 62, PW, PH - 64); g.restore(); }
+    ART[i](t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+// ---------------- captions (word-synced) ----------------
+const HOT = CFG.hot;
+const DISP = [];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0);
+  const slam = t >= T.slam - .02;
+  const pk = lin(t, T.slam - .02, T.slam + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(slam ? CFG.k2 : CFG.k1, -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  (slam ? CFG.h2 : CFG.h1).forEach(([s, y, c]) => txt(s, -372, y, F(800, 88), c ? PAL.org : PAL.ink));
+  g.restore();
+}
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(CFG.sk, 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt(CFG.s1, 170, cy + 230, F(800, 72), PAL.ink); txt(CFG.s2, 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = CFG.items;
+  items.forEach((s, i) => { const x = 170 + i * CFG.gap, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt(CFG.foot, 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.slam && t < T.slam + .17) { const f = Math.floor((t - T.slam) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+for (const i in POSE) { const c = document.createElement('canvas'); c.width = RP.domElement.width; c.height = RP.domElement.height; const src = draw3D(+i, MOVES[i][0]); c.getContext('2d').drawImage(src, 0, 0); THUMB[i] = c; }
+window.renderAt(0); window.READY = true;
+</script></body></html>
