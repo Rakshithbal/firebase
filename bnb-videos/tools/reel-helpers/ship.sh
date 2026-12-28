@@ -10,6 +10,6 @@ python3 tools/reel-helpers/mkpkg.py $d $R "$T" "$STY" $M "$SER"
 cd .. && git add bnb-videos/$d && git commit -q -m "BNB $R: $T reel (Michael voice)
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: ${CLAUDE_SESSION_URL:-}
+Claude-Session: ${CLAUDE_SESSION_URL:-}"
 git push -q -u origin ccr-9834b4be-twc5oq 2>/dev/null || (git pull -q --rebase origin ccr-9834b4be-twc5oq && git push -q -u origin ccr-9834b4be-twc5oq)
 git status -sb | head -1
