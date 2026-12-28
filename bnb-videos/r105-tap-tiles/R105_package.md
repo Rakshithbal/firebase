@@ -45,3 +45,8 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- The "Final payment" paper shows no amounts and is labelled "Sample for illustration".
+- Checked from the contact sheet and stills; loudness was measured, but nobody has listened to the audio.

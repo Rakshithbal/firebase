@@ -45,3 +45,9 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- The dents in the wall section are drawn larger than life so they read on screen.
+- The sample quote shows "?" for the coat counts; no numbers are stated.
+- Checked from the contact sheet and stills; loudness was measured, but nobody has listened to the audio.

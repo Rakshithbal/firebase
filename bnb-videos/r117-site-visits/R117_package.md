@@ -45,3 +45,12 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- No visit count or frequency is shown.
+- The phone message "Slab steel is ready. Pour is tomorrow." is our example of "a day ahead".
+- The slab, wall, floor and ceiling drawings are simplified.
+- The full hook only reads once the stamp lands, about 5 s in.
+- Ends on "Comment it" as scripted, so there is no save card.
+- Checked from the contact sheet and stills; loudness was measured, but nobody has listened to the audio.

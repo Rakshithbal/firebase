@@ -45,3 +45,11 @@ Do not publish until every line is ticked. Education only.
 ## 5. Credits
 
 Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music and SFX: original, synthesized. Fonts: Inter, IBM Plex Mono, Fraunces (OFL). Logo: BUYNBUILD brand files.
+
+## Notes
+
+- No durations, dates or month names are shown.
+- The script names no stages. Our examples, please confirm: foundation, structure, walls, finishes; and doors, windows and switches as things to decide by the end of the walls stage.
+- Loudness (-13.9 LUFS) and peak (-1.5 dBFS) pass, but sit at the edge of the limit.
+- Ends on "Comment it" as scripted, so there is no save card.
+- Checked from the contact sheet and stills; loudness was measured, but nobody has listened to the audio.
