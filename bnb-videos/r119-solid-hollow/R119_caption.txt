@@ -1,0 +1,5 @@
+Hollow blocks aren't automatically weaker: they're lighter, so walls put less load on the structure; solid blocks are heavier and can be easier for fixing heavy things. Ask your engineer which suits each wall, and check the blocks that arrive.
+
+Education only. General guidance; check with your engineer before you decide.
+
+#HonestCompare #Blocks #HubballiDharwad

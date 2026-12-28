@@ -1,0 +1,41 @@
+{
+ "total_duration": 30.91,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 5.488,
+   "vo": "Solid blocks or hollow blocks? The hollow one isn't automatically weaker."
+  },
+  {
+   "id": 2,
+   "start": 5.838,
+   "end": 9.817,
+   "vo": "Hollow blocks are lighter, so walls put less load on the structure."
+  },
+  {
+   "id": 3,
+   "start": 10.217,
+   "end": 15.027,
+   "vo": "Solid blocks are heavier, and can be easier for fixing heavy things to the wall."
+  },
+  {
+   "id": 4,
+   "start": 15.477,
+   "end": 19.958,
+   "vo": "Which one suits your walls depends on the design and where the wall is."
+  },
+  {
+   "id": 5,
+   "start": 20.258,
+   "end": 25.567,
+   "vo": "Ask your engineer, and check the blocks that arrive are well made, with clean edges."
+  },
+  {
+   "id": 6,
+   "start": 26.067,
+   "end": 28.111,
+   "vo": "Save this before you order blocks."
+  }
+ ]
+}
