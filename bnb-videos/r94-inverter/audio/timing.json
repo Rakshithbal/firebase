@@ -1,0 +1,41 @@
+{
+ "total_duration": 26.16,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.843,
+   "vo": "Power cuts happen. Where will your inverter and battery go?"
+  },
+  {
+   "id": 2,
+   "start": 4.193,
+   "end": 8.571,
+   "vo": "They need a dry, ventilated spot, away from water, kids and heat."
+  },
+  {
+   "id": 3,
+   "start": 8.971,
+   "end": 12.783,
+   "vo": "And the wiring should be planned so the right points run on backup."
+  },
+  {
+   "id": 4,
+   "start": 13.233,
+   "end": 17.609,
+   "vo": "Decide which lights, fans and sockets need backup, room by room."
+  },
+  {
+   "id": 5,
+   "start": 17.909,
+   "end": 20.691,
+   "vo": "Tell your electrician before the wiring starts."
+  },
+  {
+   "id": 6,
+   "start": 21.191,
+   "end": 23.358,
+   "vo": "Save this before the wiring starts."
+  }
+ ]
+}
