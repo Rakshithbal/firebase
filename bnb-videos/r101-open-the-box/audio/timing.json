@@ -1,0 +1,41 @@
+{
+ "total_duration": 26.83,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.903,
+   "vo": "Before the taps and showers are fixed, open the boxes."
+  },
+  {
+   "id": 2,
+   "start": 4.253,
+   "end": 9.018,
+   "vo": "Check each piece matches what you chose, with no scratches or missing parts."
+  },
+  {
+   "id": 3,
+   "start": 9.418,
+   "end": 12.839,
+   "vo": "Keep the bills and warranty cards together in one file."
+  },
+  {
+   "id": 4,
+   "start": 13.289,
+   "end": 18.955,
+   "vo": "After fixing, run every tap. No drips, no wobble, hot and cold on the right side."
+  },
+  {
+   "id": 5,
+   "start": 19.255,
+   "end": 21.543,
+   "vo": "Ask where spare parts can be found later."
+  },
+  {
+   "id": 6,
+   "start": 22.043,
+   "end": 24.027,
+   "vo": "Save this before the fittings go in."
+  }
+ ]
+}
