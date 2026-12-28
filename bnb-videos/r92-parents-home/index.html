@@ -1,0 +1,222 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R92 A home your parents can live in, too</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CFG = { series: 'PLOT TO PLAN', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R92 "A home your parents can live in, too" (Plot to Plan, engineer's-notebook). Local overrides: header on from frame 0, captions
+// cleared before the end card, a clean end card (logo only). Slam: see p1.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words;
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (best < 0) { const k = words.findIndex((w, i) => i > 4 && w.w === 'before'); best = k > 0 ? k - 1 : Math.floor(words.length / 2) - 1; } const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+function block(t0, x, y, w, h) { X(t0, () => { ctx.save(); ctx.fillStyle = '#e3cfa6'; ctx.fillRect(x, y, w, h); ctx.restore(); }); rect(t0, .2, x, y, w, h, { w: 6 }); S(t0 + .2, t0 + .25, [[x + 12, y + h * .4], [x + w - 12, y + h * .36]], { w: 2.5, quiet: true }); S(t0 + .22, t0 + .27, [[x + 16, y + h * .7], [x + w - 20, y + h * .72]], { w: 2.5, quiet: true }); }
+
+// flat pale fill (polygon) and fill + outline
+function F(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.eo(L.prog(td, t0, t0 + d)); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const bx = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+function P(t0, d, pts, c, o = {}) { if (c) F(t0, pts, c, d); S(t0, t0 + d, pts.concat([pts[0]]), Object.assign({ w: 6, smooth: false }, o)); }
+function B(t0, d, x, y, w, h, c, o = {}) { P(t0, d, bx(x, y, w, h), c, o); }
+const N = (w = 4, o = {}) => Object.assign({ w, smooth: false, quiet: true }, o);
+// a wall seen from the FRONT in running bond; tops[r] optional = x where course r starts (racked end)
+function wallFace(t0, d, x, yb, w, rows, rh, bw, starts) {
+  for (let r = 0; r < rows; r++) { const xs = starts ? starts[r] : x, y0 = yb - r * rh, y1 = y0 - rh, tt = t0 + d * r / rows, dt = d / rows;
+    S(tt, tt + dt, [[xs, y0], [xs, y1], [x + w, y1], [x + w, y0], [xs, y0]], { w: 5.5, smooth: false, quiet: r % 2 > 0 });
+    for (let xx = x + (r % 2 ? bw / 2 : bw); xx < x + w - 6; xx += bw) if (xx > xs + 10) S(tt + dt * .5, tt + dt, [[xx, y0], [xx, y1]], Q); }
+}
+// a pair of slippers seen from above, toes up; s = size
+function slippers(t0, x, y, s, c) { [-1, 1].forEach(k => { const cx = x + k * 24 * s; F(t0, L.arcPts(cx, y, 17 * s, 40 * s, 0, 6.28, 26), c); ell(t0, .15, cx, y, 17 * s, 40 * s, { w: 4.5, quiet: k > 0 });
+  S(t0 + .12, t0 + .2, [[cx - 14 * s, y - 2 * s], [cx, y - 22 * s], [cx + 14 * s, y - 2 * s]], N(5)); }); }
+// two-storey flat-roof house, front elevation; the ground floor is drawn stronger and lights up at lit
+function homeFront(t0, lit) {
+  const G = 1096, M = 806, TP = 556; // ground, first-floor level, roof
+  B(t0, .3, 250, TP, 540, M - TP, '#efe7d6', { w: 5 }); B(t0, .2, 236, TP - 40, 568, 40, '#e6dcc8', { w: 5 });
+  B(t0 + .1, .3, 190, M, 690, G - M - 34, '#efe7d6', { w: 8 });
+  F(lit, bx(194, M + 4, 682, G - M - 42), '#ffe49a', .3);
+  B(t0 + .1, .2, 172, M - 26, 726, 28, '#d9d0bd', { w: 7 });       // slab edge between the floors
+  B(t0 + .1, .2, 172, G - 34, 726, 34, '#cfc6b4', { w: 6 });       // plinth
+  [[320, 640], [600, 640]].forEach(([x, y]) => { B(t0, .2, x, y, 120, 96, '#dfe8ea', { w: 4.5 }); line(t0, .1, [x + 60, y], [x + 60, y + 96], N(3.5)); B(t0, .1, x - 14, y - 22, 148, 14, '#d9d0bd', { w: 4 }); });
+  // ground floor: window, door, second window
+  [[232, 860, 170], [672, 860, 130]].forEach(([x, y, w]) => { B(t0 + .2, .2, x, y, w, 120, '#fff6d8', { w: 6 }); line(t0, .1, [x + w / 2, y], [x + w / 2, y + 120], N(4)); line(t0, .1, [x, y + 60], [x + w, y + 60], N(3)); B(t0, .1, x - 14, y - 22, w + 28, 14, '#d9d0bd', { w: 4.5 }); });
+  B(t0 + .2, .2, 478, 850, 128, G - 34 - 850, '#d3a870', { w: 7 }); B(t0, .1, 496, 872, 92, 70, null, { w: 4, quiet: true }); B(t0, .1, 496, 958, 92, 78, null, { w: 4, quiet: true }); ell(t0, .1, 590, 962, 5, 5, N(5));
+  B(t0 + .2, .1, 442, G - 18, 200, 18, '#ddd4c2', { w: 5 });      // wide low step
+  // potted plant beside the door
+  P(t0, .1, [[828, 1010], [872, 1010], [864, 1060], [836, 1060]], '#c98f63', { w: 4.5 }); [[-26, -52], [0, -70], [26, -50]].forEach(([dx, dy]) => S(t0, t0 + .1, [[850, 1008], [850 + dx * .4, 1008 + dy * .6], [850 + dx, 1008 + dy]], { w: 5, quiet: true }));
+}
+// WC seen from above (plan), cistern at the wall; dir 0 = faces up
+function wcPlan(t0, x, y) { B(t0, .15, x - 44, y, 88, 30, '#fbf8f0', { w: 5 }); F(t0, L.arcPts(x, y - 44, 34, 46, 0, 6.28, 28), '#fbf8f0'); ell(t0 + .1, .15, x, y - 44, 34, 46, { w: 5, quiet: true }); ell(t0 + .15, .1, x, y - 48, 21, 30, N(3.5)); }
+function planBase(t0, light) { // whole ground floor outline + the lighter rooms
+  const o = { w: 4, col: '#8d8677', quiet: true };
+  F(-9, bx(160, 470, 760, 760), '#f8f3e6');
+  B(t0, .4, 160, 470, 760, 760, null, { w: 5, col: '#8d8677' }); B(t0, .4, 174, 484, 732, 732, null, o);
+  line(t0, .2, [174, 960], [380, 960], N(6, { col: '#8d8677' })); line(t0, .2, [480, 960], [606, 960], N(6, { col: '#8d8677' }));
+  // sofa + kitchen counter with sink and hob
+  B(t0, .2, 190, 560, 66, 220, '#ece5d4', o); B(t0, .2, 190, 580, 24, 180, null, o);
+  P(t0, .2, [[188, 1150], [590, 1150], [590, 1204], [188, 1204]], '#ece5d4', o); B(t0, .1, 420, 1160, 80, 34, null, o); [250, 300].forEach(x => ell(t0, .1, x, 1177, 14, 14, o));
+}
+// section through the bathroom doorway: room left, bathroom right. lift = height of the step
+function doorSection(t0, d, y, lift, o = {}) {
+  const X0 = 150, XD = 470, X1 = 930, top = y - 300, yb = y - lift;
+  F(t0, [[X0, y], [XD, y], [XD, yb], [X1 - 26, yb + (lift ? 0 : 14)], [X1 - 26, y + 52], [X0, y + 52]], '#ddd3c0');
+  if (o.water) { const wt0 = top + 74; F(t0, [[XD + 20, wt0], [X1 - 26, wt0], [X1 - 26, yb + (lift ? 0 : 14)], [XD + 20, yb]], '#f4f1e6'); // tiled wall beyond, seen through the bathroom
+    for (let x = XD + 72; x < X1 - 30; x += 52) line(t0, .05, [x, wt0], [x, yb + (lift ? 0 : 6)], N(2.2, { col: '#c4beac' })); for (let v = wt0; v < yb - 14; v += 52) line(t0, .05, [XD + 20, v], [X1 - 26, v], N(2.2, { col: '#c4beac' })); }
+  S(t0, t0 + d * .5, lift ? [[X0, y], [XD, y], [XD, yb], [X1 - 26, yb]] : [[X0, y], [XD, y], [820, y + 14], [X1 - 26, y + 6]], { w: 8, smooth: false, quiet: true });
+  line(t0, d * .4, [X0, y + 52], [X1 - 26, y + 52], N(5));
+  for (let x = X0 + 30; x < X1 - 60; x += 54) line(t0 + d * .4, .05, [x, y + 46], [x + 22, y + 22], N(3));
+  B(t0 + d * .3, d * .3, XD - 20, top, 40, 74, '#cfc6b4', { w: 6, quiet: true }); line(t0, .05, [XD - 14, top + 60], [XD + 14, top + 18], N(3)); line(t0, .05, [XD - 14, top + 30], [XD, top + 8], N(3)); // wall above the door
+  line(t0 + d * .4, .1, [XD - 20, top + 74], [XD - 20, y], N(3, { col: '#8d8677' })); line(t0 + d * .4, .1, [XD + 20, top + 74], [XD + 20, yb], N(3, { col: '#8d8677' })); // door frame beyond
+  B(t0 + d * .3, d * .3, X1 - 26, top, 26, y + 52 - top, '#cfc6b4', { w: 5, quiet: true });
+}
+function bucket(t0, x, y, s = 1) { P(t0, .15, [[x - 34 * s, y - 70 * s], [x + 34 * s, y - 70 * s], [x + 26 * s, y], [x - 26 * s, y]], '#cfdcf4', { w: 5 }); S(t0 + .1, t0 + .15, L.arcPts(x, y - 70 * s, 34 * s, 40 * s, Math.PI, 6.28, 16), N(4)); }
+// WC in profile, cistern against the wall on the left, floor at y
+function wcSide(t0, d, x, y) {
+  const q = a => a.map(([u, v]) => [x + u, y + v]);
+  P(t0, d * .3, q([[0, -500], [126, -500], [118, -262], [0, -262]]), '#fbf8f0', { w: 7 }); line(t0, .1, q([[-2, -468]])[0], q([[128, -468]])[0], N(5));
+  const bowl = [[0, -262], [400, -262], [452, -250], [440, -196], [384, -142], [316, -112], [300, -50], [306, 0], [96, 0], [100, -70], [70, -130], [0, -150]];
+  F(t0 + d * .2, L.smooth(q(bowl), 6), '#fbf8f0'); S(t0 + d * .2, t0 + d * .8, q(bowl), { w: 7 });
+  P(t0 + d * .6, d * .3, q([[104, -284], [420, -284], [446, -272], [446, -260], [104, -260]]), '#fbf8f0', { w: 5.5 });
+  B(t0, .1, x + 46, y - 516, 34, 14, '#ddd3c0', { w: 4, quiet: true });
+}
+function pencil(t0, x, y, s, a, o = {}) { X(t0, td => { const u = o.wig && td < o.wig ? Math.sin(td * 22) * 5 : 0; ctx.save(); ctx.globalAlpha = t0 < 0 ? 1 : L.prog(td, t0, t0 + .12); ctx.translate(x + u, y); ctx.rotate(a); ctx.scale(s, s); ctx.lineWidth = 6 / s; ctx.lineJoin = 'round'; ctx.strokeStyle = INK;
+  const poly = (p, c) => { ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.stroke(); };
+  poly([[0, 0], [34, -14], [34, 14]], '#f1dfbb'); poly([[34, -14], [220, -14], [220, 14], [34, 14]], '#a9bfe8'); poly([[220, -14], [250, -14], [250, 14], [220, 14]], '#e9b9ac'); ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(12, -5); ctx.lineTo(12, 5); ctx.fill(); ctx.restore(); }); }
+function hammer(t0, x, y, s, a) { X(t0, td => { const u = Math.max(0, td - t0), sw = -Math.abs(Math.sin(u * 6)) * .35 * Math.exp(-u * .9); ctx.save(); ctx.globalAlpha = L.prog(td, t0, t0 + .1); ctx.translate(x, y); ctx.rotate(a + sw); ctx.scale(s, s); ctx.lineWidth = 6 / s; ctx.lineJoin = 'round'; ctx.strokeStyle = INK;
+  ctx.fillStyle = '#e3cfa6'; ctx.fillRect(-250, -11, 250, 22); ctx.strokeRect(-250, -11, 250, 22); ctx.fillStyle = '#b9bcc2'; ctx.fillRect(-18, -62, 50, 124); ctx.strokeRect(-18, -62, 50, 124); ctx.restore(); }); }
+
+function build() {
+  // p1 · L01 HOOK: a two-storey home; the ground floor lights up. THE SLAM: EASY FOR EVERY AGE. on "parents".
+  scene(TW(0), () => {
+    pre(() => { Wr(-4, 'For the long run?', 146, 426, { size: 104, cps: 40 }); homeFront(-3, wt('L01', 'plan')); ground(-2, 130, 950, 1096); slippers(-2, 400, 1174, .8, '#d9b48a'); });
+    slippers(wt('L01', 'yourself') - .05, 690, 1174, .8, '#a9bfe8');
+    stamp(wt('L01', 'parents') + .02, 'EASY FOR EVERY AGE.', 540, 1276, { size: 84, rot: -.035 });
+  });
+  // p2 · L02: ground-floor plan, the bedroom with its own bathroom. Orange: those two rooms.
+  scene(TW(ls('L02') - .3), () => {
+    heading(ls('L02') - .1, '1', 'Bedroom + bath', le('L02') - .15);
+    const tb = wt('L02', 'bedroom') - .15, tt = wt('L02', 'bathroom') - .1, tg = wt('L02', 'ground');
+    pre(() => planBase(-3));
+    F(wt('L02', 'helps'), [[480, 478], [912, 478], [912, 1222], [614, 1222], [614, 880], [480, 880]], 'rgba(239,75,6,.20)', .4);
+    ghost(() => {
+      // bedroom walls with the door from the living room (left) and the door to the bathroom (below)
+      S(tb, tb + .35, [[480, 690], [480, 477], [913, 477], [913, 880]], { w: 15, smooth: false }); line(tb + .3, .1, [480, 790], [480, 880], { w: 15 }); line(tb + .35, .1, [474, 880], [690, 880], { w: 15 }); line(tb + .4, .1, [790, 880], [913, 880], { w: 15 });
+      line(tb + .4, .1, [480, 690], [578, 690], N(5)); S(tb + .45, tb + .6, L.arcPts(480, 690, 98, 98, 0, Math.PI / 2, 14), N(3.5));
+      B(tb + .3, .25, 690, 506, 208, 190, '#e6ecf6', { w: 6 }); B(tb + .4, .1, 846, 524, 40, 68, '#fbf8f0', { w: 4.5 }); B(tb + .4, .1, 846, 610, 40, 68, '#fbf8f0', { w: 4.5 }); line(tb + .45, .1, [820, 506], [820, 696], N(4));
+      // bathroom: basin, WC, floor drain
+      S(tt, tt + .35, [[614, 880], [614, 1223], [913, 1223], [913, 880]], { w: 15, smooth: false });
+      line(tt + .3, .1, [790, 880], [790, 978], N(5)); S(tt + .35, tt + .5, L.arcPts(790, 880, 98, 98, Math.PI / 2, Math.PI, 14), N(3.5));
+      wcPlan(tt + .3, 850, 1176); B(tt + .35, .15, 632, 1010, 58, 84, '#fbf8f0', { w: 5 }); ell(tt + .4, .1, 661, 1052, 18, 26, N(4));
+    });
+    Wr(tb + .2, 'bedroom', 560, 818, { size: 62, cps: 26 }); Wr(tt + .25, 'bath', 640, 1186, { size: 60, cps: 24 });
+    Wr(tg - .1, 'ground floor', 380, 1312, { size: 72, cps: 24 });
+  });
+  // p3 · L03: section through the bathroom doorway: a step (cross), then level entry with a textured floor (tick). Orange: walk straight in.
+  scene(TW(ls('L03') - .3), () => {
+    heading(ls('L03') - .1, '2', 'No step in', le('L03') - .1);
+    const ts = wt('L03', 'step'), tb = wt('L03', 'bathroom'), tf = wt('L03', 'floor'), tl = wt('L03', 'less');
+    pre(() => { doorSection(-3, .3, 780, 74, { water: true }); Wr(-3, 'room', 200, 610, { size: 56, cps: 40 }); Wr(-3, 'bathroom', 580, 528, { size: 56, cps: 40 }); });
+    dblArrow(ts - .05, .15, [428, 706], [428, 776], { col: BLUE, w: 7, head: 16 }); cross(ts + .15, 330, 730, 1.7, { w: 13 });
+    ghost(() => doorSection(tb - .2, .5, 1194, 0, { water: true }));
+    arrow(tb + .35, .35, [[210, 1112], [420, 1112], [640, 1112]], { col: OR, w: 11, head: 34 }); Wr(tb + .3, 'level', 200, 1072, { size: 66, cps: 24 });
+    // textured tiles: short raised ribs on the bathroom floor, falling gently to the drain
+    for (let i = 0; i < 15; i++) { const x = 506 + i * 21, y = 1191 + (x - 470) * .04; S(tf + i * .025, tf + .05 + i * .025, [[x, y], [x, y - 11], [x + 11, y - 11], [x + 11, y]], N(4)); }
+    B(tb + .2, .1, 822, 1206, 40, 14, '#8d8677', { w: 4.5, quiet: true }); 
+    Wr(tl - .1, 'less slippery', 520, 1312, { size: 66, cps: 26 }); tick(le('L03') - .45, 790, 1010, 1.9, { w: 13 });
+  });
+  // p4 · L04: the toilet from the side, clear wall beside it, and the bar that can come later. Orange: the grab bar (dashed).
+  scene(TW(ls('L04') - .3), () => {
+    heading(ls('L04') - .1, '3', 'Leave space', le('L04') - .1);
+    const ts = wt('L04', 'space'), tt = wt('L04', 'toilet'), tg = wt('L04', 'grab'), tl = wt('L04', 'later');
+    pre(() => { F(-3, bx(172, 470, 758, 800), '#eef0ea'); for (let k = 1; k < 8; k++) line(-3, .1, [172, 470 + k * 100], [930, 470 + k * 100], N(2.2, { col: '#b9b4a4' })); for (let k = 1; k < 8; k++) line(-3, .1, [172 + k * 100, 470], [172 + k * 100, 1270], N(2.2, { col: '#b9b4a4' }));
+      B(-3, .1, 146, 470, 26, 800, '#cfc6b4', { w: 6 }); ground(-3, 130, 950, 1272); });
+    F(ts - .1, bx(360, 520, 550, 390), '#fbf6ea', .25);
+    ghost(() => wcSide(tt - .55, .6, 174, 1268));
+    const z = [[360, 520], [910, 520], [910, 910], [360, 910], [360, 520]]; for (let i = 0; i < 4; i++) dashed(ts - .1 + i * .08, .12, z[i], z[i + 1], { n: i % 2 ? 8 : 11, col: BLUE, w: 6, quiet: i > 0 });
+    Wr(ts, 'leave space', 420, 630, { size: 76, cps: 24 });
+    dashed(tg - .05, .3, [410, 740], [860, 740], { n: 9, col: OR, w: 20 }); [410, 860].forEach((x, i) => ell(tg + .2 + i * .05, .1, x, 740, 20, 20, { col: OR, w: 8, quiet: i > 0 }));
+    Wr(tg + .05, 'grab bar,', 400, 856, { size: 68, cps: 26 }); Wr(tl - .1, 'later', 716, 856, { size: 68, cps: 24 });
+  });
+  // p5 · L05: easy to change on paper now; hard to break a wall later. Orange: now.
+  scene(TW(ls('L05') - .3), () => {
+    const t0 = ls('L05'), ta = wt('L05', 'architect'), tn = wt('L05', 'now'), th = wt('L05', 'harder'), tc = wt('L05', 'change'), tl = wt('L05', 'later');
+    pre(() => { Wr(-3, 'Talk to your architect', 146, 400, { size: 78, cps: 40 }); sheet(-3, .3, 160, 460, 460, 380); B(-2.5, .2, 200, 510, 380, 280, null, { w: 7 }); line(-2.4, .1, [390, 510], [390, 640], N(6)); line(-2.4, .1, [200, 670], [300, 670], N(6)); wcPlan(-2.4, 540, 756); B(-2.4, .1, 216, 526, 76, 90, null, { w: 4 }); });
+    pencil(-2, 452, 700, 1.15, -.62, { wig: tn });
+    dashed(t0 + .3, 1.2, [450, 790], [450, 640], { n: 6, col: BLUE, w: 7, quiet: true }); dashed(ta + .1, .7, [450, 640], [580, 640], { n: 5, col: BLUE, w: 7 });
+    Wr(tn - .1, 'now', 730, 760, { size: 104, cps: 18 }); hl(tn + .1, .3, 716, 730, 204, 92);
+    ghost(() => wallFace(th - .35, .45, 160, 1300, 340, 6, 62, 92));
+    pre(() => ground(-2, 130, 950, 1304));
+    // the hole being broken into it, with rubble
+    const hole = [[250, 1010], [330, 985], [420, 1030], [400, 1110], [430, 1170], [330, 1200], [262, 1160], [280, 1090]]; F(tc - .1, hole, '#efe4cd', .1); S(tc - .1, tc + .15, hole.concat([hole[0]]), { w: 7, smooth: false });
+    [[520, 1288, 30], [566, 1278, 40], [540, 1252, 26], [616, 1290, 24]].forEach(([x, y, r], i) => P(tc + i * .05, .06, [[x - r, y + 12], [x - r * .5, y - r * .5], [x + r * .6, y - r * .4], [x + r, y + 12]], '#e0b79a', { w: 5, quiet: true }));
+    hammer(th - .1, 440, 1080, 1, Math.PI + .28);
+    Wr(th, 'harder', 640, 990, { size: 88, cps: 24 }); Wr(tl - .1, 'later', 730, 1210, { size: 88, cps: 22 });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 120, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), q = a => a.map(([x, y]) => [540 + x, 760 + y]);
+    pre(() => { B(-3, .1, 420, 540, 240, 270, '#f8f3e6', { w: 7 }); line(-3, .1, [530, 540], [530, 810], N(4)); line(-3, .1, [530, 690], [580, 690], N(5)); line(-3, .1, [630, 690], [660, 690], N(5)); B(-3, .1, 566, 556, 80, 84, '#e6ecf6', { w: 4.5 }); ell(-3, .1, 618, 764, 17, 23, N(4.5)); B(-3, .1, 596, 787, 44, 14, null, { w: 4 }); B(-3, .1, 434, 570, 30, 90, null, { w: 4 }); });
+    ghost(() => S(tb - .15, tb + .4, q([[-190, -280], [190, -280], [190, 300], [0, 180], [-190, 300], [-190, -280]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'before') - .1, 'before you finalise', 540, 1190, { size: 78, cps: 28, align: 'center' }); Wr(wt('L06', 'your') - .1, 'your plan', 540, 1286, { size: 78, cps: 24, align: 'center' });
+  });
+  endCardLogo(END);
+}
+window.ready = boot(build);
+</script></body></html>
