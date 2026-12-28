@@ -1,0 +1,41 @@
+{
+ "total_duration": 26.75,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.191,
+   "vo": "Before the plaster goes on, take out your phone."
+  },
+  {
+   "id": 2,
+   "start": 3.541,
+   "end": 7.728,
+   "vo": "Photograph every wall with pipes and wire conduits running through it."
+  },
+  {
+   "id": 3,
+   "start": 8.128,
+   "end": 12.364,
+   "vo": "Stand back for the whole wall, then go close where pipes turn or join."
+  },
+  {
+   "id": 4,
+   "start": 12.814,
+   "end": 16.301,
+   "vo": "Keep a tape in the frame, so you can tell where things are later."
+  },
+  {
+   "id": 5,
+   "start": 16.601,
+   "end": 21.212,
+   "vo": "Save them in one folder, room by room. One day, a drill will thank you."
+  },
+  {
+   "id": 6,
+   "start": 21.712,
+   "end": 23.954,
+   "vo": "Save this before the plastering starts."
+  }
+ ]
+}
