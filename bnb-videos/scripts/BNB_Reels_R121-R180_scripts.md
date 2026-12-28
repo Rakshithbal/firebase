@@ -12,9 +12,9 @@
 - **Hindi:** Hinglish in Devanagari, with site words kept in their English form, as in R01–R120. It still needs a read-through by a Hindi speaker.
 - **Length:** about 21–27 s of voice each in English (estimated from the word count); Hindi runs a few seconds longer. All fit a Short.
 - **Kannada:** not in this file. To be written or checked by a native writer once the English is approved.
-- **Style:** each reel names one of the four styles, spread evenly (15 each).
+- **Style:** mostly Blueprint, as the owner prefers (48 reels). Manual where 3D helps (5) and Board for quotes and papers (7).
 
-**Visual style key:** Notebook (hand-drawn pad) · Manual (instruction manual + 3D teardown) · Blueprint (navy editorial board) · Board (document board).
+**Visual style key:** Manual (instruction manual + 3D teardown) · Blueprint (navy editorial board) · Board (document board).
 
 **Series:** Site Check (R121–R140) · Plot to Plan (R141–R152) · Finish Line (R153–R162) · Quote Decoded (R163–R167) · Paper Trail (R168–R171) · Ask BNB (R172–R176) · Honest Compare (R177–R180).
 
@@ -59,7 +59,7 @@
 ---
 
 ## R123 · Honeycombing: don't plaster over it yet
-**Series:** Site Check · **Style:** Notebook · **Length:** ~25 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~25 s
 **Hook options:** A) "Small holes in your new concrete? Don't cover them yet." B) "This patch needs an engineer before it gets plaster."
 **On-screen hook:** DON'T COVER IT YET.
 
@@ -135,7 +135,7 @@
 ---
 
 ## R127 · The pit is dug. Look before you pour
-**Series:** Site Check · **Style:** Notebook · **Length:** ~22 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "The pit is dug. Don't pour just yet." B) "What's at the bottom of your foundation pit?"
 **On-screen hook:** LOOK AT THE BOTTOM.
 
@@ -173,7 +173,7 @@
 ---
 
 ## R129 · Brick joints shouldn't line up
-**Series:** Site Check · **Style:** Notebook · **Length:** ~24 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~24 s
 **Hook options:** A) "Look at the joints in your brick wall. Do they line up?" B) "One straight line in a brick wall is worth a question."
 **On-screen hook:** BREAK THE LINE.
 
@@ -192,7 +192,7 @@
 ---
 
 ## R130 · Check your sand with a bottle
-**Series:** Site Check · **Style:** Notebook · **Length:** ~23 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Want to check your sand? Take a clear bottle." B) "Sand, water, a bottle, and some patience."
 **On-screen hook:** THE BOTTLE CHECK.
 
@@ -211,7 +211,7 @@
 ---
 
 ## R131 · Nobody checks the water
-**Series:** Site Check · **Style:** Notebook · **Length:** ~23 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "You checked the cement. Did anyone check the water?" B) "The water in your mix stays in your house."
 **On-screen hook:** CHECK THE WATER TOO.
 
@@ -230,7 +230,7 @@
 ---
 
 ## R132 · A slab pour shouldn't stop halfway
-**Series:** Site Check · **Style:** Manual · **Length:** ~23 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Once the slab pour starts, it shouldn't stop halfway." B) "A long break in the pour can leave a weak line."
 **On-screen hook:** DON'T STOP HALFWAY.
 
@@ -287,7 +287,7 @@
 ---
 
 ## R135 · When can the supports come off?
-**Series:** Site Check · **Style:** Board · **Length:** ~23 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "The slab looks hard. Can the supports come off?" B) "Your slab isn't ready just because it looks ready."
 **On-screen hook:** ASK. DON'T GUESS.
 
@@ -325,7 +325,7 @@
 ---
 
 ## R137 · Fill the bathroom floor before you tile it
-**Series:** Site Check · **Style:** Manual · **Length:** ~23 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Before the bathroom tiles, let the floor hold water." B) "Check the bathroom floor from the room below."
 **On-screen hook:** HOLD WATER FIRST.
 
@@ -344,7 +344,7 @@
 ---
 
 ## R138 · Measure your door frame corner to corner
-**Series:** Site Check · **Style:** Notebook · **Length:** ~23 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Doors that stick often start with a crooked frame." B) "One tape, two measurements, one straight door."
 **On-screen hook:** CORNER TO CORNER.
 
@@ -363,7 +363,7 @@
 ---
 
 ## R139 · Label every switch in the power box
-**Series:** Site Check · **Style:** Board · **Length:** ~22 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "The power trips at night. Which switch is it?" B) "Your power box needs labels, not guesses."
 **On-screen hook:** LABEL EVERY SWITCH.
 
@@ -382,7 +382,7 @@
 ---
 
 ## R140 · Close the site before you leave it
-**Series:** Site Check · **Style:** Board · **Length:** ~22 s
+**Series:** Site Check · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "Work's over for the day. Is your site closed?" B) "Walk your site once, after everyone's gone."
 **On-screen hook:** CLOSE IT EVERY EVENING.
 
@@ -420,7 +420,7 @@
 ---
 
 ## R142 · Draw your room on the ground
-**Series:** Plot to Plan · **Style:** Notebook · **Length:** ~23 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Can't picture your plan? Draw it on the ground." B) "Walk through your bedroom before it exists."
 **On-screen hook:** WALK YOUR PLAN.
 
@@ -477,7 +477,7 @@
 ---
 
 ## R145 · Keep half the bathroom dry
-**Series:** Plot to Plan · **Style:** Manual · **Length:** ~24 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~24 s
 **Hook options:** A) "Is your bathroom floor wet all day? Look at the plan." B) "Where's the shower? That decides who walks in water."
 **On-screen hook:** WET SIDE. DRY SIDE.
 
@@ -515,7 +515,7 @@
 ---
 
 ## R147 · Pooja space: plan for the lamp
-**Series:** Plot to Plan · **Style:** Notebook · **Length:** ~23 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Planning a pooja space? Think about the lamp." B) "A lamp needs air, space and a safe spot."
 **On-screen hook:** PLAN FOR THE LAMP.
 
@@ -534,7 +534,7 @@
 ---
 
 ## R148 · Where will the suitcases go?
-**Series:** Plot to Plan · **Style:** Notebook · **Length:** ~23 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Your plan has a bed. Where do the suitcases go?" B) "The things you use once a year need a home too."
 **On-screen hook:** PLAN THE STORAGE.
 
@@ -572,7 +572,7 @@
 ---
 
 ## R150 · What will you use that balcony for?
-**Series:** Plot to Plan · **Style:** Notebook · **Length:** ~22 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "Will you really sit in that balcony?" B) "A balcony for chairs isn't a balcony for clothes."
 **On-screen hook:** SIT OR DRY?
 
@@ -591,7 +591,7 @@
 ---
 
 ## R151 · No lift today? Leave a place for one
-**Series:** Plot to Plan · **Style:** Manual · **Length:** ~23 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "No lift today? You can still leave a place for one." B) "The stairs you run up today may feel longer later."
 **On-screen hook:** LEAVE THE SPACE.
 
@@ -610,7 +610,7 @@
 ---
 
 ## R152 · Your roof can collect rain. Plan the pipes now
-**Series:** Plot to Plan · **Style:** Manual · **Length:** ~24 s
+**Series:** Plot to Plan · **Style:** Blueprint · **Length:** ~24 s
 **Hook options:** A) "Every monsoon, your roof collects water. Where does it go?" B) "Rain falls on your roof for free. Plan where it goes."
 **On-screen hook:** KEEP THE RAIN.
 
@@ -629,7 +629,7 @@
 ---
 
 ## R153 · Same tile, two shades
-**Series:** Finish Line · **Style:** Board · **Length:** ~23 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Same tile, same name, two different shades." B) "Read the tile box before you open it."
 **On-screen hook:** MATCH THE BOXES.
 
@@ -648,7 +648,7 @@
 ---
 
 ## R154 · Don't return every leftover tile
-**Series:** Finish Line · **Style:** Board · **Length:** ~23 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "Tiling done? Don't return every leftover tile." B) "One day, you may need just one more of this tile."
 **On-screen hook:** KEEP A FEW.
 
@@ -667,7 +667,7 @@
 ---
 
 ## R155 · Decide where the cut tiles go
-**Series:** Finish Line · **Style:** Notebook · **Length:** ~25 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~25 s
 **Hook options:** A) "Where will the cut tiles go? Decide before you start." B) "That thin strip of tile by the door was avoidable."
 **On-screen hook:** DRY LAYOUT FIRST.
 
@@ -686,7 +686,7 @@
 ---
 
 ## R156 · New bathroom, bad smell? Look at the floor trap
-**Series:** Finish Line · **Style:** Manual · **Length:** ~24 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~24 s
 **Hook options:** A) "New bathroom, but it smells? Look at the floor trap." B) "A little water in the drain keeps the smell out."
 **On-screen hook:** CHECK THE TRAP.
 
@@ -705,7 +705,7 @@
 ---
 
 ## R157 · Don't pick paint from a small card
-**Series:** Finish Line · **Style:** Board · **Length:** ~22 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "Don't pick your wall colour from a small card." B) "The same colour looks different at night."
 **On-screen hook:** TRY IT ON YOUR WALL.
 
@@ -724,7 +724,7 @@
 ---
 
 ## R158 · Warm light or cool light?
-**Series:** Finish Line · **Style:** Notebook · **Length:** ~22 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "Same room, two bulbs, two different moods." B) "Before you buy every bulb, try one."
 **On-screen hook:** TRY ONE FIRST.
 
@@ -762,7 +762,7 @@
 ---
 
 ## R160 · The thin line around your sink
-**Series:** Finish Line · **Style:** Manual · **Length:** ~23 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "See the thin line where the counter meets the wall?" B) "A small gap at the sink lets water in, day after day."
 **On-screen hook:** SEAL THE GAP.
 
@@ -781,7 +781,7 @@
 ---
 
 ## R161 · New floor? Cover it before the painters come
-**Series:** Finish Line · **Style:** Board · **Length:** ~22 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "The floor is done. The painters aren't." B) "Your new floor still has a building site on top of it."
 **On-screen hook:** COVER THE FLOOR.
 
@@ -800,7 +800,7 @@
 ---
 
 ## R162 · Plan the mosquito mesh with the window
-**Series:** Finish Line · **Style:** Manual · **Length:** ~21 s
+**Series:** Finish Line · **Style:** Blueprint · **Length:** ~21 s
 **Hook options:** A) "Windows ordered. What about the mosquito mesh?" B) "A mesh added later may not fit."
 **On-screen hook:** ORDER THEM TOGETHER.
 
@@ -857,7 +857,7 @@
 ---
 
 ## R165 · "Wastage" in your quote: fair or not?
-**Series:** Quote Decoded · **Style:** Notebook · **Length:** ~23 s
+**Series:** Quote Decoded · **Style:** Board · **Length:** ~23 s
 **Hook options:** A) "See 'wastage' in your quote? It isn't always a trick." B) "Some material is always lost. Ask how much."
 **On-screen hook:** WASTAGE: HOW MUCH?
 
@@ -1009,7 +1009,7 @@
 ---
 
 ## R173 · Ask BNB #15: Can I change the plan now?
-**Series:** Ask BNB · **Style:** Manual · **Length:** ~23 s
+**Series:** Ask BNB · **Style:** Blueprint · **Length:** ~23 s
 **Hook options:** A) "'Can we just move this wall?' Ask first." B) "Some walls only divide. Some carry the house."
 **On-screen hook:** ASK BEFORE YOU MOVE IT.
 
@@ -1028,7 +1028,7 @@
 ---
 
 ## R174 · Ask BNB #16: Renovate or rebuild?
-**Series:** Ask BNB · **Style:** Notebook · **Length:** ~25 s
+**Series:** Ask BNB · **Style:** Blueprint · **Length:** ~25 s
 **Hook options:** A) "Renovate the old house, or build new?" B) "Before the new tiles, check the old bones."
 **On-screen hook:** CHECK THE BONES FIRST.
 
@@ -1047,7 +1047,7 @@
 ---
 
 ## R175 · Ask BNB #17: Can I reuse old bricks and steel?
-**Series:** Ask BNB · **Style:** Notebook · **Length:** ~25 s
+**Series:** Ask BNB · **Style:** Blueprint · **Length:** ~25 s
 **Hook options:** A) "Breaking the old house? Don't throw everything away." B) "Old bricks, old steel, old doors. What can you reuse?"
 **On-screen hook:** SORT IT FIRST.
 
@@ -1085,7 +1085,7 @@
 ---
 
 ## R177 · Ready-mix or site-mix concrete?
-**Series:** Honest Compare · **Style:** Manual · **Length:** ~24 s
+**Series:** Honest Compare · **Style:** Blueprint · **Length:** ~24 s
 **Hook options:** A) "Ready-mix or site-mix? Both can be good." B) "Can the concrete truck even reach your plot?"
 **On-screen hook:** CAN THE TRUCK REACH?
 
@@ -1104,7 +1104,7 @@
 ---
 
 ## R178 · Wooden or steel door frames?
-**Series:** Honest Compare · **Style:** Board · **Length:** ~24 s
+**Series:** Honest Compare · **Style:** Blueprint · **Length:** ~24 s
 **Hook options:** A) "Wooden door frame or steel? Look at where it's going." B) "One feeds termites. One can rust."
 **On-screen hook:** WHERE IS IT GOING?
 
@@ -1123,7 +1123,7 @@
 ---
 
 ## R179 · Gypsum or cement plaster?
-**Series:** Honest Compare · **Style:** Board · **Length:** ~22 s
+**Series:** Honest Compare · **Style:** Blueprint · **Length:** ~22 s
 **Hook options:** A) "Gypsum plaster or cement plaster? You may need both." B) "One is smooth. One can handle water."
 **On-screen hook:** SMOOTH OR TOUGH?
 
