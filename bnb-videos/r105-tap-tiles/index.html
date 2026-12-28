@@ -1,0 +1,210 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R105 Tap your tiles: hollow ones sound different</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CAPSPLIT = { L05: 8 };
+window.CFG = { series: 'FINISH LINE', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R105 "Tap your tiles: hollow ones sound different" (FINISH LINE, engineer's-notebook). The slam: the orange TAP AND LISTEN. stamp on "listen". Orange after that: the gap, the damage, the tap points, the marks, the bookmark.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words; const SPL = (window.CAPSPLIT || {})[line.id];
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (SPL) best = SPL - 1; if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  if (wr.rows.length === 2) for (let m = 760; m > 380; m -= 20) { const q = wrapWords(words, size, m); if (q.rows.length > 2) break; wr = q; } // balance the two rows
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+// ---------- local kit: tinted fills, moving sprites, steel bars, pipes ----------
+const STEEL = '#b9b2a2', PIPE = '#dfe5ee';
+function poly(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + d); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const circ = (cx, cy, rx, ry = rx, n = 40) => L.arcPts(cx, cy, rx, ry, -2.6, 3.72, n);
+// a group of strokes in local coords, moved by tf(td) -> {x, y, r, s}; parts: [pts, w, col, smooth, fillColour]
+function sprite(t0, parts, tf) { const st = parts.map(([p, w, col, sm, f]) => ({ s: new L.Stroke(p, { w, smooth: !!sm, seed: seed++ }), col: col || INK, f, p }));
+  X(t0, (td, b) => { const m = tf(td); ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r || 0); ctx.scale(m.s || 1, m.s || 1);
+    for (const q of st) { if (q.f) { ctx.fillStyle = q.f; q.s.path(ctx, 1, b); ctx.fill(); } if (q.s.o.w) ink(q.s, 1, q.col, b); } ctx.restore(); }); }
+// ribbed steel bar from a to b, revealed along its length; o.ghost shows it faintly before t0
+function bar(t0, d, a, b, o = {}) { const w = o.w || 24, len = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const mk = y => new L.Stroke([[0, y], [len, y]], { w: o.lw || 5, smooth: false, seed: seed++, wob: 1 }), A = mk(-w / 2), B = mk(w / 2);
+  X(o.ghost ? -99 : t0, (td, bo) => { if (o.until && td >= o.until) return; const p = L.eio(L.prog(td, t0, t0 + d)); ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(an);
+    if (p < 1 && o.ghost) { ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068'; ctx.lineWidth = 3; ctx.strokeRect(0, -w / 2, len, w); ctx.globalAlpha = 1; }
+    if (p > 0) { const l = len * p; ctx.fillStyle = o.fill || STEEL; ctx.fillRect(0, -w / 2, l, w); ctx.strokeStyle = 'rgba(27,28,32,.62)'; ctx.lineWidth = o.rw || 3; ctx.lineCap = 'round';
+      const st = o.rib || w * .8; for (let x = st * .6; x < l - st * .4; x += st) { ctx.beginPath(); ctx.moveTo(x - w * .16, w * .34); ctx.lineTo(x + w * .16, -w * .34); ctx.stroke(); }
+      ink(A, p, INK, bo); ink(B, p, INK, bo); ctx.globalAlpha = .88; ctx.strokeStyle = INK; ctx.lineWidth = o.lw || 5; ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(0, w / 2); if (p > .98) { ctx.moveTo(len, -w / 2); ctx.lineTo(len, w / 2); } ctx.stroke(); }
+    ctx.restore(); });
+  if (!o.quiet) EV.push({ t: +t0.toFixed(3), d, kind: 'stroke', x: +(a[0] / W).toFixed(3), col: 'k' }); }
+// pipe seen from above: a blue ring
+function ring(t0, cx, cy, r, o = {}) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + .2); ctx.fillStyle = PIPE; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.fill(); ctx.fillStyle = '#8b98b4'; ctx.beginPath(); ctx.arc(cx, cy, r * .72, 0, 6.3); ctx.fill(); ctx.restore(); });
+  S(t0, t0 + .25, circ(cx, cy, r), Object.assign({ w: 9, col: BLUE }, o)); S(t0 + .15, t0 + .3, circ(cx, cy, r * .72), Object.assign({ w: 6, col: BLUE, quiet: true }, o)); }
+// pipe standing up: cylinder with an open top
+function pipeV(t0, cx, y0, y1, r) { poly(t0, [[cx - r, y0], [cx + r, y0], [cx + r, y1], [cx + r * .6, y1 + r * .26], [cx, y1 + r * .34], [cx - r * .6, y1 + r * .26], [cx - r, y1]], PIPE);
+  poly(t0, circ(cx, y0, r, r * .34), '#8b98b4');
+  S(t0, t0 + .2, [[cx - r, y0], [cx - r, y1]], { w: 9, col: BLUE, smooth: false }); S(t0, t0 + .2, [[cx + r, y0], [cx + r, y1]], { w: 9, col: BLUE, smooth: false, quiet: true });
+  S(t0, t0 + .2, circ(cx, y0, r, r * .34), { w: 8, col: BLUE, quiet: true }); S(t0 + .1, t0 + .2, L.arcPts(cx, y1, r, r * .34, 3.14, 0, 20), { w: 8, col: BLUE, quiet: true });
+  S(t0 + .1, t0 + .2, [[cx - r * .45, y0 + r * .9], [cx - r * .45, y1 - r * .6]], { w: 5, col: BLUE, smooth: false, quiet: true }); }
+const TIE = (t0, x, y, s = 11) => { S(t0, t0 + .05, [[x - s, y - s], [x + s, y + s]], { w: 4, smooth: false, quiet: true }); S(t0, t0 + .05, [[x + s, y - s], [x - s, y + s]], { w: 4, smooth: false, quiet: true }); };
+const SAW = [[[[-150, 0], [150, 0], [150, 13], [-150, 13], [-150, 0]], 5, INK, false, '#d9d3c4'], [Array.from({ length: 31 }, (_, i) => [-150 + i * 10, i % 2 ? 24 : 13]), 4], [[[-150, 14], [-166, -8], [-166, -92], [-146, -108], [146, -108], [160, -92], [160, 6]], 13],
+  [[[158, -100], [216, -92], [236, -30], [222, 34], [186, 44], [164, 22], [158, -100]], 9, INK, true, '#cbbf9f'], [[[184, -62], [204, -50], [208, -10], [190, 8], [180, -20], [184, -62]], 6, INK, true, PAPER]];
+
+// ---------- reel kit: tiles, coin, key, taps ----------
+const TILE = '#e6ebee', COIN = '#cfc6ad', BED = '#cbc3b2', SLAB = '#aba595';
+const near = (td, taps) => taps.reduce((m, q) => Math.min(m, Math.abs(td - q)), 9);
+const hop = (td, taps, h) => h * Math.pow(Math.min(1, near(td, taps) / .17), 1.4);           // height above the tile, 0 at each tap
+function tapEv(taps, x) { taps.forEach(t => EV.push({ t: +t.toFixed(3), d: .05, kind: 'stroke', x: x / W, col: 'k' })); }
+const COINP = r => [[circ(0, 0, r), 8, INK, true, COIN], [circ(0, 0, r * .74), 4, INK, true], [L.arcPts(0, 0, r * .5, r * .5, 3.5, 4.6, 12), 4, INK, true]];
+// key standing on its head (the round "back" at the bottom, teeth up); origin = the point that touches the tile
+const KEYP = [[[[-13, -84], [-13, -262], [0, -278], [13, -262], [13, -84]], 7, INK, false, COIN], [[[13, -250], [36, -250], [36, -228], [22, -226], [22, -212], [36, -210], [36, -190], [13, -190]], 7, INK, false, COIN], [circ(0, -46, 46), 8, INK, true, COIN], [circ(0, -52, 17), 6, INK, true, PAPER]];
+// sound arcs spreading from a tap; the last set stays on the page so a still frame reads too
+function arcs(taps, x, y, o = {}) { const c = o.col || BLUE, n = o.n || 3, a0 = o.a0 ?? -2.75, a1 = o.a1 ?? -.4, r0 = o.r0 || 40, dr = o.dr || 34, sq = o.sq || 1;
+  X(taps[0], td => { let u = 9; taps.forEach(q => { if (td >= q) u = td - q; }); ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = c; ctx.lineWidth = o.w || 8; if (o.dash) ctx.setLineDash(o.dash);
+    for (let i = 0; i < n; i++) { const p = L.prog(u, i * .05, i * .05 + .1); if (p <= 0) continue; ctx.globalAlpha = .85 * p * (1 - i / (n + 2)); const r = r0 + dr * i;
+      ctx.beginPath(); ctx.ellipse(x, y, r, r * sq, 0, a0, a1); ctx.stroke(); if (o.both) { ctx.beginPath(); ctx.ellipse(x, y, r, r * sq, 0, Math.PI - a1, Math.PI - a0); ctx.stroke(); } } ctx.restore(); }); }
+function tileR(t0, x, y, w, h = w, o = {}) { poly(t0, rectPts(x, y, w, h), o.c || TILE, .1); rect(t0, .1, x, y, w, h, { w: o.w || 6 }); S(t0, t0 + .1, [[x + w * .14, y + h * .3], [x + w * .3, y + h * .14]], Q); }
+
+function build() {
+  // p1 · L01 HOOK: a new tiled floor, a coin tapping it. THE SLAM: TAP AND LISTEN. on "listen".
+  const p2 = ls('L02') - .02;
+  scene(TW(0), () => {
+    const Y = v => 1118 - 540 * (1 - 1 / (1 + 1.1 * v)) / (1 - 1 / 2.1), P = (u, v) => { const y = Y(v), hw = 232 + (y - 578) / 540 * 168; return [540 + (u - .5) * 2 * hw, y]; };
+    const tt = wt('L01', 'tap'), tl = wt('L01', 'listen'), taps = [tt + .08, tt + .42, tt + .76].filter(q => q < tl + .4), c = P(.62, .37);
+    pre(() => {
+      Wr(-4, 'New floor tiles?', 146, 426, { size: 112, cps: 40 });
+      poly(-4, [P(0, 0), P(1, 0), P(1, 1), P(0, 1)], TILE);
+      poly(-4, [P(.5, .25), P(.75, .25), P(.75, .5), P(.5, .5)], '#ccd6dd');
+      poly(-4, [[P(0, 1)[0] - 80, 540], [P(1, 1)[0] + 80, 540], [P(1, 1)[0] + 80, 578], [P(0, 1)[0] - 80, 578]], '#e0d6bf');
+      [540, 578].forEach(y => S(-3, -2.9, [[228, y], [852, y + 1]], { w: 6, smooth: false }));
+      for (let i = 0; i <= 4; i++) { S(-3, -2.9, [P(i / 4, 0), P(i / 4, 1)], { w: 6, smooth: false }); if (i < 4) S(-3, -2.9, [P(0, i / 4), P(1, i / 4)], { w: 6, smooth: false }); }
+      [[.06, .08], [.31, .58], [.81, .6], [.8, .1]].forEach(([u, v]) => S(-2, -1.9, [P(u, v), P(u + .07, v + .08)], Q));
+    });
+    arcs(taps, c[0], c[1], { sq: .42, a0: -.9, a1: .9, both: true, r0: 74, dr: 44, w: 10 });
+    sprite(-1, COINP(74), td => ({ x: c[0] + 4, y: c[1] - 74 - hop(td, taps, 76), r: .2 })); tapEv(taps, c[0]);
+    stamp(tl + .02, 'TAP AND LISTEN.', 540, 1246, { size: 112, rot: -.05 });
+  });
+  // p2 · L02: two tiles cut through: full bed = solid, a gap under the tile = hollow. Orange: the gap.
+  scene(TW(p2), () => {
+    const ts = wt('L02', 'solid'), th = wt('L02', 'hollow'), tg = wt('L02', 'gap');
+    heading(p2 + .12, '1', 'Solid or hollow?', le('L02') - .05);
+    const sect = (x, k) => { const w = 360, y = 800, tp = [[x, y + 50], [x + w, y + 50], [x + w, y + 164], [x, y + 164]];
+      poly(-4, tp, BED); poly(-4, rectPts(x, y + 164, w, 110), SLAB); poly(-4, rectPts(x, y, w, 50), TILE);
+      const r = L.rng(11 + k); for (let i = 0; i < 34; i++) { const a = x + 14 + r() * (w - 28), b = y + 64 + r() * 88; S(-3, -2.9, [[a, b], [a + 5, b + 3]], { w: 4, quiet: true }); }
+      for (let i = 0; i < 12; i++) { const a = x + 24 + r() * (w - 60), b = y + 184 + r() * 70; S(-3, -2.9, [[a, b], [a + 12, b - 8], [a + 18, b + 6], [a, b]], { w: 3.5, smooth: false, quiet: true }); }
+      if (k) { const g = [[x + 70, y + 52], [x + 290, y + 52], [x + 272, y + 92], [x + 220, y + 116], [x + 160, y + 108], [x + 104, y + 98], [x + 70, y + 52]]; poly(-2.8, g, PAPER); S(-2.7, -2.6, g, { w: 5 }); S(tg - .1, tg + .3, g, { col: OR, w: 13 }); }
+      rect(-2.6, .1, x, y, w, 50, { w: 8 }); S(-2.6, -2.5, [[x, y + 50], [x, y + 274], [x + w, y + 274], [x + w, y + 50]], { w: 6, smooth: false }); S(-2.6, -2.5, [[x, y + 164], [x + w, y + 165]], { w: 6, smooth: false }); };
+    pre(() => { sect(150, 0); sect(570, 1); });
+    [[330, ts, 0], [750, th, 1]].forEach(([x, q, k]) => { const taps = [q - .1, q + .28];
+      arcs(taps, x, 800, k ? { n: 4, r0: 118, dr: 40, w: 7, dash: [20, 16], a0: -2.9, a1: -.24 } : { n: 2, r0: 118, dr: 30, w: 15, a0: -2.6, a1: -.54 });
+      sprite(-1, COINP(48), td => ({ x, y: 748 - hop(td, taps, 34), r: .2 })); tapEv(taps, x);
+      Wr(q - .1, k ? 'hollow' : 'solid', x, 1168, { size: 88, cps: 22, align: 'center' }); });
+    Wr(tg - .28, 'can mean a gap', 928, 1288, { size: 78, cps: 30, align: 'right' }); hl(tg + .05, .3, 786, 1262, 150, 82);
+  });
+  // p3 · L03: from above: a cracked tile, a loose tile. Orange: the damage.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), tc = wt('L03', 'crack'), tl = wt('L03', 'loose'), ta = wt('L03', 'later');
+    heading(t0 - .1, '2', 'What can happen', le('L03') + .05);
+    const s = 190, y0 = 560;
+    [150, 560].forEach((x0, k) => {
+      pre(() => { // the floor around the tile, cut off by a dashed-free edge
+        for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { if (k && i === 1 && j === 1) { poly(-4, rectPts(x0 + s, y0 + s, s, s), '#8f897b'); rect(-4, .1, x0 + s, y0 + s, s, s, { w: 4 }); continue; } tileR(-4, x0 + i * s, y0 + j * s, s); } });
+      if (!k) { const cx = x0 + s, cy = y0 + s, ck = [[[cx + 4, cy + 52], [cx + 60, cy + 82], [cx + 82, cy + 70], [cx + 112, cy + 118], [cx + 150, cy + 124], [cx + 186, cy + 160]], [[cx + 82, cy + 70], [cx + 104, cy + 38], [cx + 98, cy + 4]], [[cx + 112, cy + 118], [cx + 92, cy + 150], [cx + 100, cy + 186]]];
+        ck.forEach((p, i) => S(tc - .05 + i * .1, tc + .15 + i * .1, p, { col: OR, w: 13, smooth: false, quiet: i > 0 })); }
+      else { const cx = x0 + s * 1.5, cy = y0 + s * 1.5, q = s / 2 - 5, sq = [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]];
+        const mv = td => { const p = L.eo(L.prog(td, tl - .15, tl + .2)); return { x: cx - 26 * p, y: cy - 30 * p, r: -.2 * p, s: 1 + .05 * p }; };
+        X(-1, td => { const m = mv(td), p = L.prog(td, tl - .15, tl + .2); if (!p) return; ctx.save(); ctx.translate(m.x + 12, m.y + 16); ctx.rotate(m.r); ctx.globalAlpha = .28 * p; ctx.fillStyle = '#1b1c20'; ctx.fillRect(-q, -q, 2 * q, 2 * q); ctx.restore(); });
+        sprite(-1, [[sq, 5, INK, false, TILE], [[[-q * .7, -q * .4], [-q * .4, -q * .7]], 4.5]], mv);
+        const os = new L.Stroke(sq, { w: 13, smooth: false, seed: 5 }); X(tl, (td, b) => { const m = mv(td); ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r); ctx.scale(m.s, m.s); ink(os, L.prog(td, tl, tl + .3), OR, b); ctx.restore(); }); EV.push({ t: tl, d: .3, kind: 'stroke', x: .7, col: 'o' }); }
+      Wr((k ? tl : tc) - .1, k ? 'comes loose' : 'cracks', x0 + s, 1218, { size: 74, cps: 26, align: 'center' });
+    });
+    Wr(ta - .15, 'later', 540, 1306, { size: 80, cps: 24, align: 'center' });
+  });
+  // p4 · L04: a coin or the back of a key; four corners and the middle. Orange: the tap points.
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), tc = wt('L04', 'coin'), tb = wt('L04', 'back'), tk = wt('L04', 'key'), tn = wt('L04', 'corners'), tm = wt('L04', 'middle');
+    heading(t0 - .1, '3', 'How to tap', le('L04') - .05);
+    const x = 430, y = 540, s = 500, pt = [[x + 78, y + 78], [x + s - 78, y + 78], [x + s - 78, y + s - 78], [x + 78, y + s - 78], [x + s / 2, y + s / 2]];
+    pre(() => tileR(-4, x, y, s, s, { w: 9 }));
+    const c1 = [tc, tc + .3], k1 = [tb + .1, tk + .1];
+    pre(() => { S(-3, -2.9, [[160, 716], [366, 717]], { w: 6, smooth: false }); S(-3, -2.9, [[160, 1070], [366, 1071]], { w: 6, smooth: false }); });
+    sprite(-1, COINP(58), td => ({ x: 262, y: 654 - hop(td, c1, 26), r: .2 })); tapEv(c1, 262); sprite(-1, KEYP, td => ({ x: 262, y: 1066 - hop(td, k1, 22), r: .08, s: .82 })); tapEv(k1, 262);
+    Wr(tc - .15, 'coin', 262, 782, { size: 58, cps: 22, align: 'center' }); Wr(tb - .1, 'back of', 262, 1132, { size: 56, cps: 26, align: 'center' }); Wr(tk - .1, 'a key', 262, 1188, { size: 56, cps: 26, align: 'center' });
+    const tt = [0, 1, 2, 3].map(i => tn - .1 + i * .16).concat(tm);
+    pt.forEach(([a, b], i) => { pre(() => S(-2, -1.9, circ(a, b, 26), { w: 4, col: '#a79f8d' })); S(tt[i], tt[i] + .12, circ(a, b, 27), { col: OR, w: 14 }); X(tt[i], td => { ctx.save(); ctx.globalAlpha = .9 * L.prog(td, tt[i], tt[i] + .1); ctx.fillStyle = OR; ctx.beginPath(); ctx.arc(a, b, 11, 0, 6.3); ctx.fill(); ctx.restore(); }); });
+    Wr(tn - .2, 'corners', 212, 1296, { size: 88, cps: 26 }); Wr(tm - .3, '+ middle', 560, 1296, { size: 88, cps: 26 });
+  });
+  // p5 · L05: hollow tiles crossed on the floor, shown before the final payment. Orange: the marks.
+  scene(TW(ls('L05') - .3), () => {
+    const t0 = ls('L05'), tm = wt('L05', 'mark'), th = wt('L05', 'hollow'), ts = wt('L05', 'show'), tc = wt('L05', 'contractor'), tb = wt('L05', 'before'), tf = wt('L05', 'final');
+    heading(t0 - .1, '4', 'Mark and show', le('L05') - .05);
+    pre(() => { for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) tileR(-4, 150 + i * 136, 500 + j * 136, 136);
+      sheet(-3, .1, 640, 560, 300, 400, { w: 8 }); Wr(-3, 'Final', 672, 652, { size: 66, cps: 40 }); Wr(-3, 'payment', 672, 722, { size: 62, cps: 40 }); [782, 826].forEach((yy, i) => squig(-3, .1, 676, yy, 220 - i * 60)); S(-3, -2.9, [[676, 886], [900, 887]], { w: 5, smooth: false }); txt(-3, .1, 'Sample for illustration', 788, 930, { font: '500 21px Inter' }); });
+    [[1, 0, tm], [2, 2, th - .05], [0, 3, th + .2]].forEach(([i, j, q]) => cross(q, 150 + i * 136 + 68, 500 + j * 136 + 68, 1.7, { col: OR, w: 15 }));
+    Wr(ts - .1, 'show your contractor', 150, 1172, { size: 78, cps: 26 });
+    Wr(tb - .1, 'before the final payment', 150, 1288, { size: 68, cps: 26 });
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 124, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 780, q = a => a.map(([x, y]) => [cx + x, cy + y]), taps = [tb, tb + .5];
+    pre(() => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) tileR(-3, 400 + i * 140, 610 + j * 140, 140); });
+    sprite(-1, COINP(58), td => ({ x: 540, y: 750 - hop(td, taps, 24), r: .2 })); tapEv(taps, 540); arcs(taps, 540, 750, { r0: 92, dr: 30, n: 2, a0: -.8, a1: .8, both: true });
+    ghost(() => S(tb - .15, tb + .4, q([[-200, -290], [200, -290], [200, 310], [0, 190], [-200, 310], [-200, -290]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'tile') - .4, 'for your tile check', 540, 1218, { size: 84, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+
+window.ready = boot(build);
+</script></body></html>
