@@ -12,12 +12,13 @@ dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=d
 m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', out, '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1]; P = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m)[-1]
 mb = os.path.getsize(out) / 1e6
-k = cap.index(' #'); edu = '' if 'Education only' in cap else '\n\nEducation only. General guidance; check with your engineer before you decide.'; open(os.path.join(d, f'{R}_caption.txt'), 'w').write(cap[:k].strip() + edu + '\n\n' + cap[k:].strip() + '\n')
+k = cap.index(' #'); edu = '' if 'Education only' in cap else '\n\nEducation only. General guidance; check with ' + os.environ.get('REVIEWER', 'your engineer') + ' before you decide.'; open(os.path.join(d, f'{R}_caption.txt'), 'w').write(cap[:k].strip() + edu + '\n\n' + cap[k:].strip() + '\n')
 rows = '\n'.join(f"| {l['id']} | {l['start']:.2f} | {l['end']:.2f} | {l['text']} |" for l in T['lines'])
 items = [v.strip() for v in re.split(r' · ', re.sub(r'^\((.*?)\)\s*', '', ver))]
 who = re.match(r'^\((.*?)\)', ver); who = who.group(1) if who else 'engineer'
 vrows = '\n'.join(f'| V{i+1} | **[VERIFY]** {v} | ☐ | |' for i, v in enumerate(items))
 vrows += f'\n| V{len(items)+1} | No numbers, prices, rates, legal rules or brands stated as fact; no faces; no logos except BNB. | ☐ | |'
+FILES = '`scene.py` (beats locked to spoken words), `render.py`, `qd_kit.py`,' if os.path.exists(os.path.join(d, 'scene.py')) else '`index.html` / `scene.js` (pure `renderAt(t)`, beats locked to spoken words), `render.mjs`,'
 md = f"""# {R} · "{title}": publishing package
 
 | | |
@@ -54,7 +55,7 @@ Do not publish until every line is ticked. Education only.
 
 ## 4. Files and rebuild
 
-`index.html` (pure `renderAt(t)`, beats locked to spoken words), `render.mjs`, `audio/make_audio.py` (original synthesized music + SFX), `build.sh` (audio → two-pass loudnorm → frames → encode → contact sheet). Rebuild: `bash build.sh`. Voice: `python3 tools/make_vo_voice.py {os.path.basename(os.path.abspath(d))}/lines.json {os.path.basename(os.path.abspath(d))}/audio_michael {os.path.basename(os.path.abspath(d))}/timing_michael.json --voice am_michael`.
+{FILES} `audio/make_audio.py` (original synthesized music + SFX), `build.sh` (audio → two-pass loudnorm → frames → encode → contact sheet). Rebuild: `bash build.sh`. Voice: `python3 tools/make_vo_voice.py {os.path.basename(os.path.abspath(d))}/lines.json {os.path.basename(os.path.abspath(d))}/audio_michael {os.path.basename(os.path.abspath(d))}/timing_michael.json --voice am_michael`.
 
 ## 5. Credits
 
