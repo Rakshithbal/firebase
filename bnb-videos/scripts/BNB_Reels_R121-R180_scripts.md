@@ -2,7 +2,7 @@
 
 60 new reel scripts (also cut as YouTube Shorts), in the same format and voice as R61–R120 (`BNB_Reels_R61-R120_scripts.md`). Each has English and Hindi lines, matched L01, L02…, so it can be voiced and built like a reel. The numbers continue after R120.
 
-**Status:** draft, waiting for the owner's OK. Nothing has been voiced or built.
+**Status:** scripts approved by the owner. The [VERIFY] checks by the engineer, advocate and other reviewers are still open. Nothing has been voiced or built.
 
 **No repeats:** topics were checked against R01–R120. A few sit next to an earlier reel but cover a different check: R130 (bottle check) follows R24 on sand, R137 (standing-water test) follows R64 on pipe testing, R141 (road level) follows R91 on rainwater, and R167 (which area) follows R110 on rates.
 
