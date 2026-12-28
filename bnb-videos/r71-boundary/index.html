@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R71 · "Mark the boundary before you dig" (series: Site Check). No sizes, setback figures or rules are shown.
+// BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
+// one orange (#EF4B06) idea per scene, ONE slam (s1, the orange WHERE DOES IT END? strip on "exactly").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+function outTag(s,x,y,p,withCheck=false,size=26){ if(p<=0) return; const tw=monoW(s,size,600), w=tw+(withCheck?84:44), h=58; ctx.save(); ctx.globalAlpha*=clamp(p*1.8);
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k); ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,5); ctx.fill();
+  ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+  if(withCheck){ ctx.save(); ctx.globalAlpha*=clamp(p*1.8); check(x-w/2+30,y,28,C.point,5,eo(prog(p,0.2,0.8))); ctx.restore(); }
+  mono(s,withCheck? x-w/2+58 : x,y+size*0.36,size,C.chalk,withCheck?'left':'center',clamp(p*1.8),600); }
+function callout(x,y,lx,ly,label,p=1,color=C.chalk,dir=1){
+  if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  ctx.fillStyle=C.ground; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+  const tw=monoW(label,24,600), sh=dir*(tw+10);
+  line([[x,y],[lx,ly],[lx+sh,ly]],color,2,eo(p));
+  mono(label, dir>0? lx : lx+sh, ly-12, 24, color, 'left', eo(prog(p,0.4,1)), 600);
+  ctx.restore();
+}
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+function figcap(s,t,t0,y=1262){ const p=eo(prog(t,t0,t0+0.4)); if(p<=0) return; txt(s,72,y,`400 30px ${SANS}`,C.chalk2,'left',0,p); }
+
+
+// ---------- section / plan kit (local) ----------
+const G=(a,f)=>{ if(a<=0) return; ctx.save(); ctx.globalAlpha*=clamp(a); f(); ctx.restore(); };   // group with alpha
+const at=(t,w,d=0.35,lead=0.1)=>prog(t,w-lead,w-lead+d);                                            // cue progress
+function poly(pts,fill,stroke,lw=3,dash=null,close=true){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); if(close) ctx.closePath(); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function box(x,y,w,h,fill,stroke,lw=3,dash=null){ poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw,dash); }
+function masonry(x,y,w,h,course=26){ box(x,y,w,h,C.ground2,null); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); const o=k%2? w*0.36 : w*0.68; ctx.moveTo(x+o,yy); ctx.lineTo(x+o,yy+course); } ctx.stroke(); ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function concrete(x,y,w,h,seed=5){ box(x,y,w,h,'#5c6c80',null); const r=rng(seed); ctx.save(); ctx.fillStyle='rgba(238,243,250,0.42)'; const n=w*h/520; for(let i=0;i<n;i++){ const a=x+6+r()*(w-12), b=y+5+r()*(h-10), s=1.5+r()*3; ctx.beginPath(); ctx.moveTo(a,b-s); ctx.lineTo(a+s,b+s); ctx.lineTo(a-s,b+s); ctx.fill(); } ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function earth(x,y,w,h,seed=9,dens=1,base='rgba(143,179,218,0.13)'){ box(x,y,w,h,base,null); const r=rng(seed); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); const n=w*h/900*dens; for(let i=0;i<n;i++){ const a=x+r()*w, b=y+r()*h, k=r(); ctx.strokeStyle=ctx.fillStyle='rgba(238,243,250,0.30)'; ctx.lineWidth=2; if(k<.6){ ctx.beginPath(); ctx.arc(a,b,1.6+r()*1.4,0,7); ctx.fill(); } else if(k<.85){ ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(a+9,b-7); ctx.stroke(); } else { ctx.beginPath(); ctx.ellipse(a,b,6,4,0.4,0,7); ctx.stroke(); } } ctx.restore(); }
+function groundLine(x0,x1,y){ line([[x0,y],[x1,y]],C.chalk,5); }
+function breakMark(x,y,w){ poly([[x-14,y],[x+w*.36,y],[x+w*.46,y-14],[x+w*.56,y+14],[x+w*.66,y],[x+w+14,y]],null,C.chalk,3,null,false); }
+function sheet(x,y,w,h,title,a=1,fold=44){ G(a,()=>{ poly([[x,y],[x+w-fold,y],[x+w,y+fold],[x+w,y+h],[x,y+h]],'#12304f',C.chalk,4); poly([[x+w-fold,y],[x+w-fold,y+fold],[x+w,y+fold]],C.ground2,C.chalk,3); if(title) mono(title,x+26,y+44,22,C.chalk,'left',1,600); }); }
+function qmark(x,y,size,color,a=1){ txt('?',x,y,`italic 600 ${size}px ${SERIF}`,color,'center',0,a); }
+// label on a textured ground: navy halo behind the letters
+function lab(s,x,y,size=22,color=C.chalk,a=1){ G(a,()=>{ ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; ctx.textAlign='center'; ctx.lineJoin='round'; ctx.strokeStyle='#163655'; ctx.lineWidth=12; ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); }); }
+function bookmark(t,x,y,a0){ const ts=W('L06','save'), p=eo(prog(t,ts-0.1,ts+0.35)); if(p<=0) return; G(p,()=>{ ctx.translate(x,y); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); poly([[-66,-100],[66,-100],[66,100],[0,54],[-66,100]],C.point,null); }); }
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L06').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, T.total];
+// ---------- R71 drawings ----------
+const BOT5=1346, TOPIC='PLOT BOUNDARY';
+window.BRK={L01:[5],L02:[6]};
+const SLAM = W('L01','exactly')+0.04;
+// the plot is a slightly uneven four-sided shape, the same one in every scene (A top-left, B top-right, C bottom-right, D bottom-left)
+const QN=[[.03,.02],[.94,0],[1,1],[0,.95]], LT=['A','B','C','D'];
+const quad=(x,y,w,h)=>QN.map(([u,v])=>[x+u*w,y+v*h]);
+const inQ=(q,u,v)=>{ const a=[lerp(q[0][0],q[1][0],u),lerp(q[0][1],q[1][1],u)], b=[lerp(q[3][0],q[2][0],u),lerp(q[3][1],q[2][1],u)]; return [lerp(a[0],b[0],v),lerp(a[1],b[1],v)]; };
+const inset=(q,u0,v0,u1,v1)=>[inQ(q,u0,v0),inQ(q,u1,v0),inQ(q,u1,v1),inQ(q,u0,v1)];
+function dot(x,y,r,fill,stroke=C.ground,lw=4){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=fill; ctx.fill(); if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } ctx.restore(); }
+function earthPoly(pts,seed,dens=1,base='rgba(143,179,218,0.16)'){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.clip(); const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); const x=Math.min(...xs), y=Math.min(...ys); earth(x,y,Math.max(...xs)-x,Math.max(...ys)-y,seed,dens,base); ctx.restore(); }
+function corner(q,i,r,lit,letter=true,size=24){ const [x,y]=q[i], sx=(i===0||i===3)?-1:1, sy=i<2?-1:1; dot(x,y,r,lit>0?C.point:C.ground2,lit>0?C.chalk:C.chalk2,3); if(lit>0&&lit<1){ ctx.save(); ctx.globalAlpha*=1-lit; ctx.strokeStyle=C.point; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(x,y,r+lit*34,0,7); ctx.stroke(); ctx.restore(); }
+  if(letter) mono(LT[i],x+sx*(r+16),y+sy*(r+4)+size*.36,size,C.chalk,'center',1,600); }
+// upright spade, tip of the blade at x,y
+function spade(x,y,s,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.scale(s,s); ctx.lineJoin='round'; line([[0,-128],[0,-250]],C.chalk,15); line([[0,-128],[0,-250]],C.ground2,7);
+  poly([[-20,-250],[20,-250],[30,-292],[-30,-292]],null,C.chalk,9); poly([[-46,-128],[46,-128],[46,-52],[0,0],[-46,-52]],'#c9d3de',C.chalk,5); line([[0,-120],[0,-60]],C.ground,5); }); }
+function helmet(x,y,s,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.scale(s,s); ctx.fillStyle='#c9d3de'; ctx.strokeStyle=C.chalk; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-62,0); ctx.bezierCurveTo(-62,-84,62,-84,62,0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-76,-4,166,15,7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle=C.ground; ctx.lineWidth=5; for(const k of [-20,0,20]){ ctx.beginPath(); ctx.moveTo(k,-61+Math.abs(k)*.22); ctx.lineTo(k*1.5,-14); ctx.stroke(); } }); }
+
+// s1 — HOOK. Plan: road, neighbours, your plot; where the right edge is, nobody knows. A spade waits. On "exactly" the orange doubtful strip slams.
+S('s1',B[0],B[1],t=>{
+  kicker('Before the first dig',t,-0.4);
+  headline([['Mark it. |',false],['Then dig.',true]],t,-0.7,116,110,476,'600');
+  const y0=690,y1=1236;
+  // road
+  box(60,1262,960,84,'rgba(143,179,218,0.10)',null); line([[60,1262],[1020,1262]],C.chalk2,3); line([[90,1322],[450,1322]],C.chalk2,4,1,[34,24]); line([[630,1322],[1000,1322]],C.chalk2,4,1,[34,24]); mono('ROAD',540,1331,24,C.chalk2,'center',1,600);
+  // neighbours
+  for(const [x,w,n] of [[60,150,1],[884,136,2]]){ box(x,y0,w,y1-y0,'rgba(143,179,218,0.07)',null); box(x+20,y0+70,w-40,300,C.ground2,C.chalk2,3); hatch(x+20,y0+70,w-40,300,C.chalk4,16); mono('NEXT',x+w/2,y1-94,20,C.chalk2,'center',1,600); mono('PLOT',x+w/2,y1-66,20,C.chalk2,'center',1,600); }
+  // your plot
+  box(210,y0,560,y1-y0,'rgba(143,179,218,0.16)',null); line([[770,y0],[210,y0],[210,y1],[770,y1]],C.chalk,5);
+  const w=Math.sin(t*3.2)*5, sp=eo(prog(t,SLAM-0.06,SLAM+0.1));
+  if(sp>0) G(sp,()=>{ box(770,y0,114,y1-y0,'rgba(239,75,6,0.30)',null); hatch(770,y0,114,y1-y0,'rgba(239,75,6,0.85)',22,1,4); });
+  line([[770+w*(1-sp),y0-26],[770+w*(1-sp),y1+14]],sp>0.5?C.point:C.chalk,sp>0.5?7:4,1,[20,13]); line([[884-w*(1-sp),y0-26],[884-w*(1-sp),y1+14]],sp>0.5?C.point:C.chalk,sp>0.5?7:4,1,[20,13]);
+  mono('YOUR PLOT',490,760,26,C.chalk,'center',1,600);
+  spade(490,1190-Math.abs(Math.sin(t*2.6))*(t<W('L01','dig')?16:0),1.02,1);
+  box(404,1186,172,14,C.ink,C.chalk2,3);
+  const nd=eo(prog(t,W('L01',"don't")-0.05,W('L01','dig')+0.15)); if(nd>0){ line([[350,1160],[630,890]],C.ground,26,nd); line([[350,1160],[630,890]],C.chalk,12,nd); }
+  tagBox('WHERE DOES IT END?',524,826,C.point,C.chalk,30,prog(t,SLAM-0.04,SLAM+0.18));
+  if(sp>0){ arrow(740,826,768,826,C.point,7,1); }
+});
+// s2 — L02. Three views of the same plot: survey sketch, approved plan, pegs on the ground. Corners A to D light up in each.
+S('s2',B[1],B[2],t=>{
+  kicker('Three things, one plot',t,B[1]+0.1);
+  headline([['Do the corners |',false],['match?',true]],t,B[1]+0.12,96,96);
+  const a=eo(prog(t,B[1],B[1]+0.3)), tc=W('L02','corners'), tg=W('L02','ground'), ts=W('L02','survey'), tp=W('L02','approved');
+  const gQ=quad(286,1052,508,236), sQ=quad(156,768,276,166), pQ=quad(648,768,276,166);
+  const pg=lerp(.55,1,eo(at(t,tc))), ps=lerp(.4,1,eo(at(t,ts))), pp=lerp(.4,1,eo(at(t,tp)));
+  G(a*ps,()=>{ sheet(72,640,444,336,'SURVEY SKETCH',1); txt('Sample',98,722,`400 24px ${SANS}`,C.chalk2); poly(sQ,null,C.chalk,4); line([sQ[0],sQ[2]],C.chalk3,2,1,[8,8]); LT.forEach((_,i)=>corner(sQ,i,11,at(t,ts+i*.11,.5))); });
+  G(a*pp,()=>{ sheet(564,640,444,336,'APPROVED PLAN',1); txt('Sample',590,722,`400 24px ${SANS}`,C.chalk2); poly(pQ,null,C.chalk,4); const b=inset(pQ,.2,.2,.8,.8); poly(b,'rgba(238,243,250,0.16)',C.chalk2,3); LT.forEach((_,i)=>corner(pQ,i,11,at(t,tp+i*.09,.5))); });
+  G(a*pg,()=>{ earth(72,1006,936,340,51,1.1); box(72,1006,936,340,null,C.chalk3,3); poly(gQ,'rgba(238,243,250,0.08)',C.chalk,5,[18,11]); LT.forEach((_,i)=>corner(gQ,i,16,at(t,tc+i*.13,.5),true,30)); lab('ON THE GROUND',540,1182,28,C.chalk); });
+});
+// s3 — L03. The surveyor's instrument stands on the plot and sights each corner; pegs and string go in; the boundary wall then starts at a marked corner.
+const PG=(u,v)=>{ const s=1/lerp(1/250,1/400,v); return [560+(u-.5)*2*s, 846+(s-250)/150*452, s]; };
+const PC=[[0,0],[1,0],[1,1],[0,1]];
+function peg(i,p,lit){ if(p<=0) return; const [x,y,s]=PG(...PC[i]), h=.30*s, dy=-(1-Math.min(1,p*1.4))*40; G(p*2,()=>{ poly([[x-s*.032,y-h+dy],[x+s*.032,y-h+dy],[x+s*.032,y-s*.03+dy],[x,y+s*.03+dy],[x-s*.032,y-s*.03+dy]],'#c9d3de',C.chalk,3); if(lit) box(x-s*.032,y-h+dy,s*.064,s*.075,C.point,null); }); }
+function wallFace(u0,v0,u1,v1,h){ const A=PG(u0,v0),D=PG(u1,v1); const top=([x,y,s])=>[x,y-h*s]; poly([A,D,top(D),top(A)],'#24476b',C.chalk,4); for(let k=1;k<4;k++){ const f=k/4; line([[A[0],A[1]-h*A[2]*f],[D[0],D[1]-h*D[2]*f]],C.chalk3,2); } const n=Math.max(1,Math.round(Math.hypot(u1-u0,v1-v0)*12)); for(let r=0;r<4;r++) for(let k=1;k<n+1;k++){ const w=(k-(r%2?.5:0))/n; if(w<=0||w>=1) continue; const P=PG(lerp(u0,u1,w),lerp(v0,v1,w)); line([[P[0],P[1]-h*P[2]*r/4],[P[0],P[1]-h*P[2]*(r+1)/4]],C.chalk3,2); } }
+function station(x,y,t,ang){ // level + tripod: feet around x,y ; head at y-330
+  const hy=y-322; for(const [dx,dy] of [[-88,22],[92,16],[4,52]]){ line([[x+dx*.12,hy+44],[x+dx,y+dy]],C.ground,20); line([[x+dx*.12,hy+44],[x+dx,y+dy]],C.chalk,10); }
+  box(x-34,hy+30,68,16,'#c9d3de',C.chalk,3); ctx.save(); ctx.translate(x,hy); ctx.fillStyle=C.ground2; ctx.strokeStyle=C.chalk; ctx.lineWidth=5; ctx.beginPath(); ctx.roundRect(-34,-44,68,74,10); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-20,-62,40,18,6); ctx.fill(); ctx.stroke(); ctx.fillStyle='#8fb3da'; ctx.beginPath(); ctx.arc(0,-10,19,0,7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+S('s3',B[2],B[3],t=>{
+  kicker('Corner by corner',t,B[2]+0.1);
+  headline([['A surveyor |',false],['marks them.',true]],t,B[2]+0.12,96,96);
+  const a=eo(prog(t,B[2],B[2]+0.3)), t0=W('L03','surveyor')+0.12, tw=W('L03','walls'), dt=0.36;
+  G(a,()=>{ const q=PC.map(c=>PG(...c).slice(0,2)); const ap=[[60,800],[1020,800],[1020,1346],[60,1346]]; earthPoly(ap,61,.8,'rgba(143,179,218,0.10)'); poly(q,'rgba(143,179,218,0.16)',null);
+    const strg=eo(prog(t,W('L03','so')-0.15,W('L03','so')+0.45)); const tp=i=>{ const [x,y,s]=PG(...PC[i]); return [x,y-.24*s]; };
+    // boundary wall grows from corner A along the string, back edge then left edge
+    const w1=eio(prog(t,tw-0.1,tw+0.9)), w2=eio(prog(t,W('L03','start')-0.1,W('L03','place')+0.2));
+    if(strg>0) line([tp(1),tp(0),tp(3)],C.chalk,4,strg); peg(0,prog(t,t0,t0+.2),true); peg(1,prog(t,t0+dt,t0+dt+.2),true);
+    if(w1>0) wallFace(0,0,w1*.96,0,.26); if(w2>0) wallFace(0,0,0,w2*.90,.26);
+    const cur=Math.floor((t-t0+.12)/dt); const st=PG(.52,.50);
+    station(st[0],st[1]+20,t,0);
+    if(cur>=0&&cur<4){ const [x,y,s]=PG(...PC[cur]); const e=[x,y-.2*s], b=[st[0],st[1]+20-332]; line([b,e],C.point,7,eo(prog(t,t0+cur*dt-.12,t0+cur*dt+.1)),[20,12]); }
+    peg(2,prog(t,t0+2*dt,t0+2*dt+.2),true); peg(3,prog(t,t0+3*dt,t0+3*dt+.2),true);
+    if(strg>0) line([tp(3),tp(2),tp(1)],C.chalk,4,strg);
+  });
+  G(at(t,W('L03','right')),()=>{ outTag('STARTS AT THE MARK',262,690,at(t,W('L03','right')),false,24); arrow(300,722,306,756,C.chalk,5,1); });
+});
+// s4 — L04. Plan: inside the marked plot the building is set out with strings and pegs, copied from the approved plan.
+S('s4',B[3],B[4],t=>{
+  kicker('Inside the boundary',t,B[3]+0.1);
+  headline([['Then mark |',false],['the building.',true]],t,B[3]+0.12,96,96);
+  const a=eo(prog(t,B[3],B[3]+0.3)), tb=W('L04','building'), ti=W('L04','inside'), tp=W('L04','as');
+  const q=quad(100,690,580,616), b=[230,836,550,1166];
+  G(a,()=>{ earthPoly(q,71,.9); poly(q,null,C.chalk,5); LT.forEach((_,i)=>{ dot(q[i][0],q[i][1],15,'#c9d3de',C.ground,4); }); });
+  const p=eio(prog(t,tb-0.35,tb+0.55)), ex=46, gst=1-eo(at(t,tb,.2,.35));
+  G(a*gst*.8,()=>box(b[0],b[1],b[2]-b[0],b[3]-b[1],null,C.chalk3,3,[12,10]));
+  if(p>0){ G(eo(prog(p,.55,1)),()=>box(b[0],b[1],b[2]-b[0],b[3]-b[1],'rgba(239,75,6,0.26)',null));
+    for(const L of [[[b[0]-ex,b[1]],[b[2]+ex,b[1]]],[[b[2],b[1]-ex],[b[2],b[3]+ex]],[[b[2]+ex,b[3]],[b[0]-ex,b[3]]],[[b[0],b[3]+ex],[b[0],b[1]-ex]]]){ line(L,C.point,6,p); dot(...L[0],9,C.chalk,C.ground,3); if(p>=1) dot(...L[1],9,C.chalk,C.ground,3); } }
+  G(a*lerp(.5,1,eo(at(t,tb))),()=>mono('BUILDING',390,1010,30,C.chalk,'center',1,600));
+  const g=eo(at(t,ti)); if(g>0){ const dbl=(x0,y0,x1,y1)=>{ const mx=(x0+x1)/2,my=(y0+y1)/2; arrow(mx,my,x0,y0,C.chalk,4,g); arrow(mx,my,x1,y1,C.chalk,4,g); };
+    dbl(390,703,390,828); dbl(390,1174,390,1284); dbl(110,1080,222,1080); dbl(558,1080,664,1080); }
+  const s=eo(at(t,tp)); G(a*lerp(.5,1,s),()=>{ sheet(724,690,284,474,'APPROVED PLAN',1,36); txt('Sample',750,768,`400 24px ${SANS}`,C.chalk2); const m=quad(758,806,216,230); poly(m,null,C.chalk,4); box(806,861,119,124,'rgba(238,243,250,0.18)',C.chalk,3); line([[750,1080],[982,1080]],C.chalk3,3); line([[750,1108],[982,1108]],C.chalk3,3); line([[750,1136],[890,1136]],C.chalk3,3); });
+  outTag('AS PER THE PLAN',866,1218,at(t,tp),false,20);
+});
+// s5 — L05. Section: string line and plumb lines first, engineer there (helmet, drawing on the table), the trench still only dashed.
+S('s5',B[4],B[5],t=>{
+  kicker('In this order',t,B[4]+0.1);
+  headline([['Before the |',false],['first trench.',true]],t,B[4]+0.12,96,96);
+  const a=eo(prog(t,B[4],B[4]+0.3)), tt=W('L05','trench'), te=W('L05','engineer'), GY=936, x0=290, x1=450;
+  G(a,()=>{ earth(60,GY,960,BOT5-GY,81,1.1); groundLine(60,1020,GY);
+    for(const x of [110,590]){ line([[x,GY+44],[x,744]],C.chalk,12); line([[x+48,GY+44],[x+48,744]],C.chalk,12); box(x-16,752,80,26,'#c9d3de',C.chalk,3); }
+    const m=eo(prog(t,B[4]+0.15,W('L05','before')+0.2)); line([[134,752],[614,752]],C.point,7,m);
+    for(const x of [x0,x1]){ line([[x,752],[x,GY-34]],C.point,4,eo(prog(m,.6,1))); if(m>.7) poly([[x-12,GY-38],[x+12,GY-38],[x,GY-6]],C.chalk,C.ground,2); } });
+  const p=eo(at(t,tt)); G(a*lerp(.35,1,p),()=>{ poly([[x0,GY+3],[x0,1240],[x1,1240],[x1,GY+3]],'rgba(6,22,42,0.72)',C.chalk,5,[18,12],false); mono('NOT',370,1070,28,C.chalk,'center',1,600); mono('YET',370,1108,28,C.chalk,'center',1,600); lab('FIRST TRENCH',370,1296,24,C.chalk); });
+  // engineer's things on a site table: helmet, drawing
+  const e=eo(at(t,te)); G(a*lerp(.35,1,e),()=>{ ctx.translate(0,-74); line([[752,884],[724,GY+74]],C.chalk,8); line([[968,884],[996,GY+74]],C.chalk,8); box(724,868,276,18,'#c9d3de',C.chalk,3); poly([[744,866],[846,866],[828,838],[762,838]],'#dfe8f3',C.chalk,3); line([[768,858],[818,858]],C.ground,4); line([[776,848],[814,848]],C.ground,4); helmet(914,856,.82); });
+  outTag('ENGINEER THERE',862,676,at(t,te),false,24);
+  [['MARK',W('L05','do')],['CHECK',te+0.15],['DIG',null]].forEach(([n,w],i)=>{ const y=1034+i*106, k=w?at(t,w):0; G(a*(w?lerp(.5,1,k):.6),()=>{ box(660,y-34,320,72,C.ground2,k>0?C.chalk:C.chalk3,3,w?null:[12,9]); mono(`${i+1} ${n}`,690,y+12,32,C.chalk,'left',1,600); }); if(k>0) check(930,y+3,44,C.point,8,eo(k)); if(!w) G(a*.8,()=>mono('LAST',958,y+10,22,C.blue,'right',1,600)); });
+});
+// s6 — save card on the marked plot
+S('s6',B[5],B[6],t=>{
+  headline([['Save this before the |',false],['ground-breaking.',true]],t,B[5]+0.1,100,106,470);
+  const a=eo(prog(t,B[5],B[5]+0.3)), q=quad(150,690,780,540); G(a*.75,()=>{ earthPoly(q,71,.7); poly(q,null,C.chalk,5,[20,12]); box(330,810,420,300,null,C.chalk3,3,[14,10]); LT.forEach((_,i)=>dot(q[i][0],q[i][1],17,'#c9d3de',C.ground,4)); });
+  bookmark(t,540,962);
+  G(a,()=>txt('Education only. Check with your surveyor or local authority.',540,1322,`400 28px ${SANS}`,C.chalk2,'center'));
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono('SITE CHECK',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('SITE CHECK',22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>
