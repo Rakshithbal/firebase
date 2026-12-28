@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.31,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.763,
+   "vo": "\"Small change, no problem.\" Then the bill arrives."
+  },
+  {
+   "id": 2,
+   "start": 4.113,
+   "end": 7.458,
+   "vo": "Any change from the plan or the quote is extra work."
+  },
+  {
+   "id": 3,
+   "start": 7.858,
+   "end": 11.696,
+   "vo": "Before it starts, write down what's changing, and what it will cost."
+  },
+  {
+   "id": 4,
+   "start": 12.146,
+   "end": 15.233,
+   "vo": "Both of you sign it, even if it's a simple note."
+  },
+  {
+   "id": 5,
+   "start": 15.533,
+   "end": 19.698,
+   "vo": "Keep all these notes together. They make the final bill easy to check."
+  },
+  {
+   "id": 6,
+   "start": 20.198,
+   "end": 22.511,
+   "vo": "Save this before you change anything on site."
+  }
+ ]
+}
