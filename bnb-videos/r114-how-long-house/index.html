@@ -1,0 +1,207 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R114 How long should a house take?</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CAPSPLIT = {};
+window.CFG = { series: 'ASK BNB', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R114 "How long should a house take?" (ASK BNB, engineer's-notebook). The single slam: the orange ASK FOR THE SCHEDULE. stamp on "answer". No durations, dates or axis units anywhere: schedule bars show order only and are marked sample.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words; const SPL = (window.CAPSPLIT || {})[line.id];
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (SPL) best = SPL - 1; if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  if (wr.rows.length === 2) for (let m = 760; m > 380; m -= 20) { const q = wrapWords(words, size, m); if (q.rows.length > 2) break; wr = q; } // balance the two rows
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+// ---------- local kit: tinted fills, moving sprites, steel bars, pipes ----------
+const STEEL = '#b9b2a2', PIPE = '#dfe5ee';
+function poly(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + d); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const circ = (cx, cy, rx, ry = rx, n = 40) => L.arcPts(cx, cy, rx, ry, -2.6, 3.72, n);
+// a group of strokes in local coords, moved by tf(td) -> {x, y, r, s}; parts: [pts, w, col, smooth, fillColour]
+function sprite(t0, parts, tf) { const st = parts.map(([p, w, col, sm, f]) => ({ s: new L.Stroke(p, { w, smooth: !!sm, seed: seed++ }), col: col || INK, f, p }));
+  X(t0, (td, b) => { const m = tf(td); ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r || 0); ctx.scale(m.s || 1, m.s || 1);
+    for (const q of st) { if (q.f) { ctx.fillStyle = q.f; q.s.path(ctx, 1, b); ctx.fill(); } if (q.s.o.w) ink(q.s, 1, q.col, b); } ctx.restore(); }); }
+// ribbed steel bar from a to b, revealed along its length; o.ghost shows it faintly before t0
+function bar(t0, d, a, b, o = {}) { const w = o.w || 24, len = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const mk = y => new L.Stroke([[0, y], [len, y]], { w: o.lw || 5, smooth: false, seed: seed++, wob: 1 }), A = mk(-w / 2), B = mk(w / 2);
+  X(o.ghost ? -99 : t0, (td, bo) => { if (o.until && td >= o.until) return; const p = L.eio(L.prog(td, t0, t0 + d)); ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(an);
+    if (p < 1 && o.ghost) { ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068'; ctx.lineWidth = 3; ctx.strokeRect(0, -w / 2, len, w); ctx.globalAlpha = 1; }
+    if (p > 0) { const l = len * p; ctx.fillStyle = o.fill || STEEL; ctx.fillRect(0, -w / 2, l, w); ctx.strokeStyle = 'rgba(27,28,32,.62)'; ctx.lineWidth = o.rw || 3; ctx.lineCap = 'round';
+      const st = o.rib || w * .8; for (let x = st * .6; x < l - st * .4; x += st) { ctx.beginPath(); ctx.moveTo(x - w * .16, w * .34); ctx.lineTo(x + w * .16, -w * .34); ctx.stroke(); }
+      ink(A, p, INK, bo); ink(B, p, INK, bo); ctx.globalAlpha = .88; ctx.strokeStyle = INK; ctx.lineWidth = o.lw || 5; ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(0, w / 2); if (p > .98) { ctx.moveTo(len, -w / 2); ctx.lineTo(len, w / 2); } ctx.stroke(); }
+    ctx.restore(); });
+  if (!o.quiet) EV.push({ t: +t0.toFixed(3), d, kind: 'stroke', x: +(a[0] / W).toFixed(3), col: 'k' }); }
+// pipe seen from above: a blue ring
+function ring(t0, cx, cy, r, o = {}) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + .2); ctx.fillStyle = PIPE; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.fill(); ctx.fillStyle = '#8b98b4'; ctx.beginPath(); ctx.arc(cx, cy, r * .72, 0, 6.3); ctx.fill(); ctx.restore(); });
+  S(t0, t0 + .25, circ(cx, cy, r), Object.assign({ w: 9, col: BLUE }, o)); S(t0 + .15, t0 + .3, circ(cx, cy, r * .72), Object.assign({ w: 6, col: BLUE, quiet: true }, o)); }
+// pipe standing up: cylinder with an open top
+function pipeV(t0, cx, y0, y1, r) { poly(t0, [[cx - r, y0], [cx + r, y0], [cx + r, y1], [cx + r * .6, y1 + r * .26], [cx, y1 + r * .34], [cx - r * .6, y1 + r * .26], [cx - r, y1]], PIPE);
+  poly(t0, circ(cx, y0, r, r * .34), '#8b98b4');
+  S(t0, t0 + .2, [[cx - r, y0], [cx - r, y1]], { w: 9, col: BLUE, smooth: false }); S(t0, t0 + .2, [[cx + r, y0], [cx + r, y1]], { w: 9, col: BLUE, smooth: false, quiet: true });
+  S(t0, t0 + .2, circ(cx, y0, r, r * .34), { w: 8, col: BLUE, quiet: true }); S(t0 + .1, t0 + .2, L.arcPts(cx, y1, r, r * .34, 3.14, 0, 20), { w: 8, col: BLUE, quiet: true });
+  S(t0 + .1, t0 + .2, [[cx - r * .45, y0 + r * .9], [cx - r * .45, y1 - r * .6]], { w: 5, col: BLUE, smooth: false, quiet: true }); }
+const TIE = (t0, x, y, s = 11) => { S(t0, t0 + .05, [[x - s, y - s], [x + s, y + s]], { w: 4, smooth: false, quiet: true }); S(t0, t0 + .05, [[x + s, y - s], [x - s, y + s]], { w: 4, smooth: false, quiet: true }); };
+const SAW = [[[[-150, 0], [150, 0], [150, 13], [-150, 13], [-150, 0]], 5, INK, false, '#d9d3c4'], [Array.from({ length: 31 }, (_, i) => [-150 + i * 10, i % 2 ? 24 : 13]), 4], [[[-150, 14], [-166, -8], [-166, -92], [-146, -108], [146, -108], [160, -92], [160, 6]], 13],
+  [[[158, -100], [216, -92], [236, -30], [222, 34], [186, 44], [164, 22], [158, -100]], 9, INK, true, '#cbbf9f'], [[[184, -62], [204, -50], [208, -10], [190, 8], [180, -20], [184, -62]], 6, INK, true, PAPER]];
+
+// ---------- reel-local pictures ----------
+const CON = '#cfc9bc', BRK = '#e8cba8', SKY = '#dfe5ee', WOOD = '#dcc191', WHITE = '#fffdf6';
+const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+function slab(t0, x, y, w, h, c = CON, lw = 6, o = {}) { poly(t0, box(x, y, w, h), c, .15); rect(t0, .2, x, y, w, h, Object.assign({ w: lw, quiet: true }, o)); }
+// brick bay: rows of running bond that rise from the bottom
+function brickBay(t0, d, x, yb, w, rows, rh, bw, lw = 4) { for (let r = 0; r < rows; r++) { const y1 = yb - r * rh, y0 = y1 - rh, tt = t0 + d * r / rows, dt = d / rows; poly(tt, box(x, y0, w, rh), BRK, dt);
+  S(tt, tt + dt, [[x, y0], [x + w, y0]], { w: lw, smooth: false, quiet: r % 2 > 0 }); for (let xx = x + (r % 2 ? bw / 2 : bw); xx < x + w - 8; xx += bw) S(tt, tt + dt, [[xx, y0], [xx, y1]], { w: lw - .5, smooth: false, quiet: true }); }
+  rect(t0, .15, x, yb - rows * rh, w, rows * rh, { w: lw + 1, quiet: true }); }
+// a site helmet, brim at y = by
+function helmet(t0, cx, by, s, c, o = {}) { const q = a => a.map(([x, y]) => [cx + x * s, by + y * s]); const dome = L.arcPts(0, 0, 100, 104, Math.PI, 2 * Math.PI, 26), brim = [[-104, 0], [118, 0], [150, 14], [146, 26], [-104, 24], [-112, 12], [-104, 0]];
+  poly(t0, q(dome), c, .15); poly(t0, q(brim), c, .15); S(t0, t0 + .25, q(dome), Object.assign({ w: 8 }, o)); S(t0 + .15, t0 + .3, q(brim), { w: 7, smooth: false, quiet: true });
+  [-34, 6].forEach(x => S(t0 + .2, t0 + .3, q([[x, -101], [x - 4, -52]]), { w: 5, smooth: false, quiet: true })); }
+// the "comment it" page: an orange speech bubble round a picture of this reel's topic
+function commentPage(pic) {
+  const tg = wt('L06', 'got'), tc = wt('L06', 'comment'), tn = wt('L06', 'might');
+  Wr(tg - .3, 'Got a question?', 540, 420, { size: 116, cps: 26, align: 'center' });
+  pre(() => pic());
+  ghost(() => S(tc - .15, tc + .4, [[180, 520], [900, 520], [934, 556], [934, 950], [900, 986], [340, 986], [214, 1092], [236, 986], [180, 986], [146, 950], [146, 556], [180, 520]], { col: OR, w: 16, smooth: false }));
+  Wr(tc - .05, 'Comment it.', 610, 1112, { size: 96, cps: 26, align: 'center' });
+  Wr(tn - .1, 'yours might be next', 540, 1262, { size: 72, cps: 26, align: 'center' });
+}
+
+// four stages of a sample schedule; no dates, no axis: only the order and the overlap
+const STG = [['foundation', 0, .27], ['structure', .2, .56], ['walls', .46, .74], ['finishes', .68, 1]];
+function build() {
+  // p1 · L01 HOOK: the question over a house going up. THE SLAM: ASK FOR THE SCHEDULE. on "answer".
+  const p2 = wt('L02', 'depends') + .1;   // held into L02 so the stamp can be read
+  scene(TW(0), () => {
+    pre(() => { Wr(-4, 'How long will', 146, 392, { size: 112, cps: 40 }); Wr(-4, 'my house take?', 146, 510, { size: 112, cps: 40 }); ground(-3, 130, 950, 1130);
+      slab(-3, 236, 1096, 608, 34); [264, 526, 788].forEach(x => slab(-3, x, 906, 28, 190)); slab(-3, 220, 880, 640, 26); });
+    brickBay(-.8, 1.7, 292, 1096, 234, 6, 29, 58); brickBay(wt('L01', 'long') - .3, 1.3, 554, 1096, 234, 6, 29, 58);
+    poly(1.2, box(360, 968, 88, 128), WOOD); rect(1.2, .25, 360, 968, 88, 128, { w: 6 }); poly(1.7, box(620, 960, 104, 74), SKY); rect(1.7, .25, 620, 960, 104, 74, { w: 6 }); S(1.9, 2, [[672, 960], [672, 1034]], Q);
+    const th = wt('L01', 'house');
+    [264, 526, 788].forEach((x, i) => { ghost(() => rect(th + i * .16, .16, x, 706, 28, 174, { w: 6, quiet: i > 0 })); poly(th + i * .16 + .1, box(x + 3, 709, 22, 169), CON); });
+    const tk = wt('L01', "here's"); ghost(() => rect(tk, .25, 220, 680, 640, 26, { w: 7 })); poly(tk + .15, box(224, 684, 632, 18), CON);
+    brickBay(tk + .3, .7, 292, 880, 234, 6, 29, 58);
+    stamp(wt('L01', 'answer') + .02, 'ASK FOR THE SCHEDULE.', 540, 1252, { size: 88, rot: -.035 });
+  });
+  // p2 · L02: four things it depends on, each arriving on its word. Orange: decisions (the one that is yours).
+  scene(TW(p2), () => {
+    const t = ['size', 'design', 'weather', 'decisions'].map(w => wt('L02', w) - .1);
+    Wr(p2 + .1, 'It depends on', 146, 400, { size: 104, cps: 34 });
+    [[150, 456], [556, 456], [150, 904], [556, 904]].forEach(([x, y], i) => { pre(() => { poly(-3, box(x, y, 384, 422), 'rgba(255,253,246,.62)'); rect(-3, .1, x, y, 384, 422, { w: 5 }); });
+      Wr(t[i], ['size', 'design', 'weather', 'decisions'][i], x + 192, y + 396, { size: 66, cps: 26, align: 'center' }); });
+    ghost(() => { rect(t[0], .25, 178, 640, 96, 112, { w: 7 }); S(t[0] + .2, t[0] + .35, [[178, 700], [228, 700]], Q); S(t[0] + .25, t[0] + .4, [[228, 640], [228, 676]], Q); plan(t[0] + .1, .4, 306, 496, 200, 256);
+      house(t[1], .4, 638, 750, .52); // simple front
+      S(t[1] + .1, t[1] + .35, [[728, 750], [728, 640], [760, 640], [760, 560], [908, 560], [908, 750], [728, 750]], { w: 7, smooth: false }); S(t[1] + .2, t[1] + .4, [[748, 560], [780, 520], [834, 500], [888, 520], [920, 560]], { w: 7 });
+      S(t[1] + .25, t[1] + .4, [[728, 640], [908, 640]], Q); S(t[1] + .25, t[1] + .4, [[846, 750], [846, 690], [864, 672], [882, 690], [882, 750]], { w: 5, quiet: true }); S(t[1] + .3, t[1] + .4, rectPts(750, 672, 54, 44), Q); S(t[1] + .3, t[1] + .4, circ(834, 600, 22), { w: 5, quiet: true });
+      const cl = [[236, 1084], [208, 1052], [236, 1014], [274, 1016], [296, 966], [362, 956], [398, 1004], [444, 1006], [470, 1044], [446, 1084], [236, 1084]];
+      S(t[2], t[2] + .35, cl, { w: 8 });
+      [250, 306, 362, 418].forEach((x, i) => { S(t[2] + .2 + i * .05, t[2] + .35 + i * .05, [[x + 10, 1110], [x - 6, 1158]], { w: 7, col: BLUE, smooth: false, quiet: i > 0 }); S(t[2] + .3 + i * .05, t[2] + .4 + i * .05, [[x - 12, 1178], [x - 26, 1220]], { w: 7, col: BLUE, smooth: false, quiet: true }); }); });
+    [972, 1064, 1156].forEach((y, i) => { pre(() => cbox(-2, 598, y, 46)); squig(t[3] - .1 + i * .06, .3, 670, y + 26, 220 - i * 30); tick(t[3] + .1 + i * .32, 618, y + 18, .95); });
+    hl(t[3] + .25, .3, 604, 1280, 288, 66);
+  });
+  // p3 · L03: one number crossed out, then a schedule stage by stage. Orange: "schedule".
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), tn = wt('L03', 'number'), ts = wt('L03', 'schedule'), ta = wt('L03', 'ask');
+    heading(t0 - .1, '1', 'Get a schedule', le('L03') - .25);
+    pre(() => { sheet(-3, .1, 230, 462, 610, 178, { w: 7 }); Wr(-3, 'one number: ?', 535, 574, { size: 80, cps: 60, align: 'center' });
+      sheet(-3, .1, 150, 700, 790, 630, { w: 8 }); S(-3, -2.9, [[150, 820], [940, 821]], { w: 5, smooth: false }); S(-3, -2.9, [[440, 820], [441, 1330]], { w: 4, smooth: false }); [948, 1075, 1202].forEach(y => S(-3, -2.9, [[150, y], [940, y + 1]], { w: 3, smooth: false })); Wr(-3, 'sample', 750, 786, { size: 48, cps: 60 }); });
+    cross(tn, 535, 552, 3.4, { w: 18 });
+    Wr(ta - .05, 'Schedule', 180, 790, { size: 72, cps: 24 }); hl(ts, .3, 170, 766, 300, 68);
+    const tt = [ts, wt('L03', 'stage'), wt('L03', 'by'), wt('L03', 'stage', 1)];
+    STG.forEach(([n, a, b], i) => { const y = 852 + i * 127, x0 = 456 + a * 466, w = (b - a) * 466; Wr(tt[i] - .1, n, 172, y + 54, { size: 54, cps: 34 }); ghost(() => rect(tt[i], .25, x0, y, w, 64, { w: 7 })); poly(tt[i] + .1, box(x0 + 4, y + 4, w - 8, 56), i % 2 ? STEEL : SKY); });
+  });
+  // p4 · L04: one stage enlarged: rough start, rough finish, and what you decide by then. Orange: "you decide by then".
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), ts = wt('L04', 'start'), tf = wt('L04', 'finish'), ty = wt('L04', 'what'), td = wt('L04', 'decide'), te = wt('L04', 'then');
+    heading(t0 - .1, '2', 'Read each stage', le('L04') - .25, 80);
+    pre(() => { Wr(-3, 'sample stage: walls', 170, 500, { size: 60, cps: 60 }); brickBay(-3, .1, 170, 682, 760, 4, 38, 95, 5); });
+    [[170, ts, 'rough start', 150, 'left'], [930, tf, 'rough finish', 944, 'right']].forEach(([x, t, s, tx, al]) => {
+      ghost(() => arrow(t - .1, .2, [[x, 800], [x, 700]], { col: BLUE, w: 9 })); const im = al === 'right'; Wr(t - .2, s, im ? 610 : 150, 868, { size: 64, cps: 28 }); });
+    Wr(ty - .05, 'you decide by then:', 146, 990, { size: 88, cps: 26 }); hl(td, .4, 140, 962, 806, 84);
+    const g = [150, 420, 690], tp = [ty + .35, td + .1, te - .05];
+    pre(() => g.forEach(x => { poly(-3, box(x, 1040, 250, 292), 'rgba(255,253,246,.62)'); rect(-3, .1, x, 1040, 250, 292, { w: 5 }); }));
+    ghost(() => { // doors, windows, switch points: settled before the walls close up
+      rect(tp[0], .2, 230, 1070, 90, 170, { w: 7 }); S(tp[0] + .1, tp[0] + .2, circ(302, 1160, 6), Q); S(tp[0] + .1, tp[0] + .2, rectPts(246, 1086, 58, 50), Q);
+      rect(tp[1], .2, 470, 1086, 150, 130, { w: 7 }); S(tp[1] + .1, tp[1] + .2, [[545, 1086], [545, 1216]], Q); [508, 582].forEach(x => S(tp[1] + .1, tp[1] + .2, [[x, 1098], [x, 1204]], { w: 3, smooth: false, quiet: true })); S(tp[1] + .15, tp[1] + .25, [[456, 1222], [634, 1222]], { w: 7, smooth: false, quiet: true });
+      rect(tp[2], .2, 742, 1094, 146, 110, { w: 7 }); [760, 804, 848].forEach(x => S(tp[2] + .1, tp[2] + .2, rectPts(x, 1118, 24, 60), Q)); });
+    ['doors', 'windows', 'switches'].forEach((s, i) => Wr(tp[i], s, g[i] + 125, 1308, { size: 52, cps: 30, align: 'center' }));
+  });
+  // p5 · L05: every month, with the contractor, move the bars to match the site. Orange: the updated bar.
+  scene(TW(ls('L05') - .3), () => {
+    const t0 = ls('L05'), tm = wt('L05', 'month'), tc = wt('L05', 'contractor'), tu = wt('L05', 'update');
+    heading(t0 - .1, '3', 'Keep it current', le('L05') - .2);
+    pre(() => { sheet(-3, .1, 150, 480, 380, 360, { w: 8 }); poly(-3, box(156, 486, 338, 74), SKY); S(-3, -2.9, [[150, 562], [530, 563]], { w: 6, smooth: false }); [220, 340, 460].forEach(x => S(-3, -2.9, [[x, 456], [x, 510]], { w: 9, smooth: false }));
+      [630, 698, 766].forEach(y => S(-3, -2.9, [[156, y], [524, y]], { w: 3, smooth: false })); [225, 300, 375, 450].forEach(x => S(-3, -2.9, [[x, 566], [x, 834]], { w: 3, smooth: false })); });
+    tick(tm - .05, 336, 700, 2.7, { w: 16 }); Wr(wt('L05', 'every') - .1, 'every month', 560, 560, { size: 68, cps: 30 });
+    pre(() => helmet(-2, 634, 760, .62, WHITE)); helmet(tc - .15, 832, 760, .62, SKY);
+    Wr(wt('L05', 'with') - .1, 'you', 634, 834, { size: 48, cps: 26, align: 'center' }); Wr(tc - .05, 'contractor', 830, 834, { size: 46, cps: 34, align: 'center' });
+    pre(() => { sheet(-3, .1, 150, 892, 790, 440, { w: 8 }); Wr(-3, 'sample', 790, 1312, { size: 40, cps: 60 }); [998, 1096, 1194].forEach(y => S(-3, -2.9, [[150, y], [940, y + 1]], { w: 3, smooth: false })); S(-3, -2.9, [[410, 892], [411, 1332]], { w: 4, smooth: false }); });
+    STG.forEach(([n, a, b], i) => { const y = 918 + i * 98 + (i === 3 ? 0 : 0), x0 = 424 + a * 420, w = (b - a) * 420; pre(() => Wr(-3, n, 168, y + 46, { size: 46, cps: 60 }));
+      if (i < 2) pre(() => { rect(-3, .1, x0, y, w, 54, { w: 6 }); poly(-3, box(x0 + 3, y + 3, w - 6, 48), i ? STEEL : SKY); });
+      else { const dx = 62; // the plan so far stays as a dashed outline; the bar slides on "update"
+        X(-3, td => { const k = L.eio(L.prog(td, tu, tu + .45)); ctx.save(); if (k > 0) { ctx.setLineDash([14, 10]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(27,28,32,.45)'; ctx.strokeRect(x0, y, w, 54); ctx.setLineDash([]); }
+          ctx.fillStyle = k > 0 && i === 2 ? OR : i === 3 ? STEEL : SKY; ctx.globalAlpha = k > 0 && i === 2 ? .88 : 1; ctx.fillRect(x0 + dx * k, y, w, 54); ctx.globalAlpha = .88; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(x0 + dx * k, y, w, 54); ctx.restore(); }); } });
+    EV.push({ t: +tu.toFixed(3), d: .4, kind: 'stroke', x: .7, col: 'o' });
+  });
+  // p6 · L06: comment it. Orange: the speech bubble.
+  scene(TW(ls('L06') - .3), () => commentPage(() => { ground(-3, 230, 640, 920); house(-3, .1, 420, 916, 1.5, { w: 8 }); Wr(-3, '?', 770, 876, { size: 340, cps: 60, align: 'center' }); }));
+  endCardLogo(END);
+}
+
+window.ready = boot(build);
+</script></body></html>
