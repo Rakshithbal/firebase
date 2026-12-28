@@ -1,0 +1,203 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R82 Count your plug points before the wiring</title>
+<style>
+@font-face{font-family:Kalam;font-weight:700;src:url(../style-samples/fonts/Kalam-700.woff)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/fonts/Inter-var.woff)}
+@font-face{font-family:Bebas;src:url(../style-samples/fonts/BebasNeue-Regular.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+window.T = __TIMING__;
+window.CAPSPLIT = { L02: 8, L05: 6 };
+window.CFG = { series: 'PLOT TO PLAN', sub: 'BUYNBUILD · ENGINEER’S NOTEBOOK' };
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__'; window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+</script>
+<script src="../style-samples/tools/lib.js"></script>
+<script src="../tools/notebook/engine.js"></script>
+<script>
+// R82 "Count your plug points before the wiring" (Plot to Plan, engineer's-notebook). The single slam: the orange COUNT THE PLUGS. stamp on "wiring".
+// No counts, heights, loads or ratings are shown: the plan is a sketch and the electrician goes through it.
+const END = TW(T.lines[T.lines.length - 1].end + .35);
+const _drawEls = drawEls;
+drawEls = function (sc, td, b) { for (const e of sc.E) { if (e.k === 'x') { if (td >= e.t0) e.draw(td, b); } else _drawEls({ E: [e] }, td, b); } };
+header = function (t, endT) {
+  const a = 1 - L.prog(t, END - .25, END); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,36,30,.66)'; ctx.font = '600 27px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(CFG.series, 132, 168);
+  ctx.fillStyle = 'rgba(40,36,30,.42)'; ctx.font = '500 20px Inter'; ctx.letterSpacing = '3px'; ctx.fillText(CFG.sub, 132, 202);
+  const w = 92, h = w * IMG_MARK.height / IMG_MARK.width; ctx.globalAlpha = a * .92; ctx.drawImage(IMG_MARK, 900, 160, w, h);
+  ctx.restore();
+};
+// captions: same slip as the engine, but cleared before the end card lands (nothing behind the logo)
+captions = function (t) {
+  const first = T.lines[0], last = T.lines[T.lines.length - 1];
+  if (t < first.start - .15 || t > END + .02) return;
+  let line = null; for (const l of T.lines) if (t >= l.start - .15) line = l;
+  let words = line.words; const SPL = (window.CAPSPLIT || {})[line.id];
+  if (words.length > 10) { let best = -1, bd = 1e9; words.forEach((w, i) => { if (i > 2 && i < words.length - 3 && /[.,:?]$/.test(w.w) && Math.abs(i - words.length / 2) < bd) { bd = Math.abs(i - words.length / 2); best = i; } });
+    if (SPL) best = SPL - 1; if (best < 0) best = Math.floor(words.length / 2) - 1; const A = words.slice(0, best + 1), B = words.slice(best + 1); words = t < B[0].s - .05 ? A : B; }
+  const a = Math.min(L.prog(t, first.start - .15, first.start + .05), 1 - L.prog(t, END - .25, END));
+  if (a <= 0) return;
+  const y0 = 1376 + (1 - L.eo(a)) * 8;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(slip, 70, y0);
+  let size = 56; let wr = wrapWords(words, size, 780); if (wr.rows.length > 2) { size = 48; wr = wrapWords(words, size, 790); }
+  if (wr.rows.length === 2) for (let m = 760; m > 380; m -= 20) { const q = wrapWords(words, size, m); if (q.rows.length > 2) break; wr = q; } // balance the two rows
+  const { rows, sp } = wr; const lh = size * 1.14, top = y0 + 95 - (rows.length - 1) * lh / 2 + size * .33;
+  rows.forEach((row, ri) => {
+    const rw = row.reduce((s, x) => s + x.ww, 0) + sp * (row.length - 1); let x = 520 - rw / 2; const y = top + ri * lh;
+    for (const wd of row) { const on = t >= wd.s - .04; ctx.fillStyle = INK; ctx.globalAlpha = a * (on ? .95 : .28); ctx.font = `700 ${size}px Kalam`; ctx.fillText(wd.w, x, y); x += wd.ww + sp; }
+  });
+  ctx.restore();
+};
+function pre(fn) { const n = EV.length; fn(); EV.splice(n); }
+function endCardLogo(t0) {
+  scene(t0, () => { img(t0 + .3, .6, IMG_LOGO, 540, 820, 600); });
+  EV.push({ t: t0, d: FLIP, kind: 'flip', x: .5, col: 'k' }); EV.push({ t: t0 + .3, d: .6, kind: 'logo', x: .5, col: 'o' });
+}
+
+function heading(t0, num, text, tickT, size = 84) { cbox(t0, 150, 338, 62); Wr(t0 + .05, num + '. ' + text, 236, 394, { size, cps: 30 }); tick(tickT, 178, 364, 1.25); }
+// pencil under-drawing: strokes made inside ghost() are faintly on the page from its first frame, then inked at their own time
+let GH = false; const _S = S;
+S = function (t0, t1, pts, o = {}) {
+  const s = _S(t0, t1, pts, o);
+  if (GH) cur.E.splice(cur.E.length - 1, 0, { t0: -99, k: 'x', draw: td => { if (td >= t1) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.4, s.o.w * .55); s.path(ctx, 1, 0); ctx.stroke(); ctx.restore(); } });
+  return s;
+};
+function ghost(fn) { GH = true; fn(); GH = false; }
+function X(t0, draw) { cur.E.push({ t0, k: 'x', draw }); }
+const Q = { w: 4.5, smooth: false, quiet: true };
+function ground(t0, x0, x1, y, o = {}) { S(t0, t0 + .3, [[x0, y], [x1, y + 1]], Object.assign({ w: 8, smooth: false }, o)); for (let x = x0 + 26, i = 0; x < x1 - 20; x += 62, i++) S(t0 + .1 + i * .012, t0 + .2 + i * .012, [[x, y + 8], [x - 20, y + 30]], Object.assign({}, Q, { w: 3.5 }, o.hatch || {})); }
+function dblArrow(t0, d, a, b, o = {}) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = o.head || 20; S(t0, t0 + d, [a, b], Object.assign({ w: 8, smooth: false }, o));
+  [[a, an], [b, an + Math.PI]].forEach(([p, r]) => S(t0 + d, t0 + d + .08, [[p[0] + Math.cos(r + .6) * h, p[1] + Math.sin(r + .6) * h], p, [p[0] + Math.cos(r - .6) * h, p[1] + Math.sin(r - .6) * h]], Object.assign({ w: 8, smooth: false }, o, { quiet: true }))); }
+
+// ---------- local kit: tinted fills, moving sprites, steel bars, pipes ----------
+const STEEL = '#b9b2a2', PIPE = '#dfe5ee';
+function poly(t0, pts, c, d = .2) { X(t0, td => { ctx.save(); ctx.globalAlpha = L.prog(td, t0 - .001, t0 + d); ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+const circ = (cx, cy, rx, ry = rx, n = 40) => L.arcPts(cx, cy, rx, ry, -2.6, 3.72, n);
+// a group of strokes in local coords, moved by tf(td) -> {x, y, r, s}; parts: [pts, w, col, smooth, fillColour]
+function sprite(t0, parts, tf) { const st = parts.map(([p, w, col, sm, f]) => ({ s: new L.Stroke(p, { w, smooth: !!sm, seed: seed++ }), col: col || INK, f, p }));
+  X(t0, (td, b) => { const m = tf(td); ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r || 0); ctx.scale(m.s || 1, m.s || 1);
+    for (const q of st) { if (q.f) { ctx.fillStyle = q.f; q.s.path(ctx, 1, b); ctx.fill(); } if (q.s.o.w) ink(q.s, 1, q.col, b); } ctx.restore(); }); }
+// ribbed steel bar from a to b, revealed along its length; o.ghost shows it faintly before t0
+function bar(t0, d, a, b, o = {}) { const w = o.w || 24, len = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const mk = y => new L.Stroke([[0, y], [len, y]], { w: o.lw || 5, smooth: false, seed: seed++, wob: 1 }), A = mk(-w / 2), B = mk(w / 2);
+  X(o.ghost ? -99 : t0, (td, bo) => { if (o.until && td >= o.until) return; const p = L.eio(L.prog(td, t0, t0 + d)); ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(an);
+    if (p < 1 && o.ghost) { ctx.globalAlpha = .3; ctx.strokeStyle = '#8d8068'; ctx.lineWidth = 3; ctx.strokeRect(0, -w / 2, len, w); ctx.globalAlpha = 1; }
+    if (p > 0) { const l = len * p; ctx.fillStyle = o.fill || STEEL; ctx.fillRect(0, -w / 2, l, w); ctx.strokeStyle = 'rgba(27,28,32,.62)'; ctx.lineWidth = o.rw || 3; ctx.lineCap = 'round';
+      const st = o.rib || w * .8; for (let x = st * .6; x < l - st * .4; x += st) { ctx.beginPath(); ctx.moveTo(x - w * .16, w * .34); ctx.lineTo(x + w * .16, -w * .34); ctx.stroke(); }
+      ink(A, p, INK, bo); ink(B, p, INK, bo); ctx.globalAlpha = .88; ctx.strokeStyle = INK; ctx.lineWidth = o.lw || 5; ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(0, w / 2); if (p > .98) { ctx.moveTo(len, -w / 2); ctx.lineTo(len, w / 2); } ctx.stroke(); }
+    ctx.restore(); });
+  if (!o.quiet) EV.push({ t: +t0.toFixed(3), d, kind: 'stroke', x: +(a[0] / W).toFixed(3), col: 'k' }); }
+const WHITE = '#fbf7ec', WOOD = '#dcc8a4', GREY = '#cfccc3', TINT = 'rgba(239,75,6,.30)';
+const box = (t0, x, y, w, h, c, o = {}) => { if (c) poly(t0, rectPts(x, y, w, h), c, .1); return rect(t0, .15, x, y, w, h, Object.assign({ w: 7, quiet: true }, o)); };
+const P1 = (t0, pts, o = {}) => S(t0, t0 + .15, pts, Object.assign({ w: 7, smooth: false, quiet: true }, o));
+// socket with the three round holes used here (big earth hole on top)
+function holes(t0, cx, cy, s, col = INK) { [[0, -20, 10], [-19, 15, 7.5], [19, 15, 7.5]].forEach(([x, y, r]) => X(t0, () => { ctx.save(); ctx.globalAlpha = .9; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx + x * s, cy + y * s, r * s, 0, 6.3); ctx.fill(); ctx.restore(); })); }
+function socket(t0, cx, cy, s, o = {}) { box(t0, cx - 46 * s, cy - 46 * s, 92 * s, 92 * s, o.fill || WHITE, { w: o.w || 7, col: o.col, quiet: o.quiet !== false }); holes(t0 + .08, cx, cy, s, o.col || INK); }
+const plug = (t0, cx, cy, s = 1) => { box(t0, cx - 34 * s, cy - 40 * s, 68 * s, 76 * s, '#8f8a7e', { w: 7 }); };
+const cable = (t0, pts, o = {}) => S(t0, t0 + .3, pts, Object.assign({ w: 9, quiet: true }, o));
+// orange plug point marked on a drawing
+function point(t0, cx, cy, s = .62, o = {}) { X(t0, td => { const k = L.eback(L.prog(td, t0 - .001, t0 + .16)); ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.fillStyle = WHITE; ctx.fillRect(-46 * s, -46 * s, 92 * s, 92 * s); ctx.fillStyle = TINT; ctx.fillRect(-46 * s, -46 * s, 92 * s, 92 * s); ctx.strokeStyle = OR; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.strokeRect(-46 * s, -46 * s, 92 * s, 92 * s); ctx.fillStyle = OR; [[0, -20, 10], [-19, 15, 8], [19, 15, 8]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x * s, y * s, r * s, 0, 6.3); ctx.fill(); }); ctx.restore(); });
+  EV.push({ t: +t0.toFixed(3), d: .15, kind: 'tick', x: +(cx / W).toFixed(3), col: 'o' }); }
+function lamp(t0, x, y, s = 1) { const q = a => a.map(([u, v]) => [x + u * s, y + v * s]); P1(t0, q([[-34, 0], [34, 0]]), { w: 10 }); P1(t0, q([[0, 0], [-26, -80], [24, -142]]), { w: 8 }); poly(t0, q([[4, -160], [44, -124], [84, -112], [36, -176], [4, -160]]), GREY); P1(t0, q([[6, -156], [36, -176], [92, -118], [40, -110], [6, -156]]), { w: 7 }); }
+function laptop(t0, x, y, s = 1) { box(t0, x - 62 * s, y - 88 * s, 124 * s, 78 * s, GREY); P1(t0, [[x - 84 * s, y - 2], [x + 84 * s, y - 2]], { w: 11 }); }
+function mobile(t0, cx, cy, w, h) { poly(t0, rectPts(cx - w / 2, cy - h / 2, w, h), WHITE); rect(t0, .1, cx - w / 2, cy - h / 2, w, h, { w: 8, quiet: true }); poly(t0, rectPts(cx - w / 2 + 12, cy - h / 2 + 20, w - 24, h - 46), '#c9d4ee'); P1(t0, [[cx - 8, cy + h / 2 - 13], [cx + 8, cy + h / 2 - 13]], { w: 6 }); }
+
+function build() {
+  // p1 · L01 HOOK: one wall socket feeding an extension board with everything hanging off it. THE SLAM: COUNT THE PLUGS. on "wiring".
+  const p2 = le('L01') + .06;
+  scene(TW(0), () => {
+    pre(() => {
+      Wr(-4, 'Extension boards', 146, 410, { size: 104, cps: 40 }); Wr(-3.7, 'in every room?', 146, 520, { size: 104, cps: 40 });
+      ground(-3, 130, 950, 1126);
+      box(-3, 160, 610, 180, 116, WHITE, { w: 8 }); holes(-3, 214, 670, 1); box(-3, 268, 640, 44, 58, GREY, { w: 6 }); plug(-3, 214, 672, .92);
+      cable(-3, [[214, 708], [206, 800], [170, 900], [180, 1010], [250, 1030]], { w: 11 });
+      box(-3, 240, 960, 620, 130, WHITE, { w: 10 }); [330, 480, 630, 780].forEach(x => holes(-3, x, 1026, 1.1));
+      // what hangs off it: phone, lamp, laptop, mixer
+      mobile(-3, 470, 700, 84, 146); lamp(-3, 610, 846, 1.05); P1(-3, [[560, 848], [930, 849]], { w: 8 }); laptop(-3, 818, 844, 1);
+      cable(-3, [[330, 1000], [326, 930], [400, 880], [500, 880], [470, 820], [470, 776]]);
+      cable(-3, [[480, 1000], [470, 930], [540, 900], [640, 930], [660, 890], [636, 850]]);
+      cable(-3, [[630, 1000], [650, 940], [740, 960], [770, 900], [818, 896], [900, 880], [890, 850]]);
+      [330, 480, 630].forEach(x => plug(-3, x, 1026, 1));
+      cable(-3, [[780, 1000], [800, 940], [900, 950], [930, 1010], [946, 1080], [960, 1110]]); plug(-3, 780, 1026, 1);
+    });
+    const te = wt('L01', 'every'); S(te - .05, te + .3, [[268, 548], [450, 555], [648, 546]], { w: 9 });
+    stamp(wt('L01', 'wiring') + .02, 'COUNT THE PLUGS.', 540, 1242, { size: 108, rot: -.05 });
+  });
+  // p2 · L02: walk through a day, sun to moon, and write the list. Orange: "what I plug in".
+  scene(TW(p2), () => {
+    const tw = wt('L02', 'walk'), td0 = wt('L02', 'day'), tr = wt('L02', 'room'), tl = wt('L02', 'list'), tp = wt('L02', 'plug');
+    heading(p2 + .2, '1', 'Walk through a day', le('L02') + .05, 78);
+    const A = L.arcPts(545, 660, 330, 136, -Math.PI, -.28, 40); pre(() => { S(-3, -2.9, [[150, 662], [940, 663]], { w: 7, smooth: false }); });
+    ghost(() => S(tw, td0 + .4, A, { w: 5, col: BLUE }));
+    sprite(-1, [[circ(0, 0, 44), 9, INK, false, '#f3dfa6'], ...Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return [[[Math.cos(a) * 60, Math.sin(a) * 60], [Math.cos(a) * 80, Math.sin(a) * 80]], 8]; })], td => { const a = Math.PI * (1 - .62 * L.eio(L.prog(td, tw, td0 + .5))); return { x: 545 + 330 * Math.cos(a), y: 660 - 136 * Math.sin(a), r: td * .2, s: .84 }; });
+    poly(-3, [[858, 540], [830, 560], [822, 600], [840, 640], [884, 654], [862, 616], [858, 580]], '#c9d4ee'); pre(() => S(-3, -2.9, [[872, 536], [836, 556], [822, 596], [838, 636], [888, 650], [862, 616], [854, 576], [872, 536]], { w: 7 }));
+    pre(() => { sheet(-3, .1, 210, 730, 670, 590, { w: 8 }); });
+    Wr(tr - .5, 'what I plug in', 262, 822, { size: 80, cps: 30 }); hl(tl - .05, .3, 252, 796, 520, 80);
+    [['phone charger', tl + .02], ['table lamp', tl + .3], ['laptop', tp - .1], ['iron', tp + .12]].forEach(([w, t], i) => { pre(() => cbox(-3, 266, 862 + i * 112, 60)); Wr(t, w, 360, 916 + i * 112, { size: 76, cps: 40 }); });
+  });
+  // p3 · L03: four spots, one point each. Orange: the points.
+  scene(TW(ls('L03') - .3), () => {
+    const t0 = ls('L03'), tb = wt('L03', 'chargers'), tv = wt('L03', 'tv'), tk = wt('L03', 'kitchen'), ts = wt('L03', 'study');
+    heading(t0 - .1, '2', 'Where you plug in', le('L03') + .05, 80);
+    [[150, 446], [556, 446], [150, 896], [556, 896]].forEach(([x, y]) => box(-3, x, y, 384, 426, 'rgba(255,253,246,.75)', { w: 6 }));
+    pre(() => {
+      // bed, side table with a phone
+      [[0, 0]].forEach(() => { const y = 446; P1(-3, [[170, y + 330], [514, y + 330]], { w: 7 }); box(-3, 176, y + 130, 26, 200, WOOD); box(-3, 202, y + 234, 190, 56, WHITE); box(-3, 212, y + 202, 66, 34, '#c9d4ee'); P1(-3, [[384, y + 290], [384, y + 330]]); box(-3, 420, y + 230, 84, 100, WOOD); P1(-3, [[420, y + 276], [504, y + 276]], { w: 5 }); box(-3, 440, y + 212, 46, 16, GREY, { w: 5 }); });
+      // TV on the wall over a low unit
+      { const y = 446, x = 556; P1(-3, [[x + 20, y + 330], [x + 364, y + 330]], { w: 7 }); box(-3, x + 50, y + 44, 284, 132, '#8b98b4', { w: 11 }); box(-3, x + 50, y + 266, 284, 58, WOOD); P1(-3, [[x + 192, y + 266], [x + 192, y + 324]], { w: 5 }); }
+      // kitchen counter with a mixer
+      { const y = 896, x = 150; P1(-3, [[x + 20, y + 330], [x + 364, y + 330]], { w: 7 }); box(-3, x + 24, y + 222, 336, 26, GREY); box(-3, x + 36, y + 250, 312, 78, WOOD); [140, 244].forEach(u => P1(-3, [[x + u, y + 250], [x + u, y + 328]], { w: 5 }));
+        poly(-3, [[x + 76, y + 220], [x + 88, y + 168], [x + 160, y + 168], [x + 172, y + 220]], WHITE); P1(-3, [[x + 76, y + 220], [x + 88, y + 168], [x + 160, y + 168], [x + 172, y + 220], [x + 76, y + 220]]); S(-3, -2.9, circ(x + 124, y + 196, 10), { w: 6 }); poly(-3, [[x + 94, y + 166], [x + 82, y + 80], [x + 166, y + 80], [x + 154, y + 166]], '#c9d4ee'); P1(-3, [[x + 94, y + 166], [x + 82, y + 80], [x + 166, y + 80], [x + 154, y + 166]]); P1(-3, [[x + 78, y + 72], [x + 170, y + 72]], { w: 12 }); S(-3, -2.9, [[x + 164, y + 92], [x + 194, y + 100], [x + 190, y + 144], [x + 158, y + 148]], { w: 8 }); }
+      // study desk with lamp and laptop
+      { const y = 896, x = 556; P1(-3, [[x + 20, y + 330], [x + 364, y + 330]], { w: 7 }); box(-3, x + 30, y + 222, 324, 24, WOOD); [44, 326].forEach(u => box(-3, x + u, y + 248, 16, 80, WOOD, { w: 5 })); lamp(-3, x + 84, y + 218, .82); laptop(-3, x + 234, y + 220, .84); }
+    });
+    [['by the bed', 342, 852, tb - .05, 460, 606], ['TV wall', 748, 852, tv, 850, 667], ['kitchen counter', 342, 1302, tk - .15, 426, 1050], ['study desk', 748, 1302, ts - .05, 890, 996]].forEach(([w, x, y, t, px, py]) => {
+      Wr(t, w, x, y - 14, { size: w.length > 12 ? 48 : 54, cps: 28, align: 'center' }); point(t + .15, px, py); });
+  });
+  // p4 · L04: a plan of the house: mark each point, with the furniture in place. Orange: the points.
+  scene(TW(ls('L04') - .3), () => {
+    const t0 = ls('L04'), tm = wt('L04', 'mark'), tp = wt('L04', 'plan'), tf = wt('L04', 'furniture'), tt = wt('L04', 'think');
+    heading(t0 - .1, '3', 'Mark the plan', le('L04') + .05);
+    const x0 = 160, y0 = 470, x1 = 930, y1 = 1190;
+    poly(-3, rectPts(x0, y0, x1 - x0, y1 - y0), 'rgba(255,253,246,.8)');
+    pre(() => { const w = { w: 13 };
+      P1(-3, [[640, y1], [x1, y1], [x1, y0], [x0, y0], [x0, y1], [540, y1]], w);                                        // outer wall, main door gap
+      P1(-3, [[530, y0], [530, 690]], w); P1(-3, [[530, 780], [530, 830]], w); P1(-3, [[x0, 830], [530, 830]], w);       // bedroom, its door
+      P1(-3, [[530, 830], [530, 900]], w); P1(-3, [[530, 1000], [530, y1]], w); P1(-3, [[670, 830], [x1, 830]], w);       // kitchen / study
+      [[[530, 780], 90, -Math.PI / 2, -Math.PI], [[640, y1], 100, -Math.PI, -Math.PI / 2], [[530, 1000], 100, -Math.PI / 2, 0]].forEach(([c, r, a, b]) => { S(-3, -2.9, L.arcPts(c[0], c[1], r, r, a, b, 14), { w: 4 }); P1(-3, [c, [c[0] + r * Math.cos(b), c[1] + r * Math.sin(b)]], { w: 5 }); }); });
+    const F = (t, x, y, w, h) => rect(t, .18, x, y, w, h, { w: 8, col: BLUE });
+    ghost(() => { F(tf - .5, 186, 540, 210, 190); rect(tf - .4, .1, 194, 552, 50, 166, { w: 5, col: BLUE, quiet: true });     // bed, pillows at the wall
+      F(tf - .3, 590, 600, 70, 176); rect(tf - .2, .1, 590, 600, 24, 176, { w: 5, col: BLUE, quiet: true }); F(tf - .1, 884, 590, 28, 200);   // sofa faces the TV
+      F(tf + .1, 172, 846, 74, 326); F(tf + .25, 760, 1112, 150, 60); });                                                       // counter, desk
+    const pts = [[206, 506], [206, 766], [896, 548], [560, 566], [204, 900], [204, 1050], [730, 1150], [896, 1080]];
+    pts.forEach(([x, y], i) => point(tm + .1 + i * .15, x, y, .4));
+    Wr(tt - .1, 'where will furniture stand?', 540, 1296, { size: 66, cps: 34, align: 'center' });
+  });
+  // p5 · L05: the marked plan is checked first, the walls are cut after. Orange: the highlight on ELECTRICIAN.
+  scene(TW(ls('L05') - .22), () => {
+    const t0 = ls('L05'), te = wt('L05', 'electrician'), tw = wt('L05', 'with'), tb = wt('L05', 'before'), ta = wt('L05', 'walls'), tc = wt('L05', 'cut');
+    Wr(t0 - .1, 'Check it first', 146, 404, { size: 116, cps: 28 });
+    pre(() => { sheet(-3, .1, 150, 480, 360, 520, { w: 8 }); P1(-3, [[186, 530], [470, 530], [470, 940], [186, 940], [186, 530]], { w: 8 }); P1(-3, [[186, 730], [330, 730]]); P1(-3, [[330, 530], [330, 660]]); P1(-3, [[330, 730], [330, 940]]); });
+    [[214, 580], [442, 600], [214, 800], [442, 890]].forEach(([x, y], i) => { pre(() => { box(-3, x - 15, y - 15, 30, 30, '#c9d4ee', { w: 6, col: BLUE }); }); tick(t0 + .1 + i * .24, x + (x < 300 ? 46 : -56), y + 2, .8, { w: 9, quiet: false }); });
+    Wr(t0 + .2, 'the plan', 330, 1080, { size: 76, cps: 24, align: 'center' });
+    arrow(tb - .1, .2, [[528, 740], [560, 736], [596, 740]], { w: 11, head: 30 });
+    // the wall, still whole: dashed lines show where the pipes will go in
+    poly(-3, rectPts(620, 480, 320, 520), '#e3d3bb'); pre(() => { rect(-3, .1, 620, 480, 320, 520, { w: 9 }); for (let r = 1; r < 9; r++) P1(-3, [[620, 480 + r * 58], [940, 480 + r * 58]], { w: 3 }); for (let r = 0; r < 9; r++) for (let c = 0; c < 3; c++) { const x = 620 + 60 + c * 106 + (r % 2 ? 46 : 0); if (x < 930) P1(-3, [[x, 480 + r * 58], [x, 480 + Math.min(520, (r + 1) * 58)]], { w: 3 }); } });
+    [[700, 820], [856, 700]].forEach(([x, y], i) => { [-15, 15].forEach(d => dashed(ta - .15 + i * .1, .3, [x + d, 486], [x + d, y - 40], { n: i ? 5 : 8, w: 7, col: BLUE, quiet: true })); box(-3, x - 40, y - 40, 80, 80, 'rgba(36,86,214,.16)', { w: 8, col: BLUE }); });
+    Wr(tc - .35, 'then cut', 780, 1080, { size: 76, cps: 26, align: 'center' });
+    Wr(tw - .1, 'WITH YOUR', 540, 1200, { size: 78, cps: 30, align: 'center' }); Wr(te - .05, 'ELECTRICIAN', 540, 1304, { size: 104, cps: 26, align: 'center' }); hl(te + .3, .3, 222, 1270, 642, 100);
+  });
+  // p6 · L06: save this. Orange: the bookmark.
+  scene(TW(ls('L06') - .3), () => {
+    Wr(wt('L06', 'save') - .25, 'Save this', 540, 420, { size: 124, cps: 24, align: 'center' });
+    const tb = wt('L06', 'this'), cx = 540, cy = 780, q = a => a.map(([x, y]) => [cx + x, cy + y]);
+    pre(() => { box(-3, 408, 590, 264, 240, WHITE, { w: 10 }); holes(-3, 490, 716, 1.7); box(-3, 580, 650, 62, 118, GREY, { w: 8 }); P1(-3, [[580, 706], [642, 706]], { w: 6 }); });
+    ghost(() => S(tb - .15, tb + .4, q([[-200, -290], [200, -290], [200, 310], [0, 190], [-200, 310], [-200, -290]]), { col: OR, w: 16, smooth: false }));
+    Wr(wt('L06', 'wiring') - .4, 'before the wiring', 540, 1220, { size: 88, cps: 30, align: 'center' });
+  });
+  endCardLogo(END);
+}
+
+window.ready = boot(build);
+</script></body></html>
