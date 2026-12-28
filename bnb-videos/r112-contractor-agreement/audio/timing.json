@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.78,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.603,
+   "vo": "A handshake isn't an agreement. Put these in writing."
+  },
+  {
+   "id": 2,
+   "start": 3.953,
+   "end": 7.957,
+   "vo": "The scope of work, with the drawings and the material list attached."
+  },
+  {
+   "id": 3,
+   "start": 8.357,
+   "end": 11.821,
+   "vo": "The payment stages, and what must be done before each one."
+  },
+  {
+   "id": 4,
+   "start": 12.271,
+   "end": 17.096,
+   "vo": "How extra work is priced, how long the job takes, and who fixes defects."
+  },
+  {
+   "id": 5,
+   "start": 17.396,
+   "end": 20.046,
+   "vo": "Have an advocate look it over before you sign."
+  },
+  {
+   "id": 6,
+   "start": 20.546,
+   "end": 22.982,
+   "vo": "Save this before you sign with a contractor."
+  }
+ ]
+}
