@@ -1,0 +1,284 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R86 · "Staircase headroom: mind your head" (series: Plot to Plan). No heights, riser or tread sizes are shown
+// BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
+// one orange (#EF4B06) idea per scene, ONE slam (s1, on "head").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+function outTag(s,x,y,p,withCheck=false,size=26){ if(p<=0) return; const tw=monoW(s,size,600), w=tw+(withCheck?84:44), h=58; ctx.save(); ctx.globalAlpha*=clamp(p*1.8);
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k); ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,5); ctx.fill();
+  ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+  if(withCheck){ ctx.save(); ctx.globalAlpha*=clamp(p*1.8); check(x-w/2+30,y,28,C.point,5,eo(prog(p,0.2,0.8))); ctx.restore(); }
+  mono(s,withCheck? x-w/2+58 : x,y+size*0.36,size,C.chalk,withCheck?'left':'center',clamp(p*1.8),600); }
+function callout(x,y,lx,ly,label,p=1,color=C.chalk,dir=1){
+  if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  ctx.fillStyle=C.ground; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+  const tw=monoW(label,24,600), sh=dir*(tw+10);
+  line([[x,y],[lx,ly],[lx+sh,ly]],color,2,eo(p));
+  mono(label, dir>0? lx : lx+sh, ly-12, 24, color, 'left', eo(prog(p,0.4,1)), 600);
+  ctx.restore();
+}
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+function figcap(s,t,t0,y=1262){ const p=eo(prog(t,t0,t0+0.4)); if(p<=0) return; txt(s,72,y,`400 30px ${SANS}`,C.chalk2,'left',0,p); }
+
+
+// ---------- section / plan kit (local) ----------
+const G=(a,f)=>{ if(a<=0) return; ctx.save(); ctx.globalAlpha*=clamp(a); f(); ctx.restore(); };   // group with alpha
+const at=(t,w,d=0.35,lead=0.1)=>prog(t,w-lead,w-lead+d);                                            // cue progress
+function poly(pts,fill,stroke,lw=3,dash=null,close=true){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); if(close) ctx.closePath(); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function box(x,y,w,h,fill,stroke,lw=3,dash=null){ poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw,dash); }
+function masonry(x,y,w,h,course=26){ box(x,y,w,h,C.ground2,null); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); const o=k%2? w*0.36 : w*0.68; ctx.moveTo(x+o,yy); ctx.lineTo(x+o,yy+course); } ctx.stroke(); ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function concrete(x,y,w,h,seed=5){ box(x,y,w,h,'#5c6c80',null); const r=rng(seed); ctx.save(); ctx.fillStyle='rgba(238,243,250,0.42)'; const n=w*h/520; for(let i=0;i<n;i++){ const a=x+6+r()*(w-12), b=y+5+r()*(h-10), s=1.5+r()*3; ctx.beginPath(); ctx.moveTo(a,b-s); ctx.lineTo(a+s,b+s); ctx.lineTo(a-s,b+s); ctx.fill(); } ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function earth(x,y,w,h,seed=9,dens=1,base='rgba(143,179,218,0.13)'){ box(x,y,w,h,base,null); const r=rng(seed); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); const n=w*h/900*dens; for(let i=0;i<n;i++){ const a=x+r()*w, b=y+r()*h, k=r(); ctx.strokeStyle=ctx.fillStyle='rgba(238,243,250,0.30)'; ctx.lineWidth=2; if(k<.6){ ctx.beginPath(); ctx.arc(a,b,1.6+r()*1.4,0,7); ctx.fill(); } else if(k<.85){ ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(a+9,b-7); ctx.stroke(); } else { ctx.beginPath(); ctx.ellipse(a,b,6,4,0.4,0,7); ctx.stroke(); } } ctx.restore(); }
+function groundLine(x0,x1,y){ line([[x0,y],[x1,y]],C.chalk,5); }
+function breakMark(x,y,w){ poly([[x-14,y],[x+w*.36,y],[x+w*.46,y-14],[x+w*.56,y+14],[x+w*.66,y],[x+w+14,y]],null,C.chalk,3,null,false); }
+function sheet(x,y,w,h,title,a=1,fold=44){ G(a,()=>{ poly([[x,y],[x+w-fold,y],[x+w,y+fold],[x+w,y+h],[x,y+h]],'#12304f',C.chalk,4); poly([[x+w-fold,y],[x+w-fold,y+fold],[x+w,y+fold]],C.ground2,C.chalk,3); if(title) mono(title,x+26,y+44,22,C.chalk,'left',1,600); }); }
+function qmark(x,y,size,color,a=1){ txt('?',x,y,`italic 600 ${size}px ${SERIF}`,color,'center',0,a); }
+// label on a textured ground: navy halo behind the letters
+function lab(s,x,y,size=22,color=C.chalk,a=1){ G(a,()=>{ ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; ctx.textAlign='center'; ctx.lineJoin='round'; ctx.strokeStyle='#163655'; ctx.lineWidth=12; ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); }); }
+function bookmark(t,x,y,a0){ const ts=W('L06','save'), p=eo(prog(t,ts-0.1,ts+0.35)); if(p<=0) return; G(p,()=>{ ctx.translate(x,y); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); poly([[-66,-100],[66,-100],[66,100],[0,54],[-66,100]],C.point,null); }); }
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L06').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, T.total];
+// ---------- shared drawings ----------
+const BOT5=1346;
+function dot(x,y,r,fill,stroke=C.ground,lw=4){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } ctx.restore(); }
+function earthPoly(pts,seed,dens=1,base='rgba(143,179,218,0.16)'){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.clip(); const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); const x=Math.min(...xs), y=Math.min(...ys); earth(x,y,Math.max(...xs)-x,Math.max(...ys)-y,seed,dens,base); ctx.restore(); }
+function helmet(x,y,s,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.scale(s,s); ctx.fillStyle='#c9d3de'; ctx.strokeStyle=C.chalk; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-62,0); ctx.bezierCurveTo(-62,-84,62,-84,62,0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-76,-4,166,15,7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle=C.ground; ctx.lineWidth=5; for(const k of [-20,0,20]){ ctx.beginPath(); ctx.moveTo(k,-61+Math.abs(k)*.22); ctx.lineTo(k*1.5,-14); ctx.stroke(); } }); }
+function dbl(x0,y0,x1,y1,color=C.chalk,w=4,p=1){ if(p<=0) return; const mx=(x0+x1)/2,my=(y0+y1)/2; arrow(mx,my,x0,y0,color,w,p); arrow(mx,my,x1,y1,color,w,p); }
+function squig(x,y,w,p=1,color=C.chalk){ const pts=[]; for(let k=0;k<=26;k++){ const u=k/26; pts.push([x+u*w,y+Math.sin(u*21)*6*(.6+.4*Math.sin(u*9+1))]); } line(pts,color,4,p); }
+function sunDisc(x,y,r,a=1,hot=0,rot=0){ G(a,()=>{ const col=hot>0?C.point:C.chalk; dot(x,y,r,hot>0?C.point:C.ground2,col,5); for(let k=0;k<12;k++){ const an=k*Math.PI/6+rot; line([[x+Math.cos(an)*r*1.32,y+Math.sin(an)*r*1.32],[x+Math.cos(an)*r*1.72,y+Math.sin(an)*r*1.72]],col,6); } }); }
+// notes sheet: rows light up one by one. rows = [label, cue time, drawIcon]
+function notes(x,y,w,h,title,rows,t,a){ G(a,()=>{ sheet(x,y,w,h,title,1); txt('Sample',x+26,y+78,`400 24px ${SANS}`,C.chalk2); const y0=y+112, rh=(h-126)/rows.length; rows.forEach(([n,w0,ic],i)=>{ const k=eo(at(t,w0)); const yy=y0+i*rh; line([[x+22,yy],[x+w-22,yy]],C.chalk4,2); G(lerp(.5,1,k),()=>{ if(ic) ic(x+62,yy+rh/2); mono(n,x+(ic?112:30),yy+rh/2+2,22,C.chalk,'left',1,600); squig(x+(ic?112:30),yy+rh/2+26,w-(ic?212:130),lerp(.0,1,k),C.chalk2); }); if(k>0) check(x+w-52,yy+rh/2,38,C.point,7,k); }); }); }
+function saveCard(t,l1,l2,back,note){ headline([[l1+' |',false],[l2,true]],t,B[5]+0.1,100,106,470); const a=eo(prog(t,B[5],B[5]+0.3)); G(a*.5,()=>back(t)); bookmark(t,540,962); G(a,()=>txt(note,540,1322,`400 28px ${SANS}`,C.chalk2,'center')); }
+// ---------- R86 drawings ----------
+const TOPIC='STAIR HEADROOM';
+window.BRK={L02:[6],L03:[7],L04:[6],L05:[5]};
+const SLAM = W('L01','head')+0.04;
+// one stair section, own units: floor F, 16 treads + last riser up to the upper floor
+const X0=150,TR=44,RI=30.9,NT=16,F=1310,UP=F-17*RI,SB=UP+27,BB=SB+58,HD=298;
+const stepY=i=>F-(i+1)*RI, stepX=i=>X0+i*TR;
+// bx = left face of the edge beam; the slab runs from the left up to the beam's right face
+function ceilY(x,bx,bw=58){ return x<bx?SB:(x<=bx+bw?BB:null); }
+function section(o){ const {bx=360,bw=58,hot=0,hotSlab=0,labels=true}=o;
+  // lower floor and ground
+  hatch(60,F,960,36,'rgba(238,243,250,0.30)',14); line([[60,F],[1020,F]],C.chalk,5);
+  // wall under the landing
+  masonry(858,SB,34,F-SB,24);
+  // stair flight with its waist slab
+  const p=[[X0,F]]; for(let i=0;i<NT;i++){ p.push([stepX(i),stepY(i)],[stepX(i+1),stepY(i)]); } p.push([stepX(NT),UP],[stepX(NT)+20,UP],[stepX(NT)+20,SB+8],[stepX(NT)-6,SB+8],[X0+74,F]); poly(p,'#5c6c80',C.chalk,4);
+  // upper floor: slab on the right, slab + edge beam on the left
+  box(854,UP,166,27,'#5c6c80',C.chalk,4); box(60,UP,bx+bw-60,27,hotSlab>0?`rgba(239,75,6,${.7*hotSlab})`:'#5c6c80',C.chalk,4); box(bx,UP,bw,BB-UP,'#5c6c80',C.chalk,4); hatch(bx,UP,bw,BB-UP,'rgba(238,243,250,0.35)',12);
+  if(hot>0) G(hot,()=>box(bx,UP,bw,BB-UP,'rgba(239,75,6,0.85)',C.chalk,4));
+  // upper room guard, cut off by a break line
+  for(let x=80;x<bx+bw;x+=48) line([[x,UP],[x,702]],C.chalk3,3); breakMark(74,702,bx+bw-88);
+}
+function shoe(x,y,s=1,col='#c9d3de'){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.beginPath(); ctx.moveTo(-26,0); ctx.lineTo(-26,-34); ctx.quadraticCurveTo(-10,-40,0,-30); ctx.quadraticCurveTo(12,-14,32,-12); ctx.quadraticCurveTo(40,-8,38,0); ctx.closePath(); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle=C.chalk; ctx.lineWidth=3; ctx.stroke(); ctx.restore(); }
+// the climber is only a helmet, a dashed height line and a shoe
+function climber(u,hot=0){ const x=X0+u*TR, i=Math.floor(u), y=F-(i+eio(clamp((u-i)/.45)))*RI-RI*(u<0?0:1)+(u<0?0:0); const yy=u<0?F:Math.max(y,F-(i+1)*RI); line([[x,yy-44],[x,yy-HD+44]],hot>0?C.point:C.chalk,5,1,[14,11]); shoe(x-4,yy,.9); helmet(x-2,yy-HD+42,.56); return [x,yy]; }
+
+// s1 — HOOK. Section: someone climbs their own stair and meets the beam. Helmet touches the beam's face on "head".
+S('s1',B[0],B[1],t=>{
+  kicker('Before you climb it',t,-0.4);
+  headline([['Check the |',false],['headroom.',true]],t,-0.7,116,110,476,'600');
+  const sp=eo(prog(t,SLAM-0.05,SLAM+0.1));
+  section({hot:sp});
+  const u=lerp(-1.4,4.0,eo(prog(t,-0.25,SLAM))); climber(u,sp);
+  if(sp>0) G(sp,()=>{ for(const an of [-2.7,-2.2,-1.7]) line([[356+Math.cos(an)*34,862+Math.sin(an)*20],[356+Math.cos(an)*74,862+Math.sin(an)*52]],C.point,8); });
+  tagBox('TOO LOW',566,868,C.point,C.chalk,32,prog(t,SLAM-0.02,SLAM+0.18)); if(sp>0) arrow(478,868,430,868,C.point,7,sp);
+});
+// s2 — L02. The plan fits; the section of the same stair is too tight under the beam.
+S('s2',B[1],B[2],t=>{
+  kicker('Same stair, two drawings',t,B[1]+0.1);
+  headline([['It fits the plan. |',false],['Still too low.',true]],t,B[1]+0.12,96,96);
+  const a=eo(prog(t,B[1],B[1]+0.3)), tf=W('L02','fit'), tc=W('L02','close'), tb=W('L02','beam'), ts=W('L02','slab');
+  G(a,()=>{ sheet(60,664,300,520,'PLAN',1); txt('Sample',86,742,`400 24px ${SANS}`,C.chalk2);
+    box(100,790,220,340,C.ground2,C.chalk,5); box(170,806,80,300,null,C.chalk,3); for(let i=1;i<12;i++) line([[170,806+i*25],[250,806+i*25]],C.chalk,2.5); arrow(210,1090,210,822,C.chalk,3,1); });
+  outTag('FITS',210,1236,at(t,tf),true,26);
+  const s=eo(at(t,W('L02','still'))), hc=eo(at(t,tc)), k=.64;
+  G(a*lerp(.45,1,s),()=>{ sheet(384,664,640,520,'SECTION',1); txt('Sample',590,708,`400 24px ${SANS}`,C.chalk2);
+    ctx.save(); ctx.translate(384,1140-F*k); ctx.scale(k,k); ctx.beginPath(); ctx.rect(38,690,944,700); ctx.clip(); section({hot:0});
+    const x=stepX(5)+TR*.5+8; if(hc>0){ box(stepX(4)+8,BB+4,100,stepY(5)-BB+22,`rgba(239,75,6,${.30*hc})`,null); dbl(x,BB+6,x,stepY(5)-4,C.point,9,hc); } ctx.restore();
+  });
+  outTag('BEAM',774,776,at(t,tb),false,24); if(at(t,tb)>0) arrow(714,790,660,816,C.chalk,4,eo(at(t,tb)));
+  outTag('SLAB',500,930,at(t,ts),false,24); if(at(t,ts)>0) arrow(500,898,500,836,C.chalk,4,eo(at(t,ts)));
+  tagBox('TOO CLOSE',704,1236,C.point,C.chalk,30,at(t,tc));
+});
+// s3 — L03. A height check on every tread, bottom to top. The ones under the beam turn orange.
+S('s3',B[2],B[3],t=>{
+  kicker('Walk up the drawing',t,B[2]+0.1);
+  headline([['Check above |',false],['every step.',true]],t,B[2]+0.12,96,96);
+  const a=eo(prog(t,B[2],B[2]+0.3)), t0=W('L03','clear'), t1=W('L03','step')+0.3, tn=W('L03','bottom');
+  G(a,()=>{ section({});
+    for(let i=0;i<NT;i++){ const x=stepX(i)+TR/2, c=ceilY(x,360), p=eo(prog(t,t0+i*(t1-t0)/NT,t0+i*(t1-t0)/NT+.25)), top=c||(716), low=c&&(stepY(i)-c)<HD;
+      line([[x,stepY(i)-4],[x,top+5]],C.chalk4,2); if(p>0){ if(c) dbl(x,stepY(i)-5,x,top+6,low?C.point:C.chalk,low?7:4,p); else arrow(x,stepY(i)-5,x,lerp(stepY(i),top,1),C.chalk2,4,p); } } });
+  const n=at(t,W('L03','not')); outTag('NOT JUST HERE',620,1258,n,false,26); if(n>0) arrow(478,1258,312,1258,C.chalk,5,eo(n));
+});
+// s4 — L04. Closer: treads you can stand on, and a rail to hold.
+S('s4',B[3],B[4],t=>{
+  kicker('Then feel the climb',t,B[3]+0.1);
+  headline([['Easy steps. |',false],['A rail to hold.',true]],t,B[3]+0.12,96,96);
+  const a=eo(prog(t,B[3],B[3]+0.3)), tc=W('L04','comfortable'), tr=W('L04','rail'), ts=W('L04','steps');
+  const x0=80,g=88,r=60,n=6,fl=1330,sy=i=>fl-(i+1)*r, H=284, lx=x0+n*g;
+  G(a,()=>{ hatch(60,fl,960,16,'rgba(238,243,250,0.30)',14); line([[60,fl],[1020,fl]],C.chalk,5);
+    const p=[[x0,fl]]; for(let i=0;i<n;i++) p.push([x0+i*g,sy(i)],[x0+(i+1)*g,sy(i)]); p.push([lx,sy(n)],[1020,sy(n)],[1020,sy(n)+44],[lx+30,sy(n)+44],[x0+150,fl]); poly(p,'#5c6c80',C.chalk,4);
+    // walker's shoes go up tread by tread
+    const m=eo(prog(t,ts-0.1,tc+0.6)); for(let i=0;i<n;i++){ const k=prog(m,i/n,(i+1)/n); if(k>0){ G(k,()=>{ shoe(x0+i*g+40,sy(i)-2,.9); }); } } });
+  const pr=eo(prog(t,tr-0.25,tr+0.45)), gh=1-pr;
+  G(a*lerp(.35,1,pr),()=>{ for(let i=0;i<n;i++) line([[x0+i*g+12,sy(i)],[x0+i*g+12,sy(i)-H+ -12*r/g+r*0]],C.chalk,5); for(let x=lx+24;x<1020;x+=88) line([[x,sy(n)],[x,sy(n)-H+8]],C.chalk,5); });
+  const rail=[[x0-6,sy(0)-H+8],[lx,sy(n)-H+8],[1020,sy(n)-H+8]]; G(a*.45,()=>line(rail,C.chalk,10)); if(pr>0) line(rail,C.point,18,pr);
+  outTag('EASY TO CLIMB',836,1130,at(t,tc),true,26); outTag('RAIL TO HOLD',836,1212,at(t,W('L04','hold')-.1),true,26);
+});
+// s5 — L05. Architect's two drawings: the plan alone cannot show the height, the section can.
+S('s5',B[4],B[5],t=>{
+  kicker('What to ask for',t,B[4]+0.1);
+  headline([['Show the stair |',false],['in section.',true]],t,B[4]+0.12,96,96);
+  const a=eo(prog(t,B[4],B[4]+0.3)), ts=W('L05','section'), tp=W('L05','plan'), s=eo(at(t,ts,.4,.2)), q=eo(at(t,tp)), k=.735;
+  G(a*lerp(.72,1,s),()=>{ sheet(60,650,716,600,'SECTION',1); txt('Sample, for illustration',246,695,`400 24px ${SANS}`,C.chalk2);
+    ctx.save(); ctx.translate(60-60*k+6,1214-F*k); ctx.scale(k,k); ctx.beginPath(); ctx.rect(60,698,958,690); ctx.clip(); section({bx:132});
+    const m=eio(prog(t,ts-0.1,ts+0.6)); line([[X0+10,stepY(0)-HD-8],[530,722]],C.point,10,m,[22,14]); for(const i of [1,4,7]){ const x=stepX(i)+22; dbl(x,stepY(i)-6,x,stepY(i)-HD+4,C.chalk,5,eo(prog(m,i/9,i/9+.3))); } ctx.restore(); });
+  if(s>0) G(s,()=>poly([[52,642],[736,642],[784,690],[784,1258],[52,1258]],null,C.point,7));
+  outTag('CLEAR HEIGHT SHOWS',418,1306,at(t,ts+.3),true,24);
+  G(a*lerp(.6,1,q),()=>{ sheet(800,650,220,440,'PLAN',1,34); txt('Sample',826,728,`400 24px ${SANS}`,C.chalk2); box(836,752,148,300,C.ground2,C.chalk,4); box(878,766,64,270,null,C.chalk,3); for(let i=1;i<12;i++) line([[878,766+i*22.5],[942,766+i*22.5]],C.chalk,2); arrow(910,1020,910,784,C.chalk,3,1); });
+  G(q,()=>{ mono('NO HEIGHT',910,1136,24,C.chalk,'center',1,600); mono('IN HERE',910,1170,24,C.chalk,'center',1,600); });
+});
+// s6 — save card
+S('s6',B[5],B[6],t=>saveCard(t,'Save this before the','staircase is final.',()=>{ ctx.save(); ctx.translate(78,130); ctx.scale(.86,.86); section({bx:132}); ctx.restore(); },'Education only. Check with your architect.'));
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono('PLOT TO PLAN',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('PLOT TO PLAN',22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>
