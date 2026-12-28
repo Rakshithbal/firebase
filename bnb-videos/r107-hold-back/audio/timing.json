@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.69,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.937,
+   "vo": "Don't release the last payment before the small faults are fixed."
+  },
+  {
+   "id": 2,
+   "start": 4.287,
+   "end": 8.69,
+   "vo": "Many owners agree to hold back a small part until snags are cleared."
+  },
+  {
+   "id": 3,
+   "start": 9.09,
+   "end": 13.361,
+   "vo": "Write it into the agreement at the start, so it isn't a surprise later."
+  },
+  {
+   "id": 4,
+   "start": 13.811,
+   "end": 17.012,
+   "vo": "List what counts as a snag, and the time to fix it."
+  },
+  {
+   "id": 5,
+   "start": 17.312,
+   "end": 20.269,
+   "vo": "Agree the details with your contractor, in writing."
+  },
+  {
+   "id": 6,
+   "start": 20.769,
+   "end": 22.89,
+   "vo": "Save this before you sign the agreement."
+  }
+ ]
+}
