@@ -1,0 +1,41 @@
+{
+ "total_duration": 24.94,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.61,
+   "vo": "Your house is almost ready. Is the power connection?"
+  },
+  {
+   "id": 2,
+   "start": 3.96,
+   "end": 7.312,
+   "vo": "Connections can take time, and need several papers."
+  },
+  {
+   "id": 3,
+   "start": 7.712,
+   "end": 12.156,
+   "vo": "Ask your local electricity office what's needed, well before you move in."
+  },
+  {
+   "id": 4,
+   "start": 12.606,
+   "end": 16.336,
+   "vo": "Keep copies of your property papers and approved plan ready."
+  },
+  {
+   "id": 5,
+   "start": 16.636,
+   "end": 19.551,
+   "vo": "Your electrician can tell you which stage to apply at."
+  },
+  {
+   "id": 6,
+   "start": 20.051,
+   "end": 22.142,
+   "vo": "Save this before your house is ready."
+  }
+ ]
+}
