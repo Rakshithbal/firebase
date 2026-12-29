@@ -1,0 +1,1 @@
+STYLE EXPERIMENT: this reel is not in the Blueprint look. It is an overhead flat-lay of tiles and plain boxes in soft daylight, so the small shade difference can be seen. Header, captions, BNB navy and orange, one slam and the navy end card are kept. The boxes carry no brand names; the label is marked Sample and shows no numbers.
