@@ -1,0 +1,2 @@
+- The mould is drawn cut open along its length so the inside can be seen. On site the shuttering is closed on all sides.
+- Panel 3 exaggerates both faults (gaps, sunken stones) so they read on a phone. No vibration time or spacing is stated.
