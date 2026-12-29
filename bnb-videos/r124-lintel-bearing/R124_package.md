@@ -9,7 +9,7 @@
 | On-screen hook | CHECK BOTH ENDS. |
 | Duration | 26.82 s (voice 0.40 to 24.02 s, then the BNB logo end card) |
 | Voice | Kokoro **am_michael**, speed 1.0; word times in `timing_michael.json` are **estimated by word length**, not forced-aligned |
-| Master | `out/R124_lintel_bearing_michael.mp4` (11.3 MB): -13.9 LUFS integrated, peak -1.8 dBFS (ebur128 on the MP4) |
+| Master | `out/R124_lintel_bearing_michael.mp4` (11.3 MB): -14.1 LUFS integrated, peak -2.1 dBFS (ebur128 on the MP4) |
 | Status | **Blocked until the reviewer (engineer) ticks Section 3.** |
 
 ## 1. Script (`lines.json`, verbatim from `scripts/BNB_Reels_R121-R180_scripts.md`)
