@@ -1,0 +1,41 @@
+{
+ "total_duration": 23.02,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.059,
+   "vo": "The truck has arrived. Don't sign the slip yet."
+  },
+  {
+   "id": 2,
+   "start": 3.409,
+   "end": 6.394,
+   "vo": "First read it. It says what was sent, and how much."
+  },
+  {
+   "id": 3,
+   "start": 6.794,
+   "end": 9.585,
+   "vo": "Then count or measure what's really in the truck."
+  },
+  {
+   "id": 4,
+   "start": 10.035,
+   "end": 14.182,
+   "vo": "If something is short or broken, write it on the slip before you sign."
+  },
+  {
+   "id": 5,
+   "start": 14.482,
+   "end": 17.891,
+   "vo": "Take a photo of the slip, and match it with the bill later."
+  },
+  {
+   "id": 6,
+   "start": 18.391,
+   "end": 20.22,
+   "vo": "Save this for your next delivery."
+  }
+ ]
+}
