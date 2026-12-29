@@ -1,0 +1,4 @@
+- Drawings: street plan (hook), side elevation of the truck over a slab section, right-and-wrong front views, site-mix elevations with measuring boxes, slab, road and team close-ups.
+- Both options are shown fairly, as in the script: each gets a tick in the hook. The clock has no figures; no waiting time is stated.
+- The measuring boxes show the idea of a fixed level. The actual proportions are for the engineer to give, so no ratio is shown.
+- Word timings are estimated from word length, not force-aligned.
