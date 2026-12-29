@@ -155,6 +155,7 @@ function helmet(x,y,s,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.scale(s,s); ctx.fi
 function wc(x,y,s,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.scale(s,s); ctx.fillStyle=LSH; ctx.strokeStyle=C.chalk; ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(-70,-132,34,74,6); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-40,-56); ctx.lineTo(52,-56); ctx.bezierCurveTo(52,-20,24,-14,16,0); ctx.lineTo(-34,0); ctx.closePath(); ctx.fill(); ctx.stroke(); }); }
 function shower(x,y,s,a=1){ G(a,()=>{ line([[x,y+170*s],[x,y],[x+52*s,y]],C.chalk,8*s+2); poly([[x+36*s,y],[x+68*s,y],[x+82*s,y+20*s],[x+22*s,y+20*s]],LSH,C.chalk,3); }); }
 function tap(x,y,s,a=1){ G(a,()=>{ line([[x,y],[x+44*s,y],[x+44*s,y+20*s]],C.chalk,13*s); line([[x+20*s,y],[x+20*s,y-16*s]],C.chalk,8*s); line([[x+6*s,y-18*s],[x+34*s,y-18*s]],C.chalk,9*s); }); }
+function bArrow(x0,y0,x1,y1,col,w=12,p=1){ if(p<=0) return; const L=Math.hypot(x1-x0,y1-y0)*clamp(p), an=Math.atan2(y1-y0,x1-x0), h=Math.min(w*2.6,L*.7); ctx.save(); ctx.translate(x0,y0); ctx.rotate(an); ctx.fillStyle=col; ctx.fillRect(0,-w/2,Math.max(0,L-h+1),w); ctx.beginPath(); ctx.moveTo(L-h,-w*1.35); ctx.lineTo(L,0); ctx.lineTo(L-h,w*1.35); ctx.closePath(); ctx.fill(); ctx.restore(); }
 // ---------- R137 drawings ----------
 const TOPIC='BATHROOM TEST';
 const SLAM = W('L01',"test",0)+0.04;
@@ -185,7 +186,7 @@ S('s2',B[1],B[2],t=>{
 S('s3',B[2],B[3],t=>{
   kicker('Go to the room below',t,B[2]+.1); headline([['Look up for |',false],['a damp patch.',true]],t,B[2]+.12,96,96);
   const a=eo(prog(t,B[2],B[2]+.3)), b=eo(at(t,W('L03','below'))), u=prog(t,W('L03','up')-.1,W('L03','up')+.4), d=prog(t,W('L03','damp')-.35,W('L03','patch')+.3);
-  G(a,()=>{ masonry(96,672,50,646); masonry(934,672,50,646); box(146,672,788,240,'rgba(143,179,218,0.10)',null); wc(300,884,.95); shower(850,700,1.0);
+  G(a,()=>{ masonry(96,672,50,646); masonry(934,672,50,646); box(146,672,788,240,'rgba(143,179,218,0.10)',null); /* before tiling: bare coated walls, only capped pipe stubs */ box(146,786,14,126,'#4d8792',null); box(920,786,14,126,'#4d8792',null); for(const [x,y,d] of [[146,752,1],[934,722,-1],[934,768,-1]]){ box(d>0?x:x-34,y-9,34,18,STEEL,C.chalk,3); box(d>0?x+34:x-46,y-14,12,28,LSH,C.chalk,3); } mono('CAPPED PIPES',228,759,17,C.chalk2,'left',1,600);
     box(146,884,788,14,'#578a9a',C.chalk2,2); water(146,858,788,26,t); concrete(96,898,888,62,5); rebarLine(112,968,944,5); bars(130,950,930,13,5);
     poly([[614,850],[686,850],[676,884],[624,884]],C.chalk,C.ground,3); lab('WATER STANDING',500,826,22); lab('BATHROOM',500,742,24);
     G(lerp(.55,1,b),()=>{ box(146,960,788,340,'rgba(143,179,218,0.06)',null); groundLine(60,1020,1306); box(200,1200,250,64,null,C.chalk2,4); box(200,1160,28,104,null,C.chalk2,4); line([[214,1264],[214,1304]],C.chalk2,5); line([[436,1264],[436,1304]],C.chalk2,5); poly([[232,1200],[232,1180],[300,1180],[300,1200]],null,C.chalk2,3); lab('ROOM BELOW',330,1130,24); });
