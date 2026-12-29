@@ -13,9 +13,9 @@ mkdir -p out frames
 # 1) audio (narration.wav is already placed from t=0)
 $FF -y -loglevel error -i audio_michael/narration.wav -af "apad" -t "$TOTAL" -ar 48000 -ac 1 -c:a pcm_s24le audio_michael/narration_tl.wav
 $PY audio/make_audio.py
-J=$($FF -hide_banner -i audio_michael/final_mix.wav -af loudnorm=I=-14:TP=-1.8:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+J=$($FF -hide_banner -i audio_michael/final_mix.wav -af loudnorm=I=-14.1:TP=-2.1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 g(){ echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
-$FF -y -loglevel error -i audio_michael/final_mix.wav -af "loudnorm=I=-14:TP=-1.8:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=48000" \
+$FF -y -loglevel error -i audio_michael/final_mix.wav -af "loudnorm=I=-14.1:TP=-2.1:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=48000" \
   -ar 48000 -c:a pcm_s24le audio_michael/final_mix_ln.wav
 
 # 2) frames
@@ -35,7 +35,7 @@ $FP -v error -show_entries format=duration:stream=codec_name,width,height,r_fram
 $FF -hide_banner -nostats -i $OUT -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:"
 # contact sheet: 16 frames across the film
 CT=$(mktemp -d); i=0
-for t in 0.50 2.49 4.37 5.57 6.83 7.98 9.70 11.52 12.67 14.00 15.28 16.43 17.72 19.16 21.83 24.08; do
+for t in 0.50 2.34 4.37 5.57 6.83 7.98 9.70 11.52 12.67 14.00 15.28 16.43 17.72 19.16 21.83 24.08; do
   $FF -y -loglevel error -ss "$t" -i $OUT -frames:v 1 -vf "scale=360:-1" "$CT/c$(printf %02d $i).png"; i=$((i+1)); done
 $FF -y -loglevel error -framerate 1 -i "$CT/c%02d.png" -vf "tile=4x4:padding=8:color=0x06162a" -frames:v 1 out/R127_contact.png; rm -r "$CT"
 DUR=$($FP -v error -show_entries format=duration -of csv=p=0 $OUT)
