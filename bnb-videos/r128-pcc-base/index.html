@@ -166,7 +166,7 @@ S('s2',B[1],B[2],t=>{ const a=H2(t,1,'Two slabs, cut open','No steel','in this o
   const slab=(y,h,seed,bars,al,hot)=>G(a*al,()=>{ const x=90,w=760,dx=130,dy=-80; poly([[x,y],[x+dx,y+dy],[x+w+dx,y+dy],[x+w,y]],hot?C.point:TOPC,C.chalk,4); poly([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#4a5c72',C.chalk,4); conc(x,y,w,h,seed,true,1.15,.7);
       if(bars){ for(const yy of [y+h-34]){ bar(x+20,yy,x+w-20,yy,20); for(let i=0;i<8;i++) disc(x+60+i*92,yy-22,12,STEEL,C.ink,3); } for(let i=0;i<4;i++) line([[x+w+18+i*30,y+h-36-i*18],[x+w+18+i*30,y+h-36-i*18]],STEEL,12); } });
   slab(790,130,11,false,1,p>0); slab(1090,190,12,true,lerp(.45,1,n),false);
-  if(p>0) G(p,()=>lab('P-C-C',470,872,44)); if(n>0){ outTag('PLAIN: NO STEEL',470,970,n,true,28); }
+  if(p>0) G(p,()=>lab('PCC',470,872,44)); if(n>0){ outTag('PLAIN: NO STEEL',470,970,n,true,28); }
   G(a*lerp(.45,1,n),()=>lab('MAIN CONCRETE, WITH STEEL',470,1326,24));
 });
 // s3: steel on mud, steel on the clean base
@@ -175,7 +175,7 @@ S('s3',B[2],B[3],t=>{ const a=H2(t,2,'Where does the steel sit?','Not in','the m
   [[60,0],[560,1]].forEach(([x,ok])=>{ const w=460, gy=1130; G(a*(ok?lerp(.45,1,Math.max(c,0)):lerp(.6,1,Math.max(s,m))),()=>{ clipBox(x,650,w,680,()=>{ earth(x,gy,w,200,51+ok,1.4,'rgba(143,179,218,0.24)');
         if(ok){ conc(x+30,gy-56,w-60,56,61); box(x+30,gy-58,w-60,60,null,C.point,8); for(const u of [.3,.7]) box(x+w*u-20,gy-86,40,28,'#c9d3de',C.chalk,3); mat(x+80,gy-98,w-160); }
         else { const wob=i=>Math.sin(i*1.7)*10; mat(x+60,gy+20,w-120); poly([[x,gy],...[...Array(13)].map((_,i)=>[x+i*w/12,gy-14+wob(i)+(i%3===1?-14:0)]),[x+w,gy],[x+w,gy+74],...[...Array(13)].map((_,i)=>[x+w-i*w/12,gy+66+wob(i+3)])],'rgba(58,87,121,0.88)',C.chalk2,3); const r=rng(8); for(let i=0;i<15;i++) disc(x+20+r()*(w-40),gy+4+r()*52,4+r()*8,'#24476b',C.chalk3,2); for(const [u,v] of [[.36,60],[.64,96],[.36,130],[.64,44]]) disc(x+60+(w-120)*u,gy-v,10,'#3a5779',C.chalk2,2); } });
-      box(x,650,w,680,null,C.chalk3,3); lab(ok?'ON THE CLEAN BASE':'ON BARE SOIL',x+w/2,698,24); badge(!!ok,x+w-56,1280,ok?c:m,34); if(ok) lab('P-C-C',x+w/2,1108,24); else lab('MUD',x+150,1280,26); }); });
+      box(x,650,w,680,null,C.chalk3,3); lab(ok?'ON THE CLEAN BASE':'ON BARE SOIL',x+w/2,698,24); badge(!!ok,x+w-56,1280,ok?c:m,34); if(ok) lab('PCC',x+w/2,1108,24); else lab('MUD',x+150,1280,26); }); });
 });
 // s4: plan: chalk lines snapped on the pale base, footing and column marked
 S('s4',B[3],B[4],t=>{ const a=H2(t,3,'Seen from above','Easier to','mark on.'); const e=eio(prog(t,W('L04','easier')-.1,W('L04','mark')+.2)), f=eio(prog(t,W('L04','exactly')-.15,W('L04','footing')+.1)), d=cue(t,'L04','goes');
@@ -185,13 +185,13 @@ S('s4',B[3],B[4],t=>{ const a=H2(t,3,'Seen from above','Easier to','mark on.'); 
     if(f>0){ G(f,()=>box(330,800,420,390,OR+'0.16)',null)); line([[330,800],[750,800],[750,1190],[330,1190],[330,800]],C.point,12,f); }
     if(d>0||f>.9) G(Math.max(d,prog(f,.9,1)),()=>{ box(495,950,90,90,OR+'0.35)',C.point,8); });
     txt('FOOTING GOES HERE',540,870,`600 30px ${MONO}`,'#0b2139','center',2,f); txt('COLUMN',540,1086,`600 24px ${MONO}`,'#0b2139','center',2,f);
-    txt('P-C-C',258,744,`600 28px ${MONO}`,'#0b2139','center',3); lab('SOIL',118,1320,22);
+    txt('PCC',258,744,`600 28px ${MONO}`,'#0b2139','center',3); lab('SOIL',118,1320,22);
     // chalk line reel
     const q=[lerp(190,890,e),800]; if(e<1){ ctx.save(); ctx.fillStyle='#24476b'; ctx.strokeStyle='#0b2139'; ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(q[0]-28,q[1]-22,70,44,14); ctx.fill(); ctx.stroke(); ctx.restore(); } });
 });
 // s5: level on the base, the steel mat waits above
 S('s5',B[4],B[5],t=>{ const a=H2(t,4,'Before the steel goes on','Is it level?','Is it ready?'); const l=cue(t,'L05','level'), r=cue(t,'L05','ready'), b=cue(t,'L05','before'), by=1230;
-  G(a,()=>{ soilPoly([[60,860],[110,860],[160,by],[920,by],[970,860],[1020,860],[1020,1350],[60,1350]],81,1.1,'rgba(143,179,218,0.20)'); line([[60,860],[110,860],[160,by],[920,by],[970,860],[1020,860]],C.chalk,6); conc(200,by-60,680,60,82); lab('P-C-C',300,by-20,24); });
+  G(a,()=>{ soilPoly([[60,860],[110,860],[160,by],[920,by],[970,860],[1020,860],[1020,1350],[60,1350]],81,1.1,'rgba(143,179,218,0.20)'); line([[60,860],[110,860],[160,by],[920,by],[970,860],[1020,860]],C.chalk,6); conc(200,by-60,680,60,82); lab('PCC',300,by-20,24); });
   G(a*lerp(.45,1,l),()=>spirit(540,by-62,480,t,eo(prog(t,W('L05','level')-.4,W('L05','level')+.2)))); if(l>0) box(200,by-66,680,12,C.point,null);
   const y=900; G(a*lerp(.45,1,b),()=>{ for(const x of [330,750]) line([[x,650],[x,y-24]],C.chalk,5); bar(240,y,840,y,20); for(let i=0;i<8;i++) disc(270+i*77,y-22,12,STEEL,C.ink,3); for(let x=300;x<800;x+=120) arrow(x,y+34,x,y+100,C.chalk2,4,1); lab('STEEL WAITS',540,840,26); });
   if(l>0) outTag('LEVEL?',220,712,l,false,30); if(r>0) outTag('READY?',860,712,r,false,30);
@@ -231,7 +231,8 @@ function captions(t){
   const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
   const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
   ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
-  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0; const tw=ws.reduce((s,o)=>s+o.wd+sp,-sp), lim=tw>880? tw/2+70 : 880;   // two lines are balanced
+  const show=s=>s.replace(/\b([A-Z])-([A-Z])-([A-Z])\b/,'$1$2$3');   // hyphens are for the voice only
+  const ws=c.ch.map(w=>({w:show(w.w),s:w.s,wd:ctx.measureText(show(w.w)).width})); const lines=[[]]; let x=0; const tw=ws.reduce((s,o)=>s+o.wd+sp,-sp), lim=tw>880? tw/2+70 : 880;   // two lines are balanced
   for(const o of ws){ if(x>0 && x+o.wd>lim){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
   const y0 = lines.length===1? 1490 : 1462;
   lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
