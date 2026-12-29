@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R178 · Honest Compare. No sizes, prices or rules are shown.
+// BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
+// one orange (#EF4B06) idea per scene, ONE slam (s1, on "where").
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+function outTag(s,x,y,p,withCheck=false,size=26){ if(p<=0) return; const tw=monoW(s,size,600), w=tw+(withCheck?84:44), h=58; ctx.save(); ctx.globalAlpha*=clamp(p*1.8);
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k); ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,5); ctx.fill();
+  ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+  if(withCheck){ ctx.save(); ctx.globalAlpha*=clamp(p*1.8); check(x-w/2+30,y,28,C.point,5,eo(prog(p,0.2,0.8))); ctx.restore(); }
+  mono(s,withCheck? x-w/2+58 : x,y+size*0.36,size,C.chalk,withCheck?'left':'center',clamp(p*1.8),600); }
+function callout(x,y,lx,ly,label,p=1,color=C.chalk,dir=1){
+  if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  ctx.fillStyle=C.ground; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+  const tw=monoW(label,24,600), sh=dir*(tw+10);
+  line([[x,y],[lx,ly],[lx+sh,ly]],color,2,eo(p));
+  mono(label, dir>0? lx : lx+sh, ly-12, 24, color, 'left', eo(prog(p,0.4,1)), 600);
+  ctx.restore();
+}
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+function figcap(s,t,t0,y=1262){ const p=eo(prog(t,t0,t0+0.4)); if(p<=0) return; txt(s,72,y,`400 30px ${SANS}`,C.chalk2,'left',0,p); }
+
+
+// ---------- section / plan kit (local) ----------
+const G=(a,f)=>{ if(a<=0) return; ctx.save(); ctx.globalAlpha*=clamp(a); f(); ctx.restore(); };   // group with alpha
+const at=(t,w,d=0.35,lead=0.1)=>prog(t,w-lead,w-lead+d);                                            // cue progress
+function poly(pts,fill,stroke,lw=3,dash=null,close=true){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); if(close) ctx.closePath(); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function box(x,y,w,h,fill,stroke,lw=3,dash=null){ poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw,dash); }
+function masonry(x,y,w,h,course=26){ box(x,y,w,h,C.ground2,null); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); const o=k%2? w*0.36 : w*0.68; ctx.moveTo(x+o,yy); ctx.lineTo(x+o,yy+course); } ctx.stroke(); ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function concrete(x,y,w,h,seed=5){ box(x,y,w,h,'#5c6c80',null); const r=rng(seed); ctx.save(); ctx.fillStyle='rgba(238,243,250,0.42)'; const n=w*h/520; for(let i=0;i<n;i++){ const a=x+6+r()*(w-12), b=y+5+r()*(h-10), s=1.5+r()*3; ctx.beginPath(); ctx.moveTo(a,b-s); ctx.lineTo(a+s,b+s); ctx.lineTo(a-s,b+s); ctx.fill(); } ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function earth(x,y,w,h,seed=9,dens=1,base='rgba(143,179,218,0.13)'){ box(x,y,w,h,base,null); const r=rng(seed); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); const n=w*h/900*dens; for(let i=0;i<n;i++){ const a=x+r()*w, b=y+r()*h, k=r(); ctx.strokeStyle=ctx.fillStyle='rgba(238,243,250,0.30)'; ctx.lineWidth=2; if(k<.6){ ctx.beginPath(); ctx.arc(a,b,1.6+r()*1.4,0,7); ctx.fill(); } else if(k<.85){ ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(a+9,b-7); ctx.stroke(); } else { ctx.beginPath(); ctx.ellipse(a,b,6,4,0.4,0,7); ctx.stroke(); } } ctx.restore(); }
+function groundLine(x0,x1,y){ line([[x0,y],[x1,y]],C.chalk,5); }
+function breakMark(x,y,w){ poly([[x-14,y],[x+w*.36,y],[x+w*.46,y-14],[x+w*.56,y+14],[x+w*.66,y],[x+w+14,y]],null,C.chalk,3,null,false); }
+function sheet(x,y,w,h,title,a=1,fold=44){ G(a,()=>{ poly([[x,y],[x+w-fold,y],[x+w,y+fold],[x+w,y+h],[x,y+h]],'#12304f',C.chalk,4); poly([[x+w-fold,y],[x+w-fold,y+fold],[x+w,y+fold]],C.ground2,C.chalk,3); if(title) mono(title,x+26,y+44,22,C.chalk,'left',1,600); }); }
+function qmark(x,y,size,color,a=1){ txt('?',x,y,`italic 600 ${size}px ${SERIF}`,color,'center',0,a); }
+// label on a textured ground: navy halo behind the letters
+function lab(s,x,y,size=22,color=C.chalk,a=1){ G(a,()=>{ ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; ctx.textAlign='center'; ctx.lineJoin='round'; ctx.strokeStyle='#163655'; ctx.lineWidth=12; ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); }); }
+function bookmark(t,x,y,a0){ const ts=W('L06','save'), p=eo(prog(t,ts-0.1,ts+0.35)); if(p<=0) return; G(p,()=>{ ctx.translate(x,y); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); poly([[-66,-100],[66,-100],[66,100],[0,54],[-66,100]],C.point,null); }); }
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L06').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, T.total];
+// ---------- shared drawing helpers for this reel ----------
+const WOOD='#a98a66', WOODD='#6e5539', STEELC='#8fa3b8', STEELD='#5f7388', PUT='#e4dfd3', CEM='#8792a0', WATER='rgba(143,179,218,0.55)';
+function clipBox(x,y,w,h,f){ ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); f(); ctx.restore(); }
+function clipCirc(x,y,r,f){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.clip(); f(); ctx.restore(); }
+function brickw(x,y,w,h,course=34,bl=92,out=true){ box(x,y,w,h,'#1b3a5c',null); clipBox(x,y,w,h,()=>{ ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); for(let xx=x+(k%2?bl/2:bl);xx<x+w;xx+=bl){ ctx.moveTo(xx,yy); ctx.lineTo(xx,yy+course); } } ctx.stroke(); }); if(out) box(x,y,w,h,null,C.chalk,4); }
+function woodBox(x,y,w,h,seed=3,lw=4){ box(x,y,w,h,WOOD,null); const r=rng(seed); clipBox(x,y,w,h,()=>{ ctx.strokeStyle=WOODD; ctx.lineWidth=2; const v=h>=w, n=Math.max(3,Math.round((v?w:h)/14)); for(let i=0;i<n;i++){ const q=(i+.5)/n, o=r()*6; ctx.beginPath(); if(v){ const xx=x+q*w; ctx.moveTo(xx,y); for(let yy=y;yy<=y+h;yy+=20) ctx.lineTo(xx+Math.sin(yy/60+i*1.3+o)*3,yy); } else { const yy=y+q*h; ctx.moveTo(x,yy); for(let xx=x;xx<=x+w;xx+=20) ctx.lineTo(xx,yy+Math.sin(xx/60+i*1.3+o)*3); } ctx.stroke(); } }); box(x,y,w,h,null,C.chalk,lw); }
+function steelBox(x,y,w,h,lw=4){ box(x,y,w,h,STEELC,null); const v=h>=w; if(v){ box(x+w*.62,y,w*.38,h,STEELD,null); line([[x+w*.62,y],[x+w*.62,y+h]],C.chalk,2); line([[x+w*.22,y+8],[x+w*.22,y+h-8]],'rgba(255,255,255,0.5)',4); } else { box(x,y+h*.62,w,h*.38,STEELD,null); line([[x,y+h*.62],[x+w,y+h*.62]],C.chalk,2); line([[x+8,y+h*.22],[x+w-8,y+h*.22]],'rgba(255,255,255,0.5)',4); } box(x,y,w,h,null,C.chalk,lw); }
+function lens(x,y,r,f,col=C.chalk){ clipCirc(x,y,r,()=>{ box(x-r,y-r,2*r,2*r,C.ground2,null); f(); }); ctx.save(); ctx.strokeStyle=C.ground; ctx.lineWidth=16; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); ctx.strokeStyle=col; ctx.lineWidth=7; ctx.stroke(); ctx.restore(); }
+function drop(x,y,s,col='#a9cdf0'){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.beginPath(); ctx.moveTo(0,-14); ctx.bezierCurveTo(4,-5,9,0,9,6); ctx.arc(0,6,9,0,Math.PI); ctx.bezierCurveTo(-9,0,-4,-5,0,-14); ctx.fillStyle=col; ctx.fill(); ctx.restore(); }
+function xmark(x,y,s,col=C.point,w=10,p=1){ line([[x-s,y-s],[x+s,y+s]],col,w,clamp(p*2)); line([[x+s,y-s],[x-s,y+s]],col,w,clamp(p*2-1)); }
+function termite(x,y,s,a=0,col=C.chalk){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.scale(s,s); ctx.fillStyle=col; ctx.strokeStyle=col; ctx.lineWidth=2; for(const [ex,rx,ry] of [[-13,12,7],[2,6,5],[13,6,6]]){ ctx.beginPath(); ctx.ellipse(ex,0,rx,ry,0,0,7); ctx.fill(); } for(const k of [-3,2,7]) for(const d of [-1,1]){ ctx.beginPath(); ctx.moveTo(k,0); ctx.lineTo(k-3,d*13); ctx.stroke(); } for(const d of [-1,1]){ ctx.beginPath(); ctx.moveTo(17,d*2); ctx.lineTo(27,d*8); ctx.stroke(); } ctx.restore(); }
+function helmet(x,y,s,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.scale(s,s); ctx.fillStyle='#c9d3de'; ctx.strokeStyle=C.chalk; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-62,0); ctx.bezierCurveTo(-62,-84,62,-84,62,0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-76,-4,166,15,7); ctx.fill(); ctx.stroke(); ctx.strokeStyle=C.ground; ctx.lineWidth=5; for(const k of [-20,0,20]){ ctx.beginPath(); ctx.moveTo(k,-61+Math.abs(k)*.22); ctx.lineTo(k*1.5,-14); ctx.stroke(); } }); }
+function qdot(x,y,p,r=30,col=C.point){ if(p<=0) return; const k=eo(p); ctx.save(); ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,r*k,0,7); ctx.fill(); ctx.restore(); txt('?',x,y+r*.42*k,`700 ${r*1.2*k}px ${SANS}`,C.chalk,'center'); }
+const lit=(t,w,lo=.4)=>lerp(lo,1,eo(at(t,w)));
+// ---------- R178 drawings ----------
+const BOT5=1346, TOPIC='DOOR FRAMES';
+window.BRK={L02:[10],L03:[4],L05:[7]};
+const SLAM=W('L01','where')+0.04;
+function frame(x,y,w,h,k,kind,leaf=true){ if(leaf){ box(x+k,y+k,w-2*k,h-k,'#17395c',C.chalk2,3); for(const [u,v,uw,vh] of [[.12,.08,.33,.36],[.55,.08,.33,.36],[.12,.52,.33,.40],[.55,.52,.33,.40]]) box(x+k+(w-2*k)*u,y+k+(h-k)*v,(w-2*k)*uw,(h-k)*vh,null,C.chalk3,3); dot2(x+w-k-20,y+h*.52,8); }
+  const f=kind==='wood'?woodBox:steelBox; f(x,y+k,k,h-k,3); f(x+w-k,y+k,k,h-k,8); f(x,y,w,k,5); }
+function dot2(x,y,r,c=C.chalk){ ctx.save(); ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); ctx.restore(); }
+// s1 — HOOK. Elevation: two doorways in one brick wall, wood and steel. On "where" the floor in front turns orange: which room?
+S('s1',B[0],B[1],t=>{
+  kicker('Wood or steel',t,-0.4); headline([['Where is |',false],['it going?',true]],t,-0.7,120,112,478,'600');
+  brickw(60,680,960,570,38,104); const w1=lit(t,W('L01','wooden'),.75), w2=lit(t,W('L01','steel'),.75);
+  G(1,()=>{ box(150,750,320,500,C.ink,null); box(610,750,320,500,C.ink,null); });
+  G(w1,()=>frame(150,750,320,500,44,'wood')); G(w2,()=>frame(610,750,320,500,44,'steel'));
+  G(w1,()=>outTag('WOOD',310,1000,1,false,32)); G(w2,()=>outTag('STEEL',770,1000,1,false,32));
+  box(60,1250,960,96,'rgba(143,179,218,0.16)',null); line([[60,1250],[1020,1250]],C.chalk,5);
+  const sp=eo(prog(t,SLAM-0.06,SLAM+0.1)); if(sp>0) G(sp,()=>{ box(60,1253,960,93,'rgba(239,75,6,0.30)',null); hatch(60,1253,960,93,'rgba(239,75,6,0.85)',24,1,4); });
+  tagBox('WHICH ROOM?',540,1298,C.point,C.chalk,42,prog(t,SLAM-0.04,SLAM+0.18));
+});
+// s2 — L02. Wood: elevation of the frame, exploded corner joint, and a close-up lens at its foot.
+S('s2',B[1],B[2],t=>{
+  kicker('Wooden frame',t,B[1]+0.1); headline([['Warm look. |',false],['Needs care.',true]],t,B[1]+0.12,96,96);
+  const te=W('L02','easy'), tt=W('L02','termites'), td=W('L02','damp'), tc=W('L02','care');
+  brickw(60,660,390,620,38,104); box(130,740,260,540,C.ink,null); frame(130,740,260,540,48,'wood'); concrete(60,1280,390,60,4);
+  G(lit(t,te,.35),()=>{ const g=lerp(58,8,eo(prog(t,te+.1,te+1.0))); woodBox(800+g*.2,700,200,84,5); box(800-62+g*.2,722,62,40,WOOD,C.chalk,4); // head with tenon
+    woodBox(640-g,690,90,240,9); box(640-g+90-46,722,46,40,C.ink,C.chalk,3); line([[640-g+92,742],[800-62+g*.2,742]],C.chalk2,2,1,[9,8]); mono('CORNER JOINT',800,836,22,C.chalk,'left',1,600); mono('CUT AND FITTED',800,868,20,C.chalk2,'left',1,600); mono('ON SITE',800,898,20,C.chalk2,'left',1,600); });
+  const p=eo(at(t,tc)); G(lerp(.35,1,p),()=>{ line([[178,1240],[620,1010]],C.chalk2,3,1,[10,8]); line([[178,1290],[640,1290]],C.chalk2,3,1,[10,8]); ctx.save(); ctx.strokeStyle=C.chalk; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(154,1256,42,0,7); ctx.stroke(); ctx.restore();
+    lens(790,1140,186,()=>{ concrete(590,1262,400,90,6); woodBox(700,940,150,322,11);
+      const a=eo(prog(t,tt-.1,tt+.6)), pts=[]; for(let i=0;i<=20;i++) pts.push([738+Math.sin(i*.8)*14,1262-i*14]); line(pts,C.point,17,a); if(a>.4){ termite(890,1236,1.1,3.3); termite(938,1212,1.0,3.5); termite(786,1040+Math.sin(t*3)*5,1.0,-1.5); }
+      const d=eo(prog(t,td-.15,td+.5)); if(d>0) G(d,()=>{ box(700,1262-120*d,150,120*d,'rgba(60,110,170,0.45)',null); for(let i=0;i<5;i++) drop(716+i*29,1240-((i*37)%70)*d,1.1); }); }); });
+  outTag('TERMITES',900,990,at(t,tt),false,24); outTag('DAMP',668,1300,at(t,td),false,24);
+});
+// s3 — L03. Steel: plan section of the folded frame round the wall end, then a close-up of its coating.
+S('s3',B[2],B[3],t=>{
+  kicker('Steel frame',t,B[2]+0.1); headline([['Guard the |',false],['coating.',true]],t,B[2]+0.12,96,96);
+  const tt=W('L03','termites'), tr=W('L03','rust'), tc=W('L03','coating'), td=W('L03','damaged');
+  brickw(60,712,440,196,49,150); const P=[[330,694],[520,694],[520,762],[596,762],[596,858],[520,858],[520,926],[330,926]]; line(P,C.chalk,30); line(P,STEELC,21); box(612,772,396,50,'#17395c',C.chalk,4); line([[612,797],[1008,797]],C.chalk3,2);
+  mono('SEEN FROM ABOVE',1008,690,20,C.blue,'right',1,600); lab('WALL',190,820,26); mono('DOOR',830,756,24,C.chalk,'center',1,600); callout(560,858,640,912,'FOLDED STEEL',1);
+  const n=at(t,tt); G(lit(t,tt,0),()=>{ termite(812,976,1.7,0); termite(882,964,1.5,.3); xmark(844,970,46,C.chalk,8,eo(at(t,tt+.15))); mono('NOT FOOD FOR TERMITES',728,978,22,C.chalk,'right',1,600); });
+  const y=1140, g=eo(prog(t,tr-.1,tr+.4)), r=eo(prog(t,tr,td+.35)); G(1,()=>{
+    box(60,y,960,150,STEELD,null); hatch(60,y,960,150,'rgba(238,243,250,0.30)',18,1,2); 
+    if(r>0){ ctx.save(); ctx.beginPath(); ctx.moveTo(540-120*r,y); for(let i=0;i<=16;i++){ const u=i/16; ctx.lineTo(540-120*r+240*r*u,y+Math.sin(u*Math.PI)*(96+((i*29)%17))*r); } ctx.closePath(); ctx.fillStyle=C.point; ctx.fill(); ctx.restore(); }
+    line([[60,y+150],[1020,y+150]],C.chalk,4); const c=52*g; box(60,y-40,480-c,40,PUT,C.chalk,4); box(540+c,y-40,480-c,40,PUT,C.chalk,4); if(g>0) for(let i=0;i<3;i++) drop(505+i*34,y-26-((t*70+i*30)%60)*.6,1.2*g); });
+  mono('CLOSE UP',60,y-62,20,C.blue,'left',1,600); const cc=eo(at(t,tc)); G(lerp(.6,1,cc),()=>callout(900,y-20,860,y-72,'COATING',1,C.chalk,-1)); lab('STEEL',160,y+90,26); tagBox('RUST',540,y+124,C.point,C.chalk,28,at(t,tr+.25));
+});
+// s4 — L04. Bathroom elevation: shower, bucket, wet floor, and the frame standing in it.
+S('s4',B[3],B[4],t=>{
+  kicker('Bathroom door',t,B[3]+0.1); headline([['Can it |',false],['handle water?',true]],t,B[3]+0.12,96,96);
+  const tb=W('L04','bathrooms'), tf=W('L04','frames'), tw=W('L04','water'), th=W('L04','handle');
+  box(60,650,960,600,'#143252',null); clipBox(60,650,960,600,()=>{ for(let x=60;x<1020;x+=80) line([[x,650],[x,1250]],C.chalk4,2); for(let y=650;y<1250;y+=80) line([[60,y],[1020,y]],C.chalk4,2); });
+  line([[60,650],[60,1250]],C.chalk,5); line([[60,650],[1020,650]],C.chalk,5); concrete(60,1250,960,84,7);
+  line([[60,740],[230,740],[230,772]],C.chalk,12); poly([[176,772],[284,772],[262,800],[198,800]],'#c9d3de',C.chalk,4);
+  for(let i=0;i<26;i++){ const u=((t*1.5+i*.137)%1), x=200+((i*41)%62); drop(x+(x-230)*u*.9,812+u*420,1.0); }
+  poly([[360,1110],[486,1110],[468,1246],[378,1246]],'#24476b',C.chalk,5); poly([[368,1140],[478,1140],[468,1240],[378,1240]],WATER,null); ctx.save(); ctx.strokeStyle=C.chalk; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(423,1112,62,Math.PI,0); ctx.stroke(); ctx.restore();
+  const p=eo(at(t,tf)); box(620,700,320,550,C.ink,null); frame(620,700,320,550,50,'steel'); if(p>0) G(p,()=>{ line([[620,1250],[620,700],[940,700],[940,1250]],C.point,10,p); line([[670,1250],[670,750],[890,750],[890,1250]],C.point,6,p); });
+  const lv=lerp(14,34,eo(prog(t,B[3],tw))); ctx.save(); ctx.fillStyle=WATER; ctx.beginPath(); ctx.moveTo(62,1250); for(let x=62;x<=1018;x+=14) ctx.lineTo(x,1250-lv+Math.sin(x/40+t*4)*4); ctx.lineTo(1018,1250); ctx.closePath(); ctx.fill(); ctx.restore();
+  outTag('ASK THE MAKER',780,920,at(t,W('L04','ask')),false,24); tagBox('MADE FOR WATER?',780,1000,C.point,C.chalk,26,at(t,th)); arrow(560,1130,612,1196,C.chalk,6,eo(at(t,tw-.2)));
+});
+// s5 — L05. House plan with every door asked about, beside a section of the holdfasts that grip the wall.
+S('s5',B[4],B[5],t=>{
+  kicker('Ask your contractor',t,B[4]+0.1); headline([['Which door? |',false],['Held how?',true]],t,B[4]+0.12,96,96);
+  const td=W('L05','each'), th=W('L05','held'), tw=W('L05','wall'); const wl=(p)=>{ line(p,C.chalk,18); };
+  const x0=80,y0=690,x1=490,y1=1270; wl([[x0,y0],[x1,y0]]); wl([[x1,y0],[x1,y1]]); wl([[x0,y0],[x0,y1]]); wl([[x0,y1],[190,y1]]); wl([[300,y1],[x1,y1]]); wl([[x0,970],[130,970]]); wl([[230,970],[x1,970]]); wl([[320,y0],[320,800]]); wl([[320,890],[320,970]]);
+  const leaf=(hx,hy,r,a0,a1)=>{ ctx.save(); ctx.strokeStyle=C.chalk2; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(hx,hy,r,a0,a1); ctx.stroke(); ctx.restore(); line([[hx,hy],[hx+r*Math.cos(a0),hy+r*Math.sin(a0)]],C.chalk,6); };
+  leaf(190,1262,110,-Math.PI/2,0); leaf(130,962,100,-Math.PI/2,0); leaf(328,800,90,0,Math.PI/2);
+  mono('ROOM',196,780,24,C.chalk,'center',1,600); mono('BATH',410,760,24,C.chalk,'center',1,600); mono('LIVING',380,1110,24,C.chalk,'center',1,600); mono('MAIN DOOR',245,1322,20,C.chalk2,'center',1,600);
+  [[245,1270],[180,970],[320,845]].forEach(([x,y],i)=>qdot(x,y,at(t,td+i*.16,.3),27,C.blue));
+  G(lit(t,th,.45),()=>{ brickw(560,680,270,640,64,130); woodBox(832,680,92,640,13); mono('FRAME',1022,712,20,C.chalk,'right',1,600); 
+    const p=eio(prog(t,th-.15,tw+.1)); for(const y of [780,1000,1220]){ const L=190*p; box(846,y-15,64,30,C.point,C.chalk,3); if(L>2){ box(832-L,y-9,L,18,C.point,C.chalk,3); if(p>.85){ line([[832-L,y],[832-L-26,y-24]],C.point,11); line([[832-L,y],[832-L-26,y+24]],C.point,11); } } } });
+  outTag('HELD IN THE WALL',800,1112,at(t,tw-.05),false,24);
+});
+// s6 — save card
+S('s6',B[5],B[6],t=>{
+  headline([['Save this before |',false],['you order.',true]],t,B[5]+0.1,108,106,470);
+  G(.6,()=>{ brickw(110,680,860,560,38,104); box(170,750,250,490,C.ink,null); box(660,750,250,490,C.ink,null); frame(170,750,250,490,38,'wood'); frame(660,750,250,490,38,'steel'); line([[60,1240],[1020,1240]],C.chalk,5); }); bookmark(t,540,960);
+  txt('Education only. Check with your contractor.',540,1312,`400 28px ${SANS}`,C.chalk2,'center');
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono('HONEST COMPARE',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('HONEST COMPARE',22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>
