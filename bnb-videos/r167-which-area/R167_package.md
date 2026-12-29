@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Brand | BUYNBUILD (BNB) · Hubballi-Dharwad |
-| Series | Contracts |
+| Series | Quote Decoded |
 | Format | Instagram reel / YouTube Short, 9:16, 1080×1920, 30 fps, H.264 yuv420p + AAC 48 kHz |
 | Style | Blueprint: navy drafting paper, white line drawings in section, plan and elevation, one orange idea per scene, captions locked to the voice |
 | On-screen hook | WHICH AREA? |
