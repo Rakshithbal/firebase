@@ -123,7 +123,7 @@ class Overlay:
             u = ease_out_cubic(ramp(t, s, 0.2)); a = min(u, 1 - ramp(t, e - 0.14, 0.14), 1 - ramp(t, END0 - 0.2, 0.2))
             if a <= 0:
                 continue
-            words = [w["w"] for w in ws]
+            words = [w["w"].replace("C-A", "CA") for w in ws]      # "C-A" is only how the voice spells it
             sp = self.tw(f, " ")
             wid = [self.tw(f, w) for w in words]
             # one line, or two balanced lines if too wide
