@@ -1,0 +1,307 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoDeva;font-weight:500;src:url(../style-samples/fonts/NotoDeva-500.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:NotoDeva;font-weight:700;src:url(../style-samples/fonts/NotoDeva-700.woff)}
+@font-face{font-family:NotoDeva;font-weight:800;src:url(../style-samples/fonts/NotoDeva-800.woff)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-var-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-600.woff2) format('woff2');font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// R174 · "Renovate or rebuild?" (series: Ask BNB). No sizes, rates or rules are shown.
+// BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
+// one orange (#EF4B06) idea per scene, ONE slam in the hook (SLAM).
+// Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
+window.T = __TIMING__;
+window.IMG_MARK = new Image(); IMG_MARK.src = '__MARK__';
+window.IMG_LOGO = new Image(); IMG_LOGO.src = '__LOGO__';
+window.READY = Promise.all([IMG_MARK.decode(), IMG_LOGO.decode(),
+  document.fonts.load('560 104px Fraunces'), document.fonts.load('500 44px NotoDeva'), document.fonts.load('700 44px NotoDeva'), document.fonts.load('italic 500 104px Fraunces'), document.fonts.load('600 104px Fraunces'),
+  document.fonts.load('500 44px Inter'), document.fonts.load('600 64px Inter'), document.fonts.load('500 28px Plex'), document.fonts.load('600 28px Plex')]);
+
+const C = { ground:'#0b2139', ink:'#06162a', ground2:'#10294a', chalk:'#eef3fa', chalk2:'rgba(238,243,250,0.74)',
+  chalk3:'rgba(238,243,250,0.44)', chalk4:'rgba(238,243,250,0.16)', blue:'#8fb3da', point:'#EF4B06',
+  paint:'#9fbf9a', paintDk:'#86a882', paintLt:'#b8d2b3', bare:'#cfc7b6', plaster:'#6f7b8a', putty:'#e4dfd3',
+  cloth:'#d5dee9', clothDk:'#a9b7c8', capMuted:'rgba(238,243,250,0.42)' };
+const SERIF = 'Fraunces', SANS = 'Inter, NotoDeva', MONO = 'Plex';
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+const rng = s=>{ s>>>=0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296); };
+const LINE = id => T.lines.find(l=>l.id===id);
+function HW(id,word,nth){ const st=x=>x.replace(/[\u0964,?]/g,''); const hs=LINE(id).words.filter(w=>st(w.w)===st(word)); if(!hs.length) throw new Error('hi word '+word+' not in '+id); return hs[Math.min(nth,hs.length-1)].s; }
+function W(id, word, nth=0){ const cu=T.cue&&T.cue[id]&&T.cue[id][word]; if(cu) return HW(id,cu[0],cu[1]||0); const l=LINE(id); let k=0; for(const w of l.words){ if(w.w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')===word){ if(k===nth) return w.s; k++; } } throw new Error('word '+word+' not in '+id); }
+const LW = { hair:1.5, std:3, heavy:5 };
+
+// ---------- primitives ----------
+function line(pts, color=C.chalk, w=LW.std, p=1, dash=null){
+  if(p<=0) return; let tot=0; const seg=[]; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+  let rem=tot*clamp(p); ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){ if(rem<=0) break; const f=Math.min(1,rem/seg[i-1]); ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)); rem-=seg[i-1]; }
+  ctx.stroke(); ctx.restore();
+}
+function txt(s,x,y,font,color,align='left',ls=0,alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic'; ctx.letterSpacing=ls+'px'; ctx.fillText(s,x,y); ctx.restore(); }
+function mono(s,x,y,size=24,color=C.blue,align='left',alpha=1,weight=500){ txt(s.toUpperCase(),x,y,`${weight} ${size}px ${MONO}`,color,align,size*0.13,alpha); }
+function monoW(s,size=24,weight=500){ ctx.save(); ctx.font=`${weight} ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; const w=ctx.measureText(s.toUpperCase()).width; ctx.restore(); return w; }
+function hatch(x,y,w,h,color=C.chalk4,step=8,dir=1,lw=LW.hair){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  for(let k=-h;k<w+h;k+=step){ if(dir>0){ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);} else {ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);} }
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x0,y0,x1,y1,color,w=4,p=1){
+  if(p<=0) return; const x=lerp(x0,x1,p), y=lerp(y0,y1,p); line([[x0,y0],[x,y]],color,w);
+  const a=Math.atan2(y-y0,x-x0), k=18; ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);
+  ctx.lineTo(x-Math.cos(a-0.5)*k,y-Math.sin(a-0.5)*k); ctx.lineTo(x-Math.cos(a+0.5)*k,y-Math.sin(a+0.5)*k); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function check(x,y,s,color,w=5,p=1){ line([[x-s*0.5,y],[x-s*0.12,y+s*0.38],[x+s*0.55,y-s*0.42]],color,w,p); }
+function tagBox(s,x,y,color,fg=C.ground,size=24,p=1){ if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.6);
+  ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.14)+'px'; const w=ctx.measureText(s).width+size*1.2, h=size*1.8;
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k);
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.restore();
+  mono(s,x,y+size*0.36,size,fg,'center',clamp(p*1.6),600); }
+// outlined label (navy box, chalk text) with optional orange check
+function outTag(s,x,y,p,withCheck=false,size=26){ if(p<=0) return; const tw=monoW(s,size,600), w=tw+(withCheck?84:44), h=58; ctx.save(); ctx.globalAlpha*=clamp(p*1.8);
+  ctx.translate(x,y); const k=lerp(0.85,1,eo(p)); ctx.scale(k,k); ctx.fillStyle=C.ground2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,5); ctx.fill();
+  ctx.strokeStyle=C.chalk3; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+  if(withCheck){ ctx.save(); ctx.globalAlpha*=clamp(p*1.8); check(x-w/2+30,y,28,C.point,5,eo(prog(p,0.2,0.8))); ctx.restore(); }
+  mono(s,withCheck? x-w/2+58 : x,y+size*0.36,size,C.chalk,withCheck?'left':'center',clamp(p*1.8),600); }
+function callout(x,y,lx,ly,label,p=1,color=C.chalk,dir=1){
+  if(p<=0) return; ctx.save(); ctx.globalAlpha*=clamp(p*1.5);
+  ctx.fillStyle=C.ground; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+  const tw=monoW(label,24,600), sh=dir*(tw+10);
+  line([[x,y],[lx,ly],[lx+sh,ly]],color,2,eo(p));
+  mono(label, dir>0? lx : lx+sh, ly-12, 24, color, 'left', eo(prog(p,0.4,1)), 600);
+  ctx.restore();
+}
+
+// ---------- headline with <em> ----------
+function headline(parts, t, t0, size=104, lh=100, y0=470, fontN=`560`){
+  const words=[]; parts.forEach(([s,em])=>s.split(' ').filter(Boolean).forEach(w=>words.push({w,em})));
+  const fontOf=em=> em? `italic 500 ${size}px ${SERIF}` : `${fontN} ${size}px ${SERIF}`;
+  ctx.save(); ctx.letterSpacing=(-0.025*size)+'px';
+  const sp=size*0.26, lines=[[]]; let x=0;
+  for(const o of words){ if(o.w==='|'){ lines.push([]); x=0; continue; } ctx.font=fontOf(o.em); o.wd=ctx.measureText(o.w).width; if(x>0 && x+o.wd>900){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  lines.forEach((ln,i)=>{ const p=eo(prog(t,t0+0.08*i,t0+0.08*i+0.55)); let xx=72; const y=y0+i*lh+(1-p)*26;
+    for(const o of ln){ ctx.font=fontOf(o.em); ctx.fillStyle=o.em?C.point:C.chalk; ctx.globalAlpha=p; ctx.fillText(o.w,xx,y); xx+=o.wd+sp; } });
+  ctx.restore(); return lines.length;
+}
+function kicker(label,t,t0){ const p=eo(prog(t,t0,t0+0.4)); mono(label,72,360,28,C.blue,'left',p,600); }
+function figcap(s,t,t0,y=1262){ const p=eo(prog(t,t0,t0+0.4)); if(p<=0) return; txt(s,72,y,`400 30px ${SANS}`,C.chalk2,'left',0,p); }
+
+
+// ---------- section / plan kit (local) ----------
+const G=(a,f)=>{ if(a<=0) return; ctx.save(); ctx.globalAlpha*=clamp(a); f(); ctx.restore(); };   // group with alpha
+const at=(t,w,d=0.35,lead=0.1)=>prog(t,w-lead,w-lead+d);                                            // cue progress
+function poly(pts,fill,stroke,lw=3,dash=null,close=true){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); if(close) ctx.closePath(); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+function box(x,y,w,h,fill,stroke,lw=3,dash=null){ poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw,dash); }
+function masonry(x,y,w,h,course=26){ box(x,y,w,h,C.ground2,null); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(238,243,250,0.34)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let yy=y;yy<y+h;yy+=course,k++){ ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); const o=k%2? w*0.36 : w*0.68; ctx.moveTo(x+o,yy); ctx.lineTo(x+o,yy+course); } ctx.stroke(); ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function concrete(x,y,w,h,seed=5){ box(x,y,w,h,'#5c6c80',null); const r=rng(seed); ctx.save(); ctx.fillStyle='rgba(238,243,250,0.42)'; const n=w*h/520; for(let i=0;i<n;i++){ const a=x+6+r()*(w-12), b=y+5+r()*(h-10), s=1.5+r()*3; ctx.beginPath(); ctx.moveTo(a,b-s); ctx.lineTo(a+s,b+s); ctx.lineTo(a-s,b+s); ctx.fill(); } ctx.restore(); box(x,y,w,h,null,C.chalk,4); }
+function earth(x,y,w,h,seed=9,dens=1,base='rgba(143,179,218,0.13)'){ box(x,y,w,h,base,null); const r=rng(seed); ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); const n=w*h/900*dens; for(let i=0;i<n;i++){ const a=x+r()*w, b=y+r()*h, k=r(); ctx.strokeStyle=ctx.fillStyle='rgba(238,243,250,0.30)'; ctx.lineWidth=2; if(k<.6){ ctx.beginPath(); ctx.arc(a,b,1.6+r()*1.4,0,7); ctx.fill(); } else if(k<.85){ ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(a+9,b-7); ctx.stroke(); } else { ctx.beginPath(); ctx.ellipse(a,b,6,4,0.4,0,7); ctx.stroke(); } } ctx.restore(); }
+function groundLine(x0,x1,y){ line([[x0,y],[x1,y]],C.chalk,5); }
+function breakMark(x,y,w){ poly([[x-14,y],[x+w*.36,y],[x+w*.46,y-14],[x+w*.56,y+14],[x+w*.66,y],[x+w+14,y]],null,C.chalk,3,null,false); }
+function sheet(x,y,w,h,title,a=1,fold=44){ G(a,()=>{ poly([[x,y],[x+w-fold,y],[x+w,y+fold],[x+w,y+h],[x,y+h]],'#12304f',C.chalk,4); poly([[x+w-fold,y],[x+w-fold,y+fold],[x+w,y+fold]],C.ground2,C.chalk,3); if(title) mono(title,x+26,y+44,22,C.chalk,'left',1,600); }); }
+function qmark(x,y,size,color,a=1){ txt('?',x,y,`italic 600 ${size}px ${SERIF}`,color,'center',0,a); }
+// label on a textured ground: navy halo behind the letters
+function lab(s,x,y,size=22,color=C.chalk,a=1){ G(a,()=>{ ctx.font=`600 ${size}px ${MONO}`; ctx.letterSpacing=(size*0.13)+'px'; ctx.textAlign='center'; ctx.lineJoin='round'; ctx.strokeStyle='#163655'; ctx.lineWidth=12; ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); }); }
+function bookmark(t,x,y,a0){ const ts=W('L06','save'), p=eo(prog(t,ts-0.1,ts+0.35)); if(p<=0) return; G(p,()=>{ ctx.translate(x,y); ctx.scale(lerp(.7,1,p),lerp(.7,1,p)); poly([[-66,-100],[66,-100],[66,100],[0,54],[-66,100]],C.point,null); }); }
+const SC=[]; const S=(id,a,b,draw)=>SC.push({id,a,b,draw});
+const st = id => LINE(id).start;
+const VOICE_END = LINE('L06').end;
+const B = [0, st('L02')-0.25, st('L03')-0.25, st('L04')-0.25, st('L05')-0.25, st('L06')-0.25, T.total];
+const SERIES='ASK BNB';
+// ---------- R174 drawings ----------
+const BOT5=1346, TOPIC='RENOVATE OR REBUILD';
+window.BRK={L01:[9],L02:[6],L03:[3],L04:[3],L05:[5]};
+const SLAM = W('L01','bones');
+const crack=(pts,col=C.ground,w=5,p=1)=>line(pts,col,w,p);
+function circ(x,y,r,f,s,lw=4){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,7); if(f){ ctx.fillStyle=f; ctx.fill(); } if(s){ ctx.strokeStyle=s; ctx.lineWidth=lw; ctx.stroke(); } ctx.restore(); }
+function bricksIn(pts,course=18){ ctx.save(); ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.clip(); const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]), x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys); ctx.fillStyle='#24476b'; ctx.fillRect(x0,y0,x1-x0,y1-y0); ctx.strokeStyle='rgba(238,243,250,0.55)'; ctx.lineWidth=2; ctx.beginPath(); let k=0; for(let y=y0;y<y1;y+=course,k++){ ctx.moveTo(x0,y); ctx.lineTo(x1,y); for(let x=x0+(k%2?course*1.2:0);x<x1;x+=course*2.4){ ctx.moveTo(x,y); ctx.lineTo(x,y+course); } } ctx.stroke(); ctx.restore(); poly(pts,null,C.chalk2,3); }
+// front elevation of an old flat-roofed house: parapet, slab edge, grilles, panelled door, damp, cracks, bare brick
+const HG=1168;
+function oldHouse(){
+  box(150,748,780,56,'#71809200',null); box(140,744,800,60,'#6d7c8e',C.chalk,4); for(let x=166;x<930;x+=48) box(x,758,26,32,C.ground2,C.chalk2,2);        // parapet
+  box(720,688,120,56,'#5b7392',C.chalk,4); line([[720,706],[840,706]],C.chalk2,2); line([[720,724],[840,724]],C.chalk2,2);                                 // tank
+  box(116,804,848,30,'#8b98a8',C.chalk,4);                                                                                                               // slab edge
+  box(150,834,780,HG-34-834,'#7a899b',C.chalk,4); box(132,HG-34,816,34,'#5c6c80',C.chalk,4); hatch(132,HG-34,816,34,C.chalk4,12);                          // wall, plinth
+  const r=rng(8); ctx.fillStyle='rgba(238,243,250,0.28)'; for(let i=0;i<500;i++){ ctx.beginPath(); ctx.arc(156+r()*768,840+r()*288,1+r()*1.6,0,7); ctx.fill(); }
+  for(const x of [214,676]){ box(x-22,872,234,16,'#8b98a8',C.chalk,3); box(x,900,190,146,C.ink,C.chalk,5); for(let k=1;k<6;k++) line([[x+k*31.6,900],[x+k*31.6,1046]],C.chalk2,4); line([[x,950],[x+190,950]],C.chalk2,4); line([[x,998],[x+190,998]],C.chalk2,4); box(x-12,1046,214,12,'#c9d3de',C.chalk,3); }
+  box(464,890,152,244,'#33506f',C.chalk,5); line([[540,890],[540,1134]],C.chalk,3); for(const x of [476,552]) for(const y of [904,984,1062]) box(x,y,52,62,null,C.chalk2,3); circ(530,1014,5,C.chalk); circ(550,1014,5,C.chalk);
+  bricksIn([[166,1072],[250,1066],[300,1088],[288,1130],[166,1130]]); bricksIn([[640,846],[700,842],[728,856],[668,866],[640,862]],12);
+  crack([[616,890],[636,870],[630,852],[648,836]]); crack([[404,1050],[424,1076],[414,1096],[438,1132]]); crack([[880,1058],[894,1086],[884,1104],[904,1132]]); crack([[320,804],[330,786],[322,770],[334,746]],C.ground,4);
+  for(const [x,h] of [[180,70],[448,46],[900,90]]) poly([[x,836],[x+20,836],[x+14,836+h],[x+6,836+h]],'rgba(11,33,57,0.35)',null);
+}
+// the frame behind it: slab, columns, plinth beam, footings
+const COLS=[156,420,624,888];
+function bones(fill,edge,p=1){ if(p<=0) return; G(p,()=>{ for(const x of COLS){ box(x,834,36,HG+70-834,fill,edge,5); box(x-34,HG+70,104,38,fill,edge,5); } box(116,800,848,36,fill,edge,5); box(156,HG-34,768,30,fill,edge,5); }); }
+
+// s1 — HOOK, elevation. An old house; on "bones" the front fades and the frame inside slams in orange.
+S('s1',B[0],B[1],t=>{
+  kicker('Renovate, or build new?',t,-0.4);
+  headline([['Check the |',false],['bones first.',true]],t,-0.7,112,108,474,'600');
+  const sp=eo(prog(t,SLAM-.04,SLAM+.12));
+  earth(60,HG,960,178,41,1.1); groundLine(60,1020,HG);
+  G(1-.62*sp,()=>oldHouse());
+  // before the slam: a dashed new house offers itself over the old one on "build new"
+  const n=eo(at(t,W('L01','build'),.4))*(1-prog(t,W('L01','check')-.1,W('L01','check')+.15)); G(n,()=>{ poly([[92,HG],[92,664],[988,664],[988,HG]],null,C.chalk,6,[20,13],false); outTag('BUILD NEW?',540,664,1,false,28); });
+  const o=eo(at(t,W('L01','renovate'),.35))*(1-prog(t,W('L01','or')-.05,W('L01','or')+.2)); G(o,()=>outTag('RENOVATE?',540,780,1,false,28));
+  bones('rgba(239,75,6,0.62)',C.point,sp);
+  tagBox('THE BONES',540,986,C.point,C.chalk,46,prog(t,SLAM-.02,SLAM+.18));
+});
+// s2 — L02. Section through the house; one lens visits foundation, column, slab, crack, each magnified as it is named.
+function sect(){ const GY=1150; earth(60,GY,960,196,43,1.1); groundLine(60,1020,GY);
+  box(262,798,512,GY-26-798,'rgba(143,179,218,0.10)',null);
+  masonry(420,798,40,GY-26-798,26); 
+  for(const x of [212,774]){ concrete(x,798,50,GY+66-798,x); for(const k of [11,39]) line([[x+k,798],[x+k,GY+84]],C.chalk,3); for(let y=812;y<GY+60;y+=24) line([[x+8,y],[x+42,y]],C.chalk2,2); concrete(x-44,GY+66,138,42,x+3); line([[x-34,GY+96],[x+84,GY+96]],C.chalk,3); }
+  concrete(262,GY-26,512,26,71); concrete(140,752,756,46,73); line([[152,786],[884,786]],C.chalk,3); for(let x=170;x<880;x+=30) circ(x,778,3,C.chalk);
+  box(140,692,24,60,'#5c6c80',C.chalk,3); box(872,692,24,60,'#5c6c80',C.chalk,3);
+  box(460,798,314,GY-26-798,'#7a899b',C.chalk,4); hatch(460,798,314,GY-26-798,'rgba(11,33,57,0.10)',26); crack([[590,798],[604,846],[628,896],[606,930],[640,984],[616,1024],[646,1070],[634,1124]],C.ground,7); crack([[640,984],[668,1002],[684,1036]],C.ground,5); crack([[606,930],[580,952],[572,990]],C.ground,5); }
+S('s2',B[1],B[2],t=>{
+  kicker('Ask an engineer to look at',t,B[1]+.1);
+  headline([['Four things, |',false],['before the paint.',true]],t,B[1]+.12,96,96);
+  const a=eo(prog(t,B[1],B[1]+.25)); G(a,()=>sect());
+  const ST=[['FOUNDATION',237,1232,W('L02','foundation'),470,1246],['COLUMNS',237,960,W('L02','columns'),0,0],['SLAB',340,775,W('L02','slab'),540,718],['CRACKS',622,980,W('L02','cracks'),0,0]];
+  const TG=[[492,1292],[237,1106],[560,718],[620,1186]];
+  let lx=ST[0][1], ly=ST[0][2]; for(let i=1;i<4;i++){ const u=eio(prog(t,ST[i][3]-.4,ST[i][3]-.02)); lx=lerp(lx,ST[i][1],u); ly=lerp(ly,ST[i][2],u); }
+  const on=eo(prog(t,B[1]+.2,B[1]+.5)); if(t<W('L02','foundation')-.4){ const q=prog(t,B[1]+.2,W('L02','foundation')-.25); lx=lerp(540,ST[0][1],eio(q)); ly=lerp(960,ST[0][2],eio(q)); }
+  G(on,()=>{ const R=104; ctx.save(); ctx.beginPath(); ctx.arc(lx,ly,R,0,7); ctx.fillStyle=C.ground; ctx.fill(); ctx.clip(); ctx.translate(lx,ly); ctx.scale(1.7,1.7); ctx.translate(-lx,-ly); sect(); ctx.restore(); circ(lx,ly,R,null,C.point,13); const k=.7071*R; const dx=lx>700?-1:1, dy=ly>1150?-1:1; line([[lx+dx*k+dx*4,ly+dy*k+dy*4],[lx+dx*(k+66),ly+dy*(k+66)]],C.point,24); });
+  ST.forEach((s,i)=>outTag(s[0],...TG[i],at(t,s[3],.3,.02),true,24));
+});
+// s3 — L03. Exploded view: the sound frame stays, new doors, windows, tiles and paint go around it.
+const IK=64, IX=484, IY=884; const I=(x,y,z)=>[IX+(x-y)*.866*IK, IY+(x+y)*.5*IK-z*IK];
+function ibox(x,y,z,w,d,h,f,e=C.chalk,lw=3){ poly([I(x,y+d,z),I(x+w,y+d,z),I(x+w,y+d,z+h),I(x,y+d,z+h)],f[0],e,lw); poly([I(x+w,y,z),I(x+w,y+d,z),I(x+w,y+d,z+h),I(x+w,y,z+h)],f[1],e,lw); poly([I(x,y,z+h),I(x+w,y,z+h),I(x+w,y+d,z+h),I(x,y+d,z+h)],f[2],e,lw); }
+S('s3',B[2],B[3],t=>{
+  kicker('If the bones are sound',t,B[2]+.1);
+  headline([['You may keep |',false],['a lot of it.',true]],t,B[2]+.12,98,98);
+  const a=eo(prog(t,B[2],B[2]+.25)), k=eo(prog(t,W('L03','keep')-.15,W('L03','keep')+.3)), s=eo(at(t,W('L03','sound')));
+  const cold=['#4d6078','#5f738c','#7a8da5'], hot=['#b63c0b','#d6470b',C.point], f=k>0?hot:cold;
+  const frame=(F,E)=>{ for(const y of [0,3.7]) for(const x of [0,2.85,5.7]) { ibox(x-.25,y-.25,-1,.8,.8,.25,F,E); ibox(x,y,-.75,.3,.3,.75,F,E); } };
+  const upper=(F,E)=>{ 
+    poly([I(0,0,0),I(6,0,0),I(6,4,0),I(0,4,0)],'rgba(28,62,98,0.88)',C.chalk2,3);
+    poly([I(.3,0.15,0),I(2.85,0.15,0),I(2.85,.15,2.3),I(.3,.15,2.3)],'rgba(143,179,218,0.20)',C.chalk2,2); poly([I(.15,.3,0),I(.15,3.7,0),I(.15,3.7,2.3),I(.15,.3,2.3)],'rgba(143,179,218,0.28)',C.chalk2,2);
+    for(let z=.35;z<2.3;z+=.35){ line([I(.15,.3,z),I(.15,3.7,z)],C.chalk4,2); line([I(.3,.15,z),I(2.85,.15,z)],C.chalk4,2); }
+    for(const [x,y] of [[0,0],[2.85,0],[0,3.7],[5.7,0],[2.85,3.7],[5.7,3.7]]) ibox(x,y,0,.3,.3,2.35,F,E); ibox(-.2,-.2,2.35,6.4,4.4,.28,F,E); };
+  G(a,()=>{ frame(cold,C.chalk); upper(cold,C.chalk); if(k>0) G(k,()=>{ frame(hot,C.chalk); upper(hot,C.chalk); }); });
+  // new parts slide in from the corners
+  const mv=(i,dx,dy,fn)=>{ const p=eo(prog(t,B[2]+.35+i*.16,B[2]+.9+i*.16)); G(a*lerp(.35,1,p),()=>{ ctx.translate(dx*(1-p)*60,dy*(1-p)*40); fn(); }); };
+  mv(0,-1,-1,()=>{ box(76,700,112,206,'#33506f',C.chalk,5); box(92,718,80,74,null,C.chalk2,3); box(92,810,80,78,null,C.chalk2,3); circ(174,806,5,C.chalk); mono('NEW DOORS',72,944,20,C.chalk,'left',1,600); });
+  mv(1,1,-1,()=>{ box(852,700,156,126,C.ink,C.chalk,5); line([[930,700],[930,826]],C.chalk,4); line([[868,758],[900,718]],C.chalk2,3); line([[946,758],[978,718]],C.chalk2,3); mono('NEW WINDOWS',1008,864,20,C.chalk,'right',1,600); });
+  mv(2,-1,1,()=>{ for(let r=0;r<2;r++) for(let c=0;c<3;c++) box(72+c*62,1166+r*62,58,58,(r+c)%2?'#c9d3de':'#aebccb',C.ground,3); mono('NEW TILES',72,1326,20,C.chalk,'left',1,600); });
+  mv(3,1,1,()=>{ poly([[888,1196],[988,1196],[978,1288],[898,1288]],'#8fa3bb',C.chalk,4); ctx.save(); ctx.strokeStyle=C.chalk; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(938,1200,50,Math.PI,0); ctx.stroke(); ctx.restore(); box(884,1188,108,14,'#dfe8f3',C.chalk,3); mono('NEW PAINT',1008,1326,20,C.chalk,'right',1,600); });
+  outTag('IF SOUND',540,1326,s*(1-prog(t,W('L03','keep')-.3,W('L03','keep')-.1)),true,26); tagBox('KEEP THE FRAME',540,1326,C.point,C.chalk,30,k);
+});
+// s4 — L04. Close-up of a weak column. New tiles and paint go over it; the lens shows it is still there.
+function weakWall(col=C.ground){ bricksIn([[72,690],[1008,690],[1008,1340],[72,1340]],36); concrete(390,700,300,640,91);
+  poly([[452,880],[520,850],[596,872],[630,960],[612,1080],[560,1130],[484,1110],[440,1000]],'#2a3d55',C.chalk2,4);
+  for(const x of [482,540,598]) line([[x,866+Math.abs(x-540)*.5],[x,1112-Math.abs(x-540)*.35]],'#c9d3de',13); for(const y of [920,984,1048]) line([[458,y],[616,y]],'#aebccb',7);
+  crack([[530,700],[512,760],[540,808],[520,852]],col,10); crack([[560,1130],[580,1186],[552,1240],[572,1340]],col,10); crack([[630,960],[662,990],[690,980]],col,8); }
+S('s4',B[3],B[4],t=>{
+  kicker('If the bones are weak',t,B[3]+.1);
+  headline([['New tiles |',false],['only cover it.',true]],t,B[3]+.12,98,98);
+  const a=eo(prog(t,B[3],B[3]+.25)), tt=W('L04','tiles'), tp=W('L04','paint'), to=W('L04','only');
+  G(a,()=>{ ctx.save(); ctx.beginPath(); ctx.rect(72,690,936,650); ctx.clip(); weakWall();
+    // paint on the upper half, rolled left to right
+    const pp=eio(prog(t,tp-.12,tp+.5)); if(pp>0){ ctx.save(); ctx.beginPath(); ctx.rect(72,690,936*pp,320); ctx.clip(); box(72,690,936,320,'#dfe8f3',null); const r=rng(4); ctx.fillStyle='rgba(11,33,57,0.10)'; for(let i=0;i<300;i++){ ctx.beginPath(); ctx.arc(72+r()*936,690+r()*320,1.5+r()*2,0,7); ctx.fill(); } ctx.restore(); if(pp<1){ const x=72+936*pp; box(x-24,760,48,170,'#8fa3bb',C.chalk,4); line([[x+24,845],[x+62,845],[x+62,960]],C.chalk,8); } }
+    // tiles on the lower half, column by column
+    const TW=104; for(let r=0;r<4;r++) for(let c=0;c<9;c++){ const p=eo(prog(t,tt-.25+c*.05+(3-r)*.05,tt-.05+c*.05+(3-r)*.05)); if(p<=0) continue; G(p,()=>{ const x=72+c*TW, y=1010+r*82.5; box(x,y,TW,82.5,(r+c)%2?'#aebccb':'#c9d3de',C.ground,4); line([[x+16,y+38],[x+36,y+14]],'rgba(255,255,255,0.8)',4); }); }
+    ctx.restore(); box(72,690,936,650,null,C.chalk,5); });
+  // lens
+  const L=eback2(prog(t,to-.1,to+.3)); if(L>0){ const R=206*L, x=540,y=1000; ctx.save(); ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.clip(); weakWall(C.point); ctx.restore(); circ(x,y,R,null,C.point,16); line([[x+R*.72,y+R*.72],[x+R*.72+96*L,y+R*.72+96*L]],C.point,30); }
+  outTag('WEAK COLUMN',540,1296,at(t,W('L04','weak'))*(1-prog(t,tt-.4,tt-.2)),false,28);
+  tagBox('STILL WEAK',250,756,C.point,C.chalk,32,prog(t,W('L04','cover')-.05,W('L04','cover')+.25));
+});
+const eback2=x=>{ x=clamp(x); if(!x) return 0; const c=1.5; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); };
+// s5 — L05. The two options side by side on sample sheets, both with a line for where you'll live.
+function miniOld(){ G(1,()=>{ ctx.scale(.46,.46); ctx.translate(-540,-HG); oldHouse(); }); }
+function miniNew(){ // new house drawn as a setting-out in dashes
+  const d=[13,9]; box(-178,-170,356,170,'rgba(143,179,218,0.14)',C.chalk,4,d); box(-196,-192,392,22,'rgba(143,179,218,0.20)',C.chalk,4,d); box(-40,-218,180,26,null,C.chalk,3,d); box(-140,-124,86,64,null,C.chalk,3,d); box(54,-124,86,64,null,C.chalk,3,d); box(-34,-112,68,112,null,C.chalk,3,d); }
+S('s5',B[4],B[5],t=>{
+  kicker('Same questions, both sheets',t,B[4]+.1);
+  headline([['Compare both, |',false],['in writing.',true]],t,B[4]+.12,98,98);
+  const a=eo(prog(t,B[4],B[4]+.25)), tb=W('L05','both'), tw=W('L05','writing'), tl=W('L05','live');
+  [[72,'RENOVATE',0],[552,'REBUILD',1]].forEach(([x,n,i])=>{ const p=lerp(.5,1,eo(prog(t,tb-.2+i*.2,tb+.15+i*.2)));
+    G(a*p,()=>{ sheet(x,656,456,660,n,1,40); txt('Sample',x+316,700,`400 24px ${SANS}`,C.chalk2);
+      G(1,()=>{ ctx.translate(x+228,948); i?miniNew():miniOld(); line([[-206,2],[206,2]],C.chalk,4); });
+      ['BUILDING WORK','HOW LONG'].forEach((l,k)=>{ const y=1010+k*96; mono(l,x+30,y,22,C.chalk2,'left',1,600); line([[x+30,y+46],[x+426,y+46]],C.chalk3,3,1,[3,9]); }); 
+      const w=[]; for(let q=0;q<=30;q++) w.push([x+34+q*(i?11:9),1046-Math.sin(q*1.3+i)*(8-q*.1)]); line(w,C.chalk,4,eo(prog(t,tw-.2+i*.15,tw+.35+i*.15))); const w2=w.slice(0,20).map(([a1,b])=>[a1,b+96]); line(w2,C.chalk,4,eo(prog(t,tw+i*.15,tw+.5+i*.15))); });
+    const l=eo(prog(t,tl-.45,tl-.05)); G(a*lerp(.45,1,l),()=>{ const y=1202; box(x+16,y-34,424,132,l>.3?'rgba(239,75,6,0.30)':null,l>.3?C.point:C.chalk3,l>.3?6:3); mono("WHERE YOU'LL LIVE",x+34,y+4,22,C.chalk,'left',1,600); 
+      line([[x+118,y+68],[x+420,y+68]],C.chalk2,3,1,[3,9]); poly([[x+38,y+82],[x+38,y+48],[x+66,y+24],[x+94,y+48],[x+94,y+82]],C.ground2,C.chalk,4); box(x+58,y+58,16,24,C.chalk,null); }); });
+  G(a,()=>txt('Sample sheets for illustration · not real documents',540,1350,`400 25px ${SANS}`,C.chalk2,'center'));
+});
+// s6 — the question goes in the comments: a speech bubble over the old house and its frame
+S('s6',B[5],B[6],t=>{
+  headline([['Got a question? |',false],['Comment it.',true]],t,B[5]+.1,108,108,470);
+  const a=eo(prog(t,B[5],B[5]+.3)), p=eo(prog(t,W('L06','question')-.15,W('L06','question')+.25)), tc=W('L06','comment');
+  G(a*.45,()=>{ ctx.translate(0,60); oldHouse(); }); G(a*.6,()=>line([[60,HG+60],[1020,HG+60]],C.chalk,5));
+  G(p,()=>{ ctx.save(); ctx.translate(540,1120); const k=lerp(.8,1,p); ctx.scale(k,k); ctx.translate(-540,-1120); ctx.beginPath(); ctx.roundRect(230,800,620,290,44); ctx.fillStyle=C.point; ctx.fill(); poly([[580,1080],[680,1080],[690,1180]],C.point,null); ctx.restore();
+    qmark(330,1000,190,C.chalk,1); const q=eo(prog(t,tc-.1,tc+.7)); line([[440,895],[780,895]],C.chalk,12,q); line([[440,945],[780,945]],C.chalk,12,prog(q,.3,1)); line([[440,995],[640,995]],C.chalk,12,prog(q,.6,1)); });
+  G(a,()=>txt('Education only. Check with your engineer before you decide.',540,1322,`400 28px ${SANS}`,C.chalk2,'center'));
+});
+
+// ---------- background, chrome, captions, brand ----------
+const GR = (()=>{ const out=[]; const r=rng(99); for(let k=0;k<6;k++){ const c=document.createElement('canvas'); c.width=540; c.height=960; const g=c.getContext('2d'); const im=g.createImageData(540,960);
+  for(let i=0;i<im.data.length;i+=4){ const v=128+(r()-0.5)*90; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; } g.putImageData(im,0,0); out.push(c);} return out; })();
+function bg(t){
+  ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920);
+  const lift=ctx.createRadialGradient(540,905,80,540,905,760); lift.addColorStop(0,'rgba(30,70,120,0.35)'); lift.addColorStop(1,'rgba(30,70,120,0)'); ctx.fillStyle=lift; ctx.fillRect(0,0,1080,1920);
+  const d=(t*4)%24; ctx.lineWidth=1;
+  for(let x=72-96*3+d;x<1080;x+=24){ ctx.strokeStyle=(Math.round((x-72-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1920); ctx.stroke(); }
+  for(let y=-96+d;y<1920;y+=24){ ctx.strokeStyle=(Math.round((y-d)/24)%4===0)?'rgba(238,243,250,0.055)':'rgba(238,243,250,0.026)'; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1080,y); ctx.stroke(); }
+}
+function vignetteGrain(t){
+  const v=ctx.createRadialGradient(540,900,500,540,900,1250); v.addColorStop(0,'rgba(6,22,42,0)'); v.addColorStop(1,'rgba(6,22,42,0.75)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920);
+  const k=Math.floor(t*15)%GR.length; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=0.07; ctx.drawImage(GR[k],0,0,1080,1920); ctx.restore();
+}
+const END0 = VOICE_END + 0.2;
+function chrome(t){
+  const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
+  mono(SERIES,72,296,22,C.chalk,'left',a,600);
+  const w=monoW(SERIES,22,600);
+  mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
+  const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
+  for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
+  const mw=90, mh=mw*IMG_MARK.height/IMG_MARK.width; ctx.save(); ctx.globalAlpha=0.85*a; ctx.drawImage(IMG_MARK,900,150,mw,mh); ctx.restore();
+}
+// captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
+const CH=(()=>{ const out=[];
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
+function captions(t){
+  if(t>=END0) return;
+  const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
+  const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
+  ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
+  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const y0 = lines.length===1? 1490 : 1462;
+  lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
+    for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
+  ctx.restore();
+}
+// end card: the navy ground goes fully opaque first, then the logo (its own line is the one tagline)
+function brand(t){
+  const g0=prog(t,END0,END0+0.25); if(g0<=0) return;
+  ctx.save(); ctx.globalAlpha=g0; ctx.fillStyle=C.ground; ctx.fillRect(0,0,1080,1920); ctx.restore();
+  const u=eo(prog(t,END0+0.3,END0+0.9)); if(u<=0) return;
+  const w=600*lerp(.94,1,u), h=w*IMG_LOGO.height/IMG_LOGO.width; ctx.save(); ctx.globalAlpha=u; ctx.drawImage(IMG_LOGO,540-w/2,860-h/2+(1-u)*16,w,h); ctx.restore();
+}
+// scene changes are sequential: the outgoing scene fades out in [b-FADE, b], the next fades in over [a, a+FADE]; no overlap
+const FADE=0.22;
+window.renderAt = function(t){
+  ctx.save();
+  const sh = (t>=SLAM+0.02 && t<SLAM+0.14) ? [[0,0],[9,-6],[-8,5],[4,3]][Math.floor((t-SLAM-0.02)*30)+1]||[0,0] : [0,0];
+  bg(t); ctx.translate(sh[0],sh[1]);
+  for(const s of SC){ if(t<s.a || t>=s.b) continue; let a=1; if(s.id!=='s1') a=eo(prog(t,s.a,s.a+FADE)); if(s.id!==SC[SC.length-1].id) a=Math.min(a,1-prog(t,s.b-FADE,s.b));
+    if(a<=0) continue; ctx.save(); ctx.globalAlpha=a; s.draw(t); ctx.restore(); }
+  ctx.restore();
+  chrome(t); captions(t); vignetteGrain(t); brand(t);
+};
+</script></body></html>

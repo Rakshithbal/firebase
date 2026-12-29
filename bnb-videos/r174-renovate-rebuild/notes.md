@@ -1,0 +1,4 @@
+- Drawing types used: front elevation with the frame showing through (hook), section with a lens, exploded 3D-style view, close-up with a lens, side-by-side sample sheets.
+- The house, the cracks and the weak column are invented examples, not a real building. The weak column shows bars exposed by broken concrete; please confirm it is a fair picture of "weak" (V1).
+- The exploded view shows the frame kept and the doors, windows, tiles and paint renewed. The voice says "you may be able to keep a lot of the house", so nothing is promised.
+- Both sheets are marked as samples; the entries are pen squiggles, with no amounts or durations.
