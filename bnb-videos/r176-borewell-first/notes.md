@@ -1,0 +1,4 @@
+- Drawings: deep ground section (hook), front view of the machine against two walls, section with a close-up lens, site plan, site view with a sample form.
+- The rig, soil layers and water crack are illustrative. Ground on the real site differs; the drawing marks "Water?" with a question mark.
+- The site plan and the permission form are samples. No distances, depths or rules are shown. How far the bore should be from footings and the septic tank is for the engineer to say.
+- Word timings are estimated from word length, not force-aligned.
