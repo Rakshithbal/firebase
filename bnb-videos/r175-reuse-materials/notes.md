@@ -1,0 +1,3 @@
+- **Style experiment.** This reel is not in Blueprint. It is a layered paper-cut collage: the old house is built from cut-paper pieces that come apart into sorted piles, moved in small stop-motion steps. Header, captions, colours, one slam and end card follow the house rules. If the look is not wanted, the same script can be rebuilt in Blueprint.
+- "Bent, rusted, overloaded" are examples of what old steel may have been through. Engineer to confirm they are fair.
+- The list on the clipboard is a sample with blank lines. The words "may" and "if your engineer agrees" are kept on screen.
