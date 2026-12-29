@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.6,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.926,
+   "vo": "Two quotes, same total. But is the tax inside both?"
+  },
+  {
+   "id": 2,
+   "start": 4.276,
+   "end": 8.024,
+   "vo": "Look for the small words: \"inclusive\", or \"taxes extra\"."
+  },
+  {
+   "id": 3,
+   "start": 8.424,
+   "end": 10.815,
+   "vo": "If nothing is written, ask. Don't assume."
+  },
+  {
+   "id": 4,
+   "start": 11.265,
+   "end": 15.027,
+   "vo": "Ask both for a total with everything in it, and then compare."
+  },
+  {
+   "id": 5,
+   "start": 15.327,
+   "end": 20.232,
+   "vo": "Ask for a proper bill as well. If the tax part isn't clear, ask your C-A."
+  },
+  {
+   "id": 6,
+   "start": 20.732,
+   "end": 22.801,
+   "vo": "Save this before you compare quotes."
+  }
+ ]
+}
