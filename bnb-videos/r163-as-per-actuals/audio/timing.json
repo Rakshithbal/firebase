@@ -1,0 +1,41 @@
+{
+ "total_duration": 23.9,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.683,
+   "vo": "Your quote says \"as per actuals\". That isn't a price."
+  },
+  {
+   "id": 2,
+   "start": 4.033,
+   "end": 6.811,
+   "vo": "It means you'll pay whatever it turns out to cost."
+  },
+  {
+   "id": 3,
+   "start": 7.211,
+   "end": 11.432,
+   "vo": "For work like digging, that can be fair. Nobody can see what's below."
+  },
+  {
+   "id": 4,
+   "start": 11.882,
+   "end": 15.596,
+   "vo": "But ask for a likely range, and how the work will be measured."
+  },
+  {
+   "id": 5,
+   "start": 15.896,
+   "end": 18.745,
+   "vo": "And write down that you'll see the bills before you pay."
+  },
+  {
+   "id": 6,
+   "start": 19.245,
+   "end": 21.104,
+   "vo": "Save this before you sign a quote."
+  }
+ ]
+}
