@@ -1,0 +1,3 @@
+- The cupboard is a plain two-door, two-drawer unit. No brand, price or load figure appears.
+- "Shutter" is the local word for a cupboard door, so the door carries that label once.
+- The quote is a blank sample, labelled as an illustration, with only fitting names on it.
