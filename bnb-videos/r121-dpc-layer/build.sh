@@ -35,7 +35,7 @@ $FP -v error -show_entries format=duration:stream=codec_name,width,height,r_fram
 $FF -hide_banner -nostats -i $OUT -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:"
 # contact sheet: 16 frames across the film
 CT=$(mktemp -d); i=0
-for t in 0.50 1.54 4.43 6.83 9.28 10.43 12.46 14.59 15.74 17.88 19.97 21.12 23.13 25.29 27.49 29.74; do
+for t in 0.50 1.39 4.43 6.83 9.28 10.43 12.46 14.59 15.74 17.88 19.97 21.12 23.13 25.29 27.49 29.74; do
   $FF -y -loglevel error -ss "$t" -i $OUT -frames:v 1 -vf "scale=360:-1" "$CT/c$(printf %02d $i).png"; i=$((i+1)); done
 $FF -y -loglevel error -framerate 1 -i "$CT/c%02d.png" -vf "tile=4x4:padding=8:color=0x06162a" -frames:v 1 out/R121_contact.png; rm -r "$CT"
 DUR=$($FP -v error -show_entries format=duration -of csv=p=0 $OUT)

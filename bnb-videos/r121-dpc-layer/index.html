@@ -171,7 +171,7 @@ S('s1',B[0],B[1],t=>{ H1(t,'Under every wall','Block it','early.');
 // s2: cross-section, layer drops onto the plinth
 S('s2',B[1],B[2],t=>{ const a=H2(t,1,'Cut through the wall','Damp-proof','course.'); const k=cue(t,'L02','dpc',0,.5);
   G(a,()=>{ section(t,k); lab('WALL',540,760,26); lab('OUTSIDE',150,700,22,C.blue); lab('INSIDE',900,700,22,C.blue); lab('GROUND',170,1262,24); lab('FILLING',880,1200,24); });
-  tagBox('D-P-C',206,872,C.point,C.chalk,36,prog(t,W('L02','dpc'),W('L02','dpc')+.3)); if(k>=1) arrow(286,888,362,938,C.point,7,1);
+  tagBox('DPC',206,872,C.point,C.chalk,36,prog(t,W('L02','dpc'),W('L02','dpc')+.3)); if(k>=1) arrow(286,888,362,938,C.point,7,1);
   const p=cue(t,'L02','plinth'); G(p,()=>{ line([[70,962],[395,962]],C.chalk,3,1,[14,10]); mono('PLINTH LEVEL',76,1000,24,C.chalk,'left',1,600); });
   const u=cue(t,'L02','walls'); G(u,()=>{ arrow(800,868,722,936,C.chalk,6,1); mono('UNDER',820,830,24,C.chalk,'left',1,600); mono('THE WALL',820,864,24,C.chalk,'left',1,600); });
 });
@@ -243,7 +243,8 @@ function captions(t){
   const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
   const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
   ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
-  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0; const tw=ws.reduce((s,o)=>s+o.wd+sp,-sp), lim=tw>880? tw/2+70 : 880;   // two lines are balanced
+  const show=s=>s.replace(/\b([A-Z])-([A-Z])-([A-Z])\b/,'$1$2$3');   // hyphens are for the voice only
+  const ws=c.ch.map(w=>({w:show(w.w),s:w.s,wd:ctx.measureText(show(w.w)).width})); const lines=[[]]; let x=0; const tw=ws.reduce((s,o)=>s+o.wd+sp,-sp), lim=tw>880? tw/2+70 : 880;   // two lines are balanced
   for(const o of ws){ if(x>0 && x+o.wd>lim){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
   const y0 = lines.length===1? 1490 : 1462;
   lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
