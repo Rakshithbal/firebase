@@ -1,0 +1,3 @@
+- Rings are drawn around the outside of the long bars, with both ends hooked in at a corner.
+- Panel 2 shows bars bowing out without rings. It is exaggerated on purpose. Engineer to confirm the picture is fair.
+- The gap is shown closer near the ends, as the line says "may be". No spacing figure appears, and the sample drawing has blank lines.
