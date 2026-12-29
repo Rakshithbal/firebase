@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.44,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.575,
+   "vo": "The person selling the plot isn't the owner? Pause here."
+  },
+  {
+   "id": 2,
+   "start": 3.925,
+   "end": 7.329,
+   "vo": "They may be signing for the owner, through a power of attorney."
+  },
+  {
+   "id": 3,
+   "start": 7.729,
+   "end": 12.498,
+   "vo": "That can be genuine. But the paper has to allow this sale, and still be valid."
+  },
+  {
+   "id": 4,
+   "start": 12.948,
+   "end": 17.037,
+   "vo": "Ask to see the original, and speak to the owner yourself if you can."
+  },
+  {
+   "id": 5,
+   "start": 17.337,
+   "end": 20.265,
+   "vo": "Let your advocate check it before any money moves."
+  },
+  {
+   "id": 6,
+   "start": 20.765,
+   "end": 22.644,
+   "vo": "Save this before you buy a plot."
+  }
+ ]
+}
