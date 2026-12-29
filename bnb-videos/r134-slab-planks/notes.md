@@ -1,0 +1,3 @@
+- No people: footsteps are boot prints that push the top bars down. The sag is exaggerated so it reads on a phone.
+- Supports are drawn as bent-bar chairs between the deck and the top bars. Type and spacing are for the engineer, so none is stated.
+- The slab section is labelled as a sample, with no cover or depth figures.
