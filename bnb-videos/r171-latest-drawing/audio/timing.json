@@ -1,0 +1,41 @@
+{
+ "total_duration": 23.51,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.296,
+   "vo": "Which drawing is your site using? The latest one?"
+  },
+  {
+   "id": 2,
+   "start": 3.646,
+   "end": 7.182,
+   "vo": "Plans change. But the old print often stays on site."
+  },
+  {
+   "id": 3,
+   "start": 7.582,
+   "end": 10.027,
+   "vo": "Then a wall can go up where it used to be."
+  },
+  {
+   "id": 4,
+   "start": 10.477,
+   "end": 15.265,
+   "vo": "Ask your architect to put a date on every drawing, and take the old ones away."
+  },
+  {
+   "id": 5,
+   "start": 15.565,
+   "end": 18.312,
+   "vo": "Keep one set on site, and the same set with you."
+  },
+  {
+   "id": 6,
+   "start": 18.812,
+   "end": 20.709,
+   "vo": "Save this for your next site visit."
+  }
+ ]
+}
