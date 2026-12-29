@@ -1,0 +1,41 @@
+{
+ "total_duration": 25.2,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.305,
+   "vo": "\"Tiles included.\" Included up to how much?"
+  },
+  {
+   "id": 2,
+   "start": 3.655,
+   "end": 8.044,
+   "vo": "Some quotes set an allowance: a fixed amount for things you'll choose later."
+  },
+  {
+   "id": 3,
+   "start": 8.444,
+   "end": 11.257,
+   "vo": "If your choice costs more, you pay the difference."
+  },
+  {
+   "id": 4,
+   "start": 11.707,
+   "end": 16.288,
+   "vo": "Ask for the allowance on tiles, fittings, lights and doors, in writing."
+  },
+  {
+   "id": 5,
+   "start": 16.588,
+   "end": 20.042,
+   "vo": "Then visit a shop, and see what that amount really buys."
+  },
+  {
+   "id": 6,
+   "start": 20.542,
+   "end": 22.401,
+   "vo": "Save this before you sign a quote."
+  }
+ ]
+}

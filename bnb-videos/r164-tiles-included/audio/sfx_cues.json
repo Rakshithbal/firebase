@@ -1,0 +1,148 @@
+[
+ {
+  "type": "marker",
+  "t": 0.5,
+  "gain": 0.8
+ },
+ {
+  "type": "paper_slide",
+  "t": 2.459,
+  "gain": 0.9
+ },
+ {
+  "type": "slam",
+  "t": 3.009,
+  "gain": 1.0
+ },
+ {
+  "type": "pop",
+  "t": 3.555,
+  "gain": 0.8
+ },
+ {
+  "type": "whoosh",
+  "t": 3.633,
+  "gain": 0.8
+ },
+ {
+  "type": "tab",
+  "t": 6.367,
+  "gain": 0.6
+ },
+ {
+  "type": "tab",
+  "t": 6.527,
+  "gain": 0.6
+ },
+ {
+  "type": "tab",
+  "t": 6.687,
+  "gain": 0.6
+ },
+ {
+  "type": "tab",
+  "t": 6.847,
+  "gain": 0.6
+ },
+ {
+  "type": "slide",
+  "t": 7.39,
+  "gain": 0.6
+ },
+ {
+  "type": "whoosh",
+  "t": 8.033,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 8.294,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 8.917,
+  "gain": 0.8
+ },
+ {
+  "type": "whoosh",
+  "t": 11.233,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 11.557,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 11.757,
+  "gain": 0.8
+ },
+ {
+  "type": "tab",
+  "t": 13.359,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 13.762,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 14.35,
+  "gain": 0.7
+ },
+ {
+  "type": "tab",
+  "t": 15.093,
+  "gain": 0.7
+ },
+ {
+  "type": "tick",
+  "t": 15.562,
+  "gain": 0.8
+ },
+ {
+  "type": "whoosh",
+  "t": 16.267,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 16.438,
+  "gain": 0.8
+ },
+ {
+  "type": "slide",
+  "t": 16.788,
+  "gain": 0.6
+ },
+ {
+  "type": "pop",
+  "t": 16.938,
+  "gain": 0.8
+ },
+ {
+  "type": "pencil",
+  "t": 18.572,
+  "gain": 0.6,
+  "dur": 0.5
+ },
+ {
+  "type": "whoosh",
+  "t": 20.033,
+  "gain": 0.8
+ },
+ {
+  "type": "pop",
+  "t": 20.192,
+  "gain": 0.7
+ },
+ {
+  "type": "bookmark",
+  "t": 20.692,
+  "gain": 1.0
+ }
+]
