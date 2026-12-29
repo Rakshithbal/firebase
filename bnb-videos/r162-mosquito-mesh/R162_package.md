@@ -1,9 +1,9 @@
-# R162 · "Mosquito mesh: decide it with the window": publishing package
+# R162 · "Plan the mosquito mesh with the window": publishing package
 
 | | |
 |---|---|
 | Brand | BUYNBUILD (BNB) · Hubballi-Dharwad |
-| Series | Doors & Windows |
+| Series | Finish Line |
 | Format | Instagram reel / YouTube Short, 9:16, 1080×1920, 30 fps, H.264 yuv420p + AAC 48 kHz |
 | Style | Blueprint: navy drafting paper, white line drawings in section, plan and elevation, one orange idea per scene, captions locked to the voice |
 | On-screen hook | ORDER THEM TOGETHER. |

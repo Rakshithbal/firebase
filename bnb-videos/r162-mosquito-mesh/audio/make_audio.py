@@ -1,4 +1,4 @@
-"""R162 mosquito mesh: decide it with the window: original synthesized underscore + SFX + master (no samples).
+"""R162 plan the mosquito mesh with the window: original synthesized underscore + SFX + master (no samples).
 House blueprint palette (R11): A minor, a dip for the ONE slam, a lift to C major at L05, resolves on "Save".
 SFX: pen ticks, tag pops on cue words, stamp on the slam, whooshes on scene changes, bookmark, end shimmer.
 Run: /root/lemo-opuscar/.venv/bin/python audio/make_audio.py   (TOTAL env)
