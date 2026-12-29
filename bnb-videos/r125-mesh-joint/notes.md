@@ -1,0 +1,2 @@
+- Panel 1 is a cut seen from above. The movement of brick and concrete is exaggerated so it can be seen.
+- Mesh type, strip width and fixing are left to the engineer. The drawings give no sizes.
