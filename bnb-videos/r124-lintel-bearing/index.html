@@ -149,8 +149,8 @@ const H1=(t,k,a,b,s=116)=>{ kicker(k,t,-0.4); headline([[a+' |',false],[b,true]]
 const cue=(t,l,w,n=0,d=.35)=>eo(at(t,W(l,w,n),d));
 // ---------- R124 drawings ----------
 const TOPIC='LINTEL BEARING';
-window.BRK={L01: [7], L03: [7], L04: [5], L05: [8]};
-const SLAM = W('L01','sit',0)+0.04;
+window.BRK={L01: [7], L03: [], L04: [5], L05: [8]};
+const SLAM = W('L01',"sit",0)+0.04;
 const BR={bw:120,bh:44,seed:6};
 // lintel: concrete beam with its long bars showing at the end
 function lintel(x,y,w,h,col=null){ box(x,y,w,h,col||CONC,null); if(!col) stones(x,y,w,h,12,.8,.5,'#8292a6'); box(x,y,w,h,null,C.chalk,5); }
@@ -219,15 +219,15 @@ function chrome(t){
 }
 // captions: sentence chunks, Inter 44/56, unspoken muted -> spoken chalk, band y ~1420-1530
 const CH=(()=>{ const out=[];
-  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
+  for(const l of T.lines){ let cur=[]; l.words.forEach((w,i)=>{ cur.push(w); const end=i===l.words.length-1; if(end || (window.BRK&&BRK[l.id]&&BRK[l.id].includes(i+1)) || (cur.length>=2 && /[.?]$/.test(w.w)) || (cur.length>=4 && /[,.:?\u0964]$/.test(w.w)) || cur.length>=(T.lang==='hi'?18:11)){ out.push(cur); cur=[]; } }); }
   return out.map((ch,i)=>({ch, s:ch[0].s-0.1, e:(i+1<out.length? Math.min(ch[ch.length-1].e+0.5, out[i+1][0].s-0.1) : ch[ch.length-1].e+0.6)})); })();
 function captions(t){
   if(t>=END0) return;
   const c=CH.find(c=>t>=c.s && t<c.e); if(!c) return;
   const a=(c.s<=0?1:eo(prog(t,c.s,c.s+0.15)))*(1-prog(t,c.e-0.12,c.e))*(1-prog(t,END0-0.2,END0));
   ctx.save(); ctx.font=`500 44px ${SANS}`; ctx.letterSpacing='-0.5px'; const sp=ctx.measureText(' ').width+2;
-  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0;
-  for(const o of ws){ if(x>0 && x+o.wd>880){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
+  const ws=c.ch.map(w=>({w:w.w,s:w.s,wd:ctx.measureText(w.w).width})); const lines=[[]]; let x=0; const tw=ws.reduce((s,o)=>s+o.wd+sp,-sp), lim=tw>880? tw/2+70 : 880;   // two lines are balanced
+  for(const o of ws){ if(x>0 && x+o.wd>lim){ lines.push([]); x=0; } lines[lines.length-1].push(o); x+=o.wd+sp; }
   const y0 = lines.length===1? 1490 : 1462;
   lines.forEach((ln,i)=>{ const lw=ln.reduce((s,o)=>s+o.wd,0)+sp*(ln.length-1); let xx=540-lw/2;
     for(const o of ln){ ctx.globalAlpha=a; ctx.fillStyle= t>=o.s? C.chalk : C.capMuted; ctx.fillText(o.w,xx,y0+i*56); xx+=o.wd+sp; } });
