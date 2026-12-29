@@ -1,0 +1,4 @@
+- Drawing types used: plan (hook), section through two floors, wall elevation with a lens, approved/changed plan pair, wall close-up with the paper steps, plan again for the question card.
+- The house plan is an invented sample, reused in every plan view. The plans and the cost sheet are marked as samples, with no sizes, amounts or dates.
+- Section: the carrying wall stands under the wall above and runs to a footing. The dividing wall stops at the slab and stands on the floor. Please confirm this reads correctly (V1).
+- L04 keeps the script's "may need permission"; the ring on screen asks "Permission needed?" and shows no approval stamp.
