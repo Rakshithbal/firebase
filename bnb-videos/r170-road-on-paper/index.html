@@ -13,7 +13,7 @@ html,body{margin:0;background:#000}canvas{display:block}
 </style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
-// R170 · "Is the road to your plot on paper?" (series: Plot Check). Papers are samples with blank lines. No law or section is quoted.
+// R170 · "Is the road to your plot on paper?" (series: Paper Trail). Papers are samples with blank lines. No law or section is quoted.
 // BNB editorial blueprint house style on canvas: navy grid, Fraunces headline, Plex Mono kicker, Inter captions,
 // one orange (#EF4B06) idea per scene, ONE slam (s1, on "road").
 // Pure renderAt(t); every beat is tied to a spoken word through W(lineId, word).
@@ -250,8 +250,8 @@ function vignetteGrain(t){
 const END0 = VOICE_END + 0.2;
 function chrome(t){
   const a=1-prog(t,END0-0.25,END0); if(a<=0) return;
-  mono('PLOT CHECK',72,296,22,C.chalk,'left',a,600);
-  const w=monoW('PLOT CHECK',22,600);
+  mono('PAPER TRAIL',72,296,22,C.chalk,'left',a,600);
+  const w=monoW('PAPER TRAIL',22,600);
   mono('·  '+TOPIC,72+w+12,296,22,C.blue,'left',a,500);
   const n=SC.length, x0=640, x1=1008, gap=6, sw=(x1-x0-gap*(n-1))/n;
   for(let i=0;i<n;i++){ const s=SC[i]; const f=clamp((t-s.a)/(s.b-s.a)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=C.chalk4; ctx.fillRect(x0+i*(sw+gap),286,sw,4); ctx.fillStyle=C.chalk2; ctx.fillRect(x0+i*(sw+gap),286,sw*f,4); ctx.restore(); }
