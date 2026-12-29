@@ -173,7 +173,10 @@ function chalkL(pts,p=1,w=11,col='#f6f3ea',a=1,stick=false){ if(p<=0||a<=0) retu
   for(let i=0;i<seg.length&&rem>0;i++){ const A=pts[i],Z=pts[i+1],L=Math.min(seg[i],rem),ux=(Z[0]-A[0])/seg[i],uy=(Z[1]-A[1])/seg[i]; ctx.globalAlpha=ga*.42; ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=w*.8; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(A[0]+ux*L,A[1]+uy*L); ctx.stroke(); ctx.restore();
     for(let d=0;d<L;d+=3){ for(let k=0;k<4;k++){ const o=(r()+r()-1)*w*(k===3?1.25:.62), q=k===3?1.6:2+r()*2.6; ctx.globalAlpha=ga*(k===3?.38:.8); ctx.fillRect(A[0]+ux*d-uy*o,A[1]+uy*d+ux*o,q,q); } } tip=[A[0]+ux*L,A[1]+uy*L]; rem-=seg[i]; }
   ctx.restore(); if(stick&&p<1) stickC(tip[0],tip[1],-.8); return tip; }
-function stickC(x,y,an,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.rotate(an); box(4,2,92,20,'rgba(10,6,3,.45)',null); box(0,-9,92,18,'#fbfaf4','#b9b2a2',2); box(60,-9,32,18,C.point,'#b9b2a2',2); }); }
+function stickC(x,y,an,a=1){ G(a,()=>{ ctx.translate(x,y); ctx.rotate(an); const r=rng(Math.round(x*3+y)); // plain white chalk: short, thick, worn at both ends, dust around it
+  ctx.fillStyle='#f6f3ea'; for(let i=0;i<46;i++){ const q=1+r()*2.4; ctx.save(); ctx.globalAlpha*=.25+r()*.45; ctx.fillRect(-16+r()*116,14+(r()+r()-1)*22,q,q); ctx.restore(); }
+  const body=(dx,dy,col,edge)=>{ ctx.beginPath(); [[4, -14], [80, -15], [84, -12], [83, -4], [86, 2], [84, 12], [79, 15], [6, 14], [1, 9], [3, 2], [0, -5], [1, -11]].forEach(([u,v],i)=>i?ctx.lineTo(u+dx,v+dy):ctx.moveTo(u+dx,v+dy)); ctx.lineJoin='round'; ctx.closePath(); ctx.fillStyle=col; ctx.fill(); if(edge){ ctx.strokeStyle=edge; ctx.lineWidth=2; ctx.stroke(); } };
+  body(4,7,'rgba(10,6,3,.5)'); body(0,0,'#fbfaf4','#cfc9ba'); ctx.fillStyle='rgba(150,142,126,.30)'; ctx.beginPath(); ctx.roundRect(6,5,74,7,2); ctx.fill(); ctx.fillStyle='rgba(150,142,126,.5)'; for(let i=0;i<9;i++) ctx.fillRect(8+r()*68,-10+r()*18,2+r()*2,1.6); }); }
 function chalkBox(x,y,w,h,p=1,wd=11,a=1,stick=false){ return chalkL([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],p,wd,'#f6f3ea',a,stick); }
 // the room: door gap in the bottom wall, hinge on the left
 function room(x,y,w,h,d0,d1,p=1,wd=12,stick=false){ return chalkL([[x+d1,y+h],[x+w,y+h],[x+w,y],[x,y],[x,y+h],[x+d0,y+h]],p,wd,'#f6f3ea',1,stick); }

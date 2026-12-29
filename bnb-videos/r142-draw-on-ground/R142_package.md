@@ -9,7 +9,7 @@
 | On-screen hook | WALK YOUR PLAN. |
 | Duration | 25.13 s (voice 0.40 to 22.33 s, then the BNB logo end card) |
 | Voice | Kokoro **am_michael**, speed 1.0; word times in `timing_michael.json` are **estimated by word length**, not forced-aligned |
-| Master | `out/R142_draw-on-ground_michael.mp4` (7.7 MB): -13.9 LUFS integrated, peak -1.7 dBFS (ebur128 on the MP4) |
+| Master | `out/R142_draw-on-ground_michael.mp4` (7.6 MB): -13.9 LUFS integrated, peak -1.7 dBFS (ebur128 on the MP4) |
 | Status | **Blocked until the reviewer (engineer) ticks Section 3.** |
 
 ## 1. Script (`lines.json`, verbatim from `scripts/BNB_Reels_R121-R180_scripts.md`)
