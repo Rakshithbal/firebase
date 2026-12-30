@@ -1,0 +1,6 @@
+// Window lintel in a load-bearing brick wall: the weight goes to the lintel, sideways to both bearings, down to the footing.
+import * as THREE from 'three'; import { createWorld } from './world.js'; import { runSwitch } from './switch.js'; import { buildReal, buildPlan } from './scene.js';
+const F = await (await fetch('timing.json')).json(), world = createWorld(THREE, { w: F.w, h: F.h });
+runSwitch({ F, world, real: buildReal(world), plan: buildPlan(F.beats), look: { az: 57, el: 21, sunI: 5.4 }, time: 0.5,
+  reveal: { kind: 'wave', centre: [0, 8.75], plane: 0.375, cells: `float cellDelay(vec2 p){ float w=step(1.5,p.y)*step(p.y,11.5)*(1.-step(8.5,p.y)*step(p.y,9.)*step(abs(p.x),3.))*(1.-step(4.5,p.y)*step(p.y,8.5)*step(abs(p.x),2.25)); float row=floor((p.y-1.5)/.25), hd=mod(row,2.); vec2 id=vec2(floor(hd>.5?p.x/.375+.5:p.x/.75),row); return w*h(id+7.)*1.5; }` },
+  path: [[-0.5, -5.4, 4.3, 9.5, 0.9, 7.7, 0, 36], [1.2, -0.6, 5.2, 14.5, 0.35, 7.6, 0, 36], [2.7, 4.2, 6.3, 21.4, 0.1, 7.6, 0, 36], [3.9, 5.6, 6.7, 22.6, 0, 7.8, 0, 36], [5.6, 5.0, 7.7, 19.4, 0, 8.7, 0, 36], [6.6, 5.6, 7.6, 21.5, 0, 7.4, 0, 36], [8.3, 8.8, 6.8, 36.5, 0, 3.3, 0, 36], [9.4, 9.4, 6.6, 38.0, 0, 3.2, 0, 36], [10.4, 8.8, 6.4, 36.6, 0, 4.0, 0, 36], [12.4, 6.4, 6.0, 30.0, 0, 6.4, 0, 36]] });

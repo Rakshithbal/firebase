@@ -1,0 +1,4 @@
+// renders in small chunks; before each chunk waits until at most one other render runs on this computer
+import { execSync, spawnSync } from 'child_process'; import fs from 'fs'; const [a, b, out, sub = '0'] = process.argv.slice(2);
+const others = () => +execSync(`powershell -NoProfile -Command "@(Get-CimInstance Win32_Process -Filter \\"Name='node.exe'\\" | ? { $_.CommandLine -match ' render.mjs' }).Count"`).toString().trim();
+for (let i = +a; i < +b; i += 60) { const e = Math.min(+b, i + 60); while (others() > 1) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 4000); const r = spawnSync('node', ['render.mjs', '--from', i, '--to', e, '--sub', sub, '--out', out], { encoding: 'utf8' }); console.log(i, e, r.stdout.split('\n')[1], r.stderr.replace(/.*404.*\n?|PAGE MESSAGES:\n?/g, '')); if (r.status) process.exit(1); }

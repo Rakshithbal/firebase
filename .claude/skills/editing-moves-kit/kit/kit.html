@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#222}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/_three/build/three.module.js"}}</script>
+<script type=module>
+import {MOVES} from './js/core.js'; import './js/speaker.js'; import './js/text_moves.js'; import './js/graphic_moves.js'; import './js/deep_moves.js'; import './js/wonders.js';
+const ctx=document.getElementById('c').getContext('2d',{willReadFrequently:false}), tmp=new OffscreenCanvas(1080,1920), tc=tmp.getContext('2d');
+let M; window.LOAD=async code=>{M=MOVES[code]; for(const f of ['Bebas Neue','Anton','Poppins','600 20px Poppins','Cormorant','italic 20px Cormorant','Ink Free','Consolas','Stencil','Oswald']) try{await document.fonts.load(f.includes('px')?f:`40px "${f}"`)}catch(e){}
+  if(M.init) await M.init(); return {dur:M.dur,sfx:M.sfx,pad:M.pad}};
+window.FRAME=async (t,q=1,type='image/jpeg')=>{ if(M.prep) await M.prep(t); const n=q?Math.max(1,M.sub?M.sub(t):1):1;
+  for(let k=0;k<n;k++){tc.setTransform(1,0,0,1,0,0);tc.globalAlpha=1;tc.filter='none';tc.globalCompositeOperation='source-over';tc.clearRect(0,0,1080,1920);tc.save();M.draw(tc,Math.min(M.dur,t+(n>1?(k/n-.5)*.6/30:0)));tc.restore();ctx.globalAlpha=1/(k+1);ctx.drawImage(tmp,0,0);}
+  ctx.globalAlpha=1; if(M.post) M.post(ctx,t); return document.getElementById('c').toDataURL(type,.95)};
+window.CODES=Object.keys(MOVES); window.READY=true;
+</script>

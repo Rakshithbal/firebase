@@ -1,0 +1,8 @@
+{"fps":30,"dur":21.9,"w":1080,"h":1920,
+"freeze":7.2,"break0":7.6,"break1":13.6,
+"shots":[
+{"id":"room","t":0,"end":3.0},{"id":"close","t":3.0,"end":4.8},{"id":"cut","t":4.8,"end":7.6},
+{"id":"ad1","t":7.6,"end":9.6},{"id":"ad2","t":9.6,"end":11.4},{"id":"ad3","t":11.4,"end":13.6},
+{"id":"back","t":13.6,"end":21.9}],
+"ev":{"paintEnd":1.25,"stain0":1.45,"stain1":2.85,"flake":3.95,"dpc0":16.35,"dpc1":16.95,"dry0":17.05,"dry1":18.9},
+"captions":[{"t":1.45,"end":2.95,"text":"Painted over. It came back."},{"t":5.2,"end":7.6,"text":"Where is the water coming from?"},{"t":14.35,"end":16.0,"text":"Up, from the ground."},{"t":16.55,"end":18.7,"text":"A damp-proof layer belongs here."}]}

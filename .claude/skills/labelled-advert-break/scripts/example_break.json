@@ -1,0 +1,14 @@
+{
+ "story": "story.mp4",
+ "stop_at": 7.2,
+ "advert": "advert.mp4",
+ "advert_from": 0,
+ "break_seconds": 6,
+ "hold_seconds": 0.4,
+ "label_after": 0,
+ "label_top": "Advert break",
+ "label_bottom": "Story returns in",
+ "accent": "#FF8A1E",
+ "ticks": true,
+ "out": "my_break.mp4"
+}

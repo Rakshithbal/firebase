@@ -1,0 +1,23 @@
+{"fps":30,"dur":45.0,"w":1080,"h":1920,
+"shots":[
+{"id":"fpv_river","t":0,"end":5.2,"place":"golden afternoon; FPV drone skims 3 ft above the river, swerves past boats, climbs the steps over the crowd to the temple"},
+{"id":"track_landing","t":5.2,"end":9.2,"place":"sideways glide along the landing: umbrellas, sadhus, pilgrims, brass stands"},
+{"id":"crane_spire","t":9.2,"end":12.8,"place":"high beside the temple tower and its cloth flag, circling down; wind, open air"},
+{"id":"track_boat","t":12.8,"end":16.4,"place":"beside a wooden rowing boat, late sun, close to the water"},
+{"id":"fpv_porch","t":16.4,"end":20.2,"place":"FPV out from inside the stone temple porch, between pillars, bursting into sunset over the river, diving down the steps"},
+{"id":"bell","t":20.2,"end":23.2,"place":"close-up of a big brass temple bell at dusk"},
+{"id":"lamps","t":23.2,"end":27.0,"place":"very close tracking along a row of clay oil lamps as they catch fire one after another, night"},
+{"id":"aarti","t":27.0,"end":31.0,"place":"moving behind four priests circling tiered brass fire lamps; crowd and river beyond"},
+{"id":"fpv_night","t":31.0,"end":34.8,"place":"FPV night flight between the burning lamp stands, up the steps, into the glowing temple door (picture goes to warm white at the end)"},
+{"id":"float","t":34.8,"end":38.6,"place":"at water level among small floating lamps and marigold petals, quiet"},
+{"id":"pullback","t":38.6,"end":45.0,"place":"grand slow aerial pull-back, the whole ghat at night with hundreds of lamps; final image"}],
+"events":[
+{"t":1.1,"kind":"whoosh_past_boat","side":"left"},{"t":1.9,"kind":"whoosh_past_boat","side":"right"},{"t":3.0,"kind":"rise_from_water","note":"camera climbs"},{"t":0.4,"end":4.8,"kind":"birds"},
+{"t":9.2,"end":12.8,"kind":"flag_flapping"},
+{"t":13.3,"kind":"oar_dip"},{"t":15.1,"kind":"oar_dip"},
+{"t":17.2,"kind":"whoosh_past_pillars"},{"t":18.2,"end":20.2,"kind":"dive"},
+{"t":21.2,"kind":"temple_bell_strike","note":"the big moment; one deep heavy strike, rings on under the next shots"},
+{"t":23.4,"end":26.4,"kind":"lamps_ignite","n":26,"note":"one lamp about every 0.115 s, moving left to right"},
+{"t":27.0,"end":31.0,"kind":"aarti","note":"hand bells, fire, damaru-like small drum optional, conch at 27.2"},
+{"t":31.9,"kind":"whoosh_past_stand","side":"left"},{"t":32.5,"kind":"whoosh_past_stand","side":"right"},{"t":32.8,"end":34.6,"kind":"rise_to_glow","note":"swell"},{"t":34.8,"kind":"cut_to_quiet"},
+{"t":38.6,"kind":"warm_peak","note":"full evening sound, widest shot"},{"t":40.4,"kind":"temple_bell_soft"},{"t":43.4,"end":45.0,"kind":"settle"}]}
