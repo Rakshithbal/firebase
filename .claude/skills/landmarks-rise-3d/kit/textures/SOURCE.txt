@@ -1,0 +1,1 @@
+textures/sparse_grass_2k.jpg: "Sparse Grass" from Poly Haven (polyhaven.com/a/sparse_grass), CC0.

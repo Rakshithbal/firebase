@@ -5,7 +5,7 @@ description: "Use when forts, temples, wonders or city landmarks should rise out
 
 # Landmarks rise out of the land, long title film
 
-About 40 s: 4 to 7 places, each grows out of the ground in the way it was really built, then its name appears and clouds lead to the next. **Full working source with everything ready to run: the `landmarks-rise-3d` skill (on the user's own computer only; here, use the steps below).**
+About 40 s: 4 to 7 places, each grows out of the ground in the way it was really built, then its name appears and clouds lead to the next. **Full working source with everything ready to run: the `landmarks-rise-3d` skill. Open that one first.**
 
 ## Look
 - Low sun, haze, true stone colours, tiny people for scale

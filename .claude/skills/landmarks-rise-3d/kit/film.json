@@ -1,0 +1,17 @@
+{
+ "name": "Karnataka_written_in_stone",
+ "titles": [
+  {"big": "KARNATAKA", "small": "WRITTEN IN STONE", "from": 0.9, "to": 4.4, "y": 0.300, "size": 132},
+  {"big": "MIRJAN FORT", "small": "THE PEPPER QUEEN’S FORT", "from": 7.9, "to": 11.3, "y": 0.655, "size": 104},
+  {"big": "BADAMI", "small": "CAPITAL OF THE EARLY CHALUKYAS", "from": 17.1, "to": 20.5, "y": 0.655, "size": 124},
+  {"big": "HAMPI", "small": "HEART OF THE VIJAYANAGARA EMPIRE", "from": 26.2, "to": 29.3, "y": 0.690, "size": 132},
+  {"big": "GOL GUMBAZ", "small": "THE WHISPERING DOME", "from": 34.0, "to": 36.9, "y": 0.690, "size": 112},
+  {"big": "KARNATAKA", "small": "WRITTEN IN STONE", "from": 37.2, "to": 41, "y": 0.205, "size": 132}
+ ],
+ "places": {
+  "mirjan": {"rise": 5.3, "done": 8.3, "hit": 8.0},
+  "badami": {"rise": 14.9, "done": 17.7, "hit": 17.15},
+  "hampi": {"rise": 24.0, "done": 26.9, "hit": 26.25},
+  "gumbaz": {"rise": 32.4, "done": 35.6, "hit": 34.0}
+ }
+}
