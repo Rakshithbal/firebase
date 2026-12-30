@@ -19,3 +19,5 @@ bnb-videos/**/chunks.txt
 bnb-videos/r12-encumbrance/_chunk*.mp4
 bnb-videos/r12-encumbrance/_chunks.txt
 bnb-videos/r16-soil-test/chunks.txt
+# regenerable full mix (the encoded audio_full.m4a is committed)
+bnb-videos/y11/final_mix.wav
