@@ -1,0 +1,48 @@
+# Y21 · Foundation mistakes that weaken a house (script v1)
+
+- Length: 739 words of narration ≈ 4.5 min at the Kokoro draft pace, plus ~30–40 s of chapter cards and holds. Target 4–5 min (sheet: Standard, 4–7 min). Series: Mistake of the Week.
+- Look (3D-first, M01 Navy studio palette): NEW `foundation.js` — a foundation cut-away on the lifted tile: stacked 3D soil layers (topsoil, a soft/loose band, firm ground), a dug pit, a 3D footing with a column rising out of it, a steel cage of 3D bars with small cube cover blocks, a water bucket and wet sacks for curing, a dark black-soil slab that swells and shrinks with crack lines opening in a wall above. Red for each mistake, teal for each fix, one orange idea per moment. 2D text only as short headlines. No people, no brands.
+- Review: **Engineer**.
+- Hard rules: no depths, footing sizes, steel sizes, concrete grades, cover sizes, curing days, costs or crack statistics on screen or in the VO. Soil test, depth/design, cover, curing and black cotton soil are all [VERIFY: engineer]. Angle: the five chapters of the sheet as a longer, calmer walk-through; it does **not** repeat Y07 (foundation is two lines there) or the R127/R128 reels (pit check and PCC get one sentence each here).
+
+## 0. Opening (0:00–0:25)
+**VO:** A foundation is the one part of your house you'll never see again. Once it's buried, its mistakes are buried with it, until cracks show up years later. The good news is that most foundation mistakes are easy to avoid, if you know them before the pit is dug. In this video, five of them: skipping the soil test, guessing the depth and design, steel without cover, poor curing, and building on black cotton soil without a plan.
+**Visual:** the lifted tile in the navy studio; a finished house sits on it, then the tile splits into a cut-away and the house lifts slightly to reveal soil layers and a footing below; five small 3D markers line up along the footing (soil core, measuring rod, steel cage, water bucket, dark soil slab); title "Foundation Mistakes".
+**[VERIFY]:** none (no figures stated).
+
+## 1. Soil test
+**VO:** Mistake one: skipping the soil test. Many families say, "My neighbour built without one, so I will too." But soil can change from one plot to the next. One plot sits on firm ground. The next may have loose filled soil, an old pit, or a soft layer hidden below. A soil test tells your engineer what the ground can carry, and how deep the firm layer is. Without it, the foundation is designed on a guess. Whether your plot needs a full soil investigation, and what kind, depends on the plot and the size of the building. Ask your engineer before the design starts, not after the pit is open. Fixing a foundation later is slow, messy and hard.
+**Visual:** two neighbouring plots side by side on the tile; the cut-away shows firm layers under one and a soft band (red) under the other; a 3D soil-core cylinder rises out of the ground and its layers light up in teal one by one; a short headline "Test, don't guess".
+**[VERIFY]:** when a soil test is needed for a house and what it should cover (engineer).
+
+## 2. Depth and design
+**VO:** Mistake two: copying the depth and size from another house. You'll hear, "Everyone here digs this much." But the right depth and footing size depend on your soil, the number of floors, the load on each column, and your engineer's drawing. A one-floor house and a two-floor house on the same street may need different footings. If you plan to add a floor later, say so now. A foundation designed for one floor may not carry two.
+The other half of this mistake happens on site: a footing made a little smaller or shallower, "because it's enough". Footings and columns should match the drawing. Any change needs your engineer's approval, in writing. And before the concrete goes in, let your engineer see the pit: firm, level and clean at the bottom.
+**Visual:** a 3D measuring rod drops into the pit with a blank tag "[from your drawing]"; two houses (one floor, two floors) with footings of different sizes below; a dashed ghost floor appears above the small house and its footing glows orange; a footing shrinks in red, then snaps back to the drawing size in teal; a rolled drawing card unrolls beside it.
+**[VERIFY]:** factors that decide footing depth and size; designing for a future floor (engineer).
+
+## 3. Steel and cover
+**VO:** Mistake three: steel with no cover. Inside the footing and the column sits a cage of steel bars. The concrete around it protects that steel from moisture. The layer of concrete between the steel and the outside is called cover. If the cage sits straight on the soil or the base concrete, there's no cover under it. Moisture can reach the steel and it can rust. Rusting steel swells, and that can crack the concrete around it. The fix is simple: small cover blocks under and around the cage, holding it off the ground and away from the sides. Your engineer's drawing says how much cover is needed. Also check the cage itself: the right bars, tied firmly, and the column bars anchored into the footing as drawn. Look before the pour. After it, you can't.
+**Visual:** a 3D steel cage lowers into the pit and lands flat on the base (red); a rust tint creeps along the bottom bars and a crack line opens in the concrete; rewind; small cube cover blocks slide under and beside the cage in teal, lifting it; a thin glowing gap shows the cover all round; the column bars glow where they tie into the footing; headline "Look before you pour".
+**[VERIFY]:** how missing cover leads to rust and cracking; the cover required and how column bars anchor into the footing (engineer).
+
+## 4. Curing
+**VO:** Mistake four: poor curing. Concrete doesn't just dry. It hardens through a reaction with water, and that takes time. If the surface dries out too early, especially in our hot, dry months, the concrete may not reach the strength it was designed for, and fine cracks can appear. Curing means keeping it moist long enough, with water, wet sacks or a covering, depending on the part. How many days, and which method, is something to agree with your engineer and write into the contract. Someone should be responsible for it every day, not only when they remember. And don't backfill or load the footing until your engineer says it's ready.
+**Visual:** a fresh footing on the tile under a hot orange sun; its surface pales and fine red cracks spread; rewind; a 3D bucket tips water over it and wet sacks drape across in teal; a small calendar card with blank days and a tick each day "[days: ask your engineer]"; a contract card with a "curing: who?" line ticks.
+**[VERIFY]:** how early drying affects strength and cracking; curing methods and duration for footings and columns; when backfilling and loading can start (engineer).
+
+## 5. Black cotton soil
+**VO:** Mistake five: treating black cotton soil like any other soil. Much of North Karnataka has this dark, clay-like soil. It swells when it gets wet and shrinks when it dries. That movement can push and pull on a foundation, season after season, and show up as cracks in walls and floors. So if your plot has black cotton soil, tell your engineer early. Depending on how deep it goes and the site, they may suggest taking the foundation down to firmer ground, a different type of foundation, replacing some of the soil, or extra care around the plinth. Keep rainwater and drain water away from the foundation too. Which solution fits is your engineer's decision, after the soil test.
+**Visual:** a dark 3D soil slab under the footing; rain falls and the slab swells upward, lifting one side of the wall above (red crack lines open); sun returns and it shrinks back, cracks widening; then teal options appear as small 3D cards beside the cut-away (deeper footing to a firm layer, a different foundation, replaced soil, a sloped apron around the plinth); a drain pipe turns to carry water away; headline "Respect black soil".
+**[VERIFY]:** behaviour of black cotton soil and its link to cracks in this region; the options listed for building on it; keeping water away from the foundation (engineer).
+
+## 6. Close (+ end card)
+**VO:** Test the soil. Build to the drawing. Keep the steel covered. Cure the concrete properly. And respect black soil. Five checks, all done before your house goes up. Save this video for the day your pit is dug, and walk through it with your engineer.
+**Visual:** the cut-away closes back into the tile and the house settles on top; slow orbit; checklist card (soil test · build to the drawing · cover blocks · curing · black soil plan) with five teal ticks; BNB end card.
+
+## Shorts
+- **Y21-A "Foundation mistake #1"** (≈ 35 s): hook "Your neighbour skipped the soil test. Should you?" → soil changes plot to plot; the test tells your engineer what the ground can carry; ask before the design starts.
+- **Y21-B "Why foundations crack on black soil"** (≈ 40 s): hook "Wet, it swells. Dry, it shrinks." → the swell-shrink movement pushes on the foundation; tell your engineer early; keep water away; the fix is the engineer's call after a soil test.
+
+## [VERIFY] list
+1. When a soil test is needed for a house and what it should cover (engineer). 2. Factors that decide footing depth and size; designing for a future floor (engineer). 3. How missing cover leads to rust and cracking; the cover required and how column bars anchor into the footing (engineer). 4. How early drying affects concrete strength and cracking; curing methods and duration for footings and columns; when backfilling and loading can start (engineer). 5. Behaviour of black cotton soil and its link to cracks in North Karnataka; the foundation options mentioned; keeping water away from the foundation (engineer).
