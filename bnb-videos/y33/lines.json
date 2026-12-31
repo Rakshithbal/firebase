@@ -1,0 +1,232 @@
+[
+{
+"id": "L1",
+"sec": 0,
+"text": "Most leaks aren't caused by a bad product. They're caused by how it was put on."
+},
+{
+"id": "L2",
+"sec": 0,
+"text": "A dusty surface. A corner nobody treated. A floor that sends water the wrong way. A test that was skipped."
+},
+{
+"id": "L3",
+"sec": 0,
+"text": "Once it's covered, its mistakes stay hidden, until the first heavy rain."
+},
+{
+"id": "L4",
+"sec": 0,
+"text": "In this video, five mistakes, on the terrace and in the bathroom, and what to check before the work is covered."
+},
+{
+"id": "S1_1",
+"sec": 1,
+"text": "Mistake one: coating a surface that isn't ready."
+},
+{
+"id": "S1_2",
+"sec": 1,
+"text": "Waterproofing has to stick to the surface below it."
+},
+{
+"id": "S1_3",
+"sec": 1,
+"text": "If that surface is dusty, oily or crumbly, or still has old loose coating on it, the new layer sticks to the dirt, not the slab."
+},
+{
+"id": "S1_4",
+"sec": 1,
+"text": "Later it can blister, lift or peel, and water gets in underneath."
+},
+{
+"id": "S1_5",
+"sec": 1,
+"text": "So before any coat goes on, the surface should be cleaned, loose material removed, and cracks and holes repaired."
+},
+{
+"id": "S1_6",
+"sec": 1,
+"text": "Some products need the surface slightly damp before they go on, and others need it dry."
+},
+{
+"id": "S1_7",
+"sec": 1,
+"text": "That depends on the type, so it should follow the maker's instructions. Ask your applicator which one applies to your product."
+},
+{
+"id": "S1_8",
+"sec": 1,
+"text": "Here's a simple check you can do yourself: run your hand over the surface. If your palm comes up dusty, it isn't ready."
+},
+{
+"id": "S2_1",
+"sec": 2,
+"text": "Mistake two: treating the flat area and forgetting the edges."
+},
+{
+"id": "S2_2",
+"sec": 2,
+"text": "Most leaks start where two things meet."
+},
+{
+"id": "S2_3",
+"sec": 2,
+"text": "The corner between the floor and the wall. The joint where the terrace slab meets the parapet. The gap around a pipe that comes through the floor, and around the drain."
+},
+{
+"id": "S2_4",
+"sec": 2,
+"text": "Good practice is to treat them first."
+},
+{
+"id": "S2_5",
+"sec": 2,
+"text": "Often, a sharp corner is filled with a small rounded fillet, so the coating can run smoothly around it."
+},
+{
+"id": "S2_6",
+"sec": 2,
+"text": "Many systems add a reinforcing strip or an extra layer at joints and corners. Ask your applicator what their system uses."
+},
+{
+"id": "S2_7",
+"sec": 2,
+"text": "In a bathroom, the waterproofing should also turn up the walls, not stop at the floor. Ask your engineer how high, especially in the shower area."
+},
+{
+"id": "S2_8",
+"sec": 2,
+"text": "And the pipe openings and the floor trap should be sealed into the waterproofing, not left as gaps around it."
+},
+{
+"id": "S3_1",
+"sec": 3,
+"text": "Mistake three: getting the slope wrong."
+},
+{
+"id": "S3_2",
+"sec": 3,
+"text": "Waterproofing isn't meant to hold water forever. Its job is to keep water out while the water drains away."
+},
+{
+"id": "S3_3",
+"sec": 3,
+"text": "If a terrace or a bathroom floor is flat, or slopes the wrong way, water stands in puddles, and standing water finds every weak spot."
+},
+{
+"id": "S3_4",
+"sec": 3,
+"text": "In a bathroom, a floor that slopes away from the trap sends water towards the door, under the frame, and into the next room."
+},
+{
+"id": "S3_5",
+"sec": 3,
+"text": "So ask your engineer to mark the slope and the drain points before the screed goes down."
+},
+{
+"id": "S3_6",
+"sec": 3,
+"text": "Then, before tiling, pour a little water and watch where it runs."
+},
+{
+"id": "S3_7",
+"sec": 3,
+"text": "If it stands still, or runs away from the drain, fix it now, while it's only screed."
+},
+{
+"id": "S4_1",
+"sec": 4,
+"text": "Mistake four: skipping the test, or doing it badly."
+},
+{
+"id": "S4_2",
+"sec": 4,
+"text": "In a ponding test, the drains are blocked and water is kept standing on the finished waterproofing for a while. Then someone checks below for damp."
+},
+{
+"id": "S4_3",
+"sec": 4,
+"text": "The common mistakes: not testing at all, because the tiler is waiting. Ending the test too early."
+},
+{
+"id": "S4_4",
+"sec": 4,
+"text": "Checking only the top, and never the ceiling or the walls below."
+},
+{
+"id": "S4_5",
+"sec": 4,
+"text": "And testing after the tiles are laid, when any repair means breaking new tiles."
+},
+{
+"id": "S4_6",
+"sec": 4,
+"text": "Ask your engineer how long the water should stand. Mark the water level at the start."
+},
+{
+"id": "S4_7",
+"sec": 4,
+"text": "If the level drops, or a damp spot appears below, find the cause, fix it, and test again."
+},
+{
+"id": "S4_8",
+"sec": 4,
+"text": "Only then let the tiles go on. Keep a dated photo of it."
+},
+{
+"id": "S5_1",
+"sec": 5,
+"text": "Mistake five: the wrong product, or the right product used the wrong way."
+},
+{
+"id": "S5_2",
+"sec": 5,
+"text": "Different areas need different types. A coating that works under tiles inside a bathroom may not suit an open terrace in full sun."
+},
+{
+"id": "S5_3",
+"sec": 5,
+"text": "And two products that aren't made to work together can fail where they meet."
+},
+{
+"id": "S5_4",
+"sec": 5,
+"text": "Every product also comes with instructions: how to mix it, how many coats, how long between coats, and how to protect it afterwards."
+},
+{
+"id": "S5_5",
+"sec": 5,
+"text": "The usual shortcuts are adding extra water to make it spread further, one thick coat instead of the coats the maker asks for, and walking on it before it's ready."
+},
+{
+"id": "S5_6",
+"sec": 5,
+"text": "Each one can weaken it."
+},
+{
+"id": "S5_7",
+"sec": 5,
+"text": "Keep the empty tins or packets and the bill. Ask for a written warranty that says what is covered."
+},
+{
+"id": "S5_8",
+"sec": 5,
+"text": "For which type suits which area, watch our waterproofing solutions video."
+},
+{
+"id": "S6_1",
+"sec": 6,
+"text": "A clean surface. Corners treated first. A slope that drains. A proper test. And the right product, used the right way."
+},
+{
+"id": "S6_2",
+"sec": 6,
+"text": "Check each one before the tiles go down, because after that, you can't see it."
+},
+{
+"id": "S6_3",
+"sec": 6,
+"text": "Save this video for waterproofing day, and walk through it with your engineer."
+}
+]
