@@ -1,0 +1,41 @@
+skip use_fast_gi 'SceneEEVEE' object has no attribute 'use_fast_gi'
+skip horizon_quality 'SceneEEVEE' object has no attribute 'horizon_quality'
+skip shadow_softness_factor 'SunLight' object has no attribute 'shadow_softness_factor'
+HDRI kloppenheim_06_puresky sun el 7.7 az -134.7 (hdri az -51.3) peak 35.6
+BNB shot ready: op01_coldopen frames 330 objects 371 build 24.3s
+         154611 function calls in 24.273 seconds
+
+   Ordered by: cumulative time
+   List reduced from 167 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   24.273   24.273 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\shots.py:34(build)
+        1    0.002    0.002   24.273   24.273 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\shots.py:12(op01_coldopen)
+        1    0.002    0.002   17.453   17.453 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:290(street)
+       14    0.822    0.059   11.744    0.839 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:381(model)
+        7   10.919    1.560   10.919    1.560 {method '__exit__' of 'bpy_lib' objects}
+       13    0.007    0.001   10.451    0.804 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:407(place)
+       60    0.045    0.001    8.764    0.146 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:218(neighbour)
+    10070    8.290    0.001    8.335    0.001 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:315(box)
+      335    0.077    0.000    5.568    0.017 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:199(window)
+        1    1.870    1.870    1.900    1.900 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:676(finish)
+        1    0.000    0.000    1.823    1.823 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:367(rocks)
+        1    0.328    0.328    1.451    1.451 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:72(ground)
+        1    0.000    0.000    1.400    1.400 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:325(grass_on_plots)
+        3    0.093    0.031    1.400    0.467 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:133(scatter)
+        3    0.001    0.000    1.301    0.434 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:125(scatter_coll)
+      145    0.092    0.001    1.083    0.007 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:146(pbr)
+       78    0.000    0.000    0.895    0.011 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:64(mats)
+        1    0.000    0.000    0.895    0.895 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:16(M)
+       35    0.113    0.003    0.642    0.018 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:132(tex_set)
+      175    0.451    0.003    0.451    0.003 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:87(img)
+      395    0.003    0.000    0.314    0.001 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:215(chajja)
+       83    0.059    0.001    0.256    0.003 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:301(new_obj)
+      120    0.001    0.000    0.195    0.002 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\envs.py:68(paint)
+        5    0.050    0.010    0.177    0.035 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:264(regrade_layer)
+      879    0.165    0.000    0.165    0.000 F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\scripts\cine.py:101(L)
+
+
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+
+Blender quit

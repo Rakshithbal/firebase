@@ -1,0 +1,97 @@
+M01 FLOW KIT - how to make the 54 shots in Google Flow (Veo 3.1)
+   9 part openers (OP01-OP09) + 45 segment shots (S01-S45)
+=====================================================================
+
+TWO WAYS TO RUN IT
+  A. Automatic (recommended): a Claude session with browser control drives Flow for you, using
+     FLOW_RUN.xlsx and BROWSER_AGENT_PROMPT.txt. See HOW_TO_USE.txt (short, numbered).
+  B. By hand: follow the steps below, one shot at a time (do OP01-OP09 the same way as the S shots,
+     using PROMPTS_OPENERS.md).
+
+What is in this folder
+  HOW_TO_USE.txt         start here: how to run the automatic version
+  FLOW_RUN.xlsx          the run sheet: 54 rows (OP01-OP09, then S01-S45) with start frame path, prompt,
+                         model, aspect, duration, variations, save_as, reject_if, priority and a status
+                         column that the browser agent fills in (submitted / done / retry / failed)
+  BROWSER_AGENT_PROMPT.txt  paste this into a Claude session with browser control (Claude in Chrome or
+                         computer use); it runs the whole sheet in two phases (submit all, then check
+                         and download) and can resume after a stop
+  start_frames\          all 54 start frames in one place (OP01.jpg ... OP09.jpg, S01.jpg ... S45.jpg);
+                         the sheet points here
+  OP01.jpg ... OP09.jpg  opener start frames (16:9, 1920x1080, from the Blender opener stills)
+  S01.jpg ... S45.jpg    segment start frames (16:9, 1920x1080, made from the Blender stills)
+  PROMPTS_OPENERS.md     one section per opener: file, settings, prompt, what to reject
+  PROMPTS.md             one section per segment shot: file, settings, the prompt to paste, and what to reject
+  kit_sheet.jpg          all 45 segment start frames on one page (5 across, S01 top-left to S45 bottom-right)
+  out\                   empty - the downloaded clips go here as OP01.mp4 ... OP09.mp4, S01.mp4 ... S45.mp4
+
+LESSONS FROM THE op01 TEST (already built into every prompt)
+  - Veo let the orange peg shrink to a speck: the prompts now use short, slow moves and ask for the one
+    orange accent to stay prominent for the whole shot.
+  - Veo invented a tree, a shrub and a rock bank: every prompt now says not to add trees, plants, rocks
+    or objects that are not in the frame.
+  - Output is 1280x720, 24 fps, with a small "Veo" watermark bottom-right; the edit's letterbox hides it.
+
+OPENERS
+  Same steps as below with OPNN.jpg and the prompt from PROMPTS_OPENERS.md; save as out\OPNN.mp4.
+  All 8 s of an opener are used: the edit slows op01 to 12 s and op02-op09 to 10 s (smooth frame-blend
+  retime), fades in from navy and fades to navy at the end. Reject an opener that moves fast or jerks:
+  slow, smooth moves survive the retime best.
+
+ONE-TIME SETUP
+  1. Open https://labs.google/flow in Chrome and sign in with your Google account.
+  2. Click "New project". Name it "M01 segment shots".
+  3. In the prompt box at the bottom, open the mode menu and choose "Frames to Video".
+  4. Open settings (the slider icon next to the prompt box) and set:
+       - Aspect ratio: 16:9 (landscape)
+       - Model: Veo 3.1 - Quality
+       - Outputs per prompt: 2
+     Quality costs far more credits than Fast. 54 shots x 2 variations = 108 generations,
+     so check your credit balance first (or use 1 variation). The run sheet already puts the
+     simpler desk/paper shots (S04, S06, S09, S13, S14, S17, S18, S42, S43) on "Veo 3.1 - Fast"
+     and keeps Quality for the openers and the outdoor and wide shots.
+
+FOR EACH SHOT (OP01 to OP09, then S01 to S45)
+  1. In the Frames to Video box, click the first-frame slot (+) and upload SNN.jpg from this
+     folder (for example S07.jpg). Leave the last-frame slot EMPTY.
+     If Flow asks to crop, keep the whole 16:9 picture.
+  2. Open PROMPTS.md, find "### SNN", copy ONLY the paragraph after "Prompt:" and paste it
+     into the prompt box. Do not paste the title, the "File:" line or the "Reject if:" line.
+  3. Click Generate (arrow). Wait for both variations (a few minutes).
+  4. Watch the FIRST 6 SECONDS of each variation - that is all the edit uses.
+     Pick the better one. If both fail the checks below, click "Reuse prompt" / regenerate
+     once more (the prompt is fine as it is; Veo just varies).
+  5. Download the chosen clip (download icon; choose the 1080p / upscaled option if offered,
+     otherwise the original 720p is fine) and save it as:
+         F:\Users\Dell-PC\Downloads\Desktop\bnb\FLOW_KIT\out\SNN.mp4
+     e.g. ...\FLOW_KIT\out\S07.mp4  (capital S, two digits, .mp4).
+     Rename it if the browser saved it with another name.
+
+REJECT A VARIATION IF (in the first 6 s)
+  - any person, face, hand, arm, worker, or animal appears (even small, even in a window)
+  - any text, letters, numbers, signs, nameplates, house numbers, logos or brand names appear
+    (on papers, bags, tape measures, phones, gates, walls)
+  - buildings, walls or objects morph, melt, bend, multiply or change shape
+  - more than ONE orange thing is in the shot (the prompt names the one allowed; most shots
+    have none), or orange light spreads over the scene
+  - the construction stage is wrong (e.g. a finished house in a foundation shot, concrete poured
+    in the slab-day shot, paint already on the wall in the paint shot)
+  - the camera jerks, cuts, or does something other than the one slow move described
+  - the move does not settle: the last part of the 6 s should be calm and nearly still
+  Each section in PROMPTS.md also has its own "Reject if:" line for that shot.
+
+YOU DO NOT NEED TO
+  - trim or retime the clips, colour-correct them, remove the sound, or add the navy fade.
+    For openers, the edit uses all 8 s, slowed to 12 s (op01) or 10 s (op02-op09), with a
+    0.5 s fade in from navy. For segment shots, the edit (M01\flow_to_segments.py) takes the first 6.0 s of each clip, sets 30 fps and
+    1920x1080, adds the same 2.39 letterbox as the Blender shots, fades to navy over the last
+    1.6 s, fades in from navy on the first shot of each part, drops the audio, and colour-
+    matches it to the Blender look in the edit.
+
+TIPS
+  - Do the shots in order and tick them off on kit_sheet.jpg.
+  - Shots whose start frame is dark or does not yet show the subject (the prompt does more of
+    the work there, so expect more retries): S02, S08, S29, S33, S39, S41, S44 and, to a lesser
+    degree, S10, S15, S16, S31, S43.
+  - If a shot keeps failing after 3 tries, skip it; the Blender version of that shot can be used.
+  - When all clips are in out\, tell Claude: it will run flow_to_segments.py (openers and segments).

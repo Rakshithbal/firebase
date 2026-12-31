@@ -1,0 +1,19 @@
+BNB M01: final assembly pipeline, Flow kit, Blender scenes and sound mix (scripts + docs, no media)
+
+Adds bnb-videos/m01-pipeline/ with everything used to finish the 90-minute M01
+"How to build a house in Karnataka - plot to keys":
+- M01/: assemble.py (parts, acts, master, cuts, shorts, check), chunk/join render
+  helpers, Flow conversion (flow_to_segments.py), Flow kit builders, S16/S23 text
+  masking, notes, plans, and master/act chapter lists + subtitles.
+- M01/audio/: SFX kit generator and final mix (-14 LUFS) scripts + notes.
+- blender_m01/: Cycles scene scripts (cine/envs/shots/run), render tools, shot
+  list and Cycles notes (Blender start frames for Flow, and fallback renders).
+- FLOW_KIT/: Flow prompts for all 54 shots, run sheet, browser-agent prompt,
+  how-to and launchers.
+- second_pc/: two-machine render split kit.
+Also adds the per-part cue sheets (cues_final.json) for m01 part1-9.
+
+Videos, audio, frames and caches stay on the PC (about 70 GB).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014HepEFiVtP8xahA7tix3MG

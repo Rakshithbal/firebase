@@ -1,0 +1,44 @@
+2026-12-30 04:54:03 op01 GPU BUSY: another Blender holds the GPU - not rendering (FORCE=1 overrides)
+2026-12-30 05:25:17 op01 frames 0 -> 85 / 360 in 537s (avg 6.1s/frame, blender rc 0, log preview/op01/log_1798587980.txt)
+2026-12-30 05:25:17 op01 85/360 frames - run again to continue
+2026-12-30 05:25:17 render_all: 54 of 54 shots still to finish
+2026-12-30 05:34:33 op01 frames 85 -> 162 / 360 in 538s (avg 6.7s/frame, blender rc 0, log preview/op01/log_1798588535.txt)
+2026-12-30 05:34:33 op01 162/360 frames - run again to continue
+2026-12-30 05:34:33 render_all: 54 of 54 shots still to finish
+2026-12-30 05:43:40 op01 frames 162 -> 243 / 360 in 537s (avg 6.3s/frame, blender rc 0, log preview/op01/log_1798589083.txt)
+2026-12-30 05:43:40 op01 243/360 frames - run again to continue
+2026-12-30 05:43:40 render_all: 54 of 54 shots still to finish
+2026-12-30 05:52:46 op01 frames 243 -> 311 / 360 in 535s (avg 7.6s/frame, blender rc 0, log preview/op01/log_1798589631.txt)
+2026-12-30 05:52:46 op01 311/360 frames - run again to continue
+2026-12-30 05:52:46 render_all: 54 of 54 shots still to finish
+2026-12-30 05:59:29 op01 frames 311 -> 360 / 360 in 393s (avg 7.5s/frame, blender rc 0, log preview/op01/log_1798590176.txt)
+2026-12-30 05:59:30 op01 ENCODED out/op01.mp4 (360 frames)
+2026-12-30 05:59:31 render_all: 53 of 54 shots still to finish
+2026-12-30 06:07:13 op02 frames 0 -> 45 / 300 in 451s (avg 9.5s/frame, blender rc 0, log preview/op02/log_1798590582.txt)
+2026-12-30 06:07:13 op02 45/300 frames - run again to continue
+2026-12-30 06:07:13 render_all: 53 of 54 shots still to finish
+2026-12-30 06:16:15 op02 frames 45 -> 106 / 300 in 530s (avg 8.4s/frame, blender rc 0, log preview/op02/log_1798591045.txt)
+2026-12-30 06:16:15 op02 106/300 frames - run again to continue
+2026-12-30 06:16:15 render_all: 53 of 54 shots still to finish
+2026-12-30 06:25:19 op02 frames 106 -> 166 / 300 in 534s (avg 8.7s/frame, blender rc 0, log preview/op02/log_1798591585.txt)
+2026-12-30 06:25:19 op02 166/300 frames - run again to continue
+2026-12-30 06:25:19 render_all: 53 of 54 shots still to finish
+2026-12-30 06:34:34 op02 frames 166 -> 206 / 300 in 547s (avg 13.4s/frame, blender rc 0, log preview/op02/log_1798592127.txt)
+2026-12-30 06:34:34 op02 206/300 frames - run again to continue
+2026-12-30 06:34:34 render_all: 53 of 54 shots still to finish
+2026-12-30 06:43:36 op02 frames 206 -> 232 / 300 in 530s (avg 19.7s/frame, blender rc 0, log preview/op02/log_1798592686.txt)
+2026-12-30 06:43:36 op02 232/300 frames - run again to continue
+2026-12-30 06:43:36 render_all: 53 of 54 shots still to finish
+2026-12-30 06:52:46 op02 frames 232 -> 258 / 300 in 531s (avg 19.9s/frame, blender rc 0, log preview/op02/log_1798593235.txt)
+2026-12-30 06:52:46 op02 258/300 frames - run again to continue
+2026-12-30 06:52:46 render_all: 53 of 54 shots still to finish
+2026-12-30 07:01:49 op02 frames 258 -> 285 / 300 in 531s (avg 19.1s/frame, blender rc 0, log preview/op02/log_1798593778.txt)
+2026-12-30 07:01:49 op02 285/300 frames - run again to continue
+2026-12-30 07:01:49 render_all: 53 of 54 shots still to finish
+2026-12-30 10:25:13 op02 frames 285 -> 300 / 300 in 290s (avg 18.0s/frame, blender rc 0, log preview/op02/log_1798606223.txt)
+2026-12-30 10:25:14 op02 ENCODED preview/op02.mp4 (300 frames)
+2026-12-30 10:29:19 op03 frames 0 -> 74 / 300 in 245s (avg 3.2s/frame, blender rc 0, log preview/op03/log_1798606514.txt)
+2026-12-30 10:29:19 op03 74/300 frames - run again to continue
+2026-12-30 10:29:20 render_all: 52 of 54 shots still to finish
+2026-12-30 10:38:37 op03 frames 74 -> 226 / 300 in 539s (avg 3.5s/frame, blender rc 0, log preview/op03/log_1798606778.txt)
+2026-12-30 10:38:37 op03 226/300 frames - run again to continue

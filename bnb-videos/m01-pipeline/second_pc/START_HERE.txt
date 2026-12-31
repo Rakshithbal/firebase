@@ -1,0 +1,38 @@
+BNB M01 - SECOND PC SETUP (RTX 3050 6 GB)
+==========================================
+
+1. On the laptop: double-click  bnb\second_pc\1_COPY_TO_DRIVE.bat  and type your external drive letter.
+   (about 27 GB; takes a while)
+
+2. Plug the drive into this PC. Copy the whole "bnb" folder from the drive to a disk with 40+ GB free,
+   e.g.  D:\bnb   (any path works, keep the folder names inside it).
+
+3. Open a terminal in that bnb folder, run  claude , and paste the prompt below.
+
+------------------------- PROMPT TO PASTE -------------------------
+You are a render worker for the BNB M01 video on this PC. The folder you are in is "bnb".
+Use Git Bash. Do not edit any scripts or files except logs. Do not download anything.
+
+1. Check:  nvidia-smi  (expect an RTX 3050, 6 GB) and that
+   tools/blender-4.2.23-windows-x64/blender.exe  runs:  "<that path>" -b --version
+   Check blender_m01/my_shots.txt has 27 shot ids.
+2. Make ONE test frame to measure speed:
+   cd blender_m01 && bash tools/render_shot.sh op02 300
+   Report seconds per frame from RENDER_LOG.txt and the GPU memory used (nvidia-smi).
+3. Then render my half of the shots, one command at a time, each under 10 minutes:
+   cd blender_m01 && bash tools/render_all.sh 560
+   Exit code 3 = more to do, run it again. Exit 0 = all 27 shots done. Exit 1 = a shot failed: report the log.
+   Keep repeating until exit 0. After each run, tell me in one line how many shots are left.
+4. When finished, list blender_m01/out/*.mp4 (should be 27 files).
+---------------------------------------------------------------------
+
+FASTER OPTION (no Claude needed): open Git Bash in bnb\blender_m01 and run
+    bash tools/render_all.sh 3600 --loop
+and leave it running. It stops by itself when all 27 shots are done.
+
+4. When done: copy  bnb\blender_m01\out\*.mp4  back to the laptop, into
+   F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\out\
+
+Notes
+- Only the RTX is used. Cycles cannot render on Intel UHD graphics (only Intel Arc cards).
+- Safe to stop any time (close the window); running it again resumes at the missing frames.

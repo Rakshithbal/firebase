@@ -1,0 +1,1843 @@
+1
+00:00:10,000 --> 00:00:10,798
+Act two.
+
+2
+00:00:11,118 --> 00:00:12,608
+Now we build the structure.
+
+3
+00:00:12,928 --> 00:00:16,176
+And the first big choice is not about cement or steel.
+
+4
+00:00:16,496 --> 00:00:18,898
+It's about how you hire the people who build.
+
+5
+00:00:19,218 --> 00:00:22,990
+In Karnataka, you'll mostly hear about two kinds of contract.
+
+6
+00:00:23,310 --> 00:00:25,309
+The first is a labour contract.
+
+7
+00:00:25,629 --> 00:00:26,964
+You buy the materials.
+
+8
+00:00:27,284 --> 00:00:31,705
+The contractor brings the masons, helpers and tools, and does the work.
+
+9
+00:00:32,025 --> 00:00:37,083
+The second is a full contract, sometimes called a material-and-labour contract.
+
+10
+00:00:37,403 --> 00:00:39,158
+The contractor supplies both.
+
+11
+00:00:39,478 --> 00:00:42,339
+You pay for the finished work, stage by stage.
+
+12
+00:00:42,659 --> 00:00:44,469
+Neither one is always better.
+
+13
+00:00:44,789 --> 00:00:46,687
+Each suits a different kind of owner.
+
+14
+00:00:47,007 --> 00:00:49,492
+A labour contract gives you more control.
+
+15
+00:00:49,812 --> 00:00:51,277
+You choose the materials.
+
+16
+00:00:51,597 --> 00:00:52,808
+You see every bill.
+
+17
+00:00:53,128 --> 00:00:54,422
+But it takes your time.
+
+18
+00:00:54,742 --> 00:01:01,450
+Someone has to order, check deliveries, store things safely and make sure nothing runs out on a pour day.
+
+19
+00:01:01,770 --> 00:01:06,846
+If you live far from the site, or you have a full-time job, that is a lot to carry.
+
+20
+00:01:07,166 --> 00:01:09,262
+A full contract is simpler to run.
+
+21
+00:01:09,582 --> 00:01:12,297
+One person is responsible for most things.
+
+22
+00:01:12,617 --> 00:01:15,156
+But it only works if the quote is very clear.
+
+23
+00:01:15,476 --> 00:01:19,804
+Every material needs a type, a grade and a quantity written against it.
+
+24
+00:01:20,124 --> 00:01:23,899
+Otherwise "good quality" means whatever is cheapest that week.
+
+25
+00:01:24,219 --> 00:01:25,854
+Some families mix the two.
+
+26
+00:01:26,174 --> 00:01:31,738
+The contractor supplies labour and some materials, and the owner buys a few key items.
+
+27
+00:01:32,058 --> 00:01:35,203
+That can work well too, if the split is written down.
+
+28
+00:01:35,523 --> 00:01:37,841
+So ask yourself three honest questions.
+
+29
+00:01:38,161 --> 00:01:39,813
+How often can I be on site?
+
+30
+00:01:40,133 --> 00:01:42,224
+Do I have someone to check materials?
+
+31
+00:01:42,544 --> 00:01:45,557
+And how much do I trust this contractor's past work?
+
+32
+00:01:45,877 --> 00:01:51,310
+Whichever you choose, get the scope, the materials and the payment stages in writing.
+
+33
+00:01:51,630 --> 00:01:54,667
+And have an advocate read the agreement before you sign.
+
+34
+00:01:54,987 --> 00:01:58,609
+Next, once the quotes come in, how do you compare them fairly?
+
+35
+00:02:00,329 --> 00:02:02,549
+You've asked three contractors for quotes.
+
+36
+00:02:02,869 --> 00:02:04,190
+One is clearly lower.
+
+37
+00:02:04,510 --> 00:02:06,417
+It's tempting to pick it and move on.
+
+38
+00:02:06,737 --> 00:02:07,371
+Don't.
+
+39
+00:02:07,691 --> 00:02:08,518
+Not yet.
+
+40
+00:02:08,838 --> 00:02:12,064
+Quotes are only comparable when they cover the same work.
+
+41
+00:02:12,384 --> 00:02:16,327
+Very often, the cheaper quote is cheaper because something is missing.
+
+42
+00:02:16,647 --> 00:02:18,231
+So start with the drawings.
+
+43
+00:02:18,551 --> 00:02:23,368
+Give every contractor the same approved plan and the same structural drawings.
+
+44
+00:02:23,688 --> 00:02:28,243
+Ask them to quote against those, not against a rough idea of the house.
+
+45
+00:02:28,563 --> 00:02:30,615
+Then read each quote line by line.
+
+46
+00:02:30,935 --> 00:02:32,269
+Look for three things.
+
+47
+00:02:32,589 --> 00:02:33,865
+First, vague lines.
+
+48
+00:02:34,185 --> 00:02:35,645
+"Cement, as required."
+
+49
+00:02:35,965 --> 00:02:37,324
+"Steel as per need."
+
+50
+00:02:37,644 --> 00:02:40,026
+A line with no quantity can't be checked.
+
+51
+00:02:40,346 --> 00:02:45,091
+Ask for the type, the grade and the quantity, and how that quantity was worked out.
+
+52
+00:02:45,411 --> 00:02:46,672
+Second, lump sums.
+
+53
+00:02:46,992 --> 00:02:52,380
+One big number for plastering, or for plumbing, tells you nothing about what's inside it.
+
+54
+00:02:52,700 --> 00:02:57,086
+Ask for big lines to be broken into materials, labour and quantity.
+
+55
+00:02:57,406 --> 00:02:58,772
+Third, missing lines.
+
+56
+00:02:59,092 --> 00:03:01,490
+These are the things no one thinks to write.
+
+57
+00:03:01,810 --> 00:03:04,458
+Who arranges water and electricity for the site?
+
+58
+00:03:04,778 --> 00:03:05,952
+Who handles curing?
+
+59
+00:03:06,272 --> 00:03:07,667
+Who puts up scaffolding?
+
+60
+00:03:07,987 --> 00:03:09,772
+Who clears the debris at the end?
+
+61
+00:03:10,092 --> 00:03:13,711
+If it isn't written, it can come back later as an extra bill.
+
+62
+00:03:14,031 --> 00:03:17,388
+Now put the quotes side by side, in a simple table.
+
+63
+00:03:17,708 --> 00:03:19,505
+Same items in the same order.
+
+64
+00:03:19,825 --> 00:03:22,601
+Where one quote is silent, write a question mark.
+
+65
+00:03:22,921 --> 00:03:25,667
+Then call each contractor and fill in the gaps.
+
+66
+00:03:25,987 --> 00:03:29,205
+Ask your engineer to check the quantities against the drawing.
+
+67
+00:03:29,525 --> 00:03:31,938
+A big gap either way is worth a question.
+
+68
+00:03:32,258 --> 00:03:35,586
+Only when every line is filled in, compare the totals.
+
+69
+00:03:35,906 --> 00:03:38,712
+And remember, the lowest number is not the goal.
+
+70
+00:03:39,032 --> 00:03:40,262
+The clearest quote is.
+
+71
+00:03:40,582 --> 00:03:44,131
+Next, how to turn that quote into an agreement that protects you.
+
+72
+00:03:45,851 --> 00:03:47,441
+A handshake feels friendly.
+
+73
+00:03:47,761 --> 00:03:50,297
+But a house takes months, and memories change.
+
+74
+00:03:50,617 --> 00:03:53,945
+A written agreement protects both you and the contractor.
+
+75
+00:03:54,265 --> 00:03:55,568
+So what should it cover?
+
+76
+00:03:55,888 --> 00:03:57,530
+Think of it in four parts.
+
+77
+00:03:57,850 --> 00:03:58,805
+One, the work.
+
+78
+00:03:59,125 --> 00:04:03,234
+Which drawings, which floors, which items are included and which are not.
+
+79
+00:04:03,554 --> 00:04:05,427
+Attach the final, agreed quote.
+
+80
+00:04:05,747 --> 00:04:06,901
+Two, the materials.
+
+81
+00:04:07,221 --> 00:04:11,070
+The type and grade of each main material, and who supplies it.
+
+82
+00:04:11,390 --> 00:04:12,355
+Three, the money.
+
+83
+00:04:12,675 --> 00:04:16,321
+The total, and a payment schedule tied to stages of work.
+
+84
+00:04:16,641 --> 00:04:21,789
+For example: after the footings, after the plinth, after each slab, after the walls.
+
+85
+00:04:22,109 --> 00:04:26,158
+Each payment is released only when that stage is complete and checked.
+
+86
+00:04:26,478 --> 00:04:28,128
+Four, the rules for change.
+
+87
+00:04:28,448 --> 00:04:31,316
+What happens if you add a room, or change a tile?
+
+88
+00:04:31,636 --> 00:04:33,983
+How is extra work priced and approved?
+
+89
+00:04:34,303 --> 00:04:38,926
+Ask for every change to be agreed in writing before it's done, not after.
+
+90
+00:04:39,246 --> 00:04:47,561
+Many agreements also mention a start date, a target finish, what happens if work stops, and how disagreements will be settled.
+
+91
+00:04:47,881 --> 00:04:50,953
+Ask your advocate which of these your agreement needs.
+
+92
+00:04:51,273 --> 00:04:52,438
+Now, advances.
+
+93
+00:04:52,758 --> 00:04:55,682
+Most contractors will ask for some money at the start.
+
+94
+00:04:56,002 --> 00:04:56,949
+That's normal.
+
+95
+00:04:57,269 --> 00:04:59,698
+They have to arrange labour and materials.
+
+96
+00:05:00,018 --> 00:05:02,077
+But the size of the advance matters.
+
+97
+00:05:02,397 --> 00:05:07,070
+When too much is paid before work is done, you lose control of the project.
+
+98
+00:05:07,390 --> 00:05:11,003
+So when an advance is asked for, don't reply with a number.
+
+99
+00:05:11,323 --> 00:05:12,743
+First ask what it's for.
+
+100
+00:05:13,063 --> 00:05:16,998
+Then ask how it will be adjusted against the coming stage bills.
+
+101
+00:05:17,318 --> 00:05:18,642
+Write that down too.
+
+102
+00:05:18,962 --> 00:05:20,941
+Pay by bank transfer where you can.
+
+103
+00:05:21,261 --> 00:05:23,311
+Get a signed receipt for every payment.
+
+104
+00:05:23,631 --> 00:05:25,199
+Keep it all in one file.
+
+105
+00:05:25,519 --> 00:05:29,577
+And before you sign anything, have an advocate read the agreement.
+
+106
+00:05:29,897 --> 00:05:34,468
+Next, the question every owner asks: should I buy the materials myself?
+
+107
+00:05:36,188 --> 00:05:40,262
+"Should I buy the materials myself, or let the contractor buy?"
+
+108
+00:05:40,582 --> 00:05:42,892
+It's one of the most common questions we hear.
+
+109
+00:05:43,212 --> 00:05:45,726
+And the honest answer is: either can work.
+
+110
+00:05:46,046 --> 00:05:47,719
+What matters is that it's clear.
+
+111
+00:05:48,039 --> 00:05:50,603
+If you buy yourself, you control the source.
+
+112
+00:05:50,923 --> 00:05:52,001
+You see the bills.
+
+113
+00:05:52,321 --> 00:05:56,275
+You know exactly which grade of cement and steel went into your house.
+
+114
+00:05:56,595 --> 00:05:58,344
+But buying is not just paying.
+
+115
+00:05:58,664 --> 00:06:00,755
+Someone has to work out the quantities.
+
+116
+00:06:01,075 --> 00:06:02,477
+Order at the right time.
+
+117
+00:06:02,797 --> 00:06:04,906
+Check every delivery against the bill.
+
+118
+00:06:05,226 --> 00:06:08,001
+Store cement off the ground and away from rain.
+
+119
+00:06:08,321 --> 00:06:09,862
+Keep steel off wet soil.
+
+120
+00:06:10,182 --> 00:06:14,720
+And make sure nothing runs short on the day of a pour, with the whole team waiting.
+
+121
+00:06:15,040 --> 00:06:17,701
+If the contractor buys, you save that effort.
+
+122
+00:06:18,021 --> 00:06:23,406
+But then the quote must name the type, the grade and the quantity for every main material.
+
+123
+00:06:23,726 --> 00:06:26,581
+And you still need a way to check what actually arrived.
+
+124
+00:06:26,901 --> 00:06:28,214
+Many owners split it.
+
+125
+00:06:28,534 --> 00:06:35,963
+They buy the items where quality matters most, or where the bill is large, and leave the small items to the contractor.
+
+126
+00:06:36,283 --> 00:06:39,984
+That's fine, as long as the agreement says clearly who buys what.
+
+127
+00:06:40,304 --> 00:06:42,825
+Whatever you decide, a few habits help.
+
+128
+00:06:43,145 --> 00:06:45,107
+Keep a simple register at the site.
+
+129
+00:06:45,427 --> 00:06:47,813
+Date, material, quantity, who received it.
+
+130
+00:06:48,133 --> 00:06:50,839
+Match deliveries against bills, every time.
+
+131
+00:06:51,159 --> 00:06:55,197
+Take a photo of each delivery, with the bags or bars visible.
+
+132
+00:06:55,517 --> 00:06:59,687
+Ask your engineer what grade and type each part of the structure needs.
+
+133
+00:07:00,007 --> 00:07:02,817
+Then check that the bags and bars on site match.
+
+134
+00:07:03,137 --> 00:07:04,308
+And keep every bill.
+
+135
+00:07:04,628 --> 00:07:09,866
+You may need them for your loan, for warranties, or later for your own peace of mind.
+
+136
+00:07:10,186 --> 00:07:14,285
+Next, the last step before the first spade goes in: setting up the site.
+
+137
+00:07:16,005 --> 00:07:17,394
+The contract is signed.
+
+138
+00:07:17,714 --> 00:07:19,395
+The materials plan is clear.
+
+139
+00:07:19,715 --> 00:07:23,654
+Before the first spade goes in, the site itself needs to be ready.
+
+140
+00:07:23,974 --> 00:07:25,201
+Start with the basics.
+
+141
+00:07:25,521 --> 00:07:27,173
+Water and electricity.
+
+142
+00:07:27,493 --> 00:07:31,928
+Construction needs a steady supply of water, for mixing and for curing.
+
+143
+00:07:32,248 --> 00:07:39,333
+Ask the local body or the electricity supplier what's needed for a temporary connection, and apply early.
+
+144
+00:07:39,653 --> 00:07:42,993
+Some families arrange a borewell or a water tanker.
+
+145
+00:07:43,313 --> 00:07:46,373
+Write in the agreement who pays for site water and power.
+
+146
+00:07:46,693 --> 00:07:47,712
+Then storage.
+
+147
+00:07:48,032 --> 00:07:52,803
+A small lockable shed, or a covered corner, for cement, tools and fittings.
+
+148
+00:07:53,123 --> 00:07:54,598
+Cement must stay dry.
+
+149
+00:07:54,918 --> 00:07:56,963
+A few lost bags add up fast.
+
+150
+00:07:57,283 --> 00:07:58,227
+Then marking.
+
+151
+00:07:58,547 --> 00:08:04,277
+Your engineer or the site supervisor marks the house on the ground from the approved drawing.
+
+152
+00:08:04,597 --> 00:08:08,048
+Check the setbacks from each boundary before digging starts.
+
+153
+00:08:08,368 --> 00:08:10,769
+A mistake here is very hard to undo.
+
+154
+00:08:11,089 --> 00:08:16,326
+Keep the approved drawings on site, in a plastic sleeve, where the mason can see them.
+
+155
+00:08:16,646 --> 00:08:17,921
+Now, the start date.
+
+156
+00:08:18,241 --> 00:08:21,378
+In North Karnataka, the monsoon shapes the calendar.
+
+157
+00:08:21,698 --> 00:08:26,885
+Heavy rain can fill excavation pits, soften the soil and stop work for days.
+
+158
+00:08:27,205 --> 00:08:31,842
+So talk to your engineer about when to start, given your plot and your soil.
+
+159
+00:08:32,162 --> 00:08:36,613
+Many owners like the foundation to be done before the rains arrive.
+
+160
+00:08:36,933 --> 00:08:39,104
+But don't rush the work to beat the weather.
+
+161
+00:08:39,424 --> 00:08:45,575
+If rain comes mid-way, ask your engineer how to protect open pits, steel and fresh concrete.
+
+162
+00:08:45,895 --> 00:08:47,557
+And a small thing that matters.
+
+163
+00:08:47,877 --> 00:08:53,821
+A site board with the owner's details and approval reference, where the local rules require one.
+
+164
+00:08:54,141 --> 00:08:56,118
+And a first-aid kit for the workers.
+
+165
+00:08:56,438 --> 00:08:57,539
+That's Part 4.
+
+166
+00:08:57,859 --> 00:09:00,780
+The contract, the money and the site are in place.
+
+167
+00:09:01,100 --> 00:09:03,982
+Next, we go below the ground, to the foundation.
+
+168
+00:09:17,367 --> 00:09:21,029
+Everything you build stands on something you will never see again.
+
+169
+00:09:21,349 --> 00:09:22,736
+That is the foundation.
+
+170
+00:09:23,056 --> 00:09:25,634
+Once the walls go up, nobody looks at it.
+
+171
+00:09:25,954 --> 00:09:28,149
+So this is the stage to look closely.
+
+172
+00:09:28,469 --> 00:09:29,895
+It starts with marking out.
+
+173
+00:09:30,215 --> 00:09:36,226
+The positions of the columns and footings are taken from the structural drawing and set out on the ground.
+
+174
+00:09:36,546 --> 00:09:40,550
+Lines, pegs and a reference level are fixed before anyone digs.
+
+175
+00:09:40,870 --> 00:09:44,447
+A small error in the setting out moves the whole house with it.
+
+176
+00:09:44,767 --> 00:09:49,392
+So check the centre lines against the drawing before the first pit is opened.
+
+177
+00:09:49,712 --> 00:09:51,210
+Then comes excavation.
+
+178
+00:09:51,530 --> 00:09:55,613
+The pits are dug to the depth and size your engineer has designed.
+
+179
+00:09:55,933 --> 00:10:02,299
+That design depends on your soil, the loads of your house, and sometimes on what the soil test found.
+
+180
+00:10:02,619 --> 00:10:06,629
+Two plots on the same road can need very different foundations.
+
+181
+00:10:06,949 --> 00:10:10,221
+So there is no standard depth you should copy from a neighbour.
+
+182
+00:10:10,541 --> 00:10:12,109
+When the pits are dug, pause.
+
+183
+00:10:12,429 --> 00:10:16,580
+Ask your engineer to see the bottom of the pit before anything goes in.
+
+184
+00:10:16,900 --> 00:10:18,852
+Is the soil firm, as expected?
+
+185
+00:10:19,172 --> 00:10:21,760
+Is there loose filling, water, or a soft patch?
+
+186
+00:10:22,080 --> 00:10:26,249
+This is the moment to decide, not after the concrete is poured.
+
+187
+00:10:26,569 --> 00:10:28,713
+Next, the base is levelled and cleaned.
+
+188
+00:10:29,033 --> 00:10:36,152
+Usually a thin layer of plain concrete goes in first, so the footing steel sits on a clean, flat surface.
+
+189
+00:10:36,472 --> 00:10:39,564
+Then the footing steel is placed, checked, and concreted.
+
+190
+00:10:39,884 --> 00:10:42,022
+The most common mistake here is quiet.
+
+191
+00:10:42,342 --> 00:10:48,360
+Footings made a little smaller, a little shallower, or with fewer bars, because someone says it's enough.
+
+192
+00:10:48,680 --> 00:10:53,342
+Never accept a change to the footings without your engineer's written approval.
+
+193
+00:10:53,662 --> 00:10:57,107
+Confirm every foundation detail with your engineer.
+
+194
+00:10:57,427 --> 00:11:00,205
+Next, the steel that goes inside these footings.
+
+195
+00:11:01,925 --> 00:11:03,862
+Concrete is strong when you squeeze it.
+
+196
+00:11:04,182 --> 00:11:06,601
+But it cracks easily when it's pulled or bent.
+
+197
+00:11:06,921 --> 00:11:08,794
+That's why steel goes inside.
+
+198
+00:11:09,114 --> 00:11:12,296
+The bars carry the pulling forces that concrete can't.
+
+199
+00:11:12,616 --> 00:11:16,385
+Your footings, columns, beams and slab all depend on them.
+
+200
+00:11:16,705 --> 00:11:17,865
+Start with the grade.
+
+201
+00:11:18,185 --> 00:11:23,946
+Steel bars are made in different grades, and the grade is usually marked on the bar itself.
+
+202
+00:11:24,266 --> 00:11:28,437
+In simple terms, the grade tells you the strength the bar is made for.
+
+203
+00:11:28,757 --> 00:11:31,988
+Which grade your house needs is not a shop decision.
+
+204
+00:11:32,308 --> 00:11:36,154
+Your structural engineer chooses it and writes it on the drawing.
+
+205
+00:11:36,474 --> 00:11:38,475
+Buy exactly what the drawing says.
+
+206
+00:11:38,795 --> 00:11:42,790
+If the dealer suggests a different grade, ask your engineer first.
+
+207
+00:11:43,110 --> 00:11:44,205
+Next, quantity.
+
+208
+00:11:44,525 --> 00:11:47,201
+Steel is usually bought and billed by weight.
+
+209
+00:11:47,521 --> 00:11:52,543
+But the drawing shows bars: how many, what size, how long, and how they are bent.
+
+210
+00:11:52,863 --> 00:11:55,385
+Ask your engineer for a bar bending schedule.
+
+211
+00:11:55,705 --> 00:11:59,497
+It turns the drawing into a list of bars and an expected weight.
+
+212
+00:11:59,817 --> 00:12:01,367
+Compare that with your quote.
+
+213
+00:12:01,687 --> 00:12:04,100
+A big gap either way is worth a question.
+
+214
+00:12:04,420 --> 00:12:06,682
+Too little steel is a safety problem.
+
+215
+00:12:07,002 --> 00:12:08,353
+Too much is your money.
+
+216
+00:12:08,673 --> 00:12:10,162
+When steel arrives, check it.
+
+217
+00:12:10,482 --> 00:12:13,693
+Do the markings on the bars match the grade on the drawing?
+
+218
+00:12:14,013 --> 00:12:15,717
+Do the sizes match the bill?
+
+219
+00:12:16,037 --> 00:12:18,364
+Is there a test certificate from the supplier?
+
+220
+00:12:18,684 --> 00:12:20,049
+Look at the surface too.
+
+221
+00:12:20,369 --> 00:12:22,122
+A light brown film is common.
+
+222
+00:12:22,442 --> 00:12:24,185
+Heavy, flaking rust is not.
+
+223
+00:12:24,505 --> 00:12:26,289
+Ask your engineer before using it.
+
+224
+00:12:26,609 --> 00:12:30,435
+Store steel off the ground, on supports, and covered from rain.
+
+225
+00:12:30,755 --> 00:12:35,023
+And before any concrete covers it, the bars must be checked in place.
+
+226
+00:12:35,343 --> 00:12:38,279
+Count, size, spacing, laps and cover blocks.
+
+227
+00:12:38,599 --> 00:12:40,804
+Have your engineer inspect and sign off.
+
+228
+00:12:41,124 --> 00:12:43,841
+Confirm every steel detail with your engineer.
+
+229
+00:12:44,161 --> 00:12:46,805
+Next, the concrete that wraps around this steel.
+
+230
+00:12:48,525 --> 00:12:50,725
+Concrete is a mix of four things.
+
+231
+00:12:51,045 --> 00:12:53,702
+Cement, sand, coarse aggregate, and water.
+
+232
+00:12:54,022 --> 00:12:58,605
+Get the mix right, and it becomes one of the strongest materials in your house.
+
+233
+00:12:58,925 --> 00:13:02,310
+Get it wrong, and it looks the same on the day, but it isn't.
+
+234
+00:13:02,630 --> 00:13:05,093
+You'll hear concrete described by a grade.
+
+235
+00:13:05,413 --> 00:13:08,067
+Often it's the letter M followed by a number.
+
+236
+00:13:08,387 --> 00:13:13,206
+In simple terms, the grade is the strength the concrete is designed to reach.
+
+237
+00:13:13,526 --> 00:13:18,980
+Your engineer decides which grade each part of the house needs, and the mix that achieves it.
+
+238
+00:13:19,300 --> 00:13:25,553
+That's not something to change on site, or to choose because a mason says it's what everyone uses.
+
+239
+00:13:25,873 --> 00:13:27,199
+Now the ingredients.
+
+240
+00:13:27,519 --> 00:13:32,803
+Cement should be the type and grade your engineer specified, fresh, and stored dry.
+
+241
+00:13:33,123 --> 00:13:36,195
+Sand can be river sand or manufactured sand.
+
+242
+00:13:36,515 --> 00:13:38,973
+Both can be good, and both can be poor.
+
+243
+00:13:39,293 --> 00:13:41,569
+What matters is the load in front of you.
+
+244
+00:13:41,889 --> 00:13:42,803
+Is it clean?
+
+245
+00:13:43,123 --> 00:13:45,277
+Is there a lot of silt, dust or clay?
+
+246
+00:13:45,597 --> 00:13:49,936
+Ask your engineer which sand suits concrete, and how to check each load.
+
+247
+00:13:50,256 --> 00:13:53,782
+The aggregate should be clean and of the size specified.
+
+248
+00:13:54,102 --> 00:13:54,947
+Then water.
+
+249
+00:13:55,267 --> 00:13:57,644
+This is where most site concrete goes wrong.
+
+250
+00:13:57,964 --> 00:14:01,051
+Extra water makes concrete easier to pour and spread.
+
+251
+00:14:01,371 --> 00:14:02,978
+It also makes it weaker.
+
+252
+00:14:03,298 --> 00:14:08,331
+So the water should be measured, not added by the bucket whenever the mix feels stiff.
+
+253
+00:14:08,651 --> 00:14:09,837
+Measure everything.
+
+254
+00:14:10,157 --> 00:14:12,855
+Use boxes or batching, not loose shovels.
+
+255
+00:14:13,175 --> 00:14:19,568
+If you use ready-mix concrete, check the delivery ticket against what was ordered, before it's poured.
+
+256
+00:14:19,888 --> 00:14:22,757
+Ask whether cube samples should be taken for testing.
+
+257
+00:14:23,077 --> 00:14:27,574
+And after the pour, the concrete has to be kept moist while it gains strength.
+
+258
+00:14:27,894 --> 00:14:29,824
+Your engineer will tell you how long.
+
+259
+00:14:30,144 --> 00:14:33,261
+Confirm every concrete detail with your engineer.
+
+260
+00:14:33,581 --> 00:14:36,373
+Next, the plinth, where the house meets the ground.
+
+261
+00:14:38,093 --> 00:14:40,656
+The plinth is where your house meets the ground.
+
+262
+00:14:40,976 --> 00:14:46,374
+Three things usually happen here, and all three are easy to skip and hard to fix later.
+
+263
+00:14:46,694 --> 00:14:48,056
+First, the plinth beam.
+
+264
+00:14:48,376 --> 00:14:53,999
+Many houses have a beam running along the walls at plinth level, tying the columns together.
+
+265
+00:14:54,319 --> 00:14:59,393
+Whether your house needs one, and its size and steel, is your engineer's design.
+
+266
+00:14:59,713 --> 00:15:04,133
+Like every other concrete member, its steel should be checked before the pour.
+
+267
+00:15:04,453 --> 00:15:05,901
+Second, damp protection.
+
+268
+00:15:06,221 --> 00:15:09,589
+Moisture from the ground can rise slowly into the walls.
+
+269
+00:15:09,909 --> 00:15:16,186
+Once it's inside, you'll see peeling paint, salt marks on the plaster, and a musty smell in the rooms.
+
+270
+00:15:16,506 --> 00:15:18,484
+And it's very difficult to cure later.
+
+271
+00:15:18,804 --> 00:15:25,483
+That's why a damp proof course, often called DPC, is laid at plinth level, before the walls start.
+
+272
+00:15:25,803 --> 00:15:31,194
+Ask your engineer what damp protection your plinth needs, and how it should be done on your site.
+
+273
+00:15:31,514 --> 00:15:37,288
+Then make sure it's actually laid, continuously, with no gaps at the corners or doorways.
+
+274
+00:15:37,608 --> 00:15:39,069
+Third, termite treatment.
+
+275
+00:15:39,389 --> 00:15:43,831
+Termites live in the soil and can travel up through tiny gaps into the house.
+
+276
+00:15:44,151 --> 00:15:49,429
+They damage wooden doors, frames and cupboards, often from the inside, where you can't see.
+
+277
+00:15:49,749 --> 00:15:57,633
+Anti-termite treatment is usually done on the soil at the foundation and plinth stage, before the floor is filled and covered.
+
+278
+00:15:57,953 --> 00:16:02,967
+Ask your engineer whether it's advised for your plot, and use a trained applicator.
+
+279
+00:16:03,287 --> 00:16:05,710
+Ask for a record of what was done, and when.
+
+280
+00:16:06,030 --> 00:16:08,606
+The filling inside the plinth also matters.
+
+281
+00:16:08,926 --> 00:16:14,211
+It's usually done in layers, watered and compacted, so the floor doesn't sink later.
+
+282
+00:16:14,531 --> 00:16:16,532
+All of this is covered within days.
+
+283
+00:16:16,852 --> 00:16:19,612
+So check each step before the next one hides it.
+
+284
+00:16:19,932 --> 00:16:22,727
+Confirm every plinth detail with your engineer.
+
+285
+00:16:23,047 --> 00:16:25,125
+Next, the columns that rise from here.
+
+286
+00:16:26,845 --> 00:16:28,858
+Columns are the legs of your house.
+
+287
+00:16:29,178 --> 00:16:34,277
+They take the weight of the slabs, beams and walls, and carry it down to the footings.
+
+288
+00:16:34,597 --> 00:16:40,454
+In a framed house, a column in the wrong place, or the wrong size, affects everything above it.
+
+289
+00:16:40,774 --> 00:16:42,169
+It starts with position.
+
+290
+00:16:42,489 --> 00:16:46,460
+Columns are set out from the same centre lines used for the footings.
+
+291
+00:16:46,780 --> 00:16:53,356
+Before the steel cage goes up, check that each column is where the drawing shows it, and turned the right way.
+
+292
+00:16:53,676 --> 00:16:58,837
+A column rotated by mistake can clash with doors, windows and beams later.
+
+293
+00:16:59,157 --> 00:17:00,569
+Next, the steel cage.
+
+294
+00:17:00,889 --> 00:17:06,283
+The vertical bars and the ties that wrap around them are shown in the structural drawing.
+
+295
+00:17:06,603 --> 00:17:07,620
+Count the bars.
+
+296
+00:17:07,940 --> 00:17:09,012
+Check the size.
+
+297
+00:17:09,332 --> 00:17:15,763
+Check the spacing of the ties, especially near the ends, where the drawing may ask for closer spacing.
+
+298
+00:17:16,083 --> 00:17:19,795
+Check where bars are joined, and that the laps are as designed.
+
+299
+00:17:20,115 --> 00:17:24,157
+And check the cover blocks, so the steel sits away from the formwork.
+
+300
+00:17:24,477 --> 00:17:25,601
+Then the formwork.
+
+301
+00:17:25,921 --> 00:17:29,775
+It should be plumb, straight, firmly braced and tight at the joints.
+
+302
+00:17:30,095 --> 00:17:34,370
+Loose formwork leaks cement slurry, leaving rough, honeycombed patches.
+
+303
+00:17:34,690 --> 00:17:37,524
+A column that leans is very hard to correct.
+
+304
+00:17:37,844 --> 00:17:46,244
+During the pour, the concrete should be placed carefully and compacted properly, usually with a vibrator, so there are no hidden voids.
+
+305
+00:17:46,564 --> 00:17:50,791
+Your engineer can advise on how high concrete can safely be dropped.
+
+306
+00:17:51,111 --> 00:17:54,286
+After the formwork is removed, look at the surface.
+
+307
+00:17:54,606 --> 00:17:56,345
+Small blemishes are common.
+
+308
+00:17:56,665 --> 00:17:59,447
+Large honeycombing or exposed steel is not.
+
+309
+00:17:59,767 --> 00:18:02,703
+Ask your engineer before anyone plasters over it.
+
+310
+00:18:03,023 --> 00:18:05,707
+And keep the columns moist while they gain strength.
+
+311
+00:18:06,027 --> 00:18:07,773
+Wet sacks are commonly used.
+
+312
+00:18:08,093 --> 00:18:11,083
+Confirm every column detail with your engineer.
+
+313
+00:18:11,403 --> 00:18:13,846
+Next, the slab, and the checks on pour day.
+
+314
+00:18:27,233 --> 00:18:30,568
+Slab day is the biggest single day on most house sites.
+
+315
+00:18:30,888 --> 00:18:36,748
+Many workers, a mixer or a ready-mix truck, and a lot of concrete, all in a few hours.
+
+316
+00:18:37,068 --> 00:18:41,469
+Once that concrete is poured, everything underneath is hidden for good.
+
+317
+00:18:41,789 --> 00:18:44,491
+So the checks happen before the pour, not after.
+
+318
+00:18:44,811 --> 00:18:45,967
+Start with the steel.
+
+319
+00:18:46,287 --> 00:18:51,166
+Your engineer should inspect the slab and beam steel against the structural drawing.
+
+320
+00:18:51,486 --> 00:18:52,786
+The number of bars.
+
+321
+00:18:53,106 --> 00:18:54,008
+Their size.
+
+322
+00:18:54,328 --> 00:18:55,277
+Their spacing.
+
+323
+00:18:55,597 --> 00:18:57,595
+The extra bars over supports.
+
+324
+00:18:57,915 --> 00:18:59,768
+And the laps where two bars join.
+
+325
+00:19:00,088 --> 00:19:04,812
+Look for cover blocks under the steel, so it doesn't sit directly on the shuttering.
+
+326
+00:19:05,132 --> 00:19:09,700
+Ask your engineer to sign off on the steel before the concrete is ordered.
+
+327
+00:19:10,020 --> 00:19:11,725
+Next, the shuttering and props.
+
+328
+00:19:12,045 --> 00:19:15,722
+Shuttering is the temporary floor that holds the wet concrete.
+
+329
+00:19:16,042 --> 00:19:20,844
+It should be level, firm and tight, with no gaps where cement slurry can leak out.
+
+330
+00:19:21,164 --> 00:19:28,088
+The props underneath should stand on firm ground or on planks, stay straight, and be braced so they can't shift.
+
+331
+00:19:28,408 --> 00:19:32,238
+A prop that sinks during the pour can leave a sag in your ceiling.
+
+332
+00:19:32,558 --> 00:19:33,732
+Then the services.
+
+333
+00:19:34,052 --> 00:19:38,511
+Conduits and boxes for ceiling lights and fans go into the slab now.
+
+334
+00:19:38,831 --> 00:19:41,638
+So do sleeves for any pipe that will pass through it.
+
+335
+00:19:41,958 --> 00:19:45,593
+Walk the slab with your electrician and plumber the day before.
+
+336
+00:19:45,913 --> 00:19:51,944
+On the day, ask which concrete grade the drawing calls for, and how the mix is being controlled.
+
+337
+00:19:52,264 --> 00:19:56,121
+If your engineer wants test samples taken, make sure it happens.
+
+338
+00:19:56,441 --> 00:20:01,578
+The concrete should be compacted properly, so no hollow pockets are left inside.
+
+339
+00:20:01,898 --> 00:20:05,996
+And don't let anyone add extra water just to make it flow easier.
+
+340
+00:20:06,316 --> 00:20:07,715
+Last, watch the sky.
+
+341
+00:20:08,035 --> 00:20:10,317
+Keep covers ready in case it rains.
+
+342
+00:20:10,637 --> 00:20:12,275
+The pour ends by evening.
+
+343
+00:20:12,595 --> 00:20:15,005
+But the slab's real work is only beginning.
+
+344
+00:20:16,725 --> 00:20:19,874
+Here's something that surprises many first-time builders.
+
+345
+00:20:20,194 --> 00:20:22,557
+Concrete does not get strong by drying.
+
+346
+00:20:22,877 --> 00:20:26,760
+It gets strong through a chemical reaction between cement and water.
+
+347
+00:20:27,080 --> 00:20:29,532
+That reaction needs water to keep going.
+
+348
+00:20:29,852 --> 00:20:36,874
+If the surface dries out too early, the concrete can end up weaker than designed, and more likely to crack.
+
+349
+00:20:37,194 --> 00:20:38,539
+That's what curing is.
+
+350
+00:20:38,859 --> 00:20:45,873
+Keeping fresh concrete moist, and protected from sun and wind, for the period your engineer specifies.
+
+351
+00:20:46,193 --> 00:20:48,142
+How it's done depends on the part.
+
+352
+00:20:48,462 --> 00:20:51,241
+On a flat slab, a common method is ponding.
+
+353
+00:20:51,561 --> 00:20:56,812
+Small bunds of mortar are made in squares, and water is kept standing inside them.
+
+354
+00:20:57,132 --> 00:21:02,938
+On columns and beams, where water runs straight off, wet sacks are wrapped around and kept wet.
+
+355
+00:21:03,258 --> 00:21:05,674
+Walls and plaster are sprayed through the day.
+
+356
+00:21:05,994 --> 00:21:10,989
+Your engineer may suggest other methods, like sheets or a curing compound.
+
+357
+00:21:11,309 --> 00:21:12,077
+How long?
+
+358
+00:21:12,397 --> 00:21:14,675
+This is the question everyone asks.
+
+359
+00:21:14,995 --> 00:21:17,373
+And the honest answer is: it depends.
+
+360
+00:21:17,693 --> 00:21:20,892
+On the type of cement, the part being cured, and the weather.
+
+361
+00:21:21,212 --> 00:21:26,827
+A hot, dry, windy summer day dries concrete far faster than a cool monsoon week.
+
+362
+00:21:27,147 --> 00:21:31,820
+So ask your engineer for the curing period for each part, and write it down.
+
+363
+00:21:32,140 --> 00:21:35,072
+Don't take a number from a neighbour, or from a video.
+
+364
+00:21:35,392 --> 00:21:37,936
+The common mistake isn't the wrong method.
+
+365
+00:21:38,256 --> 00:21:39,496
+It's stopping early.
+
+366
+00:21:39,816 --> 00:21:41,330
+Curing is boring work.
+
+367
+00:21:41,650 --> 00:21:45,212
+The first days get done carefully, then everyone moves on.
+
+368
+00:21:45,532 --> 00:21:48,741
+So decide who is responsible, and how you'll check.
+
+369
+00:21:49,061 --> 00:21:52,756
+A simple log with the date and a photo each day works well.
+
+370
+00:21:53,076 --> 00:21:56,502
+And make sure there's enough water on site for the whole period.
+
+371
+00:21:56,822 --> 00:22:02,002
+Curing also connects to one more decision: when the props under the slab can come out.
+
+372
+00:22:02,322 --> 00:22:05,266
+That is your engineer's call, not the contractor's.
+
+373
+00:22:05,586 --> 00:22:08,767
+With the slab curing, the walls can start to rise.
+
+374
+00:22:10,487 --> 00:22:13,433
+Once the frame is up, the walls fill in the gaps.
+
+375
+00:22:13,753 --> 00:22:22,808
+In a framed house, the load of the house generally goes down through the frame, and many walls mainly carry their own weight and keep the weather out.
+
+376
+00:22:23,128 --> 00:22:25,843
+That gives you a real choice of wall material.
+
+377
+00:22:26,163 --> 00:22:32,411
+But confirm with your engineer how your house is designed, and which walls, if any, carry load.
+
+378
+00:22:32,731 --> 00:22:40,856
+The common options are red clay bricks, solid concrete blocks, and AAC blocks, which are lightweight aerated blocks.
+
+379
+00:22:41,176 --> 00:22:42,556
+Red bricks are familiar.
+
+380
+00:22:42,876 --> 00:22:47,033
+Most masons here know them well, and they're easy to cut and fix into.
+
+381
+00:22:47,353 --> 00:22:50,556
+They're heavy, and quality can vary from kiln to kiln.
+
+382
+00:22:50,876 --> 00:22:56,056
+On site, look for bricks that are evenly burnt, similar in size, and free of cracks.
+
+383
+00:22:56,376 --> 00:22:58,504
+Ask your engineer how to test a sample.
+
+384
+00:22:58,824 --> 00:23:04,217
+Solid concrete blocks are larger, so walls can go up faster with fewer joints.
+
+385
+00:23:04,537 --> 00:23:07,558
+They're heavy too, and quality depends on the maker.
+
+386
+00:23:07,878 --> 00:23:12,357
+AAC blocks are much lighter, which can reduce the load on the structure.
+
+387
+00:23:12,677 --> 00:23:19,648
+They're usually laid with a thin-joint adhesive instead of regular mortar, and they need masons who know them.
+
+388
+00:23:19,968 --> 00:23:26,816
+Heavy items like geysers, cabinets or grills may need special fixings, so plan those points early.
+
+389
+00:23:27,136 --> 00:23:29,189
+Don't choose on price per piece alone.
+
+390
+00:23:29,509 --> 00:23:34,879
+Compare the whole wall: mortar or adhesive, labour, speed, plaster, and wastage.
+
+391
+00:23:35,199 --> 00:23:37,235
+And ask what each wall needs to do.
+
+392
+00:23:37,555 --> 00:23:44,655
+An outer wall in the afternoon sun, a bathroom wall and an inside partition may not need the same thing.
+
+393
+00:23:44,975 --> 00:23:48,620
+Whatever you pick, workmanship matters more than the material.
+
+394
+00:23:48,940 --> 00:23:50,423
+Courses level and plumb.
+
+395
+00:23:50,743 --> 00:23:52,610
+Joints staggered and fully filled.
+
+396
+00:23:52,930 --> 00:23:55,392
+Each material prepared the way it should be.
+
+397
+00:23:55,712 --> 00:23:57,996
+And no rushing too much height in one day.
+
+398
+00:23:58,316 --> 00:24:01,036
+Walls leave openings for doors and windows.
+
+399
+00:24:01,356 --> 00:24:03,554
+What sits over those openings matters.
+
+400
+00:24:05,274 --> 00:24:07,862
+Every door and window is a gap in the wall.
+
+401
+00:24:08,182 --> 00:24:10,839
+Something has to carry the wall above that gap.
+
+402
+00:24:11,159 --> 00:24:15,035
+That's the lintel, a small concrete beam over each opening.
+
+403
+00:24:15,355 --> 00:24:22,783
+In many houses the lintels are joined into one continuous band running around the walls, called a lintel band.
+
+404
+00:24:23,103 --> 00:24:29,586
+Your engineer decides which is right for your house, and the drawing should show the size and steel for each.
+
+405
+00:24:29,906 --> 00:24:30,996
+Two site checks.
+
+406
+00:24:31,316 --> 00:24:37,417
+First, a lintel should rest on the wall on both sides of the opening, not stop right at the edge.
+
+407
+00:24:37,737 --> 00:24:40,085
+Ask your engineer how much bearing it needs.
+
+408
+00:24:40,405 --> 00:24:41,430
+Second, the height.
+
+409
+00:24:41,750 --> 00:24:47,905
+Lintel levels set your door and window heights, so they must match the drawing and the frames you've planned.
+
+410
+00:24:48,225 --> 00:24:49,348
+Get it right now.
+
+411
+00:24:49,668 --> 00:24:56,828
+Sunshades, often called chajjas, usually project from the lintel level to shade windows and keep rain off.
+
+412
+00:24:57,148 --> 00:25:01,164
+Because they stick out with nothing underneath, they are cantilevers.
+
+413
+00:25:01,484 --> 00:25:08,984
+In a cantilever, the main steel is generally near the top, and it must be anchored back properly into the lintel or beam.
+
+414
+00:25:09,304 --> 00:25:12,918
+Steel placed at the wrong level is a classic site mistake.
+
+415
+00:25:13,238 --> 00:25:15,672
+Have your engineer check it before the concrete.
+
+416
+00:25:15,992 --> 00:25:22,293
+And make sure the top slopes away from the wall, with a drip groove underneath, so water doesn't run back.
+
+417
+00:25:22,613 --> 00:25:23,785
+Now the staircase.
+
+418
+00:25:24,105 --> 00:25:29,248
+Its position was fixed in the design, but on site the details decide safety.
+
+419
+00:25:29,568 --> 00:25:32,446
+Every step should match the drawing in height and depth.
+
+420
+00:25:32,766 --> 00:25:34,345
+Uneven steps trip people.
+
+421
+00:25:34,665 --> 00:25:38,531
+Check headroom wherever the stair passes under a beam or slab.
+
+422
+00:25:38,851 --> 00:25:41,465
+And plan the handrail fixings before finishing.
+
+423
+00:25:41,785 --> 00:25:47,849
+The stair slab steel, the landing support, and the bars left for the next flight are all structural.
+
+424
+00:25:48,169 --> 00:25:51,001
+Confirm them with your engineer before the pour.
+
+425
+00:25:51,321 --> 00:25:52,801
+That's the frame and walls.
+
+426
+00:25:53,121 --> 00:25:54,516
+Now, who checked all of it?
+
+427
+00:25:56,236 --> 00:25:59,677
+From the contract to the walls, a lot happened in this act.
+
+428
+00:25:59,997 --> 00:26:02,195
+And one question runs through all of it.
+
+429
+00:26:02,515 --> 00:26:03,965
+Who was actually checking?
+
+430
+00:26:04,285 --> 00:26:09,054
+People often use "engineer" and "supervisor" as if they mean the same thing.
+
+431
+00:26:09,374 --> 00:26:10,144
+They don't.
+
+432
+00:26:10,464 --> 00:26:22,031
+Your structural engineer designs the structure, prepares the drawings, and should inspect the key stages: footings, steel before every pour, and anything that changes the design.
+
+433
+00:26:22,351 --> 00:26:24,895
+A site supervisor is on site more often.
+
+434
+00:26:25,215 --> 00:26:29,967
+They watch the daily work, materials coming in, labour, curing and workmanship.
+
+435
+00:26:30,287 --> 00:26:32,981
+On a small house, one person may do both.
+
+436
+00:26:33,301 --> 00:26:37,546
+That can work, as long as everyone knows who is responsible for what.
+
+437
+00:26:37,866 --> 00:26:39,358
+So ask three questions.
+
+438
+00:26:39,678 --> 00:26:41,658
+Who will be on site, and how often?
+
+439
+00:26:41,978 --> 00:26:45,025
+Which stages will the engineer inspect in person?
+
+440
+00:26:45,345 --> 00:26:47,369
+And who signs off before each payment?
+
+441
+00:26:47,689 --> 00:26:49,233
+Get the answers in writing.
+
+442
+00:26:49,553 --> 00:26:51,211
+Now, your Act 2 checklist.
+
+443
+00:26:51,531 --> 00:26:54,423
+Contract type decided: labour or full.
+
+444
+00:26:54,743 --> 00:26:57,982
+Quotes compared line by line, with the gaps filled in.
+
+445
+00:26:58,302 --> 00:27:01,511
+A written agreement, with payments tied to stages.
+
+446
+00:27:01,831 --> 00:27:04,527
+A clear plan for who buys which materials.
+
+447
+00:27:04,847 --> 00:27:08,433
+The site set up, with water, storage and a monsoon plan.
+
+448
+00:27:08,753 --> 00:27:11,427
+Excavation and footings matched to the drawing.
+
+449
+00:27:11,747 --> 00:27:14,337
+Steel checked for grade, size and count.
+
+450
+00:27:14,657 --> 00:27:17,411
+Concrete grade known, and the mix controlled.
+
+451
+00:27:17,731 --> 00:27:21,182
+Plinth, damp protection and termite treatment done in order.
+
+452
+00:27:21,502 --> 00:27:22,951
+Columns straight and plumb.
+
+453
+00:27:23,271 --> 00:27:26,200
+Steel and shuttering signed off before the slab.
+
+454
+00:27:26,520 --> 00:27:29,820
+Curing assigned, logged, and done for the full period.
+
+455
+00:27:30,140 --> 00:27:32,871
+Walls true and level, in the right material.
+
+456
+00:27:33,191 --> 00:27:36,389
+Lintels, sunshades and stairs checked before concrete.
+
+457
+00:27:36,709 --> 00:27:40,899
+If you can tick every line, the skeleton of your house is in good shape.
+
+458
+00:27:41,219 --> 00:27:43,176
+Keep the photos and the sign-offs.
+
+459
+00:27:43,496 --> 00:27:44,671
+They are your record.
+
+460
+00:27:44,991 --> 00:27:46,183
+The structure is up.
+
+461
+00:27:46,503 --> 00:27:51,994
+In Act 3, we bring it to life, starting with the wires and pipes inside the walls.

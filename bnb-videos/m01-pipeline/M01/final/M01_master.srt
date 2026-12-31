@@ -1,0 +1,5759 @@
+1
+00:00:12,000 --> 00:00:15,967
+Building a house is the biggest project most families take on.
+
+2
+00:00:16,287 --> 00:00:20,957
+Many costly mistakes happen quietly, long before anyone notices.
+
+3
+00:00:21,277 --> 00:00:22,837
+A paper nobody checked.
+
+4
+00:00:23,157 --> 00:00:24,440
+A plot that floods.
+
+5
+00:00:24,760 --> 00:00:26,275
+A payment made too early.
+
+6
+00:00:26,595 --> 00:00:28,349
+A slab that was never cured.
+
+7
+00:00:28,669 --> 00:00:34,464
+This guide is here to help you avoid them, from the day you look at a plot to the day you get the keys.
+
+8
+00:00:34,784 --> 00:00:36,956
+Let's see the whole journey on one tile.
+
+9
+00:00:37,276 --> 00:00:39,034
+It starts with an empty plot.
+
+10
+00:00:39,354 --> 00:00:40,677
+First come the papers.
+
+11
+00:00:40,997 --> 00:00:41,961
+Who owns it?
+
+12
+00:00:42,281 --> 00:00:43,538
+What do the records say?
+
+13
+00:00:43,858 --> 00:00:45,470
+Can you build on it at all?
+
+14
+00:00:45,790 --> 00:00:47,900
+Then the soil, the survey and the budget.
+
+15
+00:00:48,220 --> 00:00:51,894
+Then the design: the rooms, the drawings, and the plan approval.
+
+16
+00:00:52,214 --> 00:00:53,667
+Next, the house rises.
+
+17
+00:00:53,987 --> 00:00:55,977
+A contract and a payment schedule.
+
+18
+00:00:56,297 --> 00:00:58,083
+The foundation and the steel.
+
+19
+00:00:58,403 --> 00:01:00,146
+Columns, slabs and walls.
+
+20
+00:01:00,466 --> 00:01:06,881
+Then the finishing: wires and pipes, plaster and waterproofing, floors, kitchen, bathrooms and paint.
+
+21
+00:01:07,201 --> 00:01:08,754
+And finally the handover.
+
+22
+00:01:09,074 --> 00:01:13,937
+The checks, the last payments, the papers you keep, and your first monsoon at home.
+
+23
+00:01:14,257 --> 00:01:15,728
+The guide has three acts.
+
+24
+00:01:16,048 --> 00:01:20,786
+Act one is before you build: the plot, the papers, the plan and the approval.
+
+25
+00:01:21,106 --> 00:01:26,642
+Act two is building the structure: the contract, the foundation, the frame and the walls.
+
+26
+00:01:26,962 --> 00:01:31,435
+Act three is finishing and moving in: services, finishes and handover.
+
+27
+00:01:31,755 --> 00:01:33,526
+Every part stands on its own.
+
+28
+00:01:33,846 --> 00:01:37,484
+Watch it end to end, or jump to the stage you're at today.
+
+29
+00:01:37,804 --> 00:01:39,542
+One promise before we start.
+
+30
+00:01:39,862 --> 00:01:44,396
+We won't quote prices, rates or rules that change from place to place.
+
+31
+00:01:44,716 --> 00:01:48,278
+Those depend on your town, your plot and the year you build.
+
+32
+00:01:48,598 --> 00:01:52,184
+Instead, you'll get the questions to ask, and who should answer them.
+
+33
+00:01:52,504 --> 00:01:54,170
+An advocate for papers.
+
+34
+00:01:54,490 --> 00:01:56,044
+An engineer for structure.
+
+35
+00:01:56,364 --> 00:01:58,568
+Your local authority for approvals.
+
+36
+00:01:58,888 --> 00:02:02,333
+So let's begin where every house begins: with the plot.
+
+37
+00:02:04,053 --> 00:02:05,635
+Every house sits on a plot.
+
+38
+00:02:05,955 --> 00:02:10,275
+Once it's built, you can change almost anything, except where it stands.
+
+39
+00:02:10,595 --> 00:02:12,216
+So choose the plot slowly.
+
+40
+00:02:12,536 --> 00:02:13,829
+Start with location.
+
+41
+00:02:14,149 --> 00:02:16,798
+Think about daily life, not just the price.
+
+42
+00:02:17,118 --> 00:02:20,487
+How far are school, work, the hospital and the market?
+
+43
+00:02:20,807 --> 00:02:22,046
+Is there a bus route?
+
+44
+00:02:22,366 --> 00:02:24,216
+Is the area growing or emptying?
+
+45
+00:02:24,536 --> 00:02:26,121
+Visit at different times.
+
+46
+00:02:26,441 --> 00:02:29,772
+Morning traffic and evening quiet tell you different things.
+
+47
+00:02:30,092 --> 00:02:31,683
+Then look at the land itself.
+
+48
+00:02:32,003 --> 00:02:35,549
+Is the plot lower than the road, or lower than its neighbours?
+
+49
+00:02:35,869 --> 00:02:37,835
+Low land can collect rainwater.
+
+50
+00:02:38,155 --> 00:02:39,546
+The best test is simple.
+
+51
+00:02:39,866 --> 00:02:43,426
+Go back after a heavy rain and see where the water goes.
+
+52
+00:02:43,746 --> 00:02:45,755
+Ask the neighbours if the street floods.
+
+53
+00:02:46,075 --> 00:02:49,657
+Look for an open drain, a nala or a tank nearby.
+
+54
+00:02:49,977 --> 00:02:51,001
+Next, the road.
+
+55
+00:02:51,321 --> 00:02:53,195
+A plot needs proper access.
+
+56
+00:02:53,515 --> 00:02:59,030
+Check that the road in front is a public road, not a path across someone else's land.
+
+57
+00:02:59,350 --> 00:03:03,786
+In many places, the width of that road can affect what you're allowed to build.
+
+58
+00:03:04,106 --> 00:03:06,721
+So note it, and ask your local authority.
+
+59
+00:03:07,041 --> 00:03:13,646
+And check that water supply, drainage and power actually reach your plot, not just the layout gate.
+
+60
+00:03:13,966 --> 00:03:14,933
+Now the shape.
+
+61
+00:03:15,253 --> 00:03:18,206
+A regular rectangle is the easiest to plan.
+
+62
+00:03:18,526 --> 00:03:21,746
+Every room gets straight walls, and little is wasted.
+
+63
+00:03:22,066 --> 00:03:26,134
+Odd shapes, very narrow plots and sharp corners can still work.
+
+64
+00:03:26,454 --> 00:03:30,638
+But they need more careful design, and they can lose usable space.
+
+65
+00:03:30,958 --> 00:03:37,507
+Corner plots get light and air from two sides, but they may face open-space rules on both roads.
+
+66
+00:03:37,827 --> 00:03:39,051
+Finally, direction.
+
+67
+00:03:39,371 --> 00:03:41,166
+Which side does the road face?
+
+68
+00:03:41,486 --> 00:03:45,255
+That decides where your entrance, parking and living room can go.
+
+69
+00:03:45,575 --> 00:03:48,753
+If Vaastu matters to your family, think about it now.
+
+70
+00:03:49,073 --> 00:03:54,008
+Once you like a plot, the next question is how much house it can actually hold.
+
+71
+00:03:55,728 --> 00:03:58,508
+Plot size is the first thing everyone quotes.
+
+72
+00:03:58,828 --> 00:04:00,643
+But it isn't the size of your house.
+
+73
+00:04:00,963 --> 00:04:03,818
+Before you plan a single room, the plot shrinks.
+
+74
+00:04:04,138 --> 00:04:07,869
+Local rules ask you to leave open space around the building.
+
+75
+00:04:08,189 --> 00:04:09,600
+These are called setbacks.
+
+76
+00:04:09,920 --> 00:04:13,352
+Usually at the front, and often at the sides and back too.
+
+77
+00:04:13,672 --> 00:04:18,294
+They bring in light and air, and keep your walls off the road and your neighbour's.
+
+78
+00:04:18,614 --> 00:04:22,529
+What's left in the middle is the area you can actually build on.
+
+79
+00:04:22,849 --> 00:04:26,202
+Then there are limits on how much you can build in total.
+
+80
+00:04:26,522 --> 00:04:36,108
+Rules usually control how much of the plot the building can cover, how much floor area you can build across all floors, and how tall it can go.
+
+81
+00:04:36,428 --> 00:04:42,170
+These often depend on the plot size, the road in front, and the zone your plot falls in.
+
+82
+00:04:42,490 --> 00:04:45,542
+They differ between towns and change over time.
+
+83
+00:04:45,862 --> 00:04:47,090
+So never assume.
+
+84
+00:04:47,410 --> 00:04:53,050
+Ask your local authority, or have your engineer check the current rules for your exact plot.
+
+85
+00:04:53,370 --> 00:04:56,551
+Now think about what has to fit inside that space.
+
+86
+00:04:56,871 --> 00:04:59,464
+The staircase takes a fixed piece of every floor.
+
+87
+00:04:59,784 --> 00:05:01,964
+Parking needs a clear path from the gate.
+
+88
+00:05:02,284 --> 00:05:06,170
+The sump, septic tank or drain connection needs a place too.
+
+89
+00:05:06,490 --> 00:05:10,213
+And on a narrow plot, every corridor eats into your rooms.
+
+90
+00:05:10,533 --> 00:05:11,931
+A simple way to start.
+
+91
+00:05:12,251 --> 00:05:14,498
+Ask your engineer for a one-page sketch.
+
+92
+00:05:14,818 --> 00:05:20,560
+It should show the plot, the setbacks, the buildable area, and how many floors the rules allow.
+
+93
+00:05:20,880 --> 00:05:23,356
+Get it before any room layout or advance.
+
+94
+00:05:23,676 --> 00:05:24,689
+And think ahead.
+
+95
+00:05:25,009 --> 00:05:29,152
+If you might add a floor later, or a rental unit, say so now.
+
+96
+00:05:29,472 --> 00:05:33,386
+The foundation and columns must be designed for it from the start.
+
+97
+00:05:33,706 --> 00:05:35,506
+Confirm that with your engineer.
+
+98
+00:05:35,826 --> 00:05:40,347
+But before you design anything, be sure the seller actually owns the plot.
+
+99
+00:05:42,067 --> 00:05:46,249
+A plot can look perfect on the ground and still be a problem on paper.
+
+100
+00:05:46,569 --> 00:05:50,305
+The papers that show ownership are called title documents.
+
+101
+00:05:50,625 --> 00:05:54,021
+You'll often hear two: the sale deed and the mother deed.
+
+102
+00:05:54,341 --> 00:05:59,125
+The sale deed is the document that transfers the property from seller to buyer.
+
+103
+00:05:59,445 --> 00:06:02,349
+It's registered at the sub-registrar's office.
+
+104
+00:06:02,669 --> 00:06:08,873
+It describes the property: the survey or site number, the measurements, and the boundaries on each side.
+
+105
+00:06:09,193 --> 00:06:17,451
+The mother deed is a common name for the earlier document that shows how the property came to the seller, or to the owners before them.
+
+106
+00:06:17,771 --> 00:06:21,757
+Together with the deeds in between, it forms a chain of ownership.
+
+107
+00:06:22,077 --> 00:06:23,430
+Every link should connect.
+
+108
+00:06:23,750 --> 00:06:26,408
+Each seller should be the buyer in the deed before.
+
+109
+00:06:26,728 --> 00:06:27,932
+So what do you check?
+
+110
+00:06:28,252 --> 00:06:29,298
+First, the seller.
+
+111
+00:06:29,618 --> 00:06:33,016
+Is the person taking your money the person named as owner?
+
+112
+00:06:33,336 --> 00:06:39,811
+If someone is selling on the owner's behalf, ask why, and ask your advocate what papers that needs.
+
+113
+00:06:40,131 --> 00:06:41,825
+Second, the property details.
+
+114
+00:06:42,145 --> 00:06:47,080
+The survey number, the area and the boundaries should match across every document.
+
+115
+00:06:47,400 --> 00:06:49,675
+They should also match the plot on the ground.
+
+116
+00:06:49,995 --> 00:06:52,539
+Walk the boundary with the papers in your hand.
+
+117
+00:06:52,859 --> 00:06:53,938
+Third, the chain.
+
+118
+00:06:54,258 --> 00:06:57,929
+Ask for copies of every deed, not just the latest one.
+
+119
+00:06:58,249 --> 00:07:06,879
+A missing link, a name that changes, or an area that grows or shrinks between deeds is a question to ask before you go further.
+
+120
+00:07:07,199 --> 00:07:08,676
+Fourth, family property.
+
+121
+00:07:08,996 --> 00:07:14,464
+If the plot came down through a family, check whether every legal heir has agreed to the sale.
+
+122
+00:07:14,784 --> 00:07:17,014
+Your advocate will tell you what's needed.
+
+123
+00:07:17,334 --> 00:07:19,391
+Get certified copies where you can.
+
+124
+00:07:19,711 --> 00:07:24,015
+And never pay a token advance before your advocate has seen the full set.
+
+125
+00:07:24,335 --> 00:07:29,482
+Once the title looks clean, there's one more record you'll be asked for again and again.
+
+126
+00:07:31,202 --> 00:07:37,310
+Ask about any property in a Karnataka town, and someone will ask: is it A-khata or B-khata?
+
+127
+00:07:37,630 --> 00:07:39,076
+It sounds like paperwork.
+
+128
+00:07:39,396 --> 00:07:43,198
+But it can affect your loan, your building plan and a future sale.
+
+129
+00:07:43,518 --> 00:07:50,191
+A khata is a record kept by your local body, like the city corporation or town municipality.
+
+130
+00:07:50,511 --> 00:07:54,425
+It lists the property and the person assessed for property tax on it.
+
+131
+00:07:54,745 --> 00:07:56,167
+It isn't the title deed.
+
+132
+00:07:56,487 --> 00:07:57,951
+The deed shows ownership.
+
+133
+00:07:58,271 --> 00:08:02,111
+The khata is the local body's record of the property for tax.
+
+134
+00:08:02,431 --> 00:08:09,425
+An A-khata is generally the record for properties that meet the local rules and have the required approvals.
+
+135
+00:08:09,745 --> 00:08:15,613
+It's usually seen as the cleaner record, and easier to use for plan approvals and home loans.
+
+136
+00:08:15,933 --> 00:08:21,471
+A B-khata is generally a record for properties with some gap in approvals or rules.
+
+137
+00:08:21,791 --> 00:08:23,818
+The local body can collect tax.
+
+138
+00:08:24,138 --> 00:08:28,327
+But you may find it harder to get a plan approved or a loan sanctioned.
+
+139
+00:08:28,647 --> 00:08:33,038
+Rules for converting B-khata properties change from time to time.
+
+140
+00:08:33,358 --> 00:08:36,187
+So check the current position for your exact plot.
+
+141
+00:08:36,507 --> 00:08:38,015
+Then there's the e-khata.
+
+142
+00:08:38,335 --> 00:08:41,706
+Local bodies have been moving property records online.
+
+143
+00:08:42,026 --> 00:08:44,959
+The e-khata is the digital form of the record.
+
+144
+00:08:45,279 --> 00:08:50,252
+It usually carries a property ID, the owner's name and the property details.
+
+145
+00:08:50,572 --> 00:08:54,057
+Ask the seller for the current e-khata, not an old printout.
+
+146
+00:08:54,376 --> 00:08:55,359
+Here's the check.
+
+147
+00:08:55,679 --> 00:08:58,040
+Put the e-khata next to the sale deed.
+
+148
+00:08:58,360 --> 00:09:02,049
+Do the owner's name, the area and the property details match?
+
+149
+00:09:02,369 --> 00:09:04,599
+Are the property tax receipts up to date?
+
+150
+00:09:04,919 --> 00:09:07,466
+If anything differs, stop and ask why.
+
+151
+00:09:07,786 --> 00:09:11,166
+Before any advance, ask two people one question each.
+
+152
+00:09:11,486 --> 00:09:13,600
+Your bank: will you lend on this property?
+
+153
+00:09:13,920 --> 00:09:16,488
+Your architect: can a plan be approved here?
+
+154
+00:09:16,808 --> 00:09:18,945
+Then take the whole set to your advocate.
+
+155
+00:09:19,265 --> 00:09:22,850
+Next, the encumbrance check, and what your advocate looks for.
+
+156
+00:09:36,267 --> 00:09:37,756
+You've found a plot you like.
+
+157
+00:09:38,076 --> 00:09:39,976
+The title documents look fine.
+
+158
+00:09:40,296 --> 00:09:43,406
+But there's one more question to ask before you pay anything.
+
+159
+00:09:43,726 --> 00:09:46,004
+Does this property carry any hidden burden?
+
+160
+00:09:46,324 --> 00:09:48,404
+That burden is called an encumbrance.
+
+161
+00:09:48,724 --> 00:09:51,000
+It could be a loan taken against the land.
+
+162
+00:09:51,320 --> 00:09:55,360
+It could be a mortgage, a court case, or a claim by someone else.
+
+163
+00:09:55,680 --> 00:09:59,774
+If it isn't cleared before you buy, it can follow the property to you.
+
+164
+00:10:00,094 --> 00:10:01,236
+So how do you check?
+
+165
+00:10:01,556 --> 00:10:03,660
+You ask for an encumbrance certificate.
+
+166
+00:10:03,980 --> 00:10:12,550
+It's generally issued by the sub-registrar's office, and it lists the registered transactions on that property over the period you ask for.
+
+167
+00:10:12,870 --> 00:10:15,174
+Sales, mortgages, gifts, releases.
+
+168
+00:10:15,494 --> 00:10:19,338
+If a loan was taken and later repaid, you should see that too.
+
+169
+00:10:19,658 --> 00:10:20,693
+Here's the catch.
+
+170
+00:10:21,013 --> 00:10:23,904
+The certificate only shows what was registered.
+
+171
+00:10:24,224 --> 00:10:26,323
+Some things may not appear on it at all.
+
+172
+00:10:26,643 --> 00:10:30,917
+A pending court case, or an unregistered agreement, for example.
+
+173
+00:10:31,237 --> 00:10:35,356
+That's why the certificate is a starting point, not the final answer.
+
+174
+00:10:35,676 --> 00:10:37,993
+Ask for it to cover a long enough period.
+
+175
+00:10:38,313 --> 00:10:42,436
+Your advocate will tell you how many years makes sense for this property.
+
+176
+00:10:42,756 --> 00:10:45,762
+Then read it alongside the title documents.
+
+177
+00:10:46,082 --> 00:10:48,586
+The owner names should follow one clean chain.
+
+178
+00:10:48,906 --> 00:10:51,553
+The survey number and the area should match.
+
+179
+00:10:51,873 --> 00:10:53,911
+Any mortgage should show as released.
+
+180
+00:10:54,231 --> 00:10:56,142
+And then do the most important step.
+
+181
+00:10:56,462 --> 00:10:58,293
+Hand the full set to an advocate.
+
+182
+00:10:58,613 --> 00:11:00,098
+Not the seller's advocate.
+
+183
+00:11:00,418 --> 00:11:01,189
+Your own.
+
+184
+00:11:01,509 --> 00:11:06,629
+Ask for a written opinion on the title before you sign an agreement or pay a token.
+
+185
+00:11:06,949 --> 00:11:08,311
+Yes, it costs a fee.
+
+186
+00:11:08,631 --> 00:11:10,645
+But it's small next to what you're investing.
+
+187
+00:11:10,965 --> 00:11:16,973
+A clean encumbrance check and an advocate's opinion protect the biggest purchase of your life.
+
+188
+00:11:17,293 --> 00:11:20,887
+Once the burden check is clear, the next question is simpler.
+
+189
+00:11:21,207 --> 00:11:23,622
+Can a house even be built on this land?
+
+190
+00:11:25,342 --> 00:11:28,462
+Every piece of land has a permitted use on paper.
+
+191
+00:11:28,782 --> 00:11:29,499
+Farming.
+
+192
+00:11:29,819 --> 00:11:30,557
+Housing.
+
+193
+00:11:30,877 --> 00:11:31,624
+Commercial.
+
+194
+00:11:31,944 --> 00:11:32,897
+Industrial.
+
+195
+00:11:33,217 --> 00:11:37,093
+And a house can generally be built only where the paperwork allows it.
+
+196
+00:11:37,413 --> 00:11:39,964
+This is where many first-time buyers get caught.
+
+197
+00:11:40,284 --> 00:11:41,861
+The land looks like a plot.
+
+198
+00:11:42,181 --> 00:11:43,691
+It has pegs and a road.
+
+199
+00:11:44,011 --> 00:11:47,260
+But on paper, it may still be agricultural land.
+
+200
+00:11:47,580 --> 00:11:53,320
+Agricultural land usually needs a conversion order before it can be used for a house.
+
+201
+00:11:53,640 --> 00:11:57,192
+This is an official order that changes the permitted use.
+
+202
+00:11:57,512 --> 00:12:00,606
+Without it, plan approval and home loans can get stuck.
+
+203
+00:12:00,926 --> 00:12:04,670
+So ask the seller for the conversion order, and read it carefully.
+
+204
+00:12:04,990 --> 00:12:10,086
+Check that the survey number, the area and the owner's name match your other documents.
+
+205
+00:12:10,406 --> 00:12:12,081
+Next, look at the master plan.
+
+206
+00:12:12,401 --> 00:12:17,403
+Cities and towns have a plan that marks zones, roads and open spaces.
+
+207
+00:12:17,723 --> 00:12:24,009
+A plot inside a residential zone is very different from one marked for a future road or a park.
+
+208
+00:12:24,329 --> 00:12:29,005
+Your architect or advocate can check this with the local planning authority.
+
+209
+00:12:29,325 --> 00:12:31,023
+Then there's the layout itself.
+
+210
+00:12:31,343 --> 00:12:35,573
+If your plot is part of a layout, ask whether the layout is approved.
+
+211
+00:12:35,893 --> 00:12:41,716
+An approved layout has been checked for roads, drains, open spaces and civic sites.
+
+212
+00:12:42,036 --> 00:12:45,936
+Ask for the approved layout plan, and find your plot number on it.
+
+213
+00:12:46,256 --> 00:12:49,205
+The plot on the ground should match the plot on the plan.
+
+214
+00:12:49,525 --> 00:12:50,507
+Same size.
+
+215
+00:12:50,827 --> 00:12:51,715
+Same shape.
+
+216
+00:12:52,035 --> 00:12:52,968
+Same road.
+
+217
+00:12:53,288 --> 00:12:59,469
+If a broker says, "Conversion will come later," or, "Everyone here built without it," slow down.
+
+218
+00:12:59,789 --> 00:13:02,416
+Those are reasons to check more, not less.
+
+219
+00:13:02,736 --> 00:13:04,566
+Rules and procedures change.
+
+220
+00:13:04,886 --> 00:13:08,102
+So always check the current position for this specific plot.
+
+221
+00:13:08,422 --> 00:13:10,806
+Confirm with an advocate before you pay.
+
+222
+00:13:11,126 --> 00:13:15,657
+When the papers say a house is allowed, it's time to look at the ground itself.
+
+223
+00:13:17,377 --> 00:13:20,108
+Your house will stand on soil for its whole life.
+
+224
+00:13:20,428 --> 00:13:25,094
+So before anyone designs the foundation, you need to know two things.
+
+225
+00:13:25,414 --> 00:13:26,672
+What is the soil like?
+
+226
+00:13:26,992 --> 00:13:29,070
+And exactly what land do you have?
+
+227
+00:13:29,390 --> 00:13:30,515
+Start with the soil.
+
+228
+00:13:30,835 --> 00:13:33,030
+Not all soil behaves the same way.
+
+229
+00:13:33,350 --> 00:13:34,799
+Some is firm and steady.
+
+230
+00:13:35,119 --> 00:13:36,114
+Some is loose.
+
+231
+00:13:36,434 --> 00:13:44,340
+And some, like the black cotton soil found in many parts of North Karnataka, swells when it gets wet and shrinks when it dries.
+
+232
+00:13:44,660 --> 00:13:49,764
+That movement can crack walls and floors if the foundation isn't designed for it.
+
+233
+00:13:50,084 --> 00:13:53,436
+A soil test tells your engineer what's under the surface.
+
+234
+00:13:53,756 --> 00:13:57,312
+Usually, a few pits or bore holes are dug on the plot.
+
+235
+00:13:57,632 --> 00:13:59,486
+Samples are taken and tested.
+
+236
+00:13:59,806 --> 00:14:07,094
+The report helps the engineer decide the type of foundation, how deep it should go, and how strong it needs to be.
+
+237
+00:14:07,414 --> 00:14:09,466
+Will your plot need a full soil test?
+
+238
+00:14:09,786 --> 00:14:14,002
+That depends on the site, the soil around you and the size of the house.
+
+239
+00:14:14,322 --> 00:14:15,398
+Ask your engineer.
+
+240
+00:14:15,718 --> 00:14:17,889
+Don't skip it just to save a little now.
+
+241
+00:14:18,209 --> 00:14:21,365
+A wrong foundation is very hard to fix later.
+
+242
+00:14:21,685 --> 00:14:22,674
+Now the survey.
+
+243
+00:14:22,994 --> 00:14:26,270
+A site survey measures the actual plot on the ground.
+
+244
+00:14:26,590 --> 00:14:27,586
+The boundaries.
+
+245
+00:14:27,906 --> 00:14:28,815
+The corners.
+
+246
+00:14:29,135 --> 00:14:30,645
+The road width in front.
+
+247
+00:14:30,965 --> 00:14:35,045
+The levels, meaning which side is higher and where rainwater will flow.
+
+248
+00:14:35,365 --> 00:14:40,060
+It also notes trees, poles, drains and anything else on or near the site.
+
+249
+00:14:40,380 --> 00:14:41,327
+Then compare.
+
+250
+00:14:41,647 --> 00:14:45,276
+Does the plot on the ground match the size in your documents?
+
+251
+00:14:45,596 --> 00:14:48,818
+If it doesn't, find out why before the drawings begin.
+
+252
+00:14:49,138 --> 00:14:54,317
+The soil report and the survey drawing become the base for everything that follows.
+
+253
+00:14:54,637 --> 00:14:55,541
+Your design.
+
+254
+00:14:55,861 --> 00:14:56,958
+Your foundation.
+
+255
+00:14:57,278 --> 00:14:58,216
+Your estimate.
+
+256
+00:14:58,536 --> 00:15:00,789
+Confirm the details with your engineer.
+
+257
+00:15:01,109 --> 00:15:06,330
+With the ground understood, you can start to think clearly about what all of this will cost.
+
+258
+00:15:08,050 --> 00:15:09,786
+"How much will my house cost?"
+
+259
+00:15:10,106 --> 00:15:12,397
+It's the first question everyone asks.
+
+260
+00:15:12,717 --> 00:15:15,095
+And the honest answer is: it depends.
+
+261
+00:15:15,415 --> 00:15:16,361
+On the size.
+
+262
+00:15:16,681 --> 00:15:18,020
+The number of floors.
+
+263
+00:15:18,340 --> 00:15:19,150
+Your city.
+
+264
+00:15:19,470 --> 00:15:20,261
+The soil.
+
+265
+00:15:20,581 --> 00:15:22,097
+And the finishes you choose.
+
+266
+00:15:22,417 --> 00:15:24,435
+Prices also change over time.
+
+267
+00:15:24,755 --> 00:15:28,661
+So instead of chasing one number, learn how to think about cost.
+
+268
+00:15:28,981 --> 00:15:31,351
+Start by splitting the budget into parts.
+
+269
+00:15:31,671 --> 00:15:32,842
+First, the structure.
+
+270
+00:15:33,162 --> 00:15:36,275
+Foundation, columns, beams, slabs and walls.
+
+271
+00:15:36,595 --> 00:15:37,928
+Second, the services.
+
+272
+00:15:38,248 --> 00:15:40,001
+Plumbing, electrical and water.
+
+273
+00:15:40,321 --> 00:15:41,484
+Third, the finishes.
+
+274
+00:15:41,804 --> 00:15:45,289
+Flooring, doors, windows, paint, kitchen and bathrooms.
+
+275
+00:15:45,609 --> 00:15:48,527
+The structure is where you should never cut corners.
+
+276
+00:15:48,847 --> 00:15:51,176
+The finishes are where you have the most choice.
+
+277
+00:15:51,496 --> 00:15:55,120
+Next, list what a construction estimate usually leaves out.
+
+278
+00:15:55,440 --> 00:15:56,562
+The plot itself.
+
+279
+00:15:56,882 --> 00:15:58,949
+Documents and advocate fees.
+
+280
+00:15:59,269 --> 00:16:00,443
+Approval fees.
+
+281
+00:16:00,763 --> 00:16:02,426
+The soil test and drawings.
+
+282
+00:16:02,746 --> 00:16:04,499
+The compound wall and gate.
+
+283
+00:16:04,819 --> 00:16:06,626
+A sump, a tank or a borewell.
+
+284
+00:16:06,946 --> 00:16:09,027
+Electricity and water connections.
+
+285
+00:16:09,347 --> 00:16:10,820
+Interiors and furniture.
+
+286
+00:16:11,140 --> 00:16:15,096
+Add each one separately, so nothing surprises you halfway through.
+
+287
+00:16:15,416 --> 00:16:16,588
+Then keep a buffer.
+
+288
+00:16:16,908 --> 00:16:17,939
+Prices move.
+
+289
+00:16:18,259 --> 00:16:19,891
+Small changes add up.
+
+290
+00:16:20,211 --> 00:16:22,876
+Something unexpected always comes up on site.
+
+291
+00:16:23,196 --> 00:16:27,236
+Decide on a buffer before you start, and don't spend it on upgrades.
+
+292
+00:16:27,556 --> 00:16:28,937
+Now, a useful habit.
+
+293
+00:16:29,257 --> 00:16:32,195
+Use a cost calculator for a rough starting range.
+
+294
+00:16:32,515 --> 00:16:36,430
+Then, when drawings are ready, get proper quotes for the same scope.
+
+295
+00:16:36,750 --> 00:16:38,276
+Compare them line by line.
+
+296
+00:16:38,596 --> 00:16:41,935
+A quote that's much cheaper usually leaves something out.
+
+297
+00:16:42,255 --> 00:16:44,453
+Finally, match the budget to the money.
+
+298
+00:16:44,773 --> 00:16:46,514
+How much is your own savings?
+
+299
+00:16:46,834 --> 00:16:48,409
+How much will the loan cover?
+
+300
+00:16:48,729 --> 00:16:51,290
+And when will each part of the money be available?
+
+301
+00:16:51,610 --> 00:16:55,188
+A budget only works if the cash arrives when the work needs it.
+
+302
+00:16:55,508 --> 00:16:58,618
+Plan the cost first, and talk to contractors second.
+
+303
+00:16:58,938 --> 00:17:05,033
+And for most families, a big part of that money comes from a home loan, released step by step.
+
+304
+00:17:06,753 --> 00:17:10,727
+Many families expect a home loan to arrive as one big amount.
+
+305
+00:17:11,047 --> 00:17:13,364
+For building a house, it usually doesn't.
+
+306
+00:17:13,684 --> 00:17:18,109
+The bank generally releases the money in parts, as the building goes up.
+
+307
+00:17:18,429 --> 00:17:20,548
+This is called a stage-wise release.
+
+308
+00:17:20,868 --> 00:17:22,638
+Here's how it usually works.
+
+309
+00:17:22,958 --> 00:17:25,289
+First, you apply, and the bank checks you.
+
+310
+00:17:25,609 --> 00:17:28,710
+Your income, your repayment history, your other loans.
+
+311
+00:17:29,030 --> 00:17:30,481
+Then it checks the property.
+
+312
+00:17:30,801 --> 00:17:35,355
+The title documents, the khata, the approved plan and the cost estimate.
+
+313
+00:17:35,675 --> 00:17:39,455
+If everything is in order, the bank sanctions a loan amount.
+
+314
+00:17:39,775 --> 00:17:42,597
+But sanction is not the same as money in hand.
+
+315
+00:17:42,917 --> 00:17:44,609
+The money comes in stages.
+
+316
+00:17:44,929 --> 00:17:52,705
+The stages are usually linked to work on site, such as the foundation and plinth, the slab, the walls, and finishing.
+
+317
+00:17:53,025 --> 00:18:00,829
+Before each release, the bank may send someone to inspect the progress, or ask for photos and an engineer's certificate.
+
+318
+00:18:01,149 --> 00:18:05,017
+The bank also usually expects you to put in your own money first.
+
+319
+00:18:05,337 --> 00:18:08,922
+This is often called your own contribution, or margin.
+
+320
+00:18:09,242 --> 00:18:13,435
+How much it is, and when you must spend it, depends on your bank and your loan.
+
+321
+00:18:13,755 --> 00:18:15,015
+Ask before you start.
+
+322
+00:18:15,335 --> 00:18:16,836
+Now the important part.
+
+323
+00:18:17,156 --> 00:18:21,046
+Match your payment schedule with your contractor to the bank's stages.
+
+324
+00:18:21,366 --> 00:18:29,816
+If your contractor wants money for the slab, but the bank releases funds only after inspection, you need cash to bridge that gap.
+
+325
+00:18:30,136 --> 00:18:31,012
+Plan for it.
+
+326
+00:18:31,332 --> 00:18:33,551
+So ask your bank these questions early.
+
+327
+00:18:33,871 --> 00:18:35,094
+What are the stages?
+
+328
+00:18:35,414 --> 00:18:37,700
+What do you need to see before each release?
+
+329
+00:18:38,020 --> 00:18:40,207
+How long does a release usually take?
+
+330
+00:18:40,527 --> 00:18:42,100
+And when does repayment start?
+
+331
+00:18:42,420 --> 00:18:44,857
+Rules and terms differ from bank to bank.
+
+332
+00:18:45,177 --> 00:18:47,670
+Ask your bank, and get the answers in writing.
+
+333
+00:18:47,990 --> 00:18:52,826
+With the money planned, the next step is the team that turns the plan into a house.
+
+334
+00:19:06,233 --> 00:19:09,109
+Three people shape your house before a brick is laid.
+
+335
+00:19:09,429 --> 00:19:12,528
+The architect, the structural engineer, and the contractor.
+
+336
+00:19:12,848 --> 00:19:14,348
+Their titles sound similar.
+
+337
+00:19:14,668 --> 00:19:16,350
+Their jobs are very different.
+
+338
+00:19:16,670 --> 00:19:19,946
+And when families mix them up, things slip through the gaps.
+
+339
+00:19:20,266 --> 00:19:21,710
+Start with the architect.
+
+340
+00:19:22,030 --> 00:19:24,429
+The architect turns your needs into a plan.
+
+341
+00:19:24,749 --> 00:19:29,709
+How many rooms, where the light comes from, where the stairs go, and how the front looks.
+
+342
+00:19:30,029 --> 00:19:34,743
+The architect also usually prepares the drawings that go for plan approval.
+
+343
+00:19:35,063 --> 00:19:39,818
+Think of the architect as the person who designs how you will live in the house.
+
+344
+00:19:40,138 --> 00:19:41,942
+Next, the structural engineer.
+
+345
+00:19:42,262 --> 00:19:44,914
+The engineer designs what holds the house up.
+
+346
+00:19:45,234 --> 00:19:47,958
+The footings, the columns, the beams and the slab.
+
+347
+00:19:48,278 --> 00:19:54,563
+The engineer decides their sizes and the steel inside them, and writes it on the structural drawings.
+
+348
+00:19:54,883 --> 00:19:59,895
+Later, the engineer should check key stages on site, before the concrete goes in.
+
+349
+00:20:00,215 --> 00:20:03,894
+Think of the engineer as the person who keeps the house standing.
+
+350
+00:20:04,214 --> 00:20:05,425
+Then the contractor.
+
+351
+00:20:05,745 --> 00:20:08,074
+The contractor builds what the drawings show.
+
+352
+00:20:08,394 --> 00:20:11,308
+Labour, materials, and the daily work on site.
+
+353
+00:20:11,628 --> 00:20:13,901
+A good contractor follows the drawings.
+
+354
+00:20:14,221 --> 00:20:16,032
+A risky one builds from memory.
+
+355
+00:20:16,352 --> 00:20:19,994
+On a small house, one firm may handle two of these jobs.
+
+356
+00:20:20,314 --> 00:20:21,662
+But ask one question.
+
+357
+00:20:21,982 --> 00:20:26,247
+Who is responsible for each part, and whose name goes on each drawing?
+
+358
+00:20:26,567 --> 00:20:33,502
+The common mistake is skipping the engineer because someone says, I've built many houses, no drawing needed.
+
+359
+00:20:33,822 --> 00:20:35,517
+Experience is valuable.
+
+360
+00:20:35,837 --> 00:20:38,551
+But your plot, your soil and your plan are new.
+
+361
+00:20:38,871 --> 00:20:41,692
+Every house deserves its own structural design.
+
+362
+00:20:42,012 --> 00:20:46,914
+Before you sign anything, write down three names, and what each person will hand you.
+
+363
+00:20:47,234 --> 00:20:52,095
+And check with your local authority who is allowed to sign the approval drawings.
+
+364
+00:20:52,415 --> 00:20:57,069
+Once your team is clear, the next step is the plan: rooms, light, and Vaastu.
+
+365
+00:20:58,789 --> 00:21:01,401
+A good layout isn't about fitting more rooms.
+
+366
+00:21:01,721 --> 00:21:04,207
+It's about putting each room in the right place.
+
+367
+00:21:04,526 --> 00:21:08,835
+Start with one simple idea: public in front, private at the back.
+
+368
+00:21:09,155 --> 00:21:12,160
+The living room near the entrance, where guests arrive.
+
+369
+00:21:12,480 --> 00:21:16,258
+The kitchen and dining together, so food doesn't travel far.
+
+370
+00:21:16,578 --> 00:21:20,861
+The bedrooms towards the quieter side, away from the road and the gate.
+
+371
+00:21:21,181 --> 00:21:23,037
+Then follow the light and the air.
+
+372
+00:21:23,357 --> 00:21:26,773
+Every room people live in needs a window to the outside.
+
+373
+00:21:27,093 --> 00:21:31,358
+If you can, give rooms windows on two sides, so air flows through.
+
+374
+00:21:31,678 --> 00:21:35,656
+And group the kitchen, the bathrooms and the utility close together.
+
+375
+00:21:35,976 --> 00:21:39,485
+That keeps the pipes short and the plumbing easier to maintain.
+
+376
+00:21:39,805 --> 00:21:43,304
+Many families also want their home to follow Vaastu.
+
+377
+00:21:43,624 --> 00:21:50,871
+It's a tradition many households value, and it fits best when it's part of the first drawing, not added at the end.
+
+378
+00:21:51,191 --> 00:22:00,084
+Traditional guidance mainly talks about where things go: the entrance, the kitchen, the main bedroom, the pooja corner, and water storage.
+
+379
+00:22:00,404 --> 00:22:03,878
+Those are exactly the decisions the architect makes first.
+
+380
+00:22:04,198 --> 00:22:08,104
+So if Vaastu matters to your family, say so in the first meeting.
+
+381
+00:22:08,424 --> 00:22:11,789
+Share your plot's direction and the side your road is on.
+
+382
+00:22:12,109 --> 00:22:17,088
+If you work with a consultant, ask them to mark their suggestions on the draft plan.
+
+383
+00:22:17,408 --> 00:22:20,064
+Your road and your plot shape set real limits.
+
+384
+00:22:20,384 --> 00:22:22,900
+Homes facing every direction work well.
+
+385
+00:22:23,220 --> 00:22:30,834
+When a suggestion clashes with light, air or structure, bring your consultant and your engineer into one conversation.
+
+386
+00:22:31,154 --> 00:22:33,298
+There's usually a way that suits both.
+
+387
+00:22:33,618 --> 00:22:38,008
+The mistake to avoid is fixing the layout first and moving rooms later.
+
+388
+00:22:38,328 --> 00:22:42,128
+Move one room, and its doors, windows and pipes move with it.
+
+389
+00:22:42,448 --> 00:22:47,460
+With the rooms in place, the next drawings show how the house looks, and how it stands.
+
+390
+00:22:49,180 --> 00:22:51,290
+Your plan shows the rooms from above.
+
+391
+00:22:51,610 --> 00:22:53,417
+A house needs more drawings.
+
+392
+00:22:53,737 --> 00:22:58,645
+Two sets matter a lot at this stage: the elevation, and the structural drawings.
+
+393
+00:22:58,965 --> 00:23:01,839
+The elevation is how the house looks from outside.
+
+394
+00:23:02,159 --> 00:23:03,911
+The front, and often the sides.
+
+395
+00:23:04,231 --> 00:23:05,858
+A good elevation is simple.
+
+396
+00:23:06,178 --> 00:23:08,005
+Windows line up with each other.
+
+397
+00:23:08,325 --> 00:23:12,307
+Sunshades keep the sun off the glass and the rain off the walls.
+
+398
+00:23:12,627 --> 00:23:18,079
+One main colour and one or two materials usually look better, and age better, than many.
+
+399
+00:23:18,399 --> 00:23:20,682
+In our climate, small details matter.
+
+400
+00:23:21,002 --> 00:23:26,721
+A drip edge under a projection stops water from running back underneath it and streaking the wall.
+
+401
+00:23:27,041 --> 00:23:29,434
+Windows set under some shade stay cleaner.
+
+402
+00:23:29,754 --> 00:23:32,915
+Ask your architect to show these details on the drawing.
+
+403
+00:23:33,235 --> 00:23:34,920
+Now the structural drawings.
+
+404
+00:23:35,240 --> 00:23:37,404
+These come from your structural engineer.
+
+405
+00:23:37,724 --> 00:23:44,031
+They show the footings, columns, beams and slabs, with their sizes and the steel inside each one.
+
+406
+00:23:44,351 --> 00:23:47,476
+They also note things like the concrete mix to use.
+
+407
+00:23:47,796 --> 00:23:50,099
+On site, these drawings are the rulebook.
+
+408
+00:23:50,419 --> 00:23:51,571
+Here's the key check.
+
+409
+00:23:51,891 --> 00:23:55,484
+The architect's plan and the structural drawings must match.
+
+410
+00:23:55,804 --> 00:23:58,384
+A column shouldn't land in the middle of a doorway.
+
+411
+00:23:58,704 --> 00:24:00,628
+A beam shouldn't cut across a window.
+
+412
+00:24:00,948 --> 00:24:08,426
+When the two sets are drawn separately and never compared, these clashes show up on site, when fixing them costs the most.
+
+413
+00:24:08,746 --> 00:24:14,185
+So ask for one meeting where the architect and the engineer go through both sets together.
+
+414
+00:24:14,505 --> 00:24:17,800
+And if you might add a floor later, tell your engineer now.
+
+415
+00:24:18,120 --> 00:24:21,189
+The structure has to be designed for it from the start.
+
+416
+00:24:21,509 --> 00:24:24,859
+Keep a printed, signed copy of every drawing on site.
+
+417
+00:24:25,179 --> 00:24:30,635
+Mark each one with a date or revision number, so everyone builds from the latest version.
+
+418
+00:24:30,955 --> 00:24:34,879
+With the drawings ready, the next step is getting your plan approved.
+
+419
+00:24:36,599 --> 00:24:43,703
+In most towns and cities, building a house needs an approved plan from the local authority before work starts.
+
+420
+00:24:44,023 --> 00:24:47,557
+It's often called plan sanction or a building licence.
+
+421
+00:24:47,877 --> 00:24:51,252
+Which office you go to depends on where your plot is.
+
+422
+00:24:51,572 --> 00:24:57,955
+It might be a city corporation, a municipality, a development authority, or a gram panchayat.
+
+423
+00:24:58,275 --> 00:25:00,126
+Approval isn't just paperwork.
+
+424
+00:25:00,446 --> 00:25:07,558
+It confirms your plan follows local rules on things like setbacks, height and how much of the plot you cover.
+
+425
+00:25:07,878 --> 00:25:12,148
+Banks often ask for the approved plan before releasing a home loan.
+
+426
+00:25:12,468 --> 00:25:20,542
+And a house built without one, or built differently from it, can cause trouble later, when you sell, apply for connections, or add a floor.
+
+427
+00:25:20,862 --> 00:25:22,222
+What goes in the file?
+
+428
+00:25:22,542 --> 00:25:23,903
+It varies by place.
+
+429
+00:25:24,223 --> 00:25:34,938
+But it usually includes your ownership documents, the khata and tax receipts, a site plan, the building plan with sections and elevations, and an application form.
+
+430
+00:25:35,258 --> 00:25:40,349
+Some places ask for more, like structural details or a stability certificate.
+
+431
+00:25:40,669 --> 00:25:43,991
+Many authorities now take applications online.
+
+432
+00:25:44,311 --> 00:25:50,596
+Your architect usually prepares the drawings, submits them, and answers questions from the office.
+
+433
+00:25:50,916 --> 00:25:56,208
+Your job is to check that every document is complete, and the names match everywhere.
+
+434
+00:25:56,528 --> 00:25:58,711
+Ask three questions before you apply.
+
+435
+00:25:59,031 --> 00:26:01,356
+Which office approves plans for my plot?
+
+436
+00:26:01,676 --> 00:26:04,310
+What is the current list of documents and fees?
+
+437
+00:26:04,630 --> 00:26:08,739
+And how long does it usually take, and how will I know it's approved?
+
+438
+00:26:09,059 --> 00:26:12,358
+One rule after approval: build what was approved.
+
+439
+00:26:12,678 --> 00:26:19,296
+If you want changes, talk to your architect first, because some changes may need a revised approval.
+
+440
+00:26:19,616 --> 00:26:23,961
+The mistake to avoid is starting work on a promise that approval is coming.
+
+441
+00:26:24,281 --> 00:26:26,952
+Wait until the approved plan is in your hand.
+
+442
+00:26:27,272 --> 00:26:30,205
+And check every detail with your local authority.
+
+443
+00:26:30,525 --> 00:26:34,244
+Next, let's pull everything from Act One into one checklist.
+
+444
+00:26:35,964 --> 00:26:37,965
+Before the first pit is dug, pause.
+
+445
+00:26:38,285 --> 00:26:41,110
+Everything so far comes down to one question.
+
+446
+00:26:41,430 --> 00:26:42,707
+Is it safe to start?
+
+447
+00:26:43,027 --> 00:26:44,231
+Here's the checklist.
+
+448
+00:26:44,551 --> 00:26:47,235
+Tick every line, or find out why you can't.
+
+449
+00:26:47,555 --> 00:26:48,355
+The plot.
+
+450
+00:26:48,675 --> 00:26:54,485
+You've checked the location, the road access, the shape, and what actually fits after setbacks.
+
+451
+00:26:54,805 --> 00:26:55,649
+The title.
+
+452
+00:26:55,969 --> 00:27:01,053
+The mother deed and the sale deed show a clean chain of ownership, ending with the seller.
+
+453
+00:27:01,373 --> 00:27:02,137
+The khata.
+
+454
+00:27:02,457 --> 00:27:08,036
+You know whether it's an A or a B record, and what that means for your loan and your approval.
+
+455
+00:27:08,356 --> 00:27:09,402
+The encumbrance.
+
+456
+00:27:09,722 --> 00:27:14,909
+The encumbrance certificate is clear, and an advocate has checked all the documents.
+
+457
+00:27:15,229 --> 00:27:16,224
+The land use.
+
+458
+00:27:16,544 --> 00:27:20,457
+The land is cleared for residential use, in an approved layout.
+
+459
+00:27:20,777 --> 00:27:21,620
+The ground.
+
+460
+00:27:21,940 --> 00:27:26,076
+The soil test is done, and the survey marks match your documents.
+
+461
+00:27:26,396 --> 00:27:27,092
+The money.
+
+462
+00:27:27,412 --> 00:27:32,391
+You have a budget with a buffer, and a loan plan that releases money in stages.
+
+463
+00:27:32,711 --> 00:27:33,504
+The team.
+
+464
+00:27:33,824 --> 00:27:38,427
+You know your architect, your engineer and your contractor, and who signs what.
+
+465
+00:27:38,747 --> 00:27:39,599
+The design.
+
+466
+00:27:39,919 --> 00:27:44,806
+The layout works for your family, with Vaastu decided early if it matters to you.
+
+467
+00:27:45,126 --> 00:27:46,027
+The drawings.
+
+468
+00:27:46,347 --> 00:27:52,081
+The plan, the elevation and the structural drawings are complete, matched, signed and dated.
+
+469
+00:27:52,401 --> 00:27:53,260
+The approval.
+
+470
+00:27:53,580 --> 00:27:56,897
+The approved plan is in your hand, not just promised.
+
+471
+00:27:57,217 --> 00:27:59,371
+If even one line is blank, wait.
+
+472
+00:27:59,691 --> 00:28:06,974
+Time spent fixing paperwork now is far easier than stopping work halfway, or facing problems when you sell.
+
+473
+00:28:07,294 --> 00:28:09,278
+Put all these papers in one file.
+
+474
+00:28:09,598 --> 00:28:12,805
+Keep originals safe, and carry copies to meetings.
+
+475
+00:28:13,125 --> 00:28:17,849
+Confirm the legal papers with your advocate, and the structure with your engineer.
+
+476
+00:28:18,169 --> 00:28:20,795
+That's Act One: everything before you build.
+
+477
+00:28:21,115 --> 00:28:24,557
+You now know what you're building, where, and with whose approval.
+
+478
+00:28:24,877 --> 00:28:30,148
+Next, in Act Two, the building begins: the contract, the money, and the first day on site.
+
+479
+00:28:43,533 --> 00:28:44,331
+Act two.
+
+480
+00:28:44,651 --> 00:28:46,141
+Now we build the structure.
+
+481
+00:28:46,461 --> 00:28:49,709
+And the first big choice is not about cement or steel.
+
+482
+00:28:50,029 --> 00:28:52,431
+It's about how you hire the people who build.
+
+483
+00:28:52,751 --> 00:28:56,523
+In Karnataka, you'll mostly hear about two kinds of contract.
+
+484
+00:28:56,843 --> 00:28:58,842
+The first is a labour contract.
+
+485
+00:28:59,162 --> 00:29:00,497
+You buy the materials.
+
+486
+00:29:00,817 --> 00:29:05,238
+The contractor brings the masons, helpers and tools, and does the work.
+
+487
+00:29:05,558 --> 00:29:10,616
+The second is a full contract, sometimes called a material-and-labour contract.
+
+488
+00:29:10,936 --> 00:29:12,691
+The contractor supplies both.
+
+489
+00:29:13,011 --> 00:29:15,872
+You pay for the finished work, stage by stage.
+
+490
+00:29:16,192 --> 00:29:18,002
+Neither one is always better.
+
+491
+00:29:18,322 --> 00:29:20,220
+Each suits a different kind of owner.
+
+492
+00:29:20,540 --> 00:29:23,025
+A labour contract gives you more control.
+
+493
+00:29:23,345 --> 00:29:24,810
+You choose the materials.
+
+494
+00:29:25,130 --> 00:29:26,341
+You see every bill.
+
+495
+00:29:26,661 --> 00:29:27,955
+But it takes your time.
+
+496
+00:29:28,275 --> 00:29:34,983
+Someone has to order, check deliveries, store things safely and make sure nothing runs out on a pour day.
+
+497
+00:29:35,303 --> 00:29:40,379
+If you live far from the site, or you have a full-time job, that is a lot to carry.
+
+498
+00:29:40,699 --> 00:29:42,795
+A full contract is simpler to run.
+
+499
+00:29:43,115 --> 00:29:45,830
+One person is responsible for most things.
+
+500
+00:29:46,150 --> 00:29:48,689
+But it only works if the quote is very clear.
+
+501
+00:29:49,009 --> 00:29:53,337
+Every material needs a type, a grade and a quantity written against it.
+
+502
+00:29:53,657 --> 00:29:57,432
+Otherwise "good quality" means whatever is cheapest that week.
+
+503
+00:29:57,752 --> 00:29:59,387
+Some families mix the two.
+
+504
+00:29:59,707 --> 00:30:05,271
+The contractor supplies labour and some materials, and the owner buys a few key items.
+
+505
+00:30:05,591 --> 00:30:08,736
+That can work well too, if the split is written down.
+
+506
+00:30:09,056 --> 00:30:11,374
+So ask yourself three honest questions.
+
+507
+00:30:11,694 --> 00:30:13,346
+How often can I be on site?
+
+508
+00:30:13,666 --> 00:30:15,757
+Do I have someone to check materials?
+
+509
+00:30:16,077 --> 00:30:19,090
+And how much do I trust this contractor's past work?
+
+510
+00:30:19,410 --> 00:30:24,843
+Whichever you choose, get the scope, the materials and the payment stages in writing.
+
+511
+00:30:25,163 --> 00:30:28,200
+And have an advocate read the agreement before you sign.
+
+512
+00:30:28,520 --> 00:30:32,142
+Next, once the quotes come in, how do you compare them fairly?
+
+513
+00:30:33,862 --> 00:30:36,082
+You've asked three contractors for quotes.
+
+514
+00:30:36,402 --> 00:30:37,723
+One is clearly lower.
+
+515
+00:30:38,043 --> 00:30:39,950
+It's tempting to pick it and move on.
+
+516
+00:30:40,270 --> 00:30:40,904
+Don't.
+
+517
+00:30:41,224 --> 00:30:42,051
+Not yet.
+
+518
+00:30:42,371 --> 00:30:45,597
+Quotes are only comparable when they cover the same work.
+
+519
+00:30:45,917 --> 00:30:49,860
+Very often, the cheaper quote is cheaper because something is missing.
+
+520
+00:30:50,180 --> 00:30:51,764
+So start with the drawings.
+
+521
+00:30:52,084 --> 00:30:56,901
+Give every contractor the same approved plan and the same structural drawings.
+
+522
+00:30:57,221 --> 00:31:01,776
+Ask them to quote against those, not against a rough idea of the house.
+
+523
+00:31:02,096 --> 00:31:04,148
+Then read each quote line by line.
+
+524
+00:31:04,468 --> 00:31:05,802
+Look for three things.
+
+525
+00:31:06,122 --> 00:31:07,398
+First, vague lines.
+
+526
+00:31:07,718 --> 00:31:09,178
+"Cement, as required."
+
+527
+00:31:09,498 --> 00:31:10,857
+"Steel as per need."
+
+528
+00:31:11,177 --> 00:31:13,559
+A line with no quantity can't be checked.
+
+529
+00:31:13,879 --> 00:31:18,624
+Ask for the type, the grade and the quantity, and how that quantity was worked out.
+
+530
+00:31:18,944 --> 00:31:20,205
+Second, lump sums.
+
+531
+00:31:20,525 --> 00:31:25,913
+One big number for plastering, or for plumbing, tells you nothing about what's inside it.
+
+532
+00:31:26,233 --> 00:31:30,619
+Ask for big lines to be broken into materials, labour and quantity.
+
+533
+00:31:30,939 --> 00:31:32,305
+Third, missing lines.
+
+534
+00:31:32,625 --> 00:31:35,023
+These are the things no one thinks to write.
+
+535
+00:31:35,343 --> 00:31:37,991
+Who arranges water and electricity for the site?
+
+536
+00:31:38,311 --> 00:31:39,485
+Who handles curing?
+
+537
+00:31:39,805 --> 00:31:41,200
+Who puts up scaffolding?
+
+538
+00:31:41,520 --> 00:31:43,305
+Who clears the debris at the end?
+
+539
+00:31:43,625 --> 00:31:47,244
+If it isn't written, it can come back later as an extra bill.
+
+540
+00:31:47,564 --> 00:31:50,921
+Now put the quotes side by side, in a simple table.
+
+541
+00:31:51,241 --> 00:31:53,038
+Same items in the same order.
+
+542
+00:31:53,358 --> 00:31:56,134
+Where one quote is silent, write a question mark.
+
+543
+00:31:56,454 --> 00:31:59,200
+Then call each contractor and fill in the gaps.
+
+544
+00:31:59,520 --> 00:32:02,738
+Ask your engineer to check the quantities against the drawing.
+
+545
+00:32:03,058 --> 00:32:05,471
+A big gap either way is worth a question.
+
+546
+00:32:05,791 --> 00:32:09,119
+Only when every line is filled in, compare the totals.
+
+547
+00:32:09,439 --> 00:32:12,245
+And remember, the lowest number is not the goal.
+
+548
+00:32:12,565 --> 00:32:13,795
+The clearest quote is.
+
+549
+00:32:14,115 --> 00:32:17,664
+Next, how to turn that quote into an agreement that protects you.
+
+550
+00:32:19,384 --> 00:32:20,974
+A handshake feels friendly.
+
+551
+00:32:21,294 --> 00:32:23,830
+But a house takes months, and memories change.
+
+552
+00:32:24,150 --> 00:32:27,478
+A written agreement protects both you and the contractor.
+
+553
+00:32:27,798 --> 00:32:29,101
+So what should it cover?
+
+554
+00:32:29,421 --> 00:32:31,063
+Think of it in four parts.
+
+555
+00:32:31,383 --> 00:32:32,338
+One, the work.
+
+556
+00:32:32,658 --> 00:32:36,767
+Which drawings, which floors, which items are included and which are not.
+
+557
+00:32:37,087 --> 00:32:38,960
+Attach the final, agreed quote.
+
+558
+00:32:39,280 --> 00:32:40,434
+Two, the materials.
+
+559
+00:32:40,754 --> 00:32:44,603
+The type and grade of each main material, and who supplies it.
+
+560
+00:32:44,923 --> 00:32:45,888
+Three, the money.
+
+561
+00:32:46,208 --> 00:32:49,854
+The total, and a payment schedule tied to stages of work.
+
+562
+00:32:50,174 --> 00:32:55,322
+For example: after the footings, after the plinth, after each slab, after the walls.
+
+563
+00:32:55,642 --> 00:32:59,691
+Each payment is released only when that stage is complete and checked.
+
+564
+00:33:00,011 --> 00:33:01,661
+Four, the rules for change.
+
+565
+00:33:01,981 --> 00:33:04,849
+What happens if you add a room, or change a tile?
+
+566
+00:33:05,169 --> 00:33:07,516
+How is extra work priced and approved?
+
+567
+00:33:07,836 --> 00:33:12,459
+Ask for every change to be agreed in writing before it's done, not after.
+
+568
+00:33:12,779 --> 00:33:21,094
+Many agreements also mention a start date, a target finish, what happens if work stops, and how disagreements will be settled.
+
+569
+00:33:21,414 --> 00:33:24,486
+Ask your advocate which of these your agreement needs.
+
+570
+00:33:24,806 --> 00:33:25,971
+Now, advances.
+
+571
+00:33:26,291 --> 00:33:29,215
+Most contractors will ask for some money at the start.
+
+572
+00:33:29,535 --> 00:33:30,482
+That's normal.
+
+573
+00:33:30,802 --> 00:33:33,231
+They have to arrange labour and materials.
+
+574
+00:33:33,551 --> 00:33:35,610
+But the size of the advance matters.
+
+575
+00:33:35,930 --> 00:33:40,603
+When too much is paid before work is done, you lose control of the project.
+
+576
+00:33:40,923 --> 00:33:44,536
+So when an advance is asked for, don't reply with a number.
+
+577
+00:33:44,856 --> 00:33:46,276
+First ask what it's for.
+
+578
+00:33:46,596 --> 00:33:50,531
+Then ask how it will be adjusted against the coming stage bills.
+
+579
+00:33:50,851 --> 00:33:52,175
+Write that down too.
+
+580
+00:33:52,495 --> 00:33:54,474
+Pay by bank transfer where you can.
+
+581
+00:33:54,794 --> 00:33:56,844
+Get a signed receipt for every payment.
+
+582
+00:33:57,164 --> 00:33:58,732
+Keep it all in one file.
+
+583
+00:33:59,052 --> 00:34:03,110
+And before you sign anything, have an advocate read the agreement.
+
+584
+00:34:03,430 --> 00:34:08,001
+Next, the question every owner asks: should I buy the materials myself?
+
+585
+00:34:09,721 --> 00:34:13,795
+"Should I buy the materials myself, or let the contractor buy?"
+
+586
+00:34:14,115 --> 00:34:16,425
+It's one of the most common questions we hear.
+
+587
+00:34:16,745 --> 00:34:19,259
+And the honest answer is: either can work.
+
+588
+00:34:19,579 --> 00:34:21,252
+What matters is that it's clear.
+
+589
+00:34:21,572 --> 00:34:24,136
+If you buy yourself, you control the source.
+
+590
+00:34:24,456 --> 00:34:25,534
+You see the bills.
+
+591
+00:34:25,854 --> 00:34:29,808
+You know exactly which grade of cement and steel went into your house.
+
+592
+00:34:30,128 --> 00:34:31,877
+But buying is not just paying.
+
+593
+00:34:32,197 --> 00:34:34,288
+Someone has to work out the quantities.
+
+594
+00:34:34,608 --> 00:34:36,010
+Order at the right time.
+
+595
+00:34:36,330 --> 00:34:38,439
+Check every delivery against the bill.
+
+596
+00:34:38,759 --> 00:34:41,534
+Store cement off the ground and away from rain.
+
+597
+00:34:41,854 --> 00:34:43,395
+Keep steel off wet soil.
+
+598
+00:34:43,715 --> 00:34:48,253
+And make sure nothing runs short on the day of a pour, with the whole team waiting.
+
+599
+00:34:48,573 --> 00:34:51,234
+If the contractor buys, you save that effort.
+
+600
+00:34:51,554 --> 00:34:56,939
+But then the quote must name the type, the grade and the quantity for every main material.
+
+601
+00:34:57,259 --> 00:35:00,114
+And you still need a way to check what actually arrived.
+
+602
+00:35:00,434 --> 00:35:01,747
+Many owners split it.
+
+603
+00:35:02,067 --> 00:35:09,496
+They buy the items where quality matters most, or where the bill is large, and leave the small items to the contractor.
+
+604
+00:35:09,816 --> 00:35:13,517
+That's fine, as long as the agreement says clearly who buys what.
+
+605
+00:35:13,837 --> 00:35:16,358
+Whatever you decide, a few habits help.
+
+606
+00:35:16,678 --> 00:35:18,640
+Keep a simple register at the site.
+
+607
+00:35:18,960 --> 00:35:21,346
+Date, material, quantity, who received it.
+
+608
+00:35:21,666 --> 00:35:24,372
+Match deliveries against bills, every time.
+
+609
+00:35:24,692 --> 00:35:28,730
+Take a photo of each delivery, with the bags or bars visible.
+
+610
+00:35:29,050 --> 00:35:33,220
+Ask your engineer what grade and type each part of the structure needs.
+
+611
+00:35:33,540 --> 00:35:36,350
+Then check that the bags and bars on site match.
+
+612
+00:35:36,670 --> 00:35:37,841
+And keep every bill.
+
+613
+00:35:38,161 --> 00:35:43,399
+You may need them for your loan, for warranties, or later for your own peace of mind.
+
+614
+00:35:43,719 --> 00:35:47,818
+Next, the last step before the first spade goes in: setting up the site.
+
+615
+00:35:49,538 --> 00:35:50,927
+The contract is signed.
+
+616
+00:35:51,247 --> 00:35:52,928
+The materials plan is clear.
+
+617
+00:35:53,248 --> 00:35:57,187
+Before the first spade goes in, the site itself needs to be ready.
+
+618
+00:35:57,507 --> 00:35:58,734
+Start with the basics.
+
+619
+00:35:59,054 --> 00:36:00,706
+Water and electricity.
+
+620
+00:36:01,026 --> 00:36:05,461
+Construction needs a steady supply of water, for mixing and for curing.
+
+621
+00:36:05,781 --> 00:36:12,866
+Ask the local body or the electricity supplier what's needed for a temporary connection, and apply early.
+
+622
+00:36:13,186 --> 00:36:16,526
+Some families arrange a borewell or a water tanker.
+
+623
+00:36:16,846 --> 00:36:19,906
+Write in the agreement who pays for site water and power.
+
+624
+00:36:20,226 --> 00:36:21,245
+Then storage.
+
+625
+00:36:21,565 --> 00:36:26,336
+A small lockable shed, or a covered corner, for cement, tools and fittings.
+
+626
+00:36:26,656 --> 00:36:28,131
+Cement must stay dry.
+
+627
+00:36:28,451 --> 00:36:30,496
+A few lost bags add up fast.
+
+628
+00:36:30,816 --> 00:36:31,760
+Then marking.
+
+629
+00:36:32,080 --> 00:36:37,810
+Your engineer or the site supervisor marks the house on the ground from the approved drawing.
+
+630
+00:36:38,130 --> 00:36:41,581
+Check the setbacks from each boundary before digging starts.
+
+631
+00:36:41,901 --> 00:36:44,302
+A mistake here is very hard to undo.
+
+632
+00:36:44,622 --> 00:36:49,859
+Keep the approved drawings on site, in a plastic sleeve, where the mason can see them.
+
+633
+00:36:50,179 --> 00:36:51,454
+Now, the start date.
+
+634
+00:36:51,774 --> 00:36:54,911
+In North Karnataka, the monsoon shapes the calendar.
+
+635
+00:36:55,231 --> 00:37:00,418
+Heavy rain can fill excavation pits, soften the soil and stop work for days.
+
+636
+00:37:00,738 --> 00:37:05,375
+So talk to your engineer about when to start, given your plot and your soil.
+
+637
+00:37:05,695 --> 00:37:10,146
+Many owners like the foundation to be done before the rains arrive.
+
+638
+00:37:10,466 --> 00:37:12,637
+But don't rush the work to beat the weather.
+
+639
+00:37:12,957 --> 00:37:19,108
+If rain comes mid-way, ask your engineer how to protect open pits, steel and fresh concrete.
+
+640
+00:37:19,428 --> 00:37:21,090
+And a small thing that matters.
+
+641
+00:37:21,410 --> 00:37:27,354
+A site board with the owner's details and approval reference, where the local rules require one.
+
+642
+00:37:27,674 --> 00:37:29,651
+And a first-aid kit for the workers.
+
+643
+00:37:29,971 --> 00:37:31,072
+That's Part 4.
+
+644
+00:37:31,392 --> 00:37:34,313
+The contract, the money and the site are in place.
+
+645
+00:37:34,633 --> 00:37:37,515
+Next, we go below the ground, to the foundation.
+
+646
+00:37:50,900 --> 00:37:54,562
+Everything you build stands on something you will never see again.
+
+647
+00:37:54,882 --> 00:37:56,269
+That is the foundation.
+
+648
+00:37:56,589 --> 00:37:59,167
+Once the walls go up, nobody looks at it.
+
+649
+00:37:59,487 --> 00:38:01,682
+So this is the stage to look closely.
+
+650
+00:38:02,002 --> 00:38:03,428
+It starts with marking out.
+
+651
+00:38:03,748 --> 00:38:09,759
+The positions of the columns and footings are taken from the structural drawing and set out on the ground.
+
+652
+00:38:10,079 --> 00:38:14,083
+Lines, pegs and a reference level are fixed before anyone digs.
+
+653
+00:38:14,403 --> 00:38:17,980
+A small error in the setting out moves the whole house with it.
+
+654
+00:38:18,300 --> 00:38:22,925
+So check the centre lines against the drawing before the first pit is opened.
+
+655
+00:38:23,245 --> 00:38:24,743
+Then comes excavation.
+
+656
+00:38:25,063 --> 00:38:29,146
+The pits are dug to the depth and size your engineer has designed.
+
+657
+00:38:29,466 --> 00:38:35,832
+That design depends on your soil, the loads of your house, and sometimes on what the soil test found.
+
+658
+00:38:36,152 --> 00:38:40,162
+Two plots on the same road can need very different foundations.
+
+659
+00:38:40,482 --> 00:38:43,754
+So there is no standard depth you should copy from a neighbour.
+
+660
+00:38:44,074 --> 00:38:45,642
+When the pits are dug, pause.
+
+661
+00:38:45,962 --> 00:38:50,113
+Ask your engineer to see the bottom of the pit before anything goes in.
+
+662
+00:38:50,433 --> 00:38:52,385
+Is the soil firm, as expected?
+
+663
+00:38:52,705 --> 00:38:55,293
+Is there loose filling, water, or a soft patch?
+
+664
+00:38:55,613 --> 00:38:59,782
+This is the moment to decide, not after the concrete is poured.
+
+665
+00:39:00,102 --> 00:39:02,246
+Next, the base is levelled and cleaned.
+
+666
+00:39:02,566 --> 00:39:09,685
+Usually a thin layer of plain concrete goes in first, so the footing steel sits on a clean, flat surface.
+
+667
+00:39:10,005 --> 00:39:13,097
+Then the footing steel is placed, checked, and concreted.
+
+668
+00:39:13,417 --> 00:39:15,555
+The most common mistake here is quiet.
+
+669
+00:39:15,875 --> 00:39:21,893
+Footings made a little smaller, a little shallower, or with fewer bars, because someone says it's enough.
+
+670
+00:39:22,213 --> 00:39:26,875
+Never accept a change to the footings without your engineer's written approval.
+
+671
+00:39:27,195 --> 00:39:30,640
+Confirm every foundation detail with your engineer.
+
+672
+00:39:30,960 --> 00:39:33,738
+Next, the steel that goes inside these footings.
+
+673
+00:39:35,458 --> 00:39:37,395
+Concrete is strong when you squeeze it.
+
+674
+00:39:37,715 --> 00:39:40,134
+But it cracks easily when it's pulled or bent.
+
+675
+00:39:40,454 --> 00:39:42,327
+That's why steel goes inside.
+
+676
+00:39:42,647 --> 00:39:45,829
+The bars carry the pulling forces that concrete can't.
+
+677
+00:39:46,149 --> 00:39:49,918
+Your footings, columns, beams and slab all depend on them.
+
+678
+00:39:50,238 --> 00:39:51,398
+Start with the grade.
+
+679
+00:39:51,718 --> 00:39:57,479
+Steel bars are made in different grades, and the grade is usually marked on the bar itself.
+
+680
+00:39:57,799 --> 00:40:01,970
+In simple terms, the grade tells you the strength the bar is made for.
+
+681
+00:40:02,290 --> 00:40:05,521
+Which grade your house needs is not a shop decision.
+
+682
+00:40:05,841 --> 00:40:09,687
+Your structural engineer chooses it and writes it on the drawing.
+
+683
+00:40:10,007 --> 00:40:12,008
+Buy exactly what the drawing says.
+
+684
+00:40:12,328 --> 00:40:16,323
+If the dealer suggests a different grade, ask your engineer first.
+
+685
+00:40:16,643 --> 00:40:17,738
+Next, quantity.
+
+686
+00:40:18,058 --> 00:40:20,734
+Steel is usually bought and billed by weight.
+
+687
+00:40:21,054 --> 00:40:26,076
+But the drawing shows bars: how many, what size, how long, and how they are bent.
+
+688
+00:40:26,396 --> 00:40:28,918
+Ask your engineer for a bar bending schedule.
+
+689
+00:40:29,238 --> 00:40:33,030
+It turns the drawing into a list of bars and an expected weight.
+
+690
+00:40:33,350 --> 00:40:34,900
+Compare that with your quote.
+
+691
+00:40:35,220 --> 00:40:37,633
+A big gap either way is worth a question.
+
+692
+00:40:37,953 --> 00:40:40,215
+Too little steel is a safety problem.
+
+693
+00:40:40,535 --> 00:40:41,886
+Too much is your money.
+
+694
+00:40:42,206 --> 00:40:43,695
+When steel arrives, check it.
+
+695
+00:40:44,015 --> 00:40:47,226
+Do the markings on the bars match the grade on the drawing?
+
+696
+00:40:47,546 --> 00:40:49,250
+Do the sizes match the bill?
+
+697
+00:40:49,570 --> 00:40:51,897
+Is there a test certificate from the supplier?
+
+698
+00:40:52,217 --> 00:40:53,582
+Look at the surface too.
+
+699
+00:40:53,902 --> 00:40:55,655
+A light brown film is common.
+
+700
+00:40:55,975 --> 00:40:57,718
+Heavy, flaking rust is not.
+
+701
+00:40:58,038 --> 00:40:59,822
+Ask your engineer before using it.
+
+702
+00:41:00,142 --> 00:41:03,968
+Store steel off the ground, on supports, and covered from rain.
+
+703
+00:41:04,288 --> 00:41:08,556
+And before any concrete covers it, the bars must be checked in place.
+
+704
+00:41:08,876 --> 00:41:11,812
+Count, size, spacing, laps and cover blocks.
+
+705
+00:41:12,132 --> 00:41:14,337
+Have your engineer inspect and sign off.
+
+706
+00:41:14,657 --> 00:41:17,374
+Confirm every steel detail with your engineer.
+
+707
+00:41:17,694 --> 00:41:20,338
+Next, the concrete that wraps around this steel.
+
+708
+00:41:22,058 --> 00:41:24,258
+Concrete is a mix of four things.
+
+709
+00:41:24,578 --> 00:41:27,235
+Cement, sand, coarse aggregate, and water.
+
+710
+00:41:27,555 --> 00:41:32,138
+Get the mix right, and it becomes one of the strongest materials in your house.
+
+711
+00:41:32,458 --> 00:41:35,843
+Get it wrong, and it looks the same on the day, but it isn't.
+
+712
+00:41:36,163 --> 00:41:38,626
+You'll hear concrete described by a grade.
+
+713
+00:41:38,946 --> 00:41:41,600
+Often it's the letter M followed by a number.
+
+714
+00:41:41,920 --> 00:41:46,739
+In simple terms, the grade is the strength the concrete is designed to reach.
+
+715
+00:41:47,059 --> 00:41:52,513
+Your engineer decides which grade each part of the house needs, and the mix that achieves it.
+
+716
+00:41:52,833 --> 00:41:59,086
+That's not something to change on site, or to choose because a mason says it's what everyone uses.
+
+717
+00:41:59,406 --> 00:42:00,732
+Now the ingredients.
+
+718
+00:42:01,052 --> 00:42:06,336
+Cement should be the type and grade your engineer specified, fresh, and stored dry.
+
+719
+00:42:06,656 --> 00:42:09,728
+Sand can be river sand or manufactured sand.
+
+720
+00:42:10,048 --> 00:42:12,506
+Both can be good, and both can be poor.
+
+721
+00:42:12,826 --> 00:42:15,102
+What matters is the load in front of you.
+
+722
+00:42:15,422 --> 00:42:16,336
+Is it clean?
+
+723
+00:42:16,656 --> 00:42:18,810
+Is there a lot of silt, dust or clay?
+
+724
+00:42:19,130 --> 00:42:23,469
+Ask your engineer which sand suits concrete, and how to check each load.
+
+725
+00:42:23,789 --> 00:42:27,315
+The aggregate should be clean and of the size specified.
+
+726
+00:42:27,635 --> 00:42:28,480
+Then water.
+
+727
+00:42:28,800 --> 00:42:31,177
+This is where most site concrete goes wrong.
+
+728
+00:42:31,497 --> 00:42:34,584
+Extra water makes concrete easier to pour and spread.
+
+729
+00:42:34,904 --> 00:42:36,511
+It also makes it weaker.
+
+730
+00:42:36,831 --> 00:42:41,864
+So the water should be measured, not added by the bucket whenever the mix feels stiff.
+
+731
+00:42:42,184 --> 00:42:43,370
+Measure everything.
+
+732
+00:42:43,690 --> 00:42:46,388
+Use boxes or batching, not loose shovels.
+
+733
+00:42:46,708 --> 00:42:53,101
+If you use ready-mix concrete, check the delivery ticket against what was ordered, before it's poured.
+
+734
+00:42:53,421 --> 00:42:56,290
+Ask whether cube samples should be taken for testing.
+
+735
+00:42:56,610 --> 00:43:01,107
+And after the pour, the concrete has to be kept moist while it gains strength.
+
+736
+00:43:01,427 --> 00:43:03,357
+Your engineer will tell you how long.
+
+737
+00:43:03,677 --> 00:43:06,794
+Confirm every concrete detail with your engineer.
+
+738
+00:43:07,114 --> 00:43:09,906
+Next, the plinth, where the house meets the ground.
+
+739
+00:43:11,626 --> 00:43:14,189
+The plinth is where your house meets the ground.
+
+740
+00:43:14,509 --> 00:43:19,907
+Three things usually happen here, and all three are easy to skip and hard to fix later.
+
+741
+00:43:20,227 --> 00:43:21,589
+First, the plinth beam.
+
+742
+00:43:21,909 --> 00:43:27,532
+Many houses have a beam running along the walls at plinth level, tying the columns together.
+
+743
+00:43:27,852 --> 00:43:32,926
+Whether your house needs one, and its size and steel, is your engineer's design.
+
+744
+00:43:33,246 --> 00:43:37,666
+Like every other concrete member, its steel should be checked before the pour.
+
+745
+00:43:37,986 --> 00:43:39,434
+Second, damp protection.
+
+746
+00:43:39,754 --> 00:43:43,122
+Moisture from the ground can rise slowly into the walls.
+
+747
+00:43:43,442 --> 00:43:49,719
+Once it's inside, you'll see peeling paint, salt marks on the plaster, and a musty smell in the rooms.
+
+748
+00:43:50,039 --> 00:43:52,017
+And it's very difficult to cure later.
+
+749
+00:43:52,337 --> 00:43:59,016
+That's why a damp proof course, often called DPC, is laid at plinth level, before the walls start.
+
+750
+00:43:59,336 --> 00:44:04,727
+Ask your engineer what damp protection your plinth needs, and how it should be done on your site.
+
+751
+00:44:05,047 --> 00:44:10,821
+Then make sure it's actually laid, continuously, with no gaps at the corners or doorways.
+
+752
+00:44:11,141 --> 00:44:12,602
+Third, termite treatment.
+
+753
+00:44:12,922 --> 00:44:17,364
+Termites live in the soil and can travel up through tiny gaps into the house.
+
+754
+00:44:17,684 --> 00:44:22,962
+They damage wooden doors, frames and cupboards, often from the inside, where you can't see.
+
+755
+00:44:23,282 --> 00:44:31,166
+Anti-termite treatment is usually done on the soil at the foundation and plinth stage, before the floor is filled and covered.
+
+756
+00:44:31,486 --> 00:44:36,500
+Ask your engineer whether it's advised for your plot, and use a trained applicator.
+
+757
+00:44:36,820 --> 00:44:39,243
+Ask for a record of what was done, and when.
+
+758
+00:44:39,563 --> 00:44:42,139
+The filling inside the plinth also matters.
+
+759
+00:44:42,459 --> 00:44:47,744
+It's usually done in layers, watered and compacted, so the floor doesn't sink later.
+
+760
+00:44:48,064 --> 00:44:50,065
+All of this is covered within days.
+
+761
+00:44:50,385 --> 00:44:53,145
+So check each step before the next one hides it.
+
+762
+00:44:53,465 --> 00:44:56,260
+Confirm every plinth detail with your engineer.
+
+763
+00:44:56,580 --> 00:44:58,658
+Next, the columns that rise from here.
+
+764
+00:45:00,378 --> 00:45:02,391
+Columns are the legs of your house.
+
+765
+00:45:02,711 --> 00:45:07,810
+They take the weight of the slabs, beams and walls, and carry it down to the footings.
+
+766
+00:45:08,130 --> 00:45:13,987
+In a framed house, a column in the wrong place, or the wrong size, affects everything above it.
+
+767
+00:45:14,307 --> 00:45:15,702
+It starts with position.
+
+768
+00:45:16,022 --> 00:45:19,993
+Columns are set out from the same centre lines used for the footings.
+
+769
+00:45:20,313 --> 00:45:26,889
+Before the steel cage goes up, check that each column is where the drawing shows it, and turned the right way.
+
+770
+00:45:27,209 --> 00:45:32,370
+A column rotated by mistake can clash with doors, windows and beams later.
+
+771
+00:45:32,690 --> 00:45:34,102
+Next, the steel cage.
+
+772
+00:45:34,422 --> 00:45:39,816
+The vertical bars and the ties that wrap around them are shown in the structural drawing.
+
+773
+00:45:40,136 --> 00:45:41,153
+Count the bars.
+
+774
+00:45:41,473 --> 00:45:42,545
+Check the size.
+
+775
+00:45:42,865 --> 00:45:49,296
+Check the spacing of the ties, especially near the ends, where the drawing may ask for closer spacing.
+
+776
+00:45:49,616 --> 00:45:53,328
+Check where bars are joined, and that the laps are as designed.
+
+777
+00:45:53,648 --> 00:45:57,690
+And check the cover blocks, so the steel sits away from the formwork.
+
+778
+00:45:58,010 --> 00:45:59,134
+Then the formwork.
+
+779
+00:45:59,454 --> 00:46:03,308
+It should be plumb, straight, firmly braced and tight at the joints.
+
+780
+00:46:03,628 --> 00:46:07,903
+Loose formwork leaks cement slurry, leaving rough, honeycombed patches.
+
+781
+00:46:08,223 --> 00:46:11,057
+A column that leans is very hard to correct.
+
+782
+00:46:11,377 --> 00:46:19,777
+During the pour, the concrete should be placed carefully and compacted properly, usually with a vibrator, so there are no hidden voids.
+
+783
+00:46:20,097 --> 00:46:24,324
+Your engineer can advise on how high concrete can safely be dropped.
+
+784
+00:46:24,644 --> 00:46:27,819
+After the formwork is removed, look at the surface.
+
+785
+00:46:28,139 --> 00:46:29,878
+Small blemishes are common.
+
+786
+00:46:30,198 --> 00:46:32,980
+Large honeycombing or exposed steel is not.
+
+787
+00:46:33,300 --> 00:46:36,236
+Ask your engineer before anyone plasters over it.
+
+788
+00:46:36,556 --> 00:46:39,240
+And keep the columns moist while they gain strength.
+
+789
+00:46:39,560 --> 00:46:41,306
+Wet sacks are commonly used.
+
+790
+00:46:41,626 --> 00:46:44,616
+Confirm every column detail with your engineer.
+
+791
+00:46:44,936 --> 00:46:47,379
+Next, the slab, and the checks on pour day.
+
+792
+00:47:00,767 --> 00:47:04,102
+Slab day is the biggest single day on most house sites.
+
+793
+00:47:04,422 --> 00:47:10,282
+Many workers, a mixer or a ready-mix truck, and a lot of concrete, all in a few hours.
+
+794
+00:47:10,602 --> 00:47:15,003
+Once that concrete is poured, everything underneath is hidden for good.
+
+795
+00:47:15,323 --> 00:47:18,025
+So the checks happen before the pour, not after.
+
+796
+00:47:18,345 --> 00:47:19,501
+Start with the steel.
+
+797
+00:47:19,821 --> 00:47:24,700
+Your engineer should inspect the slab and beam steel against the structural drawing.
+
+798
+00:47:25,020 --> 00:47:26,320
+The number of bars.
+
+799
+00:47:26,640 --> 00:47:27,542
+Their size.
+
+800
+00:47:27,862 --> 00:47:28,811
+Their spacing.
+
+801
+00:47:29,131 --> 00:47:31,129
+The extra bars over supports.
+
+802
+00:47:31,449 --> 00:47:33,302
+And the laps where two bars join.
+
+803
+00:47:33,622 --> 00:47:38,346
+Look for cover blocks under the steel, so it doesn't sit directly on the shuttering.
+
+804
+00:47:38,666 --> 00:47:43,234
+Ask your engineer to sign off on the steel before the concrete is ordered.
+
+805
+00:47:43,554 --> 00:47:45,259
+Next, the shuttering and props.
+
+806
+00:47:45,579 --> 00:47:49,256
+Shuttering is the temporary floor that holds the wet concrete.
+
+807
+00:47:49,576 --> 00:47:54,378
+It should be level, firm and tight, with no gaps where cement slurry can leak out.
+
+808
+00:47:54,698 --> 00:48:01,622
+The props underneath should stand on firm ground or on planks, stay straight, and be braced so they can't shift.
+
+809
+00:48:01,942 --> 00:48:05,772
+A prop that sinks during the pour can leave a sag in your ceiling.
+
+810
+00:48:06,092 --> 00:48:07,266
+Then the services.
+
+811
+00:48:07,586 --> 00:48:12,045
+Conduits and boxes for ceiling lights and fans go into the slab now.
+
+812
+00:48:12,365 --> 00:48:15,172
+So do sleeves for any pipe that will pass through it.
+
+813
+00:48:15,492 --> 00:48:19,127
+Walk the slab with your electrician and plumber the day before.
+
+814
+00:48:19,447 --> 00:48:25,478
+On the day, ask which concrete grade the drawing calls for, and how the mix is being controlled.
+
+815
+00:48:25,798 --> 00:48:29,655
+If your engineer wants test samples taken, make sure it happens.
+
+816
+00:48:29,975 --> 00:48:35,112
+The concrete should be compacted properly, so no hollow pockets are left inside.
+
+817
+00:48:35,432 --> 00:48:39,530
+And don't let anyone add extra water just to make it flow easier.
+
+818
+00:48:39,850 --> 00:48:41,249
+Last, watch the sky.
+
+819
+00:48:41,569 --> 00:48:43,851
+Keep covers ready in case it rains.
+
+820
+00:48:44,171 --> 00:48:45,809
+The pour ends by evening.
+
+821
+00:48:46,129 --> 00:48:48,539
+But the slab's real work is only beginning.
+
+822
+00:48:50,259 --> 00:48:53,408
+Here's something that surprises many first-time builders.
+
+823
+00:48:53,728 --> 00:48:56,091
+Concrete does not get strong by drying.
+
+824
+00:48:56,411 --> 00:49:00,294
+It gets strong through a chemical reaction between cement and water.
+
+825
+00:49:00,614 --> 00:49:03,066
+That reaction needs water to keep going.
+
+826
+00:49:03,386 --> 00:49:10,408
+If the surface dries out too early, the concrete can end up weaker than designed, and more likely to crack.
+
+827
+00:49:10,728 --> 00:49:12,073
+That's what curing is.
+
+828
+00:49:12,393 --> 00:49:19,407
+Keeping fresh concrete moist, and protected from sun and wind, for the period your engineer specifies.
+
+829
+00:49:19,727 --> 00:49:21,676
+How it's done depends on the part.
+
+830
+00:49:21,996 --> 00:49:24,775
+On a flat slab, a common method is ponding.
+
+831
+00:49:25,095 --> 00:49:30,346
+Small bunds of mortar are made in squares, and water is kept standing inside them.
+
+832
+00:49:30,666 --> 00:49:36,472
+On columns and beams, where water runs straight off, wet sacks are wrapped around and kept wet.
+
+833
+00:49:36,792 --> 00:49:39,208
+Walls and plaster are sprayed through the day.
+
+834
+00:49:39,528 --> 00:49:44,523
+Your engineer may suggest other methods, like sheets or a curing compound.
+
+835
+00:49:44,843 --> 00:49:45,611
+How long?
+
+836
+00:49:45,931 --> 00:49:48,209
+This is the question everyone asks.
+
+837
+00:49:48,529 --> 00:49:50,907
+And the honest answer is: it depends.
+
+838
+00:49:51,227 --> 00:49:54,426
+On the type of cement, the part being cured, and the weather.
+
+839
+00:49:54,746 --> 00:50:00,361
+A hot, dry, windy summer day dries concrete far faster than a cool monsoon week.
+
+840
+00:50:00,681 --> 00:50:05,354
+So ask your engineer for the curing period for each part, and write it down.
+
+841
+00:50:05,674 --> 00:50:08,606
+Don't take a number from a neighbour, or from a video.
+
+842
+00:50:08,926 --> 00:50:11,470
+The common mistake isn't the wrong method.
+
+843
+00:50:11,790 --> 00:50:13,030
+It's stopping early.
+
+844
+00:50:13,350 --> 00:50:14,864
+Curing is boring work.
+
+845
+00:50:15,184 --> 00:50:18,746
+The first days get done carefully, then everyone moves on.
+
+846
+00:50:19,066 --> 00:50:22,275
+So decide who is responsible, and how you'll check.
+
+847
+00:50:22,595 --> 00:50:26,290
+A simple log with the date and a photo each day works well.
+
+848
+00:50:26,610 --> 00:50:30,036
+And make sure there's enough water on site for the whole period.
+
+849
+00:50:30,356 --> 00:50:35,536
+Curing also connects to one more decision: when the props under the slab can come out.
+
+850
+00:50:35,856 --> 00:50:38,800
+That is your engineer's call, not the contractor's.
+
+851
+00:50:39,120 --> 00:50:42,301
+With the slab curing, the walls can start to rise.
+
+852
+00:50:44,021 --> 00:50:46,967
+Once the frame is up, the walls fill in the gaps.
+
+853
+00:50:47,287 --> 00:50:56,342
+In a framed house, the load of the house generally goes down through the frame, and many walls mainly carry their own weight and keep the weather out.
+
+854
+00:50:56,662 --> 00:50:59,377
+That gives you a real choice of wall material.
+
+855
+00:50:59,697 --> 00:51:05,945
+But confirm with your engineer how your house is designed, and which walls, if any, carry load.
+
+856
+00:51:06,265 --> 00:51:14,390
+The common options are red clay bricks, solid concrete blocks, and AAC blocks, which are lightweight aerated blocks.
+
+857
+00:51:14,710 --> 00:51:16,090
+Red bricks are familiar.
+
+858
+00:51:16,410 --> 00:51:20,567
+Most masons here know them well, and they're easy to cut and fix into.
+
+859
+00:51:20,887 --> 00:51:24,090
+They're heavy, and quality can vary from kiln to kiln.
+
+860
+00:51:24,410 --> 00:51:29,590
+On site, look for bricks that are evenly burnt, similar in size, and free of cracks.
+
+861
+00:51:29,910 --> 00:51:32,038
+Ask your engineer how to test a sample.
+
+862
+00:51:32,358 --> 00:51:37,751
+Solid concrete blocks are larger, so walls can go up faster with fewer joints.
+
+863
+00:51:38,071 --> 00:51:41,092
+They're heavy too, and quality depends on the maker.
+
+864
+00:51:41,412 --> 00:51:45,891
+AAC blocks are much lighter, which can reduce the load on the structure.
+
+865
+00:51:46,211 --> 00:51:53,182
+They're usually laid with a thin-joint adhesive instead of regular mortar, and they need masons who know them.
+
+866
+00:51:53,502 --> 00:52:00,350
+Heavy items like geysers, cabinets or grills may need special fixings, so plan those points early.
+
+867
+00:52:00,670 --> 00:52:02,723
+Don't choose on price per piece alone.
+
+868
+00:52:03,043 --> 00:52:08,413
+Compare the whole wall: mortar or adhesive, labour, speed, plaster, and wastage.
+
+869
+00:52:08,733 --> 00:52:10,769
+And ask what each wall needs to do.
+
+870
+00:52:11,089 --> 00:52:18,189
+An outer wall in the afternoon sun, a bathroom wall and an inside partition may not need the same thing.
+
+871
+00:52:18,509 --> 00:52:22,154
+Whatever you pick, workmanship matters more than the material.
+
+872
+00:52:22,474 --> 00:52:23,957
+Courses level and plumb.
+
+873
+00:52:24,277 --> 00:52:26,144
+Joints staggered and fully filled.
+
+874
+00:52:26,464 --> 00:52:28,926
+Each material prepared the way it should be.
+
+875
+00:52:29,246 --> 00:52:31,530
+And no rushing too much height in one day.
+
+876
+00:52:31,850 --> 00:52:34,570
+Walls leave openings for doors and windows.
+
+877
+00:52:34,890 --> 00:52:37,088
+What sits over those openings matters.
+
+878
+00:52:38,808 --> 00:52:41,396
+Every door and window is a gap in the wall.
+
+879
+00:52:41,716 --> 00:52:44,373
+Something has to carry the wall above that gap.
+
+880
+00:52:44,693 --> 00:52:48,569
+That's the lintel, a small concrete beam over each opening.
+
+881
+00:52:48,889 --> 00:52:56,317
+In many houses the lintels are joined into one continuous band running around the walls, called a lintel band.
+
+882
+00:52:56,637 --> 00:53:03,120
+Your engineer decides which is right for your house, and the drawing should show the size and steel for each.
+
+883
+00:53:03,440 --> 00:53:04,530
+Two site checks.
+
+884
+00:53:04,850 --> 00:53:10,951
+First, a lintel should rest on the wall on both sides of the opening, not stop right at the edge.
+
+885
+00:53:11,271 --> 00:53:13,619
+Ask your engineer how much bearing it needs.
+
+886
+00:53:13,939 --> 00:53:14,964
+Second, the height.
+
+887
+00:53:15,284 --> 00:53:21,439
+Lintel levels set your door and window heights, so they must match the drawing and the frames you've planned.
+
+888
+00:53:21,759 --> 00:53:22,882
+Get it right now.
+
+889
+00:53:23,202 --> 00:53:30,362
+Sunshades, often called chajjas, usually project from the lintel level to shade windows and keep rain off.
+
+890
+00:53:30,682 --> 00:53:34,698
+Because they stick out with nothing underneath, they are cantilevers.
+
+891
+00:53:35,018 --> 00:53:42,518
+In a cantilever, the main steel is generally near the top, and it must be anchored back properly into the lintel or beam.
+
+892
+00:53:42,838 --> 00:53:46,452
+Steel placed at the wrong level is a classic site mistake.
+
+893
+00:53:46,772 --> 00:53:49,206
+Have your engineer check it before the concrete.
+
+894
+00:53:49,526 --> 00:53:55,827
+And make sure the top slopes away from the wall, with a drip groove underneath, so water doesn't run back.
+
+895
+00:53:56,147 --> 00:53:57,319
+Now the staircase.
+
+896
+00:53:57,639 --> 00:54:02,782
+Its position was fixed in the design, but on site the details decide safety.
+
+897
+00:54:03,102 --> 00:54:05,980
+Every step should match the drawing in height and depth.
+
+898
+00:54:06,300 --> 00:54:07,879
+Uneven steps trip people.
+
+899
+00:54:08,199 --> 00:54:12,065
+Check headroom wherever the stair passes under a beam or slab.
+
+900
+00:54:12,385 --> 00:54:14,999
+And plan the handrail fixings before finishing.
+
+901
+00:54:15,319 --> 00:54:21,383
+The stair slab steel, the landing support, and the bars left for the next flight are all structural.
+
+902
+00:54:21,703 --> 00:54:24,535
+Confirm them with your engineer before the pour.
+
+903
+00:54:24,855 --> 00:54:26,335
+That's the frame and walls.
+
+904
+00:54:26,655 --> 00:54:28,050
+Now, who checked all of it?
+
+905
+00:54:29,770 --> 00:54:33,211
+From the contract to the walls, a lot happened in this act.
+
+906
+00:54:33,531 --> 00:54:35,729
+And one question runs through all of it.
+
+907
+00:54:36,049 --> 00:54:37,499
+Who was actually checking?
+
+908
+00:54:37,819 --> 00:54:42,588
+People often use "engineer" and "supervisor" as if they mean the same thing.
+
+909
+00:54:42,908 --> 00:54:43,678
+They don't.
+
+910
+00:54:43,998 --> 00:54:55,565
+Your structural engineer designs the structure, prepares the drawings, and should inspect the key stages: footings, steel before every pour, and anything that changes the design.
+
+911
+00:54:55,885 --> 00:54:58,429
+A site supervisor is on site more often.
+
+912
+00:54:58,749 --> 00:55:03,501
+They watch the daily work, materials coming in, labour, curing and workmanship.
+
+913
+00:55:03,821 --> 00:55:06,515
+On a small house, one person may do both.
+
+914
+00:55:06,835 --> 00:55:11,080
+That can work, as long as everyone knows who is responsible for what.
+
+915
+00:55:11,400 --> 00:55:12,892
+So ask three questions.
+
+916
+00:55:13,212 --> 00:55:15,192
+Who will be on site, and how often?
+
+917
+00:55:15,512 --> 00:55:18,559
+Which stages will the engineer inspect in person?
+
+918
+00:55:18,879 --> 00:55:20,903
+And who signs off before each payment?
+
+919
+00:55:21,223 --> 00:55:22,767
+Get the answers in writing.
+
+920
+00:55:23,087 --> 00:55:24,745
+Now, your Act 2 checklist.
+
+921
+00:55:25,065 --> 00:55:27,957
+Contract type decided: labour or full.
+
+922
+00:55:28,277 --> 00:55:31,516
+Quotes compared line by line, with the gaps filled in.
+
+923
+00:55:31,836 --> 00:55:35,045
+A written agreement, with payments tied to stages.
+
+924
+00:55:35,365 --> 00:55:38,061
+A clear plan for who buys which materials.
+
+925
+00:55:38,381 --> 00:55:41,967
+The site set up, with water, storage and a monsoon plan.
+
+926
+00:55:42,287 --> 00:55:44,961
+Excavation and footings matched to the drawing.
+
+927
+00:55:45,281 --> 00:55:47,871
+Steel checked for grade, size and count.
+
+928
+00:55:48,191 --> 00:55:50,945
+Concrete grade known, and the mix controlled.
+
+929
+00:55:51,265 --> 00:55:54,716
+Plinth, damp protection and termite treatment done in order.
+
+930
+00:55:55,036 --> 00:55:56,485
+Columns straight and plumb.
+
+931
+00:55:56,805 --> 00:55:59,734
+Steel and shuttering signed off before the slab.
+
+932
+00:56:00,054 --> 00:56:03,354
+Curing assigned, logged, and done for the full period.
+
+933
+00:56:03,674 --> 00:56:06,405
+Walls true and level, in the right material.
+
+934
+00:56:06,725 --> 00:56:09,923
+Lintels, sunshades and stairs checked before concrete.
+
+935
+00:56:10,243 --> 00:56:14,433
+If you can tick every line, the skeleton of your house is in good shape.
+
+936
+00:56:14,753 --> 00:56:16,710
+Keep the photos and the sign-offs.
+
+937
+00:56:17,030 --> 00:56:18,205
+They are your record.
+
+938
+00:56:18,525 --> 00:56:19,717
+The structure is up.
+
+939
+00:56:20,037 --> 00:56:25,528
+In Act 3, we bring it to life, starting with the wires and pipes inside the walls.
+
+940
+00:56:38,933 --> 00:56:40,362
+Welcome to Act 3.
+
+941
+00:56:40,682 --> 00:56:44,322
+The structure is up, and now we make it a home you can live in.
+
+942
+00:56:44,642 --> 00:56:47,203
+And the first job hides inside the walls.
+
+943
+00:56:47,523 --> 00:56:48,775
+Electrical wiring.
+
+944
+00:56:49,095 --> 00:56:51,375
+Here's the thing most people learn too late.
+
+945
+00:56:51,695 --> 00:56:54,960
+Once the walls are plastered, every wire is buried.
+
+946
+00:56:55,280 --> 00:56:58,665
+Changing it later means cutting, patching and repainting.
+
+947
+00:56:58,985 --> 00:57:03,272
+So the real work happens on paper, before a single wall is chased.
+
+948
+00:57:03,592 --> 00:57:05,004
+Start with how you'll live.
+
+949
+00:57:05,324 --> 00:57:07,007
+Walk through each room in your head.
+
+950
+00:57:07,327 --> 00:57:08,589
+Where does the bed go?
+
+951
+00:57:08,909 --> 00:57:09,811
+The TV?
+
+952
+00:57:10,131 --> 00:57:12,546
+The fridge, the mixer, the washing machine?
+
+953
+00:57:12,866 --> 00:57:14,818
+Where will you charge your phone at night?
+
+954
+00:57:15,138 --> 00:57:18,199
+Every one of those needs a point in the right place.
+
+955
+00:57:18,519 --> 00:57:19,467
+Then mark it.
+
+956
+00:57:19,787 --> 00:57:26,404
+Ask your electrician to draw a layout that shows every switch, socket, light and fan, room by room.
+
+957
+00:57:26,724 --> 00:57:30,840
+Then go to site and mark the same points on the bare walls with chalk.
+
+958
+00:57:31,160 --> 00:57:34,679
+Check the heights and positions while you can still change them.
+
+959
+00:57:34,999 --> 00:57:37,273
+Heavy appliances need their own thought.
+
+960
+00:57:37,593 --> 00:57:43,054
+An air conditioner, a geyser, a pump or a cooking appliance can draw a lot of power.
+
+961
+00:57:43,374 --> 00:57:48,931
+Your licensed electrician decides the wire, the circuit and the protection for each one.
+
+962
+00:57:49,251 --> 00:57:52,618
+Don't guess those, and don't let anyone else guess them either.
+
+963
+00:57:52,938 --> 00:57:56,847
+The wires run inside conduit pipes laid in the walls and slab.
+
+964
+00:57:57,167 --> 00:58:02,211
+Conduits let wires be pulled out and replaced later without breaking the wall.
+
+965
+00:58:02,531 --> 00:58:08,072
+Ask that conduits are laid neatly, joined properly, and kept clear before plaster.
+
+966
+00:58:08,392 --> 00:58:11,786
+Ask about earthing and the main distribution board too.
+
+967
+00:58:12,106 --> 00:58:15,393
+Where will it sit, and is there room for more circuits later?
+
+968
+00:58:15,713 --> 00:58:18,622
+Finally, photograph every wall before plaster.
+
+969
+00:58:18,942 --> 00:58:22,091
+Those photos tell you where not to drill for years.
+
+970
+00:58:22,411 --> 00:58:24,634
+Wires are one network in the walls.
+
+971
+00:58:24,954 --> 00:58:26,024
+Pipes are the other.
+
+972
+00:58:27,744 --> 00:58:29,986
+Plumbing is two systems in one house.
+
+973
+00:58:30,306 --> 00:58:32,700
+One brings clean water in, under pressure.
+
+974
+00:58:33,020 --> 00:58:35,672
+The other takes used water out, by gravity.
+
+975
+00:58:35,992 --> 00:58:37,494
+They need different thinking.
+
+976
+00:58:37,814 --> 00:58:39,270
+Let's start with supply.
+
+977
+00:58:39,590 --> 00:58:44,029
+You'll hear names like CPVC, uPVC and PPR.
+
+978
+00:58:44,349 --> 00:58:46,171
+People ask which one is best.
+
+979
+00:58:46,491 --> 00:58:47,859
+That's the wrong question.
+
+980
+00:58:48,179 --> 00:58:50,690
+The right question is which pipe goes where.
+
+981
+00:58:51,010 --> 00:58:54,148
+Hot water lines need a pipe made for hot water.
+
+982
+00:58:54,468 --> 00:59:00,258
+Cold water lines, outdoor lines and underground lines can each need a different type.
+
+983
+00:59:00,578 --> 00:59:04,913
+Ask your licensed plumber to mark the pipe type for every line on the drawing.
+
+984
+00:59:05,233 --> 00:59:07,945
+Then check the markings printed on the pipes on site.
+
+985
+00:59:08,265 --> 00:59:09,271
+Now drainage.
+
+986
+00:59:09,591 --> 00:59:11,762
+Drain pipes don't have a pump pushing them.
+
+987
+00:59:12,082 --> 00:59:16,938
+Water flows only because the pipe slopes downward, all the way to the outlet.
+
+988
+00:59:17,258 --> 00:59:19,691
+Too flat, and water sits and waste settles.
+
+989
+00:59:20,011 --> 00:59:21,696
+That's how blockages begin.
+
+990
+00:59:22,016 --> 00:59:25,426
+Your plumber and engineer decide the slope for each line.
+
+991
+00:59:25,746 --> 00:59:28,799
+Your job is to ask that it's checked, not eyeballed.
+
+992
+00:59:29,119 --> 00:59:32,157
+Floor traps and bathroom drains need the same care.
+
+993
+00:59:32,477 --> 00:59:36,386
+The floor must slope towards them, or water collects in a corner.
+
+994
+00:59:36,706 --> 00:59:38,047
+Plan for cleaning too.
+
+995
+00:59:38,367 --> 00:59:44,978
+Drain lines need inspection points and chambers where a blockage can be cleared without breaking a floor.
+
+996
+00:59:45,298 --> 00:59:47,564
+Ask where they are before the floor is laid.
+
+997
+00:59:47,884 --> 00:59:49,576
+And here's the step people skip.
+
+998
+00:59:49,896 --> 00:59:54,151
+Pressure-test the supply lines before tiles or plaster cover them.
+
+999
+00:59:54,471 --> 00:59:58,361
+Water is held in the pipes for a while and the gauge is watched.
+
+1000
+00:59:58,681 --> 01:00:00,202
+If it drops, there's a leak.
+
+1001
+01:00:00,522 --> 01:00:02,353
+Finding it now costs a fitting.
+
+1002
+01:00:02,673 --> 01:00:04,481
+Finding it later costs a wall.
+
+1003
+01:00:04,801 --> 01:00:08,784
+Like the wiring, photograph every pipe run before it's covered.
+
+1004
+01:00:09,104 --> 01:00:13,213
+And once pipes and wires are in, the walls are ready for their coat.
+
+1005
+01:00:14,933 --> 01:00:16,841
+Plaster is the skin of your house.
+
+1006
+01:00:17,161 --> 01:00:24,915
+It protects the brickwork, gives a flat surface for paint and tiles, and on the outside it's the first defence against rain.
+
+1007
+01:00:25,235 --> 01:00:27,134
+Done well, nobody notices it.
+
+1008
+01:00:27,454 --> 01:00:32,403
+Done badly, you see it every day, in cracks, hollow patches and peeling paint.
+
+1009
+01:00:32,723 --> 01:00:35,294
+Good plaster starts before the first trowel.
+
+1010
+01:00:35,614 --> 01:00:39,228
+The wall should be clean, with dust and loose mortar removed.
+
+1011
+01:00:39,548 --> 01:00:43,911
+Conduits and pipes must already be in, tested and fixed in place.
+
+1012
+01:00:44,231 --> 01:00:52,579
+Where two different materials meet, like a brick wall and a concrete beam or column, ask your engineer how that joint will be treated.
+
+1013
+01:00:52,899 --> 01:00:55,011
+That line is where cracks love to start.
+
+1014
+01:00:55,331 --> 01:01:02,074
+The wall is usually wetted before plaster goes on, so the dry brick doesn't suck water out of the fresh mix.
+
+1015
+01:01:02,394 --> 01:01:05,157
+Your engineer or supervisor will say how.
+
+1016
+01:01:05,477 --> 01:01:10,889
+The thickness and the number of coats depend on the wall and whether it's inside or outside.
+
+1017
+01:01:11,209 --> 01:01:14,584
+Don't accept a heavy coat used to hide a crooked wall.
+
+1018
+01:01:14,904 --> 01:01:16,182
+Ask why it's needed.
+
+1019
+01:01:16,502 --> 01:01:17,437
+Then curing.
+
+1020
+01:01:17,757 --> 01:01:21,536
+Like concrete, plaster needs to stay damp while it gains strength.
+
+1021
+01:01:21,856 --> 01:01:26,065
+Skipping curing is one of the commonest reasons for fine cracks later.
+
+1022
+01:01:26,385 --> 01:01:27,351
+Now the checks.
+
+1023
+01:01:27,671 --> 01:01:30,006
+Hold a long straight edge against the wall.
+
+1024
+01:01:30,326 --> 01:01:32,392
+Big gaps mean the surface isn't flat.
+
+1025
+01:01:32,712 --> 01:01:35,989
+Look at corners and edges, they should be straight and sharp.
+
+1026
+01:01:36,309 --> 01:01:39,219
+And before you pay for plastering, do the tap test.
+
+1027
+01:01:39,539 --> 01:01:42,932
+Tap the wall with your knuckles or a small wooden handle.
+
+1028
+01:01:43,252 --> 01:01:47,310
+A dull, hollow sound means the plaster hasn't bonded behind.
+
+1029
+01:01:47,630 --> 01:01:51,386
+Mark those spots with chalk, and get them fixed before painting.
+
+1030
+01:01:51,706 --> 01:01:54,453
+Thin hairline cracks can appear as walls dry.
+
+1031
+01:01:54,773 --> 01:01:57,159
+Wide or growing cracks need your engineer.
+
+1032
+01:01:57,479 --> 01:01:59,439
+Plaster keeps rain off the walls.
+
+1033
+01:01:59,759 --> 01:02:02,584
+Waterproofing keeps it out of the floors and roof.
+
+1034
+01:02:04,304 --> 01:02:06,532
+Water damage is slow and expensive.
+
+1035
+01:02:06,852 --> 01:02:09,301
+A damp patch on the ceiling below a bathroom.
+
+1036
+01:02:09,621 --> 01:02:11,966
+A musty smell after the first monsoon.
+
+1037
+01:02:12,286 --> 01:02:13,915
+Peeling paint near the floor.
+
+1038
+01:02:14,235 --> 01:02:16,677
+Most of it traces back to two places.
+
+1039
+01:02:16,997 --> 01:02:18,520
+Bathrooms and the terrace.
+
+1040
+01:02:18,840 --> 01:02:23,531
+And both are far cheaper to protect during construction than to repair later.
+
+1041
+01:02:23,851 --> 01:02:24,974
+Bathrooms first.
+
+1042
+01:02:25,294 --> 01:02:29,868
+The waterproofing layer goes on the floor and up the walls, before tiles.
+
+1043
+01:02:30,188 --> 01:02:36,001
+It must continue up the wall to a height your engineer specifies, especially around the shower.
+
+1044
+01:02:36,321 --> 01:02:41,197
+The weakest points are corners, the floor trap and every pipe that passes through.
+
+1045
+01:02:41,517 --> 01:02:44,614
+Ask your applicator how each of those will be sealed.
+
+1046
+01:02:44,934 --> 01:02:46,646
+Then ask for a ponding test.
+
+1047
+01:02:46,966 --> 01:02:52,320
+Water is held on the bathroom floor for a set time, and someone checks the ceiling below.
+
+1048
+01:02:52,640 --> 01:02:54,413
+Dry below means you can tile.
+
+1049
+01:02:54,733 --> 01:02:57,437
+Damp means fix it now, while it's still easy.
+
+1050
+01:02:57,757 --> 01:02:58,768
+Now the terrace.
+
+1051
+01:02:59,088 --> 01:03:02,114
+It faces sun, heat and heavy rain every year.
+
+1052
+01:03:02,434 --> 01:03:03,595
+Three things matter.
+
+1053
+01:03:03,915 --> 01:03:06,289
+Slope, so water runs to the outlets.
+
+1054
+01:03:06,609 --> 01:03:08,764
+Enough outlets, kept clear of leaves.
+
+1055
+01:03:09,084 --> 01:03:16,907
+And a waterproofing system applied on a clean, sound, dry surface, in the right order, with each layer allowed to cure.
+
+1056
+01:03:17,227 --> 01:03:21,645
+The joint where the slab meets the parapet wall moves the most with heat.
+
+1057
+01:03:21,965 --> 01:03:23,421
+So do the pipe openings.
+
+1058
+01:03:23,741 --> 01:03:27,884
+Those need flexible treatment, not a rigid filler that cracks again.
+
+1059
+01:03:28,204 --> 01:03:31,126
+Again, test it with ponding before you call it done.
+
+1060
+01:03:31,446 --> 01:03:36,352
+Ask what system is used, how many layers, and whether there's a written warranty.
+
+1061
+01:03:36,672 --> 01:03:38,027
+After that, protect it.
+
+1062
+01:03:38,347 --> 01:03:43,953
+Don't drill into a finished terrace or bathroom floor without asking how it will be resealed.
+
+1063
+01:03:44,273 --> 01:03:46,614
+Your house is now sealed against water.
+
+1064
+01:03:46,934 --> 01:03:49,542
+Next, the openings that let in light and air.
+
+1065
+01:03:51,262 --> 01:03:55,754
+Doors and windows are the parts of your house you touch every single day.
+
+1066
+01:03:56,074 --> 01:03:59,086
+They decide light, breeze, security and noise.
+
+1067
+01:03:59,406 --> 01:04:04,389
+And they're also the places where water and air sneak in if the fitting is careless.
+
+1068
+01:04:04,709 --> 01:04:06,741
+Start with the openings themselves.
+
+1069
+01:04:07,061 --> 01:04:11,712
+The sizes and positions were fixed in your drawings and built into the walls.
+
+1070
+01:04:12,032 --> 01:04:15,580
+Before ordering anything, measure every opening on site.
+
+1071
+01:04:15,900 --> 01:04:17,825
+Walls are never perfectly true.
+
+1072
+01:04:18,145 --> 01:04:21,169
+Order to the real size, not the drawing size.
+
+1073
+01:04:21,489 --> 01:04:22,516
+Next, material.
+
+1074
+01:04:22,836 --> 01:04:26,265
+You'll compare wood, steel, aluminium and uPVC.
+
+1075
+01:04:26,585 --> 01:04:27,972
+There's no single best.
+
+1076
+01:04:28,292 --> 01:04:35,944
+Ask how each one handles sun, rain and termites where you live, how much care it needs, and what the warranty covers.
+
+1077
+01:04:36,264 --> 01:04:38,640
+Main doors need strength and good locks.
+
+1078
+01:04:38,960 --> 01:04:44,302
+Bathroom doors face constant moisture, so ask for a material made for wet areas.
+
+1079
+01:04:44,622 --> 01:04:49,110
+Windows facing the monsoon side need good seals and drip edges.
+
+1080
+01:04:49,430 --> 01:04:50,444
+Now the fitting.
+
+1081
+01:04:50,764 --> 01:04:54,457
+Frames must be fixed firmly into the wall, plumb and square.
+
+1082
+01:04:54,777 --> 01:04:56,230
+Check with a spirit level.
+
+1083
+01:04:56,550 --> 01:05:00,158
+A frame that's out of line makes the shutter rub or leave gaps.
+
+1084
+01:05:00,478 --> 01:05:07,025
+The joint between the frame and the wall needs sealing, inside and out, or rain will track in around it.
+
+1085
+01:05:07,345 --> 01:05:11,737
+Ask your engineer how frames are anchored, especially for heavy doors.
+
+1086
+01:05:12,057 --> 01:05:13,513
+Think about the extras too.
+
+1087
+01:05:13,833 --> 01:05:21,297
+Grills for security, mesh for mosquitoes, and which way each shutter opens so it doesn't hit furniture or a switch.
+
+1088
+01:05:21,617 --> 01:05:23,320
+Then test before you accept.
+
+1089
+01:05:23,640 --> 01:05:26,019
+Open and close every door and window.
+
+1090
+01:05:26,339 --> 01:05:30,053
+They should move smoothly, latch easily and sit tight when shut.
+
+1091
+01:05:30,373 --> 01:05:34,355
+After the first heavy rain, look around every frame for damp.
+
+1092
+01:05:34,675 --> 01:05:39,353
+With services sealed inside the walls, the house is ready for its finishes.
+
+1093
+01:05:52,767 --> 01:05:54,987
+The floor is the finish you touch most.
+
+1094
+01:05:55,307 --> 01:05:57,392
+You walk on it every day, for years.
+
+1095
+01:05:57,712 --> 01:06:01,354
+So choose it room by room, not from one showroom photo.
+
+1096
+01:06:01,674 --> 01:06:03,388
+Start with two common words.
+
+1097
+01:06:03,708 --> 01:06:05,339
+Vitrified and ceramic.
+
+1098
+01:06:05,659 --> 01:06:08,245
+In the showroom they can look almost the same.
+
+1099
+01:06:08,565 --> 01:06:10,983
+On your floor they can behave differently.
+
+1100
+01:06:11,303 --> 01:06:15,336
+Vitrified tiles are generally denser and take in less water.
+
+1101
+01:06:15,656 --> 01:06:19,763
+Ceramic tiles are generally lighter and often used on walls.
+
+1102
+01:06:20,083 --> 01:06:22,298
+So ask two questions for every room.
+
+1103
+01:06:22,618 --> 01:06:24,319
+Where do people walk the most?
+
+1104
+01:06:24,639 --> 01:06:26,068
+And where does water fall?
+
+1105
+01:06:26,388 --> 01:06:29,101
+The living room and the passage get the most feet.
+
+1106
+01:06:29,421 --> 01:06:33,227
+The kitchen, the wash area and the bathrooms get the most water.
+
+1107
+01:06:33,547 --> 01:06:36,358
+Those floors need a tile made for that job.
+
+1108
+01:06:36,678 --> 01:06:37,753
+Next, the finish.
+
+1109
+01:06:38,073 --> 01:06:39,646
+A glossy tile looks rich.
+
+1110
+01:06:39,966 --> 01:06:43,245
+But it can show scratches, and it can get slippery when wet.
+
+1111
+01:06:43,565 --> 01:06:46,124
+Near water, ask for a surface that grips.
+
+1112
+01:06:46,444 --> 01:06:48,294
+Now the part most people skip.
+
+1113
+01:06:48,614 --> 01:06:49,353
+The laying.
+
+1114
+01:06:49,673 --> 01:06:52,594
+A good tile laid badly is still a bad floor.
+
+1115
+01:06:52,914 --> 01:06:57,142
+The tile must bond to the base underneath, with no empty pockets.
+
+1116
+01:06:57,462 --> 01:06:58,950
+Then comes the tap test.
+
+1117
+01:06:59,270 --> 01:07:01,953
+Once the floor has set, walk the room slowly.
+
+1118
+01:07:02,273 --> 01:07:06,006
+Tap each tile gently with a coin or the handle of a key.
+
+1119
+01:07:06,326 --> 01:07:08,802
+A well-laid tile sounds dull and solid.
+
+1120
+01:07:09,122 --> 01:07:12,355
+A hollow tile sounds different, almost like a drum.
+
+1121
+01:07:12,675 --> 01:07:14,741
+Mark every hollow tile with chalk.
+
+1122
+01:07:15,061 --> 01:07:16,369
+Check the joints too.
+
+1123
+01:07:16,689 --> 01:07:18,700
+They should be filled, even and straight.
+
+1124
+01:07:19,020 --> 01:07:20,972
+Look along the floor at a low angle.
+
+1125
+01:07:21,292 --> 01:07:23,675
+Any tile standing proud will catch the light.
+
+1126
+01:07:23,995 --> 01:07:27,638
+Do all of this before you make the final payment to the tiler.
+
+1127
+01:07:27,958 --> 01:07:30,431
+Then ask how each marked tile will be fixed.
+
+1128
+01:07:30,751 --> 01:07:33,695
+Your engineer can tell you what really needs redoing.
+
+1129
+01:07:34,015 --> 01:07:38,473
+Next, the room where the floor meets fire and water every day: the kitchen.
+
+1130
+01:07:40,193 --> 01:07:45,616
+The kitchen platform is one of the few things in a house that is hard to change later.
+
+1131
+01:07:45,936 --> 01:07:49,818
+Once it is cast and covered, moving it usually means breaking it.
+
+1132
+01:07:50,138 --> 01:07:52,560
+So the thinking happens before the work starts.
+
+1133
+01:07:52,880 --> 01:07:54,453
+Decide three things first.
+
+1134
+01:07:54,773 --> 01:07:55,312
+One.
+
+1135
+01:07:55,632 --> 01:07:56,355
+The height.
+
+1136
+01:07:56,675 --> 01:07:59,476
+The platform should suit the person who cooks the most.
+
+1137
+01:07:59,796 --> 01:08:01,219
+Too low, and backs ache.
+
+1138
+01:08:01,539 --> 01:08:03,274
+Too high, and shoulders tire.
+
+1139
+01:08:03,594 --> 01:08:07,394
+Ask that person to stand and show you a comfortable working height.
+
+1140
+01:08:07,714 --> 01:08:10,021
+Then tell your engineer and your mason.
+
+1141
+01:08:10,341 --> 01:08:10,881
+Two.
+
+1142
+01:08:11,201 --> 01:08:11,796
+Water.
+
+1143
+01:08:12,116 --> 01:08:13,477
+Where will the sink go?
+
+1144
+01:08:13,797 --> 01:08:15,668
+Where will the water purifier sit?
+
+1145
+01:08:15,988 --> 01:08:17,911
+Where does the waste pipe leave the wall?
+
+1146
+01:08:18,231 --> 01:08:22,845
+Mark every water point and drain on the wall before the platform is built.
+
+1147
+01:08:23,165 --> 01:08:23,773
+Three.
+
+1148
+01:08:24,093 --> 01:08:25,432
+Gas, power and air.
+
+1149
+01:08:25,752 --> 01:08:27,475
+Where does the gas line come in?
+
+1150
+01:08:27,795 --> 01:08:32,815
+Where do the switches and plug points go, for the mixer, the fridge and the chimney?
+
+1151
+01:08:33,135 --> 01:08:35,392
+And where does the smoke and heat leave the room?
+
+1152
+01:08:35,712 --> 01:08:39,572
+A window or an exhaust point should be planned, not added later.
+
+1153
+01:08:39,892 --> 01:08:41,189
+Now the counter top.
+
+1154
+01:08:41,509 --> 01:08:44,093
+Two common choices are granite and quartz.
+
+1155
+01:08:44,413 --> 01:08:47,577
+Instead of asking which is best, ask three questions.
+
+1156
+01:08:47,897 --> 01:08:48,688
+Stains.
+
+1157
+01:08:49,008 --> 01:08:51,946
+What happens if turmeric or oil sits on it overnight?
+
+1158
+01:08:52,266 --> 01:08:52,866
+Heat.
+
+1159
+01:08:53,186 --> 01:08:56,202
+Can a hot vessel go straight onto it, or should it not?
+
+1160
+01:08:56,522 --> 01:08:57,241
+Joints.
+
+1161
+01:08:57,561 --> 01:09:01,231
+How many joints will your counter need, and where will they fall?
+
+1162
+01:09:01,551 --> 01:09:04,721
+A joint right next to the sink sees water every day.
+
+1163
+01:09:05,041 --> 01:09:07,125
+Ask the supplier for a sample piece.
+
+1164
+01:09:07,445 --> 01:09:09,851
+Test it the way your family actually cooks.
+
+1165
+01:09:10,171 --> 01:09:14,410
+Then compare quotes, with the material, edges and joints written down.
+
+1166
+01:09:14,730 --> 01:09:15,804
+One last check.
+
+1167
+01:09:16,124 --> 01:09:21,146
+Before the counter goes on, make sure the platform below is level and strong enough for it.
+
+1168
+01:09:21,466 --> 01:09:23,232
+Your engineer can confirm that.
+
+1169
+01:09:23,552 --> 01:09:26,979
+Next, the smallest room with the most water: the bathroom.
+
+1170
+01:09:28,699 --> 01:09:31,307
+Picture the same bathroom, built three ways.
+
+1171
+01:09:31,627 --> 01:09:34,596
+A low budget, a middle budget and a high budget.
+
+1172
+01:09:34,916 --> 01:09:36,935
+What actually changes between them?
+
+1173
+01:09:37,255 --> 01:09:38,976
+And what should not change at all?
+
+1174
+01:09:39,296 --> 01:09:41,223
+Start with what should never change.
+
+1175
+01:09:41,543 --> 01:09:44,230
+Waterproofing under the floor and up the walls.
+
+1176
+01:09:44,550 --> 01:09:47,403
+A proper slope, so water runs to the drain.
+
+1177
+01:09:47,723 --> 01:09:48,990
+A good floor trap.
+
+1178
+01:09:49,310 --> 01:09:52,804
+And pipes that are pressure tested before tiles cover them.
+
+1179
+01:09:53,124 --> 01:09:55,474
+These are hidden once the room is finished.
+
+1180
+01:09:55,794 --> 01:09:58,664
+If they fail, you break good tiles to reach them.
+
+1181
+01:09:58,984 --> 01:10:01,181
+So they come first, at every budget.
+
+1182
+01:10:01,501 --> 01:10:02,771
+Now the low budget.
+
+1183
+01:10:03,091 --> 01:10:04,713
+Here the focus is function.
+
+1184
+01:10:05,033 --> 01:10:07,008
+Simple fittings that do not leak.
+
+1185
+01:10:07,328 --> 01:10:09,565
+Floor tiles with a grip for wet feet.
+
+1186
+01:10:09,885 --> 01:10:13,534
+Wall tiles in the shower area, where water splashes most.
+
+1187
+01:10:13,854 --> 01:10:16,798
+A good exhaust or window, so the room dries out.
+
+1188
+01:10:17,118 --> 01:10:20,519
+The middle budget usually adds comfort and easier cleaning.
+
+1189
+01:10:20,839 --> 01:10:21,903
+Better fittings.
+
+1190
+01:10:22,223 --> 01:10:24,014
+Tiles that are simpler to wipe.
+
+1191
+01:10:24,334 --> 01:10:29,032
+Perhaps a separate dry area, so the whole floor is not wet every morning.
+
+1192
+01:10:29,352 --> 01:10:31,378
+More thought about storage and lighting.
+
+1193
+01:10:31,698 --> 01:10:34,936
+The high budget is mostly about looks and features.
+
+1194
+01:10:35,256 --> 01:10:37,283
+Larger tiles with fewer joints.
+
+1195
+01:10:37,603 --> 01:10:39,632
+Concealed fittings inside the wall.
+
+1196
+01:10:39,952 --> 01:10:42,004
+Extra features chosen for comfort.
+
+1197
+01:10:42,324 --> 01:10:43,542
+These can be lovely.
+
+1198
+01:10:43,862 --> 01:10:49,628
+But concealed fittings need careful planning, because reaching them later means opening the wall.
+
+1199
+01:10:49,948 --> 01:10:52,866
+Before you pay the tiler, do one simple test.
+
+1200
+01:10:53,186 --> 01:10:55,338
+Pour a bucket of water on the floor.
+
+1201
+01:10:55,658 --> 01:10:56,404
+Watch it.
+
+1202
+01:10:56,724 --> 01:10:59,474
+It should run to the drain, not sit in a corner.
+
+1203
+01:10:59,794 --> 01:11:04,326
+Then tap the tiles for hollow spots, and check the joints near the trap.
+
+1204
+01:11:04,646 --> 01:11:06,604
+So spend on the hidden things first.
+
+1205
+01:11:06,924 --> 01:11:09,008
+You can always upgrade the looks later.
+
+1206
+01:11:09,328 --> 01:11:13,231
+Next, the finish that covers every wall inside and out: paint.
+
+1207
+01:11:14,951 --> 01:11:17,063
+Paint is the last thing you see go on.
+
+1208
+01:11:17,383 --> 01:11:20,569
+But a good paint job starts long before the first coat.
+
+1209
+01:11:20,889 --> 01:11:24,293
+Most paint problems begin with the wall, not the paint.
+
+1210
+01:11:24,613 --> 01:11:26,154
+Start with the wall itself.
+
+1211
+01:11:26,474 --> 01:11:28,501
+It should be dry, clean and sound.
+
+1212
+01:11:28,821 --> 01:11:31,219
+Fresh plaster holds moisture for a while.
+
+1213
+01:11:31,539 --> 01:11:34,163
+Painting too early can trap that damp inside.
+
+1214
+01:11:34,483 --> 01:11:37,695
+Ask your engineer or painter when the wall is ready.
+
+1215
+01:11:38,015 --> 01:11:42,030
+Then fill the cracks, and repair any hollow patches in the plaster.
+
+1216
+01:11:42,350 --> 01:11:44,153
+Paint can hide a crack for a while.
+
+1217
+01:11:44,473 --> 01:11:45,647
+It does not fix it.
+
+1218
+01:11:45,967 --> 01:11:47,078
+Next, the layers.
+
+1219
+01:11:47,398 --> 01:11:49,192
+Most systems have three parts.
+
+1220
+01:11:49,512 --> 01:11:51,476
+A primer that helps the paint hold.
+
+1221
+01:11:51,796 --> 01:11:54,601
+Sometimes a putty or filler for a smooth surface.
+
+1222
+01:11:54,921 --> 01:11:56,266
+And then the finish coats.
+
+1223
+01:11:56,586 --> 01:12:00,791
+Ask your painter which primer they will use, and how many finish coats.
+
+1224
+01:12:01,111 --> 01:12:02,766
+Get both written in the quote.
+
+1225
+01:12:03,086 --> 01:12:04,931
+Inside, choose room by room.
+
+1226
+01:12:05,251 --> 01:12:09,861
+Living rooms, children's rooms and the kitchen get touched, wiped and splashed.
+
+1227
+01:12:10,181 --> 01:12:12,191
+They need a finish that can be cleaned.
+
+1228
+01:12:12,511 --> 01:12:15,409
+A guest room ceiling does not face the same wear.
+
+1229
+01:12:15,729 --> 01:12:18,160
+Outside is a different job altogether.
+
+1230
+01:12:18,480 --> 01:12:21,603
+Your outer walls take sun, rain and dust all year.
+
+1231
+01:12:21,923 --> 01:12:27,263
+Ask for paint that is made for exterior walls, not interior paint used outside.
+
+1232
+01:12:27,583 --> 01:12:35,223
+Look closely at places where water sits or runs: parapets, sunshades, window sills and the bottom of the walls.
+
+1233
+01:12:35,543 --> 01:12:37,088
+Those spots fail first.
+
+1234
+01:12:37,408 --> 01:12:38,717
+And think about timing.
+
+1235
+01:12:39,037 --> 01:12:42,246
+Paint the outside in a dry spell, before the rains.
+
+1236
+01:12:42,566 --> 01:12:45,234
+Painting into the monsoon is asking for peeling.
+
+1237
+01:12:45,554 --> 01:12:46,575
+One last tip.
+
+1238
+01:12:46,895 --> 01:12:50,273
+Keep a note of the colour names and the product you used.
+
+1239
+01:12:50,593 --> 01:12:52,382
+Touch-ups later become easy.
+
+1240
+01:12:52,702 --> 01:12:58,799
+Next, we step outside the house to the boundary: the compound wall, the gate and the outdoor floor.
+
+1241
+01:13:00,519 --> 01:13:04,832
+The compound wall is often built last, when the money is running low.
+
+1242
+01:13:05,152 --> 01:13:07,266
+But it is the first thing anyone sees.
+
+1243
+01:13:07,586 --> 01:13:09,322
+And it marks the line of your plot.
+
+1244
+01:13:09,642 --> 01:13:10,860
+Start with that line.
+
+1245
+01:13:11,180 --> 01:13:14,859
+Before any brick goes down, confirm where your boundary is.
+
+1246
+01:13:15,179 --> 01:13:18,507
+Check it against your approved plan and your survey sketch.
+
+1247
+01:13:18,827 --> 01:13:22,881
+A wall built on the wrong line can lead to disputes with neighbours.
+
+1248
+01:13:23,201 --> 01:13:26,548
+If anything is unclear, have a surveyor mark it again.
+
+1249
+01:13:26,868 --> 01:13:28,257
+Next, the wall itself.
+
+1250
+01:13:28,577 --> 01:13:32,302
+A compound wall needs a proper footing, just like the house.
+
+1251
+01:13:32,622 --> 01:13:35,372
+It also needs a way for rainwater to pass.
+
+1252
+01:13:35,692 --> 01:13:41,125
+Without drain holes or gaps at the bottom, water can collect behind the wall and push on it.
+
+1253
+01:13:41,445 --> 01:13:45,523
+Ask your engineer how the footing and drainage should be done for your soil.
+
+1254
+01:13:45,843 --> 01:13:46,792
+Now the gate.
+
+1255
+01:13:47,112 --> 01:13:50,510
+A gate is heavy, and it swings or slides every day.
+
+1256
+01:13:50,830 --> 01:13:54,047
+The posts that hold it must be strong enough for that weight.
+
+1257
+01:13:54,367 --> 01:13:56,846
+Decide early whether it will swing or slide.
+
+1258
+01:13:57,166 --> 01:13:59,770
+A swinging gate needs clear space to open.
+
+1259
+01:14:00,090 --> 01:14:03,258
+A sliding gate needs a straight run along the wall.
+
+1260
+01:14:03,578 --> 01:14:07,947
+Plan the width around the vehicle you have now, and the one you may buy later.
+
+1261
+01:14:08,267 --> 01:14:09,660
+Then the outdoor floor.
+
+1262
+01:14:09,980 --> 01:14:14,017
+Parking and the path to your door take a car's weight, rain and sun.
+
+1263
+01:14:14,337 --> 01:14:16,535
+Indoor tiles are not made for that.
+
+1264
+01:14:16,855 --> 01:14:21,537
+A smooth indoor tile can crack under a car, or turn slippery after rain.
+
+1265
+01:14:21,857 --> 01:14:27,410
+Ask for tiles or pavers made for outdoor and parking use, with a surface that grips.
+
+1266
+01:14:27,730 --> 01:14:28,777
+Check the box.
+
+1267
+01:14:29,097 --> 01:14:31,923
+And ask your tiler what base they need underneath.
+
+1268
+01:14:32,243 --> 01:14:37,756
+Slope the outdoor floor away from the house, so rain never runs back toward the walls.
+
+1269
+01:14:38,076 --> 01:14:42,645
+Next, we move to handover, starting with the water that keeps the house running.
+
+1270
+01:14:56,033 --> 01:14:59,503
+A house is not finished until water reaches every tap.
+
+1271
+01:14:59,823 --> 01:15:01,368
+And comes back out safely.
+
+1272
+01:15:01,688 --> 01:15:03,143
+Let's follow one drop.
+
+1273
+01:15:03,463 --> 01:15:06,827
+Most houses in Karnataka have two stores of water.
+
+1274
+01:15:07,147 --> 01:15:10,064
+A sump below the ground, and a tank on the terrace.
+
+1275
+01:15:10,384 --> 01:15:13,834
+Water from the supply line, or a borewell, fills the sump.
+
+1276
+01:15:14,154 --> 01:15:15,791
+A pump lifts it to the tank.
+
+1277
+01:15:16,111 --> 01:15:18,395
+And gravity carries it down to the taps.
+
+1278
+01:15:18,715 --> 01:15:21,594
+The sump is a concrete box buried in the soil.
+
+1279
+01:15:21,914 --> 01:15:23,452
+That means two things matter.
+
+1280
+01:15:23,772 --> 01:15:27,281
+It must not leak out, and dirty water must not leak in.
+
+1281
+01:15:27,601 --> 01:15:32,279
+Ask how it was waterproofed, and see it tested with water before it is closed.
+
+1282
+01:15:32,599 --> 01:15:35,784
+Keep it away from the septic tank or drainage line.
+
+1283
+01:15:36,104 --> 01:15:39,284
+Your engineer can tell you the safe distance for your plot.
+
+1284
+01:15:39,604 --> 01:15:43,057
+Its lid should be tight and raised a little above the ground.
+
+1285
+01:15:43,377 --> 01:15:46,536
+That keeps out rainwater, dust and small animals.
+
+1286
+01:15:46,856 --> 01:15:48,660
+Check you can open it and clean it.
+
+1287
+01:15:48,980 --> 01:15:50,910
+How big should the sump and tank be?
+
+1288
+01:15:51,230 --> 01:15:52,782
+There is no single answer.
+
+1289
+01:15:53,102 --> 01:15:57,763
+It depends on your family, how often supply comes, and the space you have.
+
+1290
+01:15:58,083 --> 01:16:03,199
+Ask your engineer or plumber to size them for your house, not to copy a neighbour's.
+
+1291
+01:16:03,519 --> 01:16:04,459
+Now the rain.
+
+1292
+01:16:04,779 --> 01:16:09,060
+Many local bodies ask for rainwater harvesting on new houses.
+
+1293
+01:16:09,380 --> 01:16:12,447
+The rules and sizes differ from place to place.
+
+1294
+01:16:12,767 --> 01:16:16,401
+So check what applies to your plot when you take plan approval.
+
+1295
+01:16:16,721 --> 01:16:19,447
+Even where it is optional, it is worth doing.
+
+1296
+01:16:19,767 --> 01:16:25,943
+Roof water can be led through a filter into the sump, or into a recharge pit that feeds the ground.
+
+1297
+01:16:26,263 --> 01:16:27,156
+Last check.
+
+1298
+01:16:27,476 --> 01:16:29,600
+Run every tap and watch the pressure.
+
+1299
+01:16:29,920 --> 01:16:33,078
+Then fill the tank and look for damp patches below it.
+
+1300
+01:16:33,398 --> 01:16:35,050
+Water stored, water tested.
+
+1301
+01:16:35,370 --> 01:16:37,913
+Next, we walk the house with a pen and a list.
+
+1302
+01:16:39,633 --> 01:16:42,465
+Before you take the keys, walk the house slowly.
+
+1303
+01:16:42,785 --> 01:16:44,905
+With a pencil, a torch and a phone.
+
+1304
+01:16:45,225 --> 01:16:47,190
+This walk is called a snag list.
+
+1305
+01:16:47,510 --> 01:16:51,190
+It is the list of things to fix while the builder is still on site.
+
+1306
+01:16:51,510 --> 01:16:52,747
+Go room by room.
+
+1307
+01:16:53,067 --> 01:16:54,736
+Move clockwise from the door.
+
+1308
+01:16:55,056 --> 01:16:57,434
+Open and close every door and window.
+
+1309
+01:16:57,754 --> 01:17:01,360
+Do they swing freely, lock properly, and seal at the edges?
+
+1310
+01:17:01,680 --> 01:17:04,093
+Tap the floor tiles with a coin or a key.
+
+1311
+01:17:04,413 --> 01:17:07,706
+A hollow sound can mean a tile is not bedded well.
+
+1312
+01:17:08,026 --> 01:17:08,744
+Mark it.
+
+1313
+01:17:09,064 --> 01:17:14,012
+Look at the joints, the slopes in the bathrooms, and run water to see where it goes.
+
+1314
+01:17:14,332 --> 01:17:16,500
+Switch on every light, fan and socket.
+
+1315
+01:17:16,820 --> 01:17:18,707
+Check the main board is labelled.
+
+1316
+01:17:19,027 --> 01:17:22,887
+Run every tap and flush, and look under every sink for drips.
+
+1317
+01:17:23,207 --> 01:17:24,212
+Now the cracks.
+
+1318
+01:17:24,532 --> 01:17:28,863
+Fine hairline cracks in plaster are common as a new house dries.
+
+1319
+01:17:29,183 --> 01:17:30,660
+They are often cosmetic.
+
+1320
+01:17:30,980 --> 01:17:32,778
+But some cracks need an engineer.
+
+1321
+01:17:33,098 --> 01:17:34,292
+Cracks that are wide.
+
+1322
+01:17:34,612 --> 01:17:35,935
+Cracks that keep growing.
+
+1323
+01:17:36,255 --> 01:17:41,671
+And cracks in beams, columns or the slab, or at the corners of doors and windows.
+
+1324
+01:17:41,991 --> 01:17:44,120
+You do not need to judge this alone.
+
+1325
+01:17:44,440 --> 01:17:48,165
+Mark both ends of each crack with a pencil, and write the date.
+
+1326
+01:17:48,485 --> 01:17:51,163
+Take a photo with something beside it for scale.
+
+1327
+01:17:51,483 --> 01:17:54,315
+If the crack moves past your mark, you have proof.
+
+1328
+01:17:54,635 --> 01:17:57,908
+Show it to your engineer before anyone paints over it.
+
+1329
+01:17:58,228 --> 01:18:00,973
+On the terrace, look for ponding after a wash.
+
+1330
+01:18:01,293 --> 01:18:04,316
+Check the parapet, the pipe outlets and the tank base.
+
+1331
+01:18:04,636 --> 01:18:08,246
+Write every item down, with its room and a photo number.
+
+1332
+01:18:08,566 --> 01:18:11,332
+Give one copy to the contractor, and keep one.
+
+1333
+01:18:11,652 --> 01:18:13,536
+Agree a date to fix each item.
+
+1334
+01:18:13,856 --> 01:18:14,950
+Then walk again.
+
+1335
+01:18:15,270 --> 01:18:16,925
+List made, items fixed.
+
+1336
+01:18:17,245 --> 01:18:21,384
+Now comes the last payment, and the papers that stay with you for life.
+
+1337
+01:18:23,104 --> 01:18:25,515
+The last payment is your strongest moment.
+
+1338
+01:18:25,835 --> 01:18:29,167
+Once it is paid, it is much harder to get things fixed.
+
+1339
+01:18:29,487 --> 01:18:32,197
+So tie it to the work, not to the calendar.
+
+1340
+01:18:32,517 --> 01:18:33,991
+Go back to your agreement.
+
+1341
+01:18:34,311 --> 01:18:36,453
+What does it say about the final stage?
+
+1342
+01:18:36,773 --> 01:18:41,292
+Many agreements hold back part of the money until the snag list is closed.
+
+1343
+01:18:41,612 --> 01:18:46,219
+Some keep a smaller part for a period after handover, to cover defects.
+
+1344
+01:18:46,539 --> 01:18:48,244
+Whatever yours says, follow it.
+
+1345
+01:18:48,564 --> 01:18:53,641
+And if it says nothing, talk it through with your advocate before you sign the next agreement.
+
+1346
+01:18:53,961 --> 01:18:55,862
+Before you pay, check three things.
+
+1347
+01:18:56,182 --> 01:18:59,598
+The snag items are fixed and you have walked the house again.
+
+1348
+01:18:59,918 --> 01:19:05,134
+The final bill matches the agreement, plus only the extras you approved in writing.
+
+1349
+01:19:05,454 --> 01:19:08,397
+And all earlier payments are shown, with receipts.
+
+1350
+01:19:08,717 --> 01:19:10,126
+Then collect the papers.
+
+1351
+01:19:10,446 --> 01:19:13,097
+Think of one strong file that stays with the house.
+
+1352
+01:19:13,417 --> 01:19:17,657
+Keep your title documents, the khata and the property tax receipts.
+
+1353
+01:19:17,977 --> 01:19:19,747
+Keep the approved building plan.
+
+1354
+01:19:20,067 --> 01:19:27,707
+Ask your advocate and architect which completion or occupancy papers apply to your house, and how to apply for them.
+
+1355
+01:19:28,027 --> 01:19:30,672
+Names and rules differ by local body.
+
+1356
+01:19:30,992 --> 01:19:36,064
+Keep the agreement with the contractor, every bill and receipt, and the payment record.
+
+1357
+01:19:36,384 --> 01:19:42,944
+Keep the warranty cards for pumps, fittings, wires and any treatment, like termite or waterproofing.
+
+1358
+01:19:43,264 --> 01:19:50,118
+Keep the electrical and plumbing layout, so you know where the pipes and wires run before anyone drills a wall.
+
+1359
+01:19:50,438 --> 01:19:53,540
+And keep the photos you took while the house was built.
+
+1360
+01:19:53,860 --> 01:19:55,898
+They show what is inside the walls.
+
+1361
+01:19:56,218 --> 01:19:59,108
+Make one paper file and one digital copy.
+
+1362
+01:19:59,428 --> 01:20:01,263
+Store them in different places.
+
+1363
+01:20:01,583 --> 01:20:03,391
+Papers filed, money settled.
+
+1364
+01:20:03,711 --> 01:20:07,517
+Now the house has to face its first real test: the rain.
+
+1365
+01:20:09,237 --> 01:20:11,689
+Moving in is not the end of the build.
+
+1366
+01:20:12,009 --> 01:20:15,133
+The first year is when a new house tells you its secrets.
+
+1367
+01:20:15,453 --> 01:20:17,662
+And the first monsoon tells you the most.
+
+1368
+01:20:17,982 --> 01:20:20,248
+Before the rains, climb onto the terrace.
+
+1369
+01:20:20,568 --> 01:20:25,469
+Clear the outlets and the rainwater pipes of leaves, cement bits and plastic.
+
+1370
+01:20:25,789 --> 01:20:28,515
+A blocked outlet turns a terrace into a pond.
+
+1371
+01:20:28,835 --> 01:20:33,890
+Check the joints where the slab meets the parapet, and around any pipes that pass through.
+
+1372
+01:20:34,210 --> 01:20:35,790
+Look at the outside walls.
+
+1373
+01:20:36,110 --> 01:20:37,641
+Are cracks filled and painted?
+
+1374
+01:20:37,961 --> 01:20:40,349
+Are the sunshades sloped away from the wall?
+
+1375
+01:20:40,669 --> 01:20:45,688
+Is the ground around the house sloped away too, so water does not stand at the plinth?
+
+1376
+01:20:46,008 --> 01:20:49,562
+Clean the sump and the tank before you start drinking the water.
+
+1377
+01:20:49,882 --> 01:20:52,544
+Ask your plumber how often to clean them after that.
+
+1378
+01:20:52,864 --> 01:20:55,588
+When the first heavy rain comes, walk the house.
+
+1379
+01:20:55,908 --> 01:21:01,897
+Inside, look at ceilings, wall corners, window edges and the walls behind bathrooms.
+
+1380
+01:21:02,217 --> 01:21:05,822
+A damp patch, peeling paint or a musty smell is a message.
+
+1381
+01:21:06,142 --> 01:21:08,118
+Take a photo and note the date.
+
+1382
+01:21:08,438 --> 01:21:10,028
+The day after, look again.
+
+1383
+01:21:10,348 --> 01:21:15,088
+Dampness that comes and goes with rain usually points to where water gets in.
+
+1384
+01:21:15,408 --> 01:21:16,922
+Do not just paint over it.
+
+1385
+01:21:17,242 --> 01:21:22,248
+Show it to your engineer or your waterproofing contractor, and fix the source first.
+
+1386
+01:21:22,568 --> 01:21:24,570
+Keep an eye on the cracks you marked.
+
+1387
+01:21:24,890 --> 01:21:28,995
+Some movement in the first year can happen as the house settles and dries.
+
+1388
+01:21:29,315 --> 01:21:34,267
+Anything that grows, or any new crack in the structure, goes straight to your engineer.
+
+1389
+01:21:34,587 --> 01:21:37,262
+Doors may stick when the wood takes in moisture.
+
+1390
+01:21:37,582 --> 01:21:40,992
+Note them, and ease them after the season, not during it.
+
+1391
+01:21:41,312 --> 01:21:44,322
+And keep your snag file open for the whole first year.
+
+1392
+01:21:44,642 --> 01:21:47,469
+One season watched, one house understood.
+
+1393
+01:21:47,789 --> 01:21:51,116
+Now let's pull the whole journey into ten simple rules.
+
+1394
+01:21:52,836 --> 01:21:54,750
+We started with an empty plot.
+
+1395
+01:21:55,070 --> 01:21:57,478
+Now there is a house, and a set of keys.
+
+1396
+01:21:57,798 --> 01:22:00,227
+Here is the whole guide, in ten rules.
+
+1397
+01:22:00,547 --> 01:22:01,384
+Rule one.
+
+1398
+01:22:01,704 --> 01:22:03,203
+Papers before payment.
+
+1399
+01:22:03,523 --> 01:22:10,858
+Check the title, the khata and the encumbrance, and let your advocate verify them before a single rupee moves.
+
+1400
+01:22:11,178 --> 01:22:12,103
+Rule two.
+
+1401
+01:22:12,423 --> 01:22:13,403
+Know your land.
+
+1402
+01:22:13,723 --> 01:22:19,665
+Confirm the land use, the layout approval, and get a soil test and survey before you design.
+
+1403
+01:22:19,985 --> 01:22:20,931
+Rule three.
+
+1404
+01:22:21,251 --> 01:22:22,488
+Design with a team.
+
+1405
+01:22:22,808 --> 01:22:26,822
+An architect, an engineer and a contractor do different jobs.
+
+1406
+01:22:27,142 --> 01:22:30,392
+Know who does what, and get proper structural drawings.
+
+1407
+01:22:30,712 --> 01:22:31,600
+Rule four.
+
+1408
+01:22:31,920 --> 01:22:34,128
+Approval first, then the foundation.
+
+1409
+01:22:34,448 --> 01:22:37,473
+Do not start digging on a plan that is not approved.
+
+1410
+01:22:37,793 --> 01:22:38,778
+Rule five.
+
+1411
+01:22:39,098 --> 01:22:40,352
+Budget honestly.
+
+1412
+01:22:40,672 --> 01:22:46,166
+Count the whole house, including finishes and services, and keep a buffer for surprises.
+
+1413
+01:22:46,486 --> 01:22:47,390
+Rule six.
+
+1414
+01:22:47,710 --> 01:22:48,672
+Write it down.
+
+1415
+01:22:48,992 --> 01:22:55,501
+One clear agreement, with a scope, a material list, and payments tied to stages of work, not dates.
+
+1416
+01:22:55,821 --> 01:22:56,791
+Rule seven.
+
+1417
+01:22:57,111 --> 01:22:58,992
+Check what goes into the structure.
+
+1418
+01:22:59,312 --> 01:23:01,324
+The steel, the concrete and the cover.
+
+1419
+01:23:01,644 --> 01:23:03,944
+Have your engineer on site on slab day.
+
+1420
+01:23:04,264 --> 01:23:05,166
+Rule eight.
+
+1421
+01:23:05,486 --> 01:23:06,468
+Give it time.
+
+1422
+01:23:06,788 --> 01:23:08,446
+Cure the concrete properly.
+
+1423
+01:23:08,766 --> 01:23:10,535
+Let plaster and walls dry.
+
+1424
+01:23:10,855 --> 01:23:12,285
+Do not rush stages.
+
+1425
+01:23:12,605 --> 01:23:13,468
+Rule nine.
+
+1426
+01:23:13,788 --> 01:23:16,011
+Pipes and waterproofing before beauty.
+
+1427
+01:23:16,331 --> 01:23:21,043
+Plan wires, plumbing and waterproofing before plaster and tiles hide them.
+
+1428
+01:23:21,363 --> 01:23:22,265
+Rule ten.
+
+1429
+01:23:22,585 --> 01:23:25,112
+Walk before you pay, and keep every paper.
+
+1430
+01:23:25,432 --> 01:23:32,090
+Close the snag list, hold the last payment until it is done, and keep one file for the life of the house.
+
+1431
+01:23:32,410 --> 01:23:33,367
+Ten rules.
+
+1432
+01:23:33,687 --> 01:23:34,545
+One house.
+
+1433
+01:23:34,865 --> 01:23:35,832
+Remember this.
+
+1434
+01:23:36,152 --> 01:23:37,708
+Verify before you pay.
+
+1435
+01:23:38,028 --> 01:23:39,309
+Check before you cover.
+
+1436
+01:23:39,629 --> 01:23:41,257
+And write everything down.
+
+1437
+01:23:41,577 --> 01:23:43,931
+Every house and every plot is different.
+
+1438
+01:23:44,251 --> 01:23:49,127
+So confirm with your engineer and your advocate before you act on any of this.
+
+1439
+01:23:49,447 --> 01:23:51,987
+Thank you for building with us, plot to keys.
+
+1440
+01:23:52,307 --> 01:23:53,662
+This was BNB.

@@ -1,0 +1,2217 @@
+{
+ "part": 5,
+ "act": 2,
+ "made": "2026-12-29 01:33",
+ "narration": "F:\\Users\\Dell-PC\\Downloads\\Desktop\\bnb\\bnb-kit-y10\\bnb-videos\\m01\\part5\\audio_full.m4a",
+ "output": "F:\\Users\\Dell-PC\\Downloads\\Desktop\\bnb\\bnb-kit-y10\\bnb-videos\\m01\\part5\\audio_final.m4a",
+ "dry_voice_mode": false,
+ "timing": {
+  "open": 10.0,
+  "secs": {
+   "21": 10.0,
+   "22": 114.558,
+   "23": 221.158,
+   "24": 330.726,
+   "25": 439.478
+  },
+  "endcard": 547.08,
+  "total": 549.88
+ },
+ "cinematic_zones": [
+  [
+   0,
+   10.3
+  ],
+  [
+   113.958,
+   120.858
+  ],
+  [
+   220.558,
+   227.458
+  ],
+  [
+   330.126,
+   337.026
+  ],
+  [
+   438.878,
+   445.778
+  ]
+ ],
+ "levels": {
+  "peak_dbfs_premaster": {
+   "tick": -28,
+   "pop": -27,
+   "highlight": -29,
+   "stamp": -24,
+   "land": -24,
+   "snap": -33,
+   "whoosh": -33,
+   "mistake": -27,
+   "fix": -27,
+   "whoosh_in": -26,
+   "riser": -22,
+   "impact": -18,
+   "dissolve": -28
+  },
+  "amb_open_lufs": -29.0,
+  "amb_seg_lufs": -31.0,
+  "music_bed_lufs": -33.0,
+  "room_lufs": -54.0,
+  "duck_db": {
+   "sfx": 3.0,
+   "amb": 9.0,
+   "music": 6.0
+  },
+  "master": {
+   "pre_gain_db": 0.11,
+   "limiter_gr_db": -1.09,
+   "loudnorm_pass1": {
+    "input_i": "-14.08",
+    "input_tp": "-2.00",
+    "input_lra": "1.60",
+    "input_thresh": "-24.52",
+    "output_i": "-13.76",
+    "output_tp": "-1.50",
+    "output_lra": "1.80",
+    "output_thresh": "-24.17",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.24"
+   },
+   "loudnorm_pass2": {
+    "input_i": "-14.04",
+    "input_tp": "-2.01",
+    "input_lra": "1.50",
+    "input_thresh": "-24.46",
+    "output_i": "-13.96",
+    "output_tp": "-1.93",
+    "output_lra": "1.50",
+    "output_thresh": "-24.38",
+    "normalization_type": "linear",
+    "target_offset": "-0.04"
+   }
+  }
+ },
+ "checks": {
+  "duration_audio_full_s": 549.88,
+  "duration_audio_final_s": 549.88,
+  "duration_diff_ms": 0.0,
+  "samples_audio_full_decoded": 26394624,
+  "samples_audio_final_decoded": 26394624,
+  "duration_ok_within_1_frame": true,
+  "lufs_I": -14.0,
+  "true_peak_dbtp": -1.8,
+  "LRA": 1.5,
+  "loudnorm_type": "linear",
+  "lufs_ok": true,
+  "tp_ok": true
+ },
+ "analysis": {
+  "note": "narration = audio_full.m4a as delivered (voice + its original bed); added = all new layers after ducking. Band 300-3400 Hz.",
+  "speech_band_narration_minus_added_db": 24.12,
+  "speech_frames_narration_dominant_by_10db_pct": 90.6,
+  "speech_frames_margin_db_p5_p50": [
+   7.9,
+   22.6
+  ],
+  "lufs_premaster": {
+   "narration": -14.06,
+   "added_total": -36.83,
+   "sfx_bus": -41.65,
+   "amb_bus": -32.18,
+   "music_bus": -38.32,
+   "mix": -14.11
+  },
+  "ui_cue_loudness_below_voice_db_median_min": [
+   30.4,
+   20.5
+  ],
+  "opener_lufs_premaster": {
+   "narration_track_0_open": -26.85,
+   "added_0_open": -24.99
+  }
+ },
+ "layers": [
+  {
+   "bus": "amb",
+   "file": "amb_tools_far.wav",
+   "start": 0,
+   "end": 12.7,
+   "lufs_premaster": -33.0,
+   "env": [
+    [
+     0,
+     0
+    ],
+    [
+     1.6,
+     1
+    ],
+    [
+     9.6,
+     1
+    ],
+    [
+     10.5,
+     0.45
+    ],
+    [
+     12.6,
+     0
+    ]
+   ],
+   "why": "opener ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_wind.wav",
+   "start": 0,
+   "end": 12.7,
+   "lufs_premaster": -32.0,
+   "env": [
+    [
+     0,
+     0
+    ],
+    [
+     1.6,
+     1
+    ],
+    [
+     9.6,
+     1
+    ],
+    [
+     10.5,
+     0.45
+    ],
+    [
+     12.6,
+     0
+    ]
+   ],
+   "why": "opener ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_cc0_birds_day.wav",
+   "start": 0,
+   "end": 12.7,
+   "lufs_premaster": -35.0,
+   "env": [
+    [
+     0,
+     0
+    ],
+    [
+     1.6,
+     1
+    ],
+    [
+     9.6,
+     1
+    ],
+    [
+     10.5,
+     0.45
+    ],
+    [
+     12.6,
+     0
+    ]
+   ],
+   "why": "opener ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_traffic_far.wav",
+   "start": 0,
+   "end": 12.7,
+   "lufs_premaster": -36.0,
+   "env": [
+    [
+     0,
+     0
+    ],
+    [
+     1.6,
+     1
+    ],
+    [
+     9.6,
+     1
+    ],
+    [
+     10.5,
+     0.45
+    ],
+    [
+     12.6,
+     0
+    ]
+   ],
+   "why": "opener ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_tools_far.wav",
+   "start": 113.16,
+   "end": 122.16,
+   "lufs_premaster": -35.0,
+   "env": [
+    [
+     113.16,
+     0
+    ],
+    [
+     114.26,
+     1
+    ],
+    [
+     120.56,
+     1
+    ],
+    [
+     122.16,
+     0
+    ]
+   ],
+   "why": "segment S22 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_wind.wav",
+   "start": 113.16,
+   "end": 122.16,
+   "lufs_premaster": -34.0,
+   "env": [
+    [
+     113.16,
+     0
+    ],
+    [
+     114.26,
+     1
+    ],
+    [
+     120.56,
+     1
+    ],
+    [
+     122.16,
+     0
+    ]
+   ],
+   "why": "segment S22 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_cc0_birds_day.wav",
+   "start": 113.16,
+   "end": 122.16,
+   "lufs_premaster": -37.0,
+   "env": [
+    [
+     113.16,
+     0
+    ],
+    [
+     114.26,
+     1
+    ],
+    [
+     120.56,
+     1
+    ],
+    [
+     122.16,
+     0
+    ]
+   ],
+   "why": "segment S22 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_traffic_far.wav",
+   "start": 113.16,
+   "end": 122.16,
+   "lufs_premaster": -38.0,
+   "env": [
+    [
+     113.16,
+     0
+    ],
+    [
+     114.26,
+     1
+    ],
+    [
+     120.56,
+     1
+    ],
+    [
+     122.16,
+     0
+    ]
+   ],
+   "why": "segment S22 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_tools_far.wav",
+   "start": 219.76,
+   "end": 228.76,
+   "lufs_premaster": -35.0,
+   "env": [
+    [
+     219.76,
+     0
+    ],
+    [
+     220.86,
+     1
+    ],
+    [
+     227.16,
+     1
+    ],
+    [
+     228.76,
+     0
+    ]
+   ],
+   "why": "segment S23 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_wind.wav",
+   "start": 219.76,
+   "end": 228.76,
+   "lufs_premaster": -34.0,
+   "env": [
+    [
+     219.76,
+     0
+    ],
+    [
+     220.86,
+     1
+    ],
+    [
+     227.16,
+     1
+    ],
+    [
+     228.76,
+     0
+    ]
+   ],
+   "why": "segment S23 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_cc0_birds_day.wav",
+   "start": 219.76,
+   "end": 228.76,
+   "lufs_premaster": -37.0,
+   "env": [
+    [
+     219.76,
+     0
+    ],
+    [
+     220.86,
+     1
+    ],
+    [
+     227.16,
+     1
+    ],
+    [
+     228.76,
+     0
+    ]
+   ],
+   "why": "segment S23 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_traffic_far.wav",
+   "start": 219.76,
+   "end": 228.76,
+   "lufs_premaster": -38.0,
+   "env": [
+    [
+     219.76,
+     0
+    ],
+    [
+     220.86,
+     1
+    ],
+    [
+     227.16,
+     1
+    ],
+    [
+     228.76,
+     0
+    ]
+   ],
+   "why": "segment S23 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_tools_far.wav",
+   "start": 329.33,
+   "end": 338.33,
+   "lufs_premaster": -35.0,
+   "env": [
+    [
+     329.33,
+     0
+    ],
+    [
+     330.43,
+     1
+    ],
+    [
+     336.73,
+     1
+    ],
+    [
+     338.33,
+     0
+    ]
+   ],
+   "why": "segment S24 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_wind.wav",
+   "start": 329.33,
+   "end": 338.33,
+   "lufs_premaster": -34.0,
+   "env": [
+    [
+     329.33,
+     0
+    ],
+    [
+     330.43,
+     1
+    ],
+    [
+     336.73,
+     1
+    ],
+    [
+     338.33,
+     0
+    ]
+   ],
+   "why": "segment S24 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_cc0_birds_day.wav",
+   "start": 329.33,
+   "end": 338.33,
+   "lufs_premaster": -37.0,
+   "env": [
+    [
+     329.33,
+     0
+    ],
+    [
+     330.43,
+     1
+    ],
+    [
+     336.73,
+     1
+    ],
+    [
+     338.33,
+     0
+    ]
+   ],
+   "why": "segment S24 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_traffic_far.wav",
+   "start": 329.33,
+   "end": 338.33,
+   "lufs_premaster": -38.0,
+   "env": [
+    [
+     329.33,
+     0
+    ],
+    [
+     330.43,
+     1
+    ],
+    [
+     336.73,
+     1
+    ],
+    [
+     338.33,
+     0
+    ]
+   ],
+   "why": "segment S24 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_tools_far.wav",
+   "start": 438.08,
+   "end": 447.08,
+   "lufs_premaster": -35.0,
+   "env": [
+    [
+     438.08,
+     0
+    ],
+    [
+     439.18,
+     1
+    ],
+    [
+     445.48,
+     1
+    ],
+    [
+     447.08,
+     0
+    ]
+   ],
+   "why": "segment S25 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_wind.wav",
+   "start": 438.08,
+   "end": 447.08,
+   "lufs_premaster": -34.0,
+   "env": [
+    [
+     438.08,
+     0
+    ],
+    [
+     439.18,
+     1
+    ],
+    [
+     445.48,
+     1
+    ],
+    [
+     447.08,
+     0
+    ]
+   ],
+   "why": "segment S25 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_cc0_birds_day.wav",
+   "start": 438.08,
+   "end": 447.08,
+   "lufs_premaster": -37.0,
+   "env": [
+    [
+     438.08,
+     0
+    ],
+    [
+     439.18,
+     1
+    ],
+    [
+     445.48,
+     1
+    ],
+    [
+     447.08,
+     0
+    ]
+   ],
+   "why": "segment S25 shot ambience"
+  },
+  {
+   "bus": "amb",
+   "file": "amb_traffic_far.wav",
+   "start": 438.08,
+   "end": 447.08,
+   "lufs_premaster": -38.0,
+   "env": [
+    [
+     438.08,
+     0
+    ],
+    [
+     439.18,
+     1
+    ],
+    [
+     445.48,
+     1
+    ],
+    [
+     447.08,
+     0
+    ]
+   ],
+   "why": "segment S25 shot ambience"
+  },
+  {
+   "bus": "music",
+   "file": "pad_act2.wav",
+   "start": 0,
+   "end": 549.28,
+   "lufs_premaster": -33.0,
+   "env_db": [
+    [
+     0,
+     -120.0
+    ],
+    [
+     2.0,
+     4.0
+    ],
+    [
+     10.0,
+     4.0
+    ],
+    [
+     13.0,
+     0.0
+    ],
+    [
+     547.08,
+     0.0
+    ],
+    [
+     549.2800000000001,
+     -120.0
+    ],
+    [
+     549.888,
+     -120.0
+    ]
+   ],
+   "why": "act 2 music bed, loop 45.714 s on the 84 bpm grid"
+  },
+  {
+   "bus": "room",
+   "file": "room_tone.wav",
+   "start": 10.0,
+   "end": 547.08,
+   "lufs_premaster": -54.0,
+   "why": "room tone"
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.0,
+   "type": "whoosh_in",
+   "file": "whoosh_in.wav",
+   "gain_db": -25.0,
+   "peak_dbfs_premaster": -26,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "opener",
+   "how": "whoosh into the opener"
+  },
+  {
+   "t": 5.98,
+   "type": "riser",
+   "file": "riser_4s.wav",
+   "gain_db": -21.0,
+   "peak_dbfs_premaster": -22,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "opener",
+   "how": "riser into the dissolve"
+  },
+  {
+   "t": 9.98,
+   "type": "impact",
+   "file": "impact_soft.wav",
+   "gain_db": -17.0,
+   "peak_dbfs_premaster": -18,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "opener",
+   "how": "soft impact at the dissolve to the table"
+  },
+  {
+   "t": 11.716,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.12,
+   "bus": "sfx",
+   "src": "s21.js:230",
+   "how": "leader"
+  },
+  {
+   "t": 14.749,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.01,
+   "bus": "sfx",
+   "src": "s21.js:229",
+   "how": "leader"
+  },
+  {
+   "t": 20.222,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.09,
+   "bus": "sfx",
+   "src": "s21.js:295",
+   "how": "camera glide 1.9s"
+  },
+  {
+   "t": 23.704,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.05,
+   "bus": "sfx",
+   "src": "s21.js:232",
+   "how": "leader"
+  },
+  {
+   "t": 24.985,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.04,
+   "bus": "sfx",
+   "src": "s21.js:233",
+   "how": "leader"
+  },
+  {
+   "t": 27.945,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.18,
+   "bus": "sfx",
+   "src": "s21.js:234",
+   "how": "leader"
+  },
+  {
+   "t": 30.095,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.2,
+   "bus": "sfx",
+   "src": "s21.js:235",
+   "how": "leader"
+  },
+  {
+   "t": 30.77,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s21.js:236",
+   "how": "leader"
+  },
+  {
+   "t": 34.369,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.03,
+   "bus": "sfx",
+   "src": "s21.js:238",
+   "how": "cross"
+  },
+  {
+   "t": 39.606,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.19,
+   "bus": "sfx",
+   "src": "s21.js:240",
+   "how": "tick"
+  },
+  {
+   "t": 47.247,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.16,
+   "bus": "sfx",
+   "src": "s21.js:249",
+   "how": "leader"
+  },
+  {
+   "t": 47.396,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.14,
+   "bus": "sfx",
+   "src": "s21.js:302",
+   "how": "camera glide 4.0s"
+  },
+  {
+   "t": 50.346,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.0,
+   "bus": "sfx",
+   "src": "s21.js:250",
+   "how": "leader"
+  },
+  {
+   "t": 51.223,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.07,
+   "bus": "sfx",
+   "src": "s21.js:251",
+   "how": "leader"
+  },
+  {
+   "t": 54.087,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.02,
+   "bus": "sfx",
+   "src": "s21.js:252",
+   "how": "leader"
+  },
+  {
+   "t": 56.635,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.09,
+   "bus": "sfx",
+   "src": "s21.js:254",
+   "how": "leader"
+  },
+  {
+   "t": 57.135,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.17,
+   "bus": "sfx",
+   "src": "s21.js:255",
+   "how": "leader"
+  },
+  {
+   "t": 61.415,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.07,
+   "bus": "sfx",
+   "src": "s21.js:256",
+   "how": "chip"
+  },
+  {
+   "t": 64.313,
+   "type": "pop",
+   "file": "ui_pop_2.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.15,
+   "bus": "sfx",
+   "src": "s21.js:258",
+   "how": "chip"
+  },
+  {
+   "t": 66.707,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s21.js:259",
+   "how": "ring"
+  },
+  {
+   "t": 70.243,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.15,
+   "bus": "sfx",
+   "src": "s21.js:261",
+   "how": "leader"
+  },
+  {
+   "t": 72.473,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.19,
+   "bus": "sfx",
+   "src": "s21.js:262",
+   "how": "leader"
+  },
+  {
+   "t": 73.24,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.2,
+   "bus": "sfx",
+   "src": "s21.js:263",
+   "how": "leader"
+  },
+  {
+   "t": 73.898,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "s21.js:264",
+   "how": "leader"
+  },
+  {
+   "t": 76.112,
+   "type": "pop",
+   "file": "ui_pop_1.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.12,
+   "bus": "sfx",
+   "src": "s21.js:265",
+   "how": "chip"
+  },
+  {
+   "t": 83.642,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.07,
+   "bus": "sfx",
+   "src": "s21.js:267",
+   "how": "leader"
+  },
+  {
+   "t": 86.887,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.07,
+   "bus": "sfx",
+   "src": "s21.js:270",
+   "how": "leader"
+  },
+  {
+   "t": 90.86,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.14,
+   "bus": "sfx",
+   "src": "s21.js:273",
+   "how": "tick"
+  },
+  {
+   "t": 98.778,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.08,
+   "bus": "sfx",
+   "src": "s21.js:279",
+   "how": "chip"
+  },
+  {
+   "t": 104.613,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.02,
+   "bus": "sfx",
+   "src": "s21.js:314",
+   "how": "camera glide 2.1s"
+  },
+  {
+   "t": 105.332,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.12,
+   "bus": "sfx",
+   "src": "s21.js:280",
+   "how": "tick"
+  },
+  {
+   "t": 108.874,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s21.js:283",
+   "how": "leader"
+  },
+  {
+   "t": 110.69,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.12,
+   "bus": "sfx",
+   "src": "s21.js:284",
+   "how": "leader"
+  },
+  {
+   "t": 120.478,
+   "type": "dissolve",
+   "file": "dissolve_tone.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "segment S22",
+   "how": "tone at the 6 s shot dissolve"
+  },
+  {
+   "t": 123.059,
+   "type": "land",
+   "file": "ui_land.wav",
+   "gain_db": -23.0,
+   "peak_dbfs_premaster": -24,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "s22.js:230",
+   "how": "leader"
+  },
+  {
+   "t": 123.648,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "s22.js:284",
+   "how": "camera glide 1.9s"
+  },
+  {
+   "t": 127.401,
+   "type": "pop",
+   "file": "ui_pop_1.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s22.js:234",
+   "how": "chip"
+  },
+  {
+   "t": 135.076,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.17,
+   "bus": "sfx",
+   "src": "s22.js:236",
+   "how": "leader"
+  },
+  {
+   "t": 139.272,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.17,
+   "bus": "sfx",
+   "src": "s22.js:237",
+   "how": "leader"
+  },
+  {
+   "t": 143.637,
+   "type": "pop",
+   "file": "ui_pop_2.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.05,
+   "bus": "sfx",
+   "src": "s22.js:238",
+   "how": "chip"
+  },
+  {
+   "t": 146.246,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.18,
+   "bus": "sfx",
+   "src": "s22.js:240",
+   "how": "leader"
+  },
+  {
+   "t": 149.354,
+   "type": "highlight",
+   "file": "ui_highlight.wav",
+   "gain_db": -28.0,
+   "peak_dbfs_premaster": -29,
+   "pan": -0.04,
+   "bus": "sfx",
+   "src": "s22.js:243",
+   "how": "ring"
+  },
+  {
+   "t": 152.88,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.17,
+   "bus": "sfx",
+   "src": "s22.js:244",
+   "how": "cross"
+  },
+  {
+   "t": 154.089,
+   "type": "land",
+   "file": "ui_land.wav",
+   "gain_db": -23.0,
+   "peak_dbfs_premaster": -24,
+   "pan": 0.02,
+   "bus": "sfx",
+   "src": "s22.js:246",
+   "how": "leader"
+  },
+  {
+   "t": 159.272,
+   "type": "pop",
+   "file": "ui_pop_2.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.1,
+   "bus": "sfx",
+   "src": "s22.js:248",
+   "how": "chip"
+  },
+  {
+   "t": 167.691,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.07,
+   "bus": "sfx",
+   "src": "s22.js:251",
+   "how": "leader"
+  },
+  {
+   "t": 171.381,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.01,
+   "bus": "sfx",
+   "src": "s22.js:252",
+   "how": "leader"
+  },
+  {
+   "t": 173.653,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s22.js:253",
+   "how": "leader"
+  },
+  {
+   "t": 174.688,
+   "type": "pop",
+   "file": "ui_pop_1.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.16,
+   "bus": "sfx",
+   "src": "s22.js:254",
+   "how": "chip"
+  },
+  {
+   "t": 177.51,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.08,
+   "bus": "sfx",
+   "src": "s22.js:255",
+   "how": "chip"
+  },
+  {
+   "t": 180.067,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.05,
+   "bus": "sfx",
+   "src": "s22.js:256",
+   "how": "chip"
+  },
+  {
+   "t": 181.509,
+   "type": "snap",
+   "file": "ui_snap_2.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.05,
+   "bus": "sfx",
+   "src": "s22.js:210",
+   "how": "pop"
+  },
+  {
+   "t": 193.779,
+   "type": "land",
+   "file": "ui_land.wav",
+   "gain_db": -23.0,
+   "peak_dbfs_premaster": -24,
+   "pan": 0.12,
+   "bus": "sfx",
+   "src": "s22.js:262",
+   "how": "leader"
+  },
+  {
+   "t": 195.968,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.12,
+   "bus": "sfx",
+   "src": "s22.js:263",
+   "how": "cross"
+  },
+  {
+   "t": 197.597,
+   "type": "land",
+   "file": "ui_land.wav",
+   "gain_db": -23.0,
+   "peak_dbfs_premaster": -24,
+   "pan": -0.04,
+   "bus": "sfx",
+   "src": "s22.js:264",
+   "how": "leader"
+  },
+  {
+   "t": 200.383,
+   "type": "land",
+   "file": "ui_land.wav",
+   "gain_db": -23.0,
+   "peak_dbfs_premaster": -24,
+   "pan": 0.12,
+   "bus": "sfx",
+   "src": "s22.js:265",
+   "how": "leader"
+  },
+  {
+   "t": 201.747,
+   "type": "snap",
+   "file": "ui_snap_2.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.09,
+   "bus": "sfx",
+   "src": "s22.js:214",
+   "how": "pop"
+  },
+  {
+   "t": 202.297,
+   "type": "land",
+   "file": "ui_land.wav",
+   "gain_db": -23.0,
+   "peak_dbfs_premaster": -24,
+   "pan": 0.05,
+   "bus": "sfx",
+   "src": "s22.js:266",
+   "how": "leader"
+  },
+  {
+   "t": 206.693,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.18,
+   "bus": "sfx",
+   "src": "s22.js:268",
+   "how": "leader"
+  },
+  {
+   "t": 213.002,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.2,
+   "bus": "sfx",
+   "src": "s22.js:272",
+   "how": "tick"
+  },
+  {
+   "t": 227.078,
+   "type": "dissolve",
+   "file": "dissolve_tone.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "segment S23",
+   "how": "tone at the 6 s shot dissolve"
+  },
+  {
+   "t": 229.208,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.09,
+   "bus": "sfx",
+   "src": "s23.js:306",
+   "how": "camera glide 4.0s"
+  },
+  {
+   "t": 231.958,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.14,
+   "bus": "sfx",
+   "src": "s23.js:221",
+   "how": "pop"
+  },
+  {
+   "t": 233.224,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.09,
+   "bus": "sfx",
+   "src": "s23.js:254",
+   "how": "leader"
+  },
+  {
+   "t": 234.52,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.14,
+   "bus": "sfx",
+   "src": "s23.js:255",
+   "how": "cross"
+  },
+  {
+   "t": 239.633,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.02,
+   "bus": "sfx",
+   "src": "s23.js:257",
+   "how": "leader"
+  },
+  {
+   "t": 246.669,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.01,
+   "bus": "sfx",
+   "src": "s23.js:259",
+   "how": "leader"
+  },
+  {
+   "t": 248.025,
+   "type": "snap",
+   "file": "ui_snap_2.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.07,
+   "bus": "sfx",
+   "src": "s23.js:225",
+   "how": "pop"
+  },
+  {
+   "t": 257.206,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.04,
+   "bus": "sfx",
+   "src": "s23.js:311",
+   "how": "camera glide 1.3s"
+  },
+  {
+   "t": 260.282,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.2,
+   "bus": "sfx",
+   "src": "s23.js:263",
+   "how": "leader"
+  },
+  {
+   "t": 264.995,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.03,
+   "bus": "sfx",
+   "src": "s23.js:264",
+   "how": "tick"
+  },
+  {
+   "t": 275.113,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.05,
+   "bus": "sfx",
+   "src": "s23.js:270",
+   "how": "tick"
+  },
+  {
+   "t": 276.816,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.17,
+   "bus": "sfx",
+   "src": "s23.js:271",
+   "how": "cross"
+  },
+  {
+   "t": 278.43,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.07,
+   "bus": "sfx",
+   "src": "s23.js:272",
+   "how": "leader"
+  },
+  {
+   "t": 283.263,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.2,
+   "bus": "sfx",
+   "src": "s23.js:274",
+   "how": "leader"
+  },
+  {
+   "t": 284.162,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.12,
+   "bus": "sfx",
+   "src": "s23.js:317",
+   "how": "camera glide 3.8s"
+  },
+  {
+   "t": 289.709,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.13,
+   "bus": "sfx",
+   "src": "s23.js:276",
+   "how": "leader"
+  },
+  {
+   "t": 295.028,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.14,
+   "bus": "sfx",
+   "src": "s23.js:278",
+   "how": "ring"
+  },
+  {
+   "t": 297.247,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.17,
+   "bus": "sfx",
+   "src": "s23.js:279",
+   "how": "leader"
+  },
+  {
+   "t": 298.634,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.14,
+   "bus": "sfx",
+   "src": "s23.js:320",
+   "how": "camera glide 4.0s"
+  },
+  {
+   "t": 298.811,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.13,
+   "bus": "sfx",
+   "src": "s23.js:280",
+   "how": "cross"
+  },
+  {
+   "t": 303.662,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.14,
+   "bus": "sfx",
+   "src": "s23.js:282",
+   "how": "leader"
+  },
+  {
+   "t": 304.533,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.01,
+   "bus": "sfx",
+   "src": "s23.js:322",
+   "how": "camera glide 1.2s"
+  },
+  {
+   "t": 304.837,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.1,
+   "bus": "sfx",
+   "src": "s23.js:283",
+   "how": "cross"
+  },
+  {
+   "t": 309.165,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.02,
+   "bus": "sfx",
+   "src": "s23.js:285",
+   "how": "leader"
+  },
+  {
+   "t": 310.609,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.16,
+   "bus": "sfx",
+   "src": "s23.js:286",
+   "how": "leader"
+  },
+  {
+   "t": 311.036,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.15,
+   "bus": "sfx",
+   "src": "s23.js:287",
+   "how": "ring"
+  },
+  {
+   "t": 311.336,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.02,
+   "bus": "sfx",
+   "src": "s23.js:288",
+   "how": "leader"
+  },
+  {
+   "t": 312.953,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.18,
+   "bus": "sfx",
+   "src": "s23.js:238",
+   "how": "pop"
+  },
+  {
+   "t": 313.353,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.12,
+   "bus": "sfx",
+   "src": "s23.js:290",
+   "how": "leader"
+  },
+  {
+   "t": 318.624,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.06,
+   "bus": "sfx",
+   "src": "s23.js:292",
+   "how": "leader"
+  },
+  {
+   "t": 321.854,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.16,
+   "bus": "sfx",
+   "src": "s23.js:293",
+   "how": "leader"
+  },
+  {
+   "t": 321.927,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.01,
+   "bus": "sfx",
+   "src": "s23.js:326",
+   "how": "camera glide 1.4s"
+  },
+  {
+   "t": 324.974,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.02,
+   "bus": "sfx",
+   "src": "s23.js:295",
+   "how": "leader"
+  },
+  {
+   "t": 336.646,
+   "type": "dissolve",
+   "file": "dissolve_tone.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "segment S24",
+   "how": "tone at the 6 s shot dissolve"
+  },
+  {
+   "t": 355.312,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.07,
+   "bus": "sfx",
+   "src": "s24.js:212",
+   "how": "tick"
+  },
+  {
+   "t": 400.339,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.14,
+   "bus": "sfx",
+   "src": "s24.js:231",
+   "how": "cross"
+  },
+  {
+   "t": 404.81,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.07,
+   "bus": "sfx",
+   "src": "s24.js:232",
+   "how": "tick"
+  },
+  {
+   "t": 428.487,
+   "type": "pop",
+   "file": "ui_pop_1.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.04,
+   "bus": "sfx",
+   "src": "s24.js:243",
+   "how": "chip"
+  },
+  {
+   "t": 429.684,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.04,
+   "bus": "sfx",
+   "src": "s24.js:248",
+   "how": "tick"
+  },
+  {
+   "t": 445.398,
+   "type": "dissolve",
+   "file": "dissolve_tone.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "segment S25",
+   "how": "tone at the 6 s shot dissolve"
+  },
+  {
+   "t": 446.072,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.09,
+   "bus": "sfx",
+   "src": "s25.js:212",
+   "how": "leader"
+  },
+  {
+   "t": 450.002,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "s25.js:213",
+   "how": "cross"
+  },
+  {
+   "t": 452.107,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.08,
+   "bus": "sfx",
+   "src": "s25.js:258",
+   "how": "camera glide 1.3s"
+  },
+  {
+   "t": 452.907,
+   "type": "snap",
+   "file": "ui_snap_2.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.2,
+   "bus": "sfx",
+   "src": "s25.js:165",
+   "how": "pop"
+  },
+  {
+   "t": 457.418,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.18,
+   "bus": "sfx",
+   "src": "s25.js:215",
+   "how": "leader"
+  },
+  {
+   "t": 463.604,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s25.js:216",
+   "how": "leader"
+  },
+  {
+   "t": 467.339,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.12,
+   "bus": "sfx",
+   "src": "s25.js:217",
+   "how": "leader"
+  },
+  {
+   "t": 470.77,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.18,
+   "bus": "sfx",
+   "src": "s25.js:218",
+   "how": "tick"
+  },
+  {
+   "t": 472.15,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.11,
+   "bus": "sfx",
+   "src": "s25.js:176",
+   "how": "pop"
+  },
+  {
+   "t": 473.791,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.15,
+   "bus": "sfx",
+   "src": "s25.js:177",
+   "how": "pop"
+  },
+  {
+   "t": 475.471,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.06,
+   "bus": "sfx",
+   "src": "s25.js:221",
+   "how": "leader"
+  },
+  {
+   "t": 479.416,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.05,
+   "bus": "sfx",
+   "src": "s25.js:222",
+   "how": "tick"
+  },
+  {
+   "t": 481.172,
+   "type": "highlight",
+   "file": "ui_highlight.wav",
+   "gain_db": -28.0,
+   "peak_dbfs_premaster": -29,
+   "pan": -0.03,
+   "bus": "sfx",
+   "src": "s25.js:224",
+   "how": "ring"
+  },
+  {
+   "t": 485.398,
+   "type": "tick",
+   "file": "ui_tick_1.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.11,
+   "bus": "sfx",
+   "src": "s25.js:225",
+   "how": "leader"
+  },
+  {
+   "t": 491.303,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.18,
+   "bus": "sfx",
+   "src": "s25.js:226",
+   "how": "leader"
+  },
+  {
+   "t": 493.649,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.08,
+   "bus": "sfx",
+   "src": "s25.js:183",
+   "how": "pop"
+  },
+  {
+   "t": 494.049,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.06,
+   "bus": "sfx",
+   "src": "s25.js:227",
+   "how": "leader"
+  },
+  {
+   "t": 499.671,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.13,
+   "bus": "sfx",
+   "src": "s25.js:229",
+   "how": "tick"
+  },
+  {
+   "t": 502.258,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.15,
+   "bus": "sfx",
+   "src": "s25.js:188",
+   "how": "pop"
+  },
+  {
+   "t": 504.085,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.0,
+   "bus": "sfx",
+   "src": "s25.js:231",
+   "how": "leader"
+  },
+  {
+   "t": 507.087,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": 0.09,
+   "bus": "sfx",
+   "src": "s25.js:189",
+   "how": "pop"
+  },
+  {
+   "t": 508.587,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.01,
+   "bus": "sfx",
+   "src": "s25.js:232",
+   "how": "cross"
+  },
+  {
+   "t": 514.373,
+   "type": "highlight",
+   "file": "ui_highlight.wav",
+   "gain_db": -28.0,
+   "peak_dbfs_premaster": -29,
+   "pan": -0.07,
+   "bus": "sfx",
+   "src": "s25.js:235",
+   "how": "ring"
+  },
+  {
+   "t": 522.369,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.18,
+   "bus": "sfx",
+   "src": "s25.js:237",
+   "how": "leader"
+  },
+  {
+   "t": 527.609,
+   "type": "fix",
+   "file": "fix_chime.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": -0.18,
+   "bus": "sfx",
+   "src": "s25.js:239",
+   "how": "tick"
+  },
+  {
+   "t": 529.885,
+   "type": "mistake",
+   "file": "mistake_buzz.wav",
+   "gain_db": -26.0,
+   "peak_dbfs_premaster": -27,
+   "pan": 0.01,
+   "bus": "sfx",
+   "src": "s25.js:241",
+   "how": "cross"
+  },
+  {
+   "t": 532.43,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": -0.01,
+   "bus": "sfx",
+   "src": "s25.js:243",
+   "how": "leader"
+  },
+  {
+   "t": 537.137,
+   "type": "snap",
+   "file": "ui_snap_1.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.19,
+   "bus": "sfx",
+   "src": "s25.js:201",
+   "how": "pop"
+  },
+  {
+   "t": 538.916,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.02,
+   "bus": "sfx",
+   "src": "s25.js:245",
+   "how": "leader"
+  },
+  {
+   "t": 539.456,
+   "type": "whoosh",
+   "file": "whoosh_transition.wav",
+   "gain_db": -32.0,
+   "peak_dbfs_premaster": -33,
+   "pan": -0.0,
+   "bus": "sfx",
+   "src": "s25.js:276",
+   "how": "camera glide 1.3s"
+  },
+  {
+   "t": 540.756,
+   "type": "tick",
+   "file": "ui_tick_3.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.09,
+   "bus": "sfx",
+   "src": "s25.js:246",
+   "how": "leader"
+  },
+  {
+   "t": 544.921,
+   "type": "tick",
+   "file": "ui_tick_2.wav",
+   "gain_db": -27.0,
+   "peak_dbfs_premaster": -28,
+   "pan": 0.01,
+   "bus": "sfx",
+   "src": "s25.js:247",
+   "how": "leader"
+  }
+ ]
+}

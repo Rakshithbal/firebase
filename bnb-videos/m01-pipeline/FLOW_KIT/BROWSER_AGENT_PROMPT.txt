@@ -1,0 +1,83 @@
+You are running a video-generation job in Google Flow for me, in my Chrome browser, on this Windows PC.
+Work through it on your own; only stop for the reasons listed under STOP RULES.
+
+THE JOB
+Make 54 short video clips with Google Flow (Veo 3.1, "Frames to Video") for my YouTube video "M01".
+Everything you need is in this folder:
+  F:\Users\Dell-PC\Downloads\Desktop\bnb\FLOW_KIT\
+The run sheet is FLOW_KIT\FLOW_RUN.xlsx (one row per clip, 54 rows, in order: OP01-OP09, then S01-S45).
+Columns you use: order, shot_id, start_frame_path, prompt, model, aspect, duration, variations, save_as,
+reject_if, priority, status, flow_ref, notes.
+The start frames are in FLOW_KIT\start_frames\ (OP01.jpg ... S45.jpg).
+
+THE SHEET
+- Read and write FLOW_RUN.xlsx with Python (openpyxl is installed), e.g.
+    python -c "from openpyxl import load_workbook; ..."
+  If Excel has the file open, ask me to close it.
+- Only work on rows whose status is empty (or "submitted"/"retry" when phase 2 says so). Rows already
+  "done" or "failed" are finished: skip them. This makes the run resumable.
+- Save the sheet after EVERY row you change (status, flow_ref, notes), so nothing is lost if you stop.
+- status values: submitted (phase 1), done, retry, failed.
+- variations: generate that many outputs per prompt (now 1 for most rows, 2 for the 8 hard shots OP07, S02, S08, S29, S33, S39, S41, S44).
+
+SETUP
+1. Open https://labs.google/flow in Chrome. I am already signed in.
+2. Create a new project named "BNB M01" (if a project with that name already exists from an earlier
+   run, open it and continue in it).
+3. In the prompt bar choose "Frames to Video". In settings set aspect ratio 16:9 (landscape),
+   outputs per prompt = the row's variations value, and the model from the row's model column
+   ("Veo 3.1 - Quality" or "Veo 3.1 - Fast"). Clips are 8 s (Flow's default for Veo 3.1).
+   Re-check model and outputs whenever they change from one row to the next.
+
+PHASE 1 - SUBMIT ALL GENERATIONS
+For each row with an empty status, in order:
+  a. Upload start_frame_path as the FIRST frame (the start/first-frame slot). Leave the end frame empty.
+     If Flow offers to crop, keep the whole 16:9 image.
+  b. Paste the full text of the prompt cell into the prompt box, unchanged.
+  c. Click generate.
+  d. In the sheet: status = "submitted", flow_ref = something that lets you find this generation again
+     in the project (e.g. the shot_id plus the first words of the prompt, or the clip title Flow shows),
+     notes = append the time submitted. Save.
+  e. Flow lets several generations run at once. Keep submitting the next rows while earlier ones are
+     still rendering, up to as many as Flow will queue; if Flow says you have too many running, wait
+     until one finishes, then continue.
+
+PHASE 2 - CHECK, PICK AND DOWNLOAD
+When every row is "submitted" (or done/failed) and the renders have finished, go back through the
+project, row by row in order, for rows with status "submitted" or "retry":
+  a. Find that row's outputs (use flow_ref). Play each output and look at the FIRST 6 SECONDS carefully
+     (openers OP01-OP09: the whole 8 s).
+  b. REJECT an output if it shows any of:
+       - a person, face, hand, arm, worker or animal (even small, even in a window)
+       - any text, letters, numbers, signs, nameplates, house numbers, logos or brand names
+       - buildings or objects morphing, melting, bending, multiplying or changing shape
+       - more than ONE orange element, or orange light spreading over the scene
+         (most shots should have no orange at all; the prompt names the one allowed)
+       - the wrong construction stage, or added trees/plants/rocks that are not in the start frame
+       - anything listed in that row's reject_if cell
+  c. If at least one output passes: pick the better one and download it (choose the 1080p / upscaled
+     download if offered, otherwise the original). Chrome saves to the Downloads folder: move the
+     downloaded .mp4 to exactly the save_as path (e.g. FLOW_KIT\out\S07.mp4), replacing any older file.
+     Check the file exists in FLOW_KIT\out\ and is larger than 100 KB, then set status = "done" and
+     notes = which output you chose and why in a few words. Save.
+  d. If every output of that row fails (its only output, or both when variations is 2), or the generation is missing or failed in Flow: regenerate ONCE with the
+     same start frame and the same prompt plus one sentence added at the end:
+        "Avoid: <the reason it failed, in a few plain words>."
+     Set status = "retry", notes = the reason. Save. Check the new outputs the same way (step b).
+     If one passes, download it as in step c and set "done". If not, set status = "failed" and note
+     why. Never retry a row more than once.
+At the end, list for me: how many done, which retried, which failed and why.
+
+STOP RULES (stop, save the sheet, and tell me)
+- Flow says you are out of credits or have hit a usage limit.
+- A Google sign-in page, password prompt, 2-step verification or captcha appears.
+  Never type a password or any login details.
+- Flow shows an error you cannot get past after two tries.
+Never: change account settings, buy or upgrade credits or plans, share or publish anything,
+delete anything other than the downloaded files you move, or work in any project other than "BNB M01".
+
+COST NOTE
+Veo 3.1 Quality costs many more credits than Fast. The sheet asks for 62 generations
+(1 output per row, 2 for the 8 hard shots; 45 of the 54 rows on Quality) plus retries. Before starting phase 1, check the credit balance
+Flow shows and tell me the number. If it does not look like enough, stop and ask me; I can set the
+remaining 2s to 1 or switch more rows to "Veo 3.1 - Fast".

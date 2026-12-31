@@ -1,0 +1,26 @@
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Fra:100 Mem:2882.83M (Peak 3264.27M) | Time:00:45.62 | Rendering 1 / 19 samples
+Fra:100 Mem:2882.83M (Peak 3264.27M) | Time:00:50.29 | Rendering 19 / 19 samples
+Fra:100 Mem:2674.07M (Peak 3264.27M) | Time:00:50.37 | Compositing
+Fra:100 Mem:2674.07M (Peak 3264.27M) | Time:00:50.38 | Compositing | Initializing execution
+Fra:100 Mem:2705.77M (Peak 3264.27M) | Time:00:50.38 | Compositing | Operation 2-11
+Fra:100 Mem:2737.41M (Peak 3264.27M) | Time:00:50.39 | Compositing | Operation 3-11
+Fra:100 Mem:2737.41M (Peak 3264.27M) | Time:00:50.55 | Compositing | Operation 4-11
+Fra:100 Mem:2737.41M (Peak 3264.27M) | Time:00:50.55 | Compositing | Operation 5-11
+Fra:100 Mem:2705.77M (Peak 3264.27M) | Time:00:50.56 | Compositing | Operation 6-11
+Fra:100 Mem:2705.77M (Peak 3264.27M) | Time:00:50.60 | Compositing | Operation 7-11
+Fra:100 Mem:2737.41M (Peak 3264.27M) | Time:00:50.66 | Compositing | Operation 8-11
+Fra:100 Mem:2737.41M (Peak 3264.27M) | Time:00:50.66 | Compositing | Operation 9-11
+Fra:100 Mem:2737.41M (Peak 3264.27M) | Time:00:50.66 | Compositing | Operation 10-11
+Fra:100 Mem:2705.77M (Peak 3264.27M) | Time:00:50.67 | Compositing | Operation 11-11
+Fra:100 Mem:2705.78M (Peak 3264.27M) | Time:00:50.67 | Compositing | Operation 12-11
+Saved: 'F:\Users\Dell-PC\Downloads\Desktop\bnb\blender_m01\test\op04\0100.png'
+Time: 00:51.38 (Saving: 00:00.70)
+
+skip use_fast_gi 'SceneEEVEE' object has no attribute 'use_fast_gi'
+skip horizon_quality 'SceneEEVEE' object has no attribute 'horizon_quality'
+skip shadow_softness_factor 'SunLight' object has no attribute 'shadow_softness_factor'
+HDRI kloofendal_48d_partly_cloudy_puresky sun el 48.5 az 110.0 (hdri az -55.5) peak 20895.8
+BNB shot ready: op04_site_setup frames 360 objects 158 build 7.3s
+
+Blender quit

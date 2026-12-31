@@ -1,0 +1,24 @@
+HOW TO USE THE FLOW KIT (M01: 9 openers + 45 segment shots = 54 clips)
+
+1. What's here: start_frames\ (all 54 start images), FLOW_RUN.xlsx (the run sheet: one row per clip with
+   its image, prompt, model, save name and a status column), BROWSER_AGENT_PROMPT.txt (instructions for
+   the Claude that drives Flow), PROMPTS.md / PROMPTS_OPENERS.md (the same prompts, readable), out\ (clips land here).
+2. Open the Claude desktop app on this PC and start a new session with browser control:
+   Claude in Chrome (the Chrome extension) or computer use turned on. Choose this folder as its folder:
+   F:\Users\Dell-PC\Downloads\Desktop\bnb\FLOW_KIT
+3. In Chrome, check you are signed in to https://labs.google/flow with the Google account that has your credits.
+4. Open BROWSER_AGENT_PROMPT.txt, copy ALL of it, paste it into that Claude session and send it.
+   Optional first: in FLOW_RUN.xlsx set "variations" to 1 to halve the credits, then save and close Excel.
+5. Claude first tells you your credit balance, then submits all 54 generations (phase 1), then checks and
+   downloads the best clip of each into out\ (phase 2). Allow its permission prompts (Chrome, files).
+6. Watch progress: open FLOW_RUN.xlsx read-only (or just look in out\). The status column shows
+   submitted -> done / retry / failed for each row. Close Excel again so Claude can save the sheet.
+7. If it stops:
+   - out of credits: top up or wait for your monthly credits, then paste the same prompt again; it skips
+     rows already marked done.
+   - sign-in, password or captcha: do that yourself in Chrome (Claude never types passwords), then tell
+     it "continue".
+   - a few rows "failed": fine, the Blender version of that shot is used instead.
+8. When out\ has the clips (OP01.mp4 ... S45.mp4), come back to THIS Claude session and say
+   "Flow clips are in FLOW_KIT\out". It runs M01\flow_to_segments.py, which trims/retimes, letterboxes,
+   adds the navy fades and puts them where assemble.py picks them up.
