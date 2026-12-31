@@ -48,7 +48,7 @@ function labelTex(type) {
     x.font = '700 30px Inter, Arial'; x.fillStyle = '#5B534C'; x.fillText('GRADE  ——', w / 2, 384); x.fillText('DATE  ——/——', w / 2, 426);
   }));
 }
-function bagMesh(type, { upright = false } = {}) {
+export function bagMesh(type, { upright = false } = {}) {
   // lying: x 2.2 wide, y 1.25 deep, z 0.48 high; upright: x 1.4 wide, y 0.5 thick, z 2.2 tall (label faces the road, −y)
   const g = new THREE.Group(); const sack = std(BAG_COL[type], { roughness: 0.95 });
   const W = upright ? 1.4 : 2.2, H = upright ? 2.2 : 0.48, D = upright ? 0.5 : 1.25;
