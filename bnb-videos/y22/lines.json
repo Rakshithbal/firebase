@@ -1,0 +1,162 @@
+[
+{
+"id": "L1",
+"sec": 0,
+"text": "How many bricks does your wall need?"
+},
+{
+"id": "L2",
+"sec": 0,
+"text": "Order too few, and work stops halfway. Order too many, and your money sits in a pile on site."
+},
+{
+"id": "L3",
+"sec": 0,
+"text": "A brick calculator does the maths for you, but it helps to know what it's doing."
+},
+{
+"id": "L4",
+"sec": 0,
+"text": "In this video: the inputs, the openings, the brick size, wastage, and how to order."
+},
+{
+"id": "S1_1",
+"sec": 1,
+"text": "Everything starts with the wall. You enter its length and its height."
+},
+{
+"id": "S1_2",
+"sec": 1,
+"text": "Multiply them, and you get the wall's area, the face you'll cover with bricks."
+},
+{
+"id": "S1_3",
+"sec": 1,
+"text": "Then the thickness. A thin partition wall and a thick outer wall need very different numbers of bricks, even with the same face."
+},
+{
+"id": "S1_4",
+"sec": 1,
+"text": "Take the thickness from your drawing. If you have many walls, enter them one by one."
+},
+{
+"id": "S1_5",
+"sec": 1,
+"text": "And use one unit throughout. Mixing feet and metres is the quickest way to a wrong order."
+},
+{
+"id": "S2_1",
+"sec": 2,
+"text": "Next, the openings: doors, windows, ventilators, any gap where no bricks go."
+},
+{
+"id": "S2_2",
+"sec": 2,
+"text": "You enter the size of each one. The calculator works out its area and takes it away from the wall."
+},
+{
+"id": "S2_3",
+"sec": 2,
+"text": "So, wall area minus openings gives the area that really needs bricks. Skip this, and you'll order too many."
+},
+{
+"id": "S2_4",
+"sec": 2,
+"text": "Concrete parts inside the wall, like columns and lintels, don't need bricks either."
+},
+{
+"id": "S2_5",
+"sec": 2,
+"text": "If the frame sizes aren't final yet, use your drawing, and recalculate when they are."
+},
+{
+"id": "S3_1",
+"sec": 3,
+"text": "Now the brick itself. Bricks don't all come in one size. Different types and different makers vary."
+},
+{
+"id": "S3_2",
+"sec": 3,
+"text": "That's why the calculator asks you to enter the size of the brick you're actually buying. Measure a sample from your supplier."
+},
+{
+"id": "S3_3",
+"sec": 3,
+"text": "It then adds the mortar joint around each brick, because mortar takes up space in the wall too."
+},
+{
+"id": "S3_4",
+"sec": 3,
+"text": "Brick plus joint is the space one brick fills. The wall's volume divided by that gives the number of bricks."
+},
+{
+"id": "S3_5",
+"sec": 3,
+"text": "Ask your engineer or mason what joint thickness to use."
+},
+{
+"id": "S4_1",
+"sec": 4,
+"text": "Then wastage. Some bricks break on the truck, while unloading, or when the mason cuts them to fit corners and ends."
+},
+{
+"id": "S4_2",
+"sec": 4,
+"text": "So the calculator adds a small extra on top."
+},
+{
+"id": "S4_3",
+"sec": 4,
+"text": "How much depends on the brick quality, how it's handled, and how much cutting your design needs."
+},
+{
+"id": "S4_4",
+"sec": 4,
+"text": "Ask your engineer or supplier what allowance makes sense for your bricks."
+},
+{
+"id": "S4_5",
+"sec": 4,
+"text": "And count it only once. If your contractor's quote already includes wastage, don't add it again."
+},
+{
+"id": "S5_1",
+"sec": 5,
+"text": "Last, ordering. The calculator gives you one total, but you don't have to buy it all at once."
+},
+{
+"id": "S5_2",
+"sec": 5,
+"text": "Suppliers usually deliver in loads or fixed lots, so round up to what they deliver."
+},
+{
+"id": "S5_3",
+"sec": 5,
+"text": "Then order in batches that match the work, ground floor walls first, then the next."
+},
+{
+"id": "S5_4",
+"sec": 5,
+"text": "Ask for the same batch for the same walls, so size and colour stay even."
+},
+{
+"id": "S5_5",
+"sec": 5,
+"text": "And when the first load arrives, check a few bricks: whole, with clean edges, and the size you entered."
+},
+{
+"id": "S6_1",
+"sec": 6,
+"text": "Wall area, minus openings. Divide by the brick you're buying, plus its joint."
+},
+{
+"id": "S6_2",
+"sec": 6,
+"text": "Add a sensible wastage, once. Then order in batches."
+},
+{
+"id": "S6_3",
+"sec": 6,
+"text": "Try it on the BNB brick calculator, and check the final number with your engineer or mason."
+}
+]
