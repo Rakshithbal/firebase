@@ -68,7 +68,7 @@ function slam(s, x, y, size, t, t0, color = INK, font = 'Cormorant', align = 'ce
 function flash(t, t0, a = 0.12) { const b = U.bump(t, t0 + 0.05, 0.1); if (b < 0.01) return; ctx.save(); ctx.globalAlpha *= a * b; ctx.fillStyle = '#FFF6EC'; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
 function card(x, y, w, h, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = 'rgba(74,32,12,0.88)'; ctx.strokeStyle = 'rgba(255,222,190,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y, w, h, 28); ctx.fill(); ctx.stroke(); ctx.restore(); }
 function chapterCard(t, n, title, t0, dur = 3.2) { const a = U.prog(t, t0, t0 + 0.4) * (1 - U.prog(t, t0 + dur - 0.4, t0 + dur)); if (a <= 0) return; const e = U.easeOut(U.prog(t, t0, t0 + 0.5));
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(-40 * (1 - e), 0); card(70, 120, 560, 150, 1); O.text('CHAPTER ' + n, 110, 165, 26, '#FFB37E', 800, 'left', 1, 'Inter', 6); O.text(title, 110, 225, 58, INK, 700, 'left', 1, 'Cormorant');
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(-40 * (1 - e), 0); ctx.font = '700 58px "Cormorant"'; const cw = Math.max(560, ctx.measureText(title).width + 90); card(70, 120, cw, 150, 1); O.text('CHAPTER ' + n, 110, 165, 26, '#FFB37E', 800, 'left', 1, 'Inter', 6); O.text(title, 110, 225, 58, INK, 700, 'left', 1, 'Cormorant');
   ctx.fillStyle = BRAND.orange; ctx.fillRect(110, 252, 120 * e, 4); ctx.restore(); }
 
 // ---- chapters + camera
@@ -88,7 +88,14 @@ for (let i = 1; i < keys.length; i++) { const A = keys[i - 1], B = keys[i];
   if (!nx || nx.t - (A.t + 1.2) >= 0.3) B.t = A.t + 1.2; else { const pv = keys[i - 2]; A.t = Math.max(pv ? pv.t + 0.3 : 0, B.t - 1.2); } }
 window.__keys = keys;
 const rig0 = camSpline(keys.length ? [...keys, HOLD(1000, Object.assign({}, keys[keys.length - 1], { t: 1000 }))] : [HOLD(0, DEF), HOLD(1000, DEF)]);
-const rig = (t) => { const k = rig0(t); k.target = WL(k.fx, k.fy, k.fz); return k; };
+// depth pass: a slow, continuous orbit sway around the framed subject (constant parallax so the scene always reads as 3D); off in the first second and near the end card
+const STARTS = CH.slice(1).filter((c) => c.from < T.endcard - 6).map((c) => c.from);
+const DRIFT = (t) => { const g = Math.min(1, Math.max(0, t - 0.5)) * Math.min(1, Math.max(0, (T.endcard - 0.6 - t) / 1.5));
+  // one bigger move per chapter: an orbit sweep out and back over the chapter's first ~4.4 s (alternating direction)
+  let sw = 0; STARTS.forEach((s0, i) => { const u = Math.max(0, Math.min(1, (t - s0 - 0.6) / 4.4)); sw += (i % 2 ? -1 : 1) * 0.26 * Math.sin(Math.PI * u) * Math.sin(Math.PI * u); });
+  return { yaw: g * (0.085 * Math.sin(2 * Math.PI * t / 23) + 0.04 * Math.sin(2 * Math.PI * t / 9.3 + 1.1) + sw), pitch: g * 0.022 * Math.sin(2 * Math.PI * t / 17 + 0.6) }; };
+
+const rig = (t) => { const k = rig0(t); const d = DRIFT(t); k.yaw += d.yaw; k.pitch += d.pitch; k.target = WL(k.fx, k.fy, k.fz); return k; };
 env.rig = rig;
 
 // the mistake counter (top-right under the BNB mark): chapters call env.counter(n, alpha)
