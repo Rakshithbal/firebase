@@ -1,6 +1,6 @@
 # Y12 · How to sell construction materials as a dealer · package
 
-Build: `kit3d/y12/full.html` (warm tile v3, Y09/Y10 framework; new kit `kit3d/kit/shop.js`). Draft voice: Kokoro `am_michael` (real audio, made in the cloud session).
+Build: `kit3d/y12/full.html` (BNB tile style, Y09/Y10 framework, **M01 Navy studio palette** via `kit3d/kit/navy.js` — add `?pal=warm` to the URL for the old warm look; new kit `kit3d/kit/shop.js`). Draft voice: Kokoro `am_michael` (real audio, made in the cloud session).
 **Total duration: 179.31 s (2:59)**, end card from 176.51 s. Audio: `kit3d/y12/audio_full.m4a` (−14 LUFS, TP −2). Review stills: `y12/review/`.
 Review: none needed for the business advice; the billing point is a CA check (below).
 

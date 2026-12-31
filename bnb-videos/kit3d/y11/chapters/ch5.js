@@ -32,7 +32,7 @@ export default (env) => {
     if (a > 0.01) { env.card(560, 110, 800, 120, a); O.text('Any one of these: pause', 960, 172, 56, INK, 700, 'center', a, 'Cormorant'); }
     pill(env, '\u2713  Advocate check: title + approvals', 960, 860, P(t, B.adv - 0.3, B.adv + 0.1) * f, TEAL, 40);
     if (t > B.adv) env.ring([960, 860], t, B.adv, TEAL, 18, 240);
-    O.text('[confirm with an advocate]', 960, 925, 20, '#5A2A12', 700, 'center', P(t, B.adv + 0.2, B.adv + 0.6) * f, 'Inter', 1);
+    O.text('[confirm with an advocate]', 960, 925, 20, '#A79C92', 700, 'center', P(t, B.adv + 0.2, B.adv + 0.6) * f, 'Inter', 1);
   }
   return { from, to, keys, update, draw, words: ['cash', 'broker', 'advance', 'wider', 'pause'] };
 };

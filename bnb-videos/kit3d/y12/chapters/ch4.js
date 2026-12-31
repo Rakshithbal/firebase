@@ -21,7 +21,7 @@ export default (env) => {
   function clock(t, a) { if (a <= 0.01) return; const cx = 1560, cy = 330, r = 110; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = 'rgba(74,32,12,0.9)'; ctx.beginPath(); ctx.arc(cx, cy, r + 26, 0, 7); ctx.fill();
     ctx.fillStyle = '#FBF6EE'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; ctx.fillStyle = '#9C8C7C'; ctx.fillRect(cx + Math.cos(an) * (r - 16) - 3, cy + Math.sin(an) * (r - 16) - 3, 6, 6); }
     const k = U.easeOut(P(t, B.win - 0.1, B.win + 0.5)); ctx.strokeStyle = BRAND.orange; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r - 38, -Math.PI / 2 + 0.6, -Math.PI / 2 + 0.6 + 1.6 * k); ctx.stroke();
-    ctx.strokeStyle = '#3A2A20'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 40, cy - 50); ctx.stroke(); O.text('TIME WINDOW', cx, cy + r + 56, 22, '#5A2A12', 800, 'center', 1, 'Inter', 4); ctx.restore(); }
+    ctx.strokeStyle = '#3A2A20'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 40, cy - 50); ctx.stroke(); O.text('TIME WINDOW', cx, cy + r + 56, 22, '#A79C92', 800, 'center', 1, 'Inter', 4); ctx.restore(); }
   function draw(t) {
     if (!inWin(t)) return; const f = 1 - P(t, to - 0.6, to);
     env.chapterCard(t, 4, 'Delivery promises', from + 0.4);

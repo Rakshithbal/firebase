@@ -28,7 +28,7 @@ export default (env) => {
       O.tag("don't guess", 540, 530, 24, '#fff', BRAND.orange, P(t, B.guess - 0.1, B.guess + 0.2) * r, U.backOut(P(t, B.guess - 0.1, B.guess + 0.2))); }
     pill(env, '\u2713  Ask a CA to explain all three', 400, 790, P(t, B.ca - 0.5, B.ca - 0.1) * f, TEAL, 38);
     if (t > B.ca - 0.1) env.ring([400, 790], t, B.ca - 0.1, TEAL, 18, 220);
-    O.text('[confirm with a CA]', 400, 850, 20, '#5A2A12', 700, 'center', P(t, B.ca, B.ca + 0.4) * f, 'Inter', 1);
+    O.text('[confirm with a CA]', 400, 850, 20, '#A79C92', 700, 'center', P(t, B.ca, B.ca + 0.4) * f, 'Inter', 1);
     // small no-numbers note on the house
     const k = P(t, B.tds + 0.4, B.tds + 0.8) * (1 - P(t, B.s4 - 0.3, B.s4)) * f; if (k > 0) { const p = env.scr(15, 22, 12.5); O.tag('buyer\u2019s duty', p[0], p[1], 26, '#fff', BRAND.orange, k, U.backOut(k)); }
   }

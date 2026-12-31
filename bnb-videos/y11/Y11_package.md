@@ -1,6 +1,6 @@
 # Y11 · NRI buying property in India — rules · package
 
-Build: `kit3d/y11/full.html` (warm tile v3, Y09/Y10 framework). Draft voice: Kokoro `am_michael` (made in the cloud session, real audio, not a placeholder).
+Build: `kit3d/y11/full.html` (BNB tile style, Y09/Y10 framework, **M01 Navy studio palette** via `kit3d/kit/navy.js` — add `?pal=warm` to the URL for the old warm look). Draft voice: Kokoro `am_michael` (made in the cloud session, real audio, not a placeholder).
 **Total duration: 175.85 s (2:56)**, end card from 173.05 s. Audio: `kit3d/y11/audio_full.m4a` (−14 LUFS, TP −2). Review stills: `y11/review/`.
 Review needed before publishing: **advocate (legal) + CA (tax and payments)**.
 

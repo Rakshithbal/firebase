@@ -11,6 +11,8 @@ import { rain } from '../kit/elevation.js';
 import { buildKhata } from '../kit/khata.js';
 import { buildShop } from '../kit/shop.js';
 
+import { navyEarly, applyNavy } from '../kit/navy.js';
+navyEarly();   // M01 Navy studio palette (default); ?pal=warm for the original warm tile
 const T = await (await fetch('timing.json')).json();
 const stage = createStage({ look: 'sand' });
 stage.sun.shadow.bias = -0.0008; stage.sun.shadow.normalBias = 0.05;   // firmer bias: no shadow streaks crawling on the ground
@@ -37,6 +39,7 @@ stage.ground.position.y = LIFT.y - TH - 1.25;
 const K = buildKhata(W); tileRoot.add(K.root);
 const S = buildShop(W); tileRoot.add(S.root);
 const rn = rain(WL); stage.scene.add(rn.mesh);
+applyNavy({ stage, tileRoot, city, garden, monoSkin });
 const sun0 = stage.sun.intensity, hemi0 = stage.hemi.intensity, bg0 = stage.scene.background, fog0 = stage.scene.fog.color.clone(), NIGHT = new THREE.Color('#2A1A14'), DAYBG = new THREE.Color('#EDB284');
 const INK = '#FFFFFF', DEEP = '#5A2A12', BROWN = '#4A2410';
 const smooth = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));
