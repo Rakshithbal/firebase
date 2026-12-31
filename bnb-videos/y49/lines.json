@@ -1,0 +1,162 @@
+[
+{
+"id": "L1",
+"sec": 0,
+"text": "Concrete looks like one material. It isn't."
+},
+{
+"id": "L2",
+"sec": 0,
+"text": "It's cement, sand and stone, held together with water."
+},
+{
+"id": "L3",
+"sec": 0,
+"text": "A concrete calculator tells you how much of each to buy for your slab, beam or column."
+},
+{
+"id": "L4",
+"sec": 0,
+"text": "Let's see how it works: grades, dry volume, the split, bags, and the checks that keep your concrete strong."
+},
+{
+"id": "S1_1",
+"sec": 1,
+"text": "Start with the grade. You'll see names like M20 and M25."
+},
+{
+"id": "S1_2",
+"sec": 1,
+"text": "The M stands for mix, and the number is linked to how strong the concrete should become."
+},
+{
+"id": "S1_3",
+"sec": 1,
+"text": "A higher grade needs a richer recipe, with more cement in it."
+},
+{
+"id": "S1_4",
+"sec": 1,
+"text": "You don't choose the grade by feel. Your structural engineer chooses it for each part, and it's written on the drawing."
+},
+{
+"id": "S1_5",
+"sec": 1,
+"text": "In the calculator, you pick that grade, and it sets the recipe for you."
+},
+{
+"id": "S2_1",
+"sec": 2,
+"text": "Next, the size of the pour."
+},
+{
+"id": "S2_2",
+"sec": 2,
+"text": "Enter the length, width and thickness of the slab, or the size of each column or beam."
+},
+{
+"id": "S2_3",
+"sec": 2,
+"text": "That gives the volume of wet concrete."
+},
+{
+"id": "S2_4",
+"sec": 2,
+"text": "But dry materials have air gaps, and they pack down once water is added."
+},
+{
+"id": "S2_5",
+"sec": 2,
+"text": "So the calculator applies a factor and works with a larger dry volume. We explained why in our cement calculator video."
+},
+{
+"id": "S3_1",
+"sec": 3,
+"text": "Now the split. The grade's recipe is a ratio of parts: cement, sand, and stone aggregate."
+},
+{
+"id": "S3_2",
+"sec": 3,
+"text": "The calculator adds up the parts and shares the dry volume between them."
+},
+{
+"id": "S3_3",
+"sec": 3,
+"text": "Cement gets its share, sand gets its share, and the stone usually gets the biggest."
+},
+{
+"id": "S3_4",
+"sec": 3,
+"text": "That's three numbers to buy, not one."
+},
+{
+"id": "S3_5",
+"sec": 3,
+"text": "Water isn't on the list, but it matters most. We'll come back to it."
+},
+{
+"id": "S4_1",
+"sec": 4,
+"text": "Cement is bought in bags, so the calculator turns its share into a bag count and rounds up."
+},
+{
+"id": "S4_2",
+"sec": 4,
+"text": "Sand and stone are bought by volume or by the load, so it shows them that way."
+},
+{
+"id": "S4_3",
+"sec": 4,
+"text": "Check the units your local supplier uses before you order."
+},
+{
+"id": "S4_4",
+"sec": 4,
+"text": "If you're using ready-mix concrete instead, you order the volume and the grade, and the plant handles the split."
+},
+{
+"id": "S5_1",
+"sec": 5,
+"text": "The numbers only help if the site follows them."
+},
+{
+"id": "S5_2",
+"sec": 5,
+"text": "First, measure sand and stone with boxes, not by the shovel."
+},
+{
+"id": "S5_3",
+"sec": 5,
+"text": "Second, water. Extra water makes concrete easier to pour, but it can make it weaker once it sets."
+},
+{
+"id": "S5_4",
+"sec": 5,
+"text": "The amount should follow your engineer's mix, not the day's convenience."
+},
+{
+"id": "S5_5",
+"sec": 5,
+"text": "Third, compare what you bought with what the calculator said. A big gap means a mistake somewhere."
+},
+{
+"id": "S5_6",
+"sec": 5,
+"text": "Ask your engineer about vibration, testing and curing too."
+},
+{
+"id": "S6_1",
+"sec": 6,
+"text": "The grade sets the recipe. The size gives the volume, made larger for dry material."
+},
+{
+"id": "S6_2",
+"sec": 6,
+"text": "The split tells you how much cement, sand and stone. Then measure on site, and keep the water to the mix."
+},
+{
+"id": "S6_3",
+"sec": 6,
+"text": "Try it on the BNB concrete calculator, and confirm the grade and quantities with your engineer."
+}
+]
