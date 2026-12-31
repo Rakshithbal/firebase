@@ -1,0 +1,13 @@
+# Y50 chapter modules (Property registration charges in Karnataka · Paper Trail; review: Advocate, sub-registrar office for charges and payment, bank / CA for the loan line)
+
+Same contract and style as `../../y01/chapters/README.md`, `../../y10/chapters/README.md`, `../../y13/chapters/README.md` and `../../y24/chapters/README.md` (Y09/Y10 framework, flicker fixes). Palette: M01 Navy studio (`kit/navy.js`, default; `?pal=warm` for the old look).
+- `env.G` = `buildGuidance(W)` from `kit/guidance24.js` (imported read-only; the Y24 sister video): `plot`, `house`, `tags[3]` (price tags on stands), `office` (sub-registrar counter block, no people), `cards[6]` (floating 3D slabs, `paint(key, fn)`) with `paintCalendar`, `folder` (receipts + deed).
+- `env.C` = `buildCharges(W)` from `kit/regcharges50.js`: `tower` (SAMPLE cost tower beside the house: `price`, `duty`, `fee`, `slabs[3]` = cess · surcharge · scanning / copies; `stack(ps, {lift, sy, glow, drop})`, `restZ(i)`, `top()`, `at(i)`), each block `set(p, [x,y,z], {rotY, sy, glow, grey, drop})`, `side()`, `top()`;
+  `arrow` (`path(points)`, `set(k, a, color)`), `pay` (generic payment screen board; `redraw(key, ticks[3], press)`, `glow(a)`), `printer` (`set(p, printK)`, `top()`), `payCard`, `blockPath` (red dotted path + barrier; `path(a, b)`, `set(k, block)`), `budget` (bar segments price · charges · advocate · drafting · record transfer; `set(p, ks[5])`, `at(i)`), `cams`.
+- `_paint.js`: canvas painters for the floating cards (document words, sale deed, a friend's receipt, full list of charges, payment receipt, personal account, home-loan card, written estimate). All blank and marked SAMPLE.
+- Frame defaults (full.js sceneAt): plot outline + house. Each chapter raises its own props in `update(t)`. The tower steps aside in ch4/ch5 (it would crowd the top band) and drops back in for the close.
+- Camera keys are spline points (the camera glides between consecutive keys); add a second key with the same framing to hold a shot.
+- `_ui.js`: shared 2D helpers (`note` = dark-glass card with kicker and 1–2 lines on the left third, `chip` = tag anchored to a 3D point).
+- RULES: general information, not legal or tax advice. NO stamp-duty / fee rates, amounts, percentages, cess or surcharge figures, section numbers, real portal/app names, banks, logos or real maps.
+  Every document says "SAMPLE · NOT A REAL DOCUMENT"; blocks and tags carry only a blank ₹ line. Legal/payment statements are [VERIFY]; the close says "confirm with an advocate or the sub-registrar office".
+  One orange idea per moment, red only for mistakes (a friend's old rate, lower price = lower charges?, personal account), teal for fixes (check the current rate, full list, check fields, save receipts, written estimate).
