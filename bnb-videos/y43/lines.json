@@ -1,0 +1,162 @@
+[
+{
+"id": "L1",
+"sec": 0,
+"text": "Your drawing shows steel as bars: so many of this size, so long."
+},
+{
+"id": "L2",
+"sec": 0,
+"text": "But steel is usually bought and billed by weight. A steel calculator connects the two."
+},
+{
+"id": "L3",
+"sec": 0,
+"text": "In this video: the formula it uses, what you enter, how to read the result, how to check a delivery, and how to compare quotes."
+},
+{
+"id": "S1_1",
+"sec": 1,
+"text": "The calculator starts with one short rule."
+},
+{
+"id": "S1_2",
+"sec": 1,
+"text": "Take the bar's diameter in millimetres. Multiply it by itself. Divide by one hundred and sixty-two."
+},
+{
+"id": "S1_3",
+"sec": 1,
+"text": "The answer is the bar's weight for every metre of length, in kilograms."
+},
+{
+"id": "S1_4",
+"sec": 1,
+"text": "Where does that number come from? A bar is a long cylinder of steel."
+},
+{
+"id": "S1_5",
+"sec": 1,
+"text": "Its weight depends on the area of its circle and how heavy steel is. The one-sixty-two folds both into a single number."
+},
+{
+"id": "S1_6",
+"sec": 1,
+"text": "Because the diameter is squared, a slightly thicker bar weighs a lot more."
+},
+{
+"id": "S2_1",
+"sec": 2,
+"text": "Now the inputs. For each bar type, you enter three things: the diameter, the length of one bar, and how many bars."
+},
+{
+"id": "S2_2",
+"sec": 2,
+"text": "Take all three from your engineer's bar schedule, the list that shows every bar in the structure."
+},
+{
+"id": "S2_3",
+"sec": 2,
+"text": "Use the cutting length, not just the room size, because overlaps and bends add steel."
+},
+{
+"id": "S2_4",
+"sec": 2,
+"text": "And enter each diameter separately. Mixing them into one line gives a wrong total."
+},
+{
+"id": "S3_1",
+"sec": 3,
+"text": "The calculator then multiplies it out. Weight per metre, times length, times the number of bars."
+},
+{
+"id": "S3_2",
+"sec": 3,
+"text": "That gives the weight for each diameter. Add them up for the total."
+},
+{
+"id": "S3_3",
+"sec": 3,
+"text": "Read both. The total tells you roughly what to budget."
+},
+{
+"id": "S3_4",
+"sec": 3,
+"text": "The split by diameter tells you what to order, because suppliers stock and price each size separately."
+},
+{
+"id": "S3_5",
+"sec": 3,
+"text": "Watch the units too. The result may show kilograms, or tonnes."
+},
+{
+"id": "S4_1",
+"sec": 4,
+"text": "The same formula works at the gate."
+},
+{
+"id": "S4_2",
+"sec": 4,
+"text": "Pick a bar from the delivery, measure a length, and weigh it on a proper scale."
+},
+{
+"id": "S4_3",
+"sec": 4,
+"text": "Then work out what that length should weigh with the calculator."
+},
+{
+"id": "S4_4",
+"sec": 4,
+"text": "Close to it is fine; a small difference is normal. A big shortfall means thinner bars than you paid for."
+},
+{
+"id": "S4_5",
+"sec": 4,
+"text": "Check the diameter on the bill matches the bars, and do this before you sign for the load."
+},
+{
+"id": "S5_1",
+"sec": 5,
+"text": "Last, quotes. Some suppliers quote by weight, others by bar or by bundle."
+},
+{
+"id": "S5_2",
+"sec": 5,
+"text": "To compare them fairly, turn every quote into the same thing: weight for each diameter."
+},
+{
+"id": "S5_3",
+"sec": 5,
+"text": "Your calculator result is the yardstick."
+},
+{
+"id": "S5_4",
+"sec": 5,
+"text": "If one quote is far below it, ask what's missing. If it's far above, ask why."
+},
+{
+"id": "S5_5",
+"sec": 5,
+"text": "Then confirm the final quantity with your engineer."
+},
+{
+"id": "S6_1",
+"sec": 6,
+"text": "Diameter times itself, divided by one-sixty-two, gives the weight of each metre."
+},
+{
+"id": "S6_2",
+"sec": 6,
+"text": "Enter the size, length and number of bars from your schedule."
+},
+{
+"id": "S6_3",
+"sec": 6,
+"text": "Read the total and the split. Then use the same number at the gate and on every quote."
+},
+{
+"id": "S6_4",
+"sec": 6,
+"text": "Try it on the BNB steel calculator, and check the final quantity with your engineer."
+}
+]
