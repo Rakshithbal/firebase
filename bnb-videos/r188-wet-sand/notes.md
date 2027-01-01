@@ -1,0 +1,4 @@
+- Drawing types: sand heap with a lens (hook), dry and wet grains close up, mixer cut open beside a water gauge, set-concrete pair, covered heap.
+- The gauge has no numbers. "Enough" is a dashed line, and the part above it means too much water.
+- L04: the gaps left by extra water are drawn much larger than they really are (V2).
+- L05 leaves the amount of water as a question for the engineer.
