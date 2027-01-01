@@ -1,0 +1,4 @@
+- Drawing types used: tiled wall with cement marks (hook), section of tile and grout with a metal tap, closed-bathroom section, three-item line-up, bathroom corner view.
+- Safety reel: calm and factual. No injury, no people, no mixing of cleaners. The acid bottle is unbranded.
+- Fumes are drawn as plain grey lines. The reel gives no acid strength, mixing or dosing advice.
+- "No acid on its label" follows the script; the tiler should confirm a suitable cleaner type for the tile (V1).
