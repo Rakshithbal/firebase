@@ -1,0 +1,3 @@
+- Drawing types: street elevation, section through both houses, close-up of the gap, two-step pair, plan of both plots.
+- The damp patches and the gap width are drawn larger than life so they can be seen. No gap size is shown anywhere.
+- The cover over the gap is only a question ("Ask how"); the sketch is not a detail to build from. Covering a shared gap may need the neighbour and the engineer to agree.
