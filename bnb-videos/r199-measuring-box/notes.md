@@ -1,0 +1,3 @@
+- Drawing types used: shovel over a sand pile (hook), two shovels over three batches, one box in three steps (fill, level, empty), same-box grid, mixer with a board.
+- No counts or proportions are shown. The board has blank lines and a pen scribble, and is labelled as a sample.
+- L02: the three batches differ for illustration only; the layers are not a recommended mix.
