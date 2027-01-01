@@ -9,7 +9,7 @@
 | On-screen hook | FIND THE REPEAT. |
 | Duration | 26.87 s (voice 0.40 to 24.08 s, then the BNB logo end card) |
 | Voice | Kokoro **am_michael**, speed 1.0; word times in `timing_michael.json` are **estimated by word length**, not forced-aligned |
-| Master | `out/R229_paying_twice_michael.mp4` (44.7 MB): -14.0 LUFS integrated, peak -0.9 dBFS (ebur128 on the MP4) |
+| Master | `out/R229_paying_twice_michael.mp4` (44.7 MB): -14.1 LUFS integrated, peak -2.5 dBFS (ebur128 on the MP4) |
 | Status | **Blocked until the reviewer (engineer) ticks Section 3.** |
 
 ## 1. Script (`lines.json`, verbatim from `scripts/BNB_Reels_R181-R240_scripts.md`)
