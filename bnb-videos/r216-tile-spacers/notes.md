@@ -1,0 +1,3 @@
+- The gaps in panel 2 are drawn wider and more uneven than real life so the bend is easy to see.
+- Cross spacers are shown sitting at the tile corners. Your tiler may use another type. Spacers are usually taken out or kept below the surface before grouting; the script does not cover this, so it is not shown.
+- No tile size, gap width or brand is shown.

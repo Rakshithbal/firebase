@@ -1,0 +1,5 @@
+Tile spacers keep the same gap between every tile. Without them, the gaps change a little each time and the lines start to bend. Ask your tiler to use spacers, and look along the lines before the grout goes in.
+
+Education only. General guidance; check with your tiler before you decide.
+
+#Tiles #TileSpacers #HubballiDharwad
