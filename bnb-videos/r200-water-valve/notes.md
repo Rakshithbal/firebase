@@ -1,0 +1,4 @@
+- Drawing types used: bathroom at night (hook), house section with the tank draining, pipe diagram, house section with one line shut, close-up of labelled valves beside a door for height.
+- Each bathroom and the kitchen has its own pipe down from the tank, with one valve on it. Please confirm this is a fair picture (V1).
+- A lever along the pipe means open, across the pipe means closed.
+- The dashed line in L05 only means "at hand height". No height is given.
