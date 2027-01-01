@@ -1,0 +1,2 @@
+- Drawing types: bedroom plan (hook), four wall elevations, plan with the blocked door, plan with the bed first, bed wall seen from inside.
+- The bedroom is an invented sample with no sizes.
