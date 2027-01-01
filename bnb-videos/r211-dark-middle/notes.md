@@ -1,0 +1,4 @@
+- STYLE EXPERIMENT: a tonal "light box" version of Blueprint. Rooms are filled dark planes, and the light is soft beams that fall and spread on the floor. Header, captions, colours, one slam, save card and end card are the standard ones.
+- Drawing types: cross-section between two neighbours (hook), long section front to back, the same section with the roof opened, skylight and open-space close-ups, slab seen from above.
+- L04: the skylight is raised on a kerb and sloped, the open-space floor falls to a drain, and both have a guard rail. Architect or engineer: please confirm (V1, V2).
+- L05: the grid on the slab stands for the steel in general. It isn't a bar layout.
