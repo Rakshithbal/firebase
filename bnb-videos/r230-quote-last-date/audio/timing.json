@@ -1,0 +1,41 @@
+{
+ "total_duration": 24.92,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.591,
+   "vo": "You said yes to a quote. But is that price still good?"
+  },
+  {
+   "id": 2,
+   "start": 3.941,
+   "end": 7.429,
+   "vo": "Many quotes have a last date, in small letters at the bottom."
+  },
+  {
+   "id": 3,
+   "start": 7.829,
+   "end": 12.284,
+   "vo": "After that date, the price can change. Steel and cement prices move."
+  },
+  {
+   "id": 4,
+   "start": 12.734,
+   "end": 16.032,
+   "vo": "Ask what happens if prices change halfway through the work."
+  },
+  {
+   "id": 5,
+   "start": 16.332,
+   "end": 19.871,
+   "vo": "Get that answer written in the agreement, not only on the phone."
+  },
+  {
+   "id": 6,
+   "start": 20.371,
+   "end": 22.119,
+   "vo": "Save this before you say yes."
+  }
+ ]
+}
