@@ -1,0 +1,5 @@
+- Drawing types: beam from the side (hook), lap close-up, cut-open concrete, two weak cases, bars in the shuttering from above.
+- In the hook the bottom-bar lap is drawn near a column, not at mid-span. No rule about lap position is stated. Please confirm it reads correctly.
+- L03: the arrows run from one bar, through the concrete, to the next bar, with a pull at both outer ends (V1).
+- L05 shows the laps at different places. No lap length or spacing is given.
+- The slam lands on "where" (L01), so the join stays on screen long enough to read.
