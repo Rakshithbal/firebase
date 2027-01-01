@@ -1,0 +1,41 @@
+{
+ "total_duration": 23.86,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.804,
+   "vo": "You paid in cash, and he said \"okay\". Where's the proof?"
+  },
+  {
+   "id": 2,
+   "start": 4.154,
+   "end": 7.326,
+   "vo": "Small payments are easy to forget, on both sides."
+  },
+  {
+   "id": 3,
+   "start": 7.726,
+   "end": 11.686,
+   "vo": "Each time, write a slip. The date, the amount, and what it was for."
+  },
+  {
+   "id": 4,
+   "start": 12.136,
+   "end": 14.903,
+   "vo": "Both of you sign it, and you each keep a copy."
+  },
+  {
+   "id": 5,
+   "start": 15.203,
+   "end": 18.773,
+   "vo": "When you can, pay through the bank. It keeps the record for you."
+  },
+  {
+   "id": 6,
+   "start": 19.273,
+   "end": 21.061,
+   "vo": "Save this before your next payment."
+  }
+ ]
+}

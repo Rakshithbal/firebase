@@ -1,0 +1,1 @@
+The cash is plain blank paper with a band: no currency design, emblem or amount. Signatures are unreadable scribbles. Nothing about a legal limit on cash is shown or said; the CA should decide whether the caption needs a line on it.
