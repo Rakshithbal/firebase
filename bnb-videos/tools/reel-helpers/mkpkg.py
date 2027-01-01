@@ -1,8 +1,8 @@
 # usage: mkpkg.py <reel_dir> <R> <title> <style> <mp4> <series>   (reads lines/timing/out; VERIFY + caption from the scripts file)
 import json, re, subprocess, sys, os
 d, R, title, style, mp4, series = sys.argv[1:7]
-sc = (open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R22-R60_scripts.md')).read()+open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R61-R120_scripts.md')).read()+'\n'+open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R121-R180_scripts.md')).read())
-SRC = 'BNB_Reels_R121-R180_scripts.md' if int(R[1:]) > 120 else 'BNB_Reels_R61-R120_scripts.md' if int(R[1:]) > 60 else 'BNB_Reels_R22-R60_scripts.md'
+sc = (open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R22-R60_scripts.md')).read()+open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R61-R120_scripts.md')).read()+'\n'+open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R121-R180_scripts.md')).read()+'\n'+open(os.path.join(d, '..', 'scripts', 'BNB_Reels_R181-R240_scripts.md')).read())
+SRC = 'BNB_Reels_R181-R240_scripts.md' if int(R[1:]) > 180 else 'BNB_Reels_R121-R180_scripts.md' if int(R[1:]) > 120 else 'BNB_Reels_R61-R120_scripts.md' if int(R[1:]) > 60 else 'BNB_Reels_R22-R60_scripts.md'
 sec = re.search(r'## ' + R + r' ·.*?(?=\n## R|\Z)', sc, re.S).group(0)
 cap = re.search(r'\*\*Caption:\*\* (.*)', sec).group(1).strip()
 ver = re.search(r'\*\*\[VERIFY\]\*\* (.*)', sec).group(1).strip()

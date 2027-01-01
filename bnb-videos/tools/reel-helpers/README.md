@@ -6,7 +6,7 @@ Small scripts used to build and ship the reels. Run everything from `bnb-videos/
 
 | File | What it does |
 |---|---|
-| `mklines.py <R> <dir>` | Writes `<dir>/lines.json` and `lines_hi.json` from `scripts/BNB_Reels_R61-R120_scripts.md`. Then voice it: `python3 tools/make_vo_voice.py <dir>/lines.json <dir>/audio_michael <dir>/timing_michael.json --voice am_michael` |
+| `mklines.py <R> <dir>` | Writes `<dir>/lines.json` and `lines_hi.json` from the scripts files (R61 to R240). Then voice it: `python3 tools/make_vo_voice.py <dir>/lines.json <dir>/audio_michael <dir>/timing_michael.json --voice am_michael` |
 | `ship.sh <dir> <R> "<title>" <mp4> "<series>" "<style>"` | Removes intermediates, writes `<R>_caption.txt` + `<R>_package.md` (via `mkpkg.py`), commits and pushes. Set `CLAUDE_SESSION_URL` for the commit trailer. |
 | `bp_tail.js` | Shared Blueprint tail: sequential scene fades, captions cut before the end card, opaque logo end card. Used by R43–R45, R57–R60. |
 | `blueprint_plot_kit.js` | Plan-drawing kit for Blueprint reels (plot outline, setback hatch, rooms, stairs, sun, wind, car, scale bar). Used by R57–R60. |
