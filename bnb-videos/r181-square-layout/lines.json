@@ -1,0 +1,26 @@
+[
+ {
+  "id": "L01",
+  "text": "The lines on your plot look straight. But are the corners square?"
+ },
+ {
+  "id": "L02",
+  "text": "Before digging, the house is marked on the ground with pegs and string."
+ },
+ {
+  "id": "L03",
+  "text": "Take a rectangle. Measure corner to corner, one way, then the other way."
+ },
+ {
+  "id": "L04",
+  "text": "If the two lengths don't match, the corners aren't square."
+ },
+ {
+  "id": "L05",
+  "text": "Ask your engineer to check and correct it before the digging starts."
+ },
+ {
+  "id": "L06",
+  "text": "Save this for marking day."
+ }
+]

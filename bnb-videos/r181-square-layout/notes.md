@@ -1,0 +1,4 @@
+- Drawing types: plan (hook), perspective of the marked plot, plan with two tapes, not-square / square pair, plan above a ground section.
+- L03: both diagonals run corner to corner and the two bars under the plan are the same length, because the shape drawn is a true rectangle.
+- L04: the bars are drawn from the real diagonal lengths of each shape. The not-square shape has equal opposite sides, so only its corners are wrong.
+- L05 shows pegs being moved to correct the shape, under the engineer's check. The trenches are dashed because the digging has not started.
