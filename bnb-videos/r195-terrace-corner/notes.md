@@ -1,0 +1,3 @@
+- Drawing types used: cut-away terrace in 3D view (hook), section, corner pulled out in depth, wrong-and-right pair, terrace plan.
+- L03: the rounded fill is a hollow (concave) curve in the corner where the floor meets the wall.
+- L05: the rounded edge is shown along all parapet sides and along the stair room walls, with a break at the stair door. Please confirm.
