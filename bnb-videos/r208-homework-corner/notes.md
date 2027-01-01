@@ -1,0 +1,2 @@
+- Drawing types: room view (hook), bed and dining-table pair, table elevation, top-view light pair, finished corner.
+- No person is drawn. In the top view the chair carries a plain circle marked YOU so the shadow makes sense.
