@@ -1,0 +1,41 @@
+{
+ "total_duration": 26.88,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.894,
+   "vo": "Same work, two lines, one quote. Are you paying twice?"
+  },
+  {
+   "id": 2,
+   "start": 4.244,
+   "end": 7.39,
+   "vo": "Look at this. \"Bathroom tiling, with waterproofing.\""
+  },
+  {
+   "id": 3,
+   "start": 7.79,
+   "end": 12.755,
+   "vo": "Then lower down, \"Waterproofing, all bathrooms.\" It may be the same job."
+  },
+  {
+   "id": 4,
+   "start": 13.205,
+   "end": 16.922,
+   "vo": "It can be an honest mistake, so don't fight. Just ask."
+  },
+  {
+   "id": 5,
+   "start": 17.222,
+   "end": 21.717,
+   "vo": "Read the quote once by room, and once by type of work. Repeats show up."
+  },
+  {
+   "id": 6,
+   "start": 22.217,
+   "end": 24.076,
+   "vo": "Save this before you sign a quote."
+  }
+ ]
+}
