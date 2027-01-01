@@ -1,0 +1,4 @@
+- Drawing types: columns on a wet slab (hook), kept-wet and dried pair, slab and column pair, wrapping sequence, wrapped column with two questions.
+- The strength bars in L02 only show more and less. They carry no percentage and no number of days. Please confirm that reads fairly (V1).
+- The watering list is a labelled sample with blank lines and no dates or names.
+- The slam lands on "watering" (L01), so the tag stays on screen long enough to read.
