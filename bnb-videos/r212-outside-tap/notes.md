@@ -1,0 +1,3 @@
+- Drawing types: house front (hook and L02), wall section with pipe and drain, the same section without a drain, brick wall before plaster.
+- The drain pipe falls away from the house and leaves the frame; where it ends is for the plumber to decide.
+- L04 shows water soaking toward the foundation. It makes no claim about damage.
