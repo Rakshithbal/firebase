@@ -39,3 +39,4 @@ bnb-videos/y4[0-9]/final_mix.wav
 bnb-videos/y4[0-9]/vo.log
 bnb-videos/y50/final_mix.wav
 bnb-videos/y50/vo.log
+.claude/settings.local.json
