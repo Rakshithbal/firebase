@@ -1,0 +1,3 @@
+- Panel 1 uses a plain shoe as an object, no person. The tall step is exaggerated so it is easy to see.
+- Panel 2 and 3 show only the floor tile going in, so the change to the first and last step is clear. Stairs usually get their own finish too; panel 4 shows both. Engineer to confirm the picture is fair.
+- No step height, tile thickness or other figure is shown.
