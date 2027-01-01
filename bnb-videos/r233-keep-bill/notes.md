@@ -1,0 +1,3 @@
+- Drawing types: pump in side view, shop counter pair, section through a house, a card close-up, a before-and-after of the printed bill.
+- Bills and cards are invented samples with no dates, amounts, shop names or brands. Scribbles stand in for writing.
+- The script says the shop "may" ask for the bill; the picture keeps that.
