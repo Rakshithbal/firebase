@@ -1,0 +1,3 @@
+- Drawing types used: yard in perspective (hook), section through the chamber, the same section with a blockage, covered-and-broken pair, lid lifting out over a yard plan.
+- Two house pipes enter the chamber (one from the left, one seen end-on) and one pipe leaves it, lower down. The label says "Goes out here", not sewer or soak pit, because that differs by plot.
+- The yard plan is a sample and is labelled so. The chamber positions are for illustration.
