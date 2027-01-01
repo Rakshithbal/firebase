@@ -1,0 +1,41 @@
+{
+ "total_duration": 27.43,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.446,
+   "vo": "\"Two coats of paint\", says the quote. What's under them?"
+  },
+  {
+   "id": 2,
+   "start": 3.796,
+   "end": 8.794,
+   "vo": "A good paint job has steps before the colour. Cleaning, putty, sanding, primer."
+  },
+  {
+   "id": 3,
+   "start": 9.194,
+   "end": 13.351,
+   "vo": "If only the coats are written, the rest may be skipped, or charged later."
+  },
+  {
+   "id": 4,
+   "start": 13.801,
+   "end": 17.398,
+   "vo": "Ask for every step in the quote, with the name of the product."
+  },
+  {
+   "id": 5,
+   "start": 17.698,
+   "end": 21.735,
+   "vo": "And ask who'll cover the floor, and who'll touch up the marks at the end."
+  },
+  {
+   "id": 6,
+   "start": 22.235,
+   "end": 24.634,
+   "vo": "Save this before you say yes to a painter."
+  }
+ ]
+}
