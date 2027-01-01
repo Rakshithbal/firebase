@@ -1,0 +1,2 @@
+- Drawing types used: stairwell section at night (hook), side-by-side pair, stairwell with two switches, bedroom plan, wall opened up.
+- L05 is not a wiring diagram. It shows one extra pipe running up from the door switch, across the ceiling slab and down to the bed switch. Routes and connections are left to the electrician.
