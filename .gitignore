@@ -40,3 +40,10 @@ bnb-videos/y4[0-9]/vo.log
 bnb-videos/y50/final_mix.wav
 bnb-videos/y50/vo.log
 .claude/settings.local.json
+bnb-videos/y5[1-9]/final_mix.wav
+bnb-videos/y5[1-9]/vo.log
+bnb-videos/y6[0-9]/final_mix.wav
+bnb-videos/y6[0-9]/vo.log
+bnb-videos/y70/final_mix.wav
+bnb-videos/y70/vo.log
+bnb-videos/y*/__pycache__/
