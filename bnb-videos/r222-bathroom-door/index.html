@@ -1,0 +1,349 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R222 Protect the bottom</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R222 · "Protect the bottom" · style 10 (instruction manual + 3D teardown), R61/R64/R126 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word).
+// 3D bathroom door with a worn bottom edge, splashing water, swollen and peeling wood in section, sealed edges, a gap above the floor in section. No sizes shown.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  pipe: '#F0E6CB', fit: '#DDCFA8', tile: '#E3E8E8', water: '#7FB3D9' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+// ---------------- beats ----------------
+const T = {
+  L1e: LN.L01.end, L2: LN.L02.start, L2e: LN.L02.end, L3: LN.L03.start, L3e: LN.L03.end, L4: LN.L04.start, L4e: LN.L04.end, L5: LN.L05.start, L5e: LN.L05.end, L7: LN.L06.start, save: W('L06', 'save'), L7e: LN.L06.end,
+  slam: W('L01', 'starts'), bot: W('L01', 'bottom'), thats: W('L01', "that's"), water: W('L02', 'water'), spl: W('L02', 'splashes'), every: W('L02', 'every'), edge: W('L02', 'edge'), soaks: W('L02', 'soaks'),
+  swell: W('L03', 'swell'), peel: W('L03', 'peel'), soft: W('L03', 'soft'), door3: W('L03', 'door'), stops: W('L03', 'stops'), closing: W('L03', 'closing'),
+  wet: W('L04', 'wet'), edge4: W('L04', 'edge'), sealed: W('L04', 'sealed'), even: W('L04', 'even'), bot4: W('L04', 'bottom'), small: W('L05', 'small'), gap: W('L05', 'gap'), stand: W('L05', 'stand'), water5: W('L05', 'water'),
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.hookOut = [T.L1e + .05, T.L1e + .25];
+T.pageIn = [T.L1e, T.L1e + .16];
+const done = [T.L2e + .02, T.L3e + .02, T.L4e + .02, T.L5e + .02];
+const CFG = { lab: ['WATER, EVERY DAY', 'WHAT WOOD DOES', 'SEAL EVERY EDGE', 'A SMALL GAP'], kick: 'FINISH LINE', title: 'PROTECT THE BOTTOM',
+  k1: 'OLD BATHROOM DOOR', h1: [['WHERE DOES', -32], ['IT START?', 72]], k2: 'LOOK DOWN', h2: [['PROTECT', -32], ['THE BOTTOM.', 72, 1]],
+  hot: { L01: ['bottom', 'starts'], L02: ['splashes', 'soaks'], L03: ['swell', 'peel', 'soft'], L04: ['sealed', 'bottom'], L05: ['gap'], L06: ['save'] },
+  sk: 'BEFORE YOU ORDER', s1: 'Save this before you', s2: 'order the doors.', items: ['For wet places', 'Sealed edges', 'Gap'], gap: 262, foot: 'Your contractor or carpenter confirms the door.' };
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = CFG.lab, NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [
+  [T.L2 + .4, T.L2 + 1.0, ST.z(0), 0],
+  [T.L3 - .45, T.L3 + .2, ST.z(1), .26],
+  [T.L4 - .45, T.L4 + .2, ST.z(2), .26],
+  [T.L5 - .3, T.L5 + .25, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+
+// ---------------- 3D ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.3));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.3); key.position.set(-3, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 25 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(26, RW / RHh, .1, 60);
+const rig = new THREE.Group(); scene.add(rig);
+const std = (c, r = .9, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const mk = (geo, mat, x, y, z, par = rig) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+function drop(x, y, s, a = 1) { g.save(); g.globalAlpha *= a; g.fillStyle = PAL.water; g.beginPath(); g.moveTo(x, y - 12 * s); g.quadraticCurveTo(x + 9 * s, y + 2 * s, x, y + 8 * s); g.quadraticCurveTo(x - 9 * s, y + 2 * s, x, y - 12 * s); g.fill(); g.restore(); }
+// ---------------- shared kit ----------------
+const FY = -1.6;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const PT = {};   // points of each 3D panel projected into panel space, filled by its pose
+const pj = (v, o = rig) => { o.updateWorldMatrix(true, false); const q = o.localToWorld(v.clone()).project(camP); return [(q.x + 1) / 2 * PW, 62 + (1 - q.y) / 2 * (PH - 64)]; };
+function aimP(x, y, z, a, b, c) { camP.position.set(x, y, z); camP.lookAt(V(a, b, c)); camP.updateProjectionMatrix(); camP.updateMatrixWorld(true); camP.matrixWorldInverse.copy(camP.matrixWorld).invert(); }
+function aimH(x, y, z, a, b, c) { camH.position.set(x, y, z); camH.lookAt(V(a, b, c)); camH.updateProjectionMatrix(); camH.updateMatrixWorld(); }
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const sst = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const orange = new THREE.Color(0xEF4B06), tmpC = new THREE.Color();
+const tint = (m, base, k) => { m.color.copy(tmpC.set(base)).lerp(orange, k); };
+const ARO = (x0, y0, x1, y1, col, lw, k = 1) => { if (k <= 0) return; const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, a = Math.atan2(y1 - y0, x1 - x0); g.save(); line([x0, y0], [x - Math.cos(a) * 9, y - Math.sin(a) * 9], col, lw); g.fillStyle = col; g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.cos(a - .5) * lw * 3, y - Math.sin(a - .5) * lw * 3); g.lineTo(x - Math.cos(a + .5) * lw * 3, y - Math.sin(a + .5) * lw * 3); g.fill(); g.restore(); };
+function rod(pts, w = 10, col = '#77716a') { const p = () => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }; g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PAL.ink; g.lineWidth = w; p(); g.strokeStyle = col; g.lineWidth = w - 4; p(); g.restore(); }
+const bx = (x, y, w, h, f, s = PAL.ink, lw = 2.4) => { g.save(); if (f) { g.fillStyle = f; g.fillRect(x, y, w, h); } if (s) { g.strokeStyle = s; g.lineWidth = lw; g.strokeRect(x, y, w, h); } g.restore(); };
+const cir = (x, y, r, f, lw = 2.4, s = PAL.ink) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = lw; g.stroke(); } g.restore(); };
+const pth = (pts, f, s = PAL.ink, lw = 2.4, close = true) => { g.save(); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); } g.restore(); };
+const A = (a, f) => { if (a <= 0) return; g.save(); g.globalAlpha *= cl(a); f(); g.restore(); };
+const clip = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); f(); g.restore(); };
+// small label with a leader line to a point
+function lead(p, x, y, name, k, al = 'center', size = 14) { if (k <= 0) return; A(eo(cl(k)), () => { line(p, [x, y], PAL.ink, 2); cir(p[0], p[1], 3.6, PAL.ink, 0, null); plateAt(x, y, name, size, false, 1, al); }); }
+function speck(x, y, w, h, n, seed, col = 'rgba(30,29,27,.38)') { const r = rnd(seed); g.save(); g.fillStyle = col; for (let i = 0; i < n; i++) { const a = x + 3 + r() * (w - 6), b = y + 3 + r() * (h - 6), s = 1 + r() * 2.2; g.beginPath(); g.moveTo(a, b - s); g.lineTo(a + s, b + s); g.lineTo(a - s, b + s); g.fill(); } g.restore(); }
+function paperSheet(x, y, w, h, title, full = false) { pth([[x, y], [x + w - 20, y], [x + w, y + 20], [x + w, y + h], [x, y + h]], '#fff'); pth([[x + w - 20, y], [x + w - 20, y + 20], [x + w, y + 20]], null, PAL.ink, 2, false); txt(title, x + 11, y + 20, F(500, 12.5, 'Plex'), PAL.ink, 'left', .2); txt('For illustration', x + 11, y + 38, F(500, 11), PAL.g2); txt('Not a real document', x + 11, y + 52, F(500, 11), PAL.g2); }
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = FY - .2; floor.receiveShadow = true; scene.add(floor);
+const CON = std(0xb3b0a8, 1), WOOD = std(0xc49a63, .85), WOOD2 = std(0xa97f4c, .9), STEELM = std(0x6a655e, .55, .4);
+// a ribbed steel bar along +x, centred
+function bar(len, r, mat = STEELM) { const o = new THREE.Group(); const c = mk(new THREE.CylinderGeometry(r, r, len, 20), mat, 0, 0, 0, o); c.rotation.z = Math.PI / 2; const n = Math.floor(len / (r * .85)), im = new THREE.InstancedMesh(new THREE.TorusGeometry(r, r * .1, 6, 20), mat, n), m = new THREE.Matrix4(), e = new THREE.Euler(0, Math.PI / 2 - .32, 0); for (let i = 0; i < n; i++) { m.makeRotationFromEuler(e); m.setPosition(-len / 2 + (i + .5) * len / n, 0, 0); im.setMatrixAt(i, m); } im.castShadow = im.receiveShadow = true; o.add(im); for (const s of [-1, 1]) mk(new THREE.BoxGeometry(len, r * .16, r * .18), mat, 0, 0, s * r, o); return o; }
+const tube = (pts, r, mat, par, seg = 80, closed = false) => mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), seg, r, 8, closed), mat, 0, 0, 0, par);
+// ---------------- 3D: a bathroom door in its frame ----------------
+const DW = 1.5, DHt = 3.3, DT = .09, r0 = rnd(41);
+// painted door faces, drawn on canvas: a sound one and a worn one
+function faceTex(worn) { const c = document.createElement('canvas'); c.width = 512; c.height = 1126; const q = c.getContext('2d'); q.fillStyle = '#8fa9b0'; q.fillRect(0, 0, 512, 1126); const r = rnd(worn ? 9 : 5); q.globalAlpha = .07; for (let i = 0; i < 260; i++) { q.fillStyle = r() < .5 ? '#fff' : '#35505a'; q.fillRect(r() * 512, 0, 1 + r() * 2, 1126); } q.globalAlpha = 1;
+  const pan = (y, h) => { q.strokeStyle = 'rgba(30,45,52,.55)'; q.lineWidth = 7; q.strokeRect(82, y, 348, h); q.strokeStyle = 'rgba(255,255,255,.4)'; q.lineWidth = 4; q.strokeRect(91, y + 9, 330, h - 18); }; pan(90, 430); pan(600, 410);
+  if (worn) { // damage climbs up from the bottom edge: stain, bare swollen wood, curling paint
+    const top = (x, b, s) => b + 34 * Math.sin(x / 47 + s) + 20 * Math.sin(x / 19 + s * 2) + 11 * Math.sin(x / 7.3 + s * 3); const reg = (b, s, f) => { q.beginPath(); q.moveTo(0, 1126); for (let x = 0; x <= 512; x += 4) q.lineTo(x, top(x, b, s)); q.lineTo(512, 1126); q.closePath(); q.fillStyle = f; q.fill(); };
+    const gr = q.createLinearGradient(0, 760, 0, 1126); gr.addColorStop(0, 'rgba(70,58,40,0)'); gr.addColorStop(1, 'rgba(70,58,40,.6)'); q.fillStyle = gr; q.fillRect(0, 760, 512, 366); reg(905, 1, '#dfe7e8'); reg(921, 1.05, '#a87f52'); reg(1012, 2.2, '#7d5a36'); reg(1072, 4, '#50371f'); q.globalAlpha = .5; for (let i = 0; i < 150; i++) { const x = r() * 512, y = 935 + r() * 185; q.strokeStyle = r() < .5 ? '#5c4126' : '#c79d6c'; q.lineWidth = 1.5 + r() * 2; q.beginPath(); q.moveTo(x, y); q.bezierCurveTo(x + 3, y + 14, x - 4, y + 30, x + 1, y + 50); q.stroke(); } q.globalAlpha = 1;
+    for (let i = 0; i < 30; i++) { const x = r() * 490, y = 700 + r() * 230, w = 9 + r() * 20; q.fillStyle = '#a87f52'; q.beginPath(); q.ellipse(x, y, w, w * .6, r() * 3, 0, 7); q.fill(); q.strokeStyle = '#e8efef'; q.lineWidth = 3; q.stroke(); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const WDM = std(0xb58a5c, .95), FGOOD = new THREE.MeshStandardMaterial({ map: faceTex(false), roughness: .6 }), FBAD = new THREE.MeshStandardMaterial({ map: faceTex(true), roughness: .8 }), EDGE = std(0x7f99a1, .7), HAN = std(0x55595c, .35, .7), FRM = std(0xefe9dc, .8), WALL = std(0xd9e0e0, .9), WALT = std(0xeaf0f0, .5), FLR = std(0x8fa3ab, .35), FLR2 = std(0x9db0b7, .35);
+function leaf(bad) { const o = new THREE.Group(), q = new THREE.BoxGeometry(DW, DHt, DT, 24, 60, 1), p = q.attributes.position; if (bad) for (let i = 0; i < p.count; i++) { const y = p.getY(i) + DHt / 2, x = p.getX(i), u = Math.max(0, 1 - y / .62); if (u > 0) { const b = (.075 + .035 * Math.sin(x * 11 + 1) + .03 * Math.sin(x * 23)) * u * u; p.setZ(i, p.getZ(i) + Math.sign(p.getZ(i)) * b); if (y < .01) p.setY(i, p.getY(i) + .05 * Math.abs(Math.sin(x * 9 + .6)) + .03 * Math.abs(Math.sin(x * 21))); } } q.computeVertexNormals(); const m = mk(q, [EDGE, EDGE, EDGE, bad ? WDM : EDGE, bad ? FBAD : FGOOD, EDGE], 0, 0, 0, o);
+  const pl = mk(new THREE.BoxGeometry(.12, .42, .03), HAN, DW / 2 - .15, -.1, DT / 2 + .01, o), h = mk(new THREE.CylinderGeometry(.03, .03, .34, 14), HAN, DW / 2 - .27, -.02, DT / 2 + .1, o); h.rotation.z = Math.PI / 2; const sp = mk(new THREE.CylinderGeometry(.03, .03, .1, 12), HAN, DW / 2 - .15, -.02, DT / 2 + .06, o); sp.rotation.x = Math.PI / 2; o.m = m; rig.add(o); return o; }
+const good = leaf(false), bad = leaf(true);
+// peeling flakes of paint standing off the worn door
+const fl0 = new THREE.Group(); bad.add(fl0); for (let i = 0; i < 17; i++) { const q = new THREE.PlaneGeometry(.12 + r0() * .12, .1 + r0() * .1, 4, 4), p = q.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, (.05 - p.getY(k)) ** 2 * 5); q.computeVertexNormals(); const m = mk(q, new THREE.MeshStandardMaterial({ color: 0xa9c0c6, roughness: .7, side: THREE.DoubleSide }), -DW / 2 + .09 + r0() * (DW - .2), -DHt / 2 + .46 + r0() * .22, DT / 2 + .035, fl0); m.rotation.z = (r0() - .5) * 1.2; }
+const room = new THREE.Group(); rig.add(room); for (const s of [-1, 1]) { mk(new THREE.BoxGeometry(.14, DHt + .17, .26), FRM, s * (DW / 2 + .09), DHt / 2 + .06, 0, room); } mk(new THREE.BoxGeometry(DW + .32, .14, .26), FRM, 0, DHt + .13, 0, room);
+const walls = new THREE.Group(); room.add(walls); for (const s of [-1, 1]) for (let j = 0; j < 7; j++) mk(new THREE.BoxGeometry(.42, .5, .16), WALT, s * (DW / 2 + .38), .27 + j * .515, -.01, walls); mk(new THREE.BoxGeometry(DW + 1.18, .02, .02), WALL, 0, 0, -.1, walls);
+const flo = new THREE.Group(); room.add(flo); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) mk(new THREE.BoxGeometry(.66, .1, .66), (i + j) % 2 ? FLR : FLR2, -1.02 + i * .68, -.05, .1 + j * .68, flo); mk(new THREE.BoxGeometry(2.76, .14, 2.1), CON, 0, -.17, .78, flo);
+// splashing water
+const WTM = new THREE.MeshPhysicalMaterial({ color: 0x4f9fd6, roughness: .08, transparent: true, opacity: .85 }), ND = 230, drp = new THREE.InstancedMesh(new THREE.SphereGeometry(.024, 10, 8), WTM, ND), dp = [...Array(ND)].map(() => [r0(), r0(), r0(), r0(), r0()]); rig.add(drp); const pud = mk(new THREE.CylinderGeometry(.62, .62, .012, 48), WTM, .1, 0, .5); pud.scale.set(1.35, 1, .55); pud.castShadow = false;
+// rising damp tint on the sound door: a strip that climbs from the bottom edge
+const DMP = new THREE.MeshStandardMaterial({ color: 0xEF4B06, roughness: .7, transparent: true, opacity: 0 }), dmpG = new THREE.PlaneGeometry(DW, 1, 60, 1), dmp = mk(dmpG, DMP, 0, 0, 0); dmp.castShadow = false;
+const OR = new THREE.MeshStandardMaterial({ color: 0xEF4B06, roughness: .5 }), edges = [[0, DHt / 2 + .035, DW + .14, .07], [-DW / 2 - .035, 0, .07, DHt], [DW / 2 + .035, 0, .07, DHt], [0, -DHt / 2 - .035, DW + .14, .07]].map(([x, y, w, h]) => { const m = mk(new THREE.BoxGeometry(w, h, DT + .05), OR, x, y, 0); m.userData = { x, y }; return m; });
+const band = mk(new THREE.BoxGeometry(DW + .03, .3, DT + .04), new THREE.MeshStandardMaterial({ color: 0xEF4B06, roughness: .6, transparent: true, opacity: .0 }), 0, 0, 0); band.castShadow = false;
+const vis = k => { floor.visible = true; good.visible = k === 1 || k === 3; bad.visible = k === 0; room.visible = k < 2; drp.visible = pud.visible = dmp.visible = k === 1; edges.forEach(e => e.visible = k === 3); band.visible = k === 0; };
+const LENS = { k: 0, r: 240, p: [0, 0] }; { const c = document.createElement('canvas'); c.width = c.height = LENS.r * 2; LENS.c = c; LENS.x = c.getContext('2d'); }
+function hookOver() { if (LENS.k <= 0) return; const k = LENS.k, R = LENS.r * k, cx = 772, cy = 880, [px, py] = LENS.p, a = Math.atan2(cy - py, cx - px); g.save(); cir(px, py, 84, null, 7, PAL.org); line([px + Math.cos(a) * 84, py + Math.sin(a) * 84], [cx - Math.cos(a) * R, cy - Math.sin(a) * R], PAL.org, 7); g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = PAL.paper; g.fill(); g.clip(); g.drawImage(LENS.c, cx - R, cy - R, R * 2, R * 2); g.restore(); cir(cx, cy, R, null, 12, PAL.org); g.restore(); }
+function poseHook(t) {
+  vis(0); walls.visible = true; floor.position.y = FY - 1.0; rig.rotation.set(0, -.42, 0); room.position.y = FY - .1; bad.position.set(0, FY - .02 + DHt / 2, .0); bad.rotation.y = 0;
+  const k = eio(lin(t, T.bot - .2, T.slam - .1)), s = lin(t, T.slam - .02, T.slam + .12); band.material.opacity = .55 * s; band.position.set(0, FY + .16, 0); band.scale.set(1, 1.15, 2.3);
+  // the whole door stays in view; a lens opens on its bottom edge at the slam
+  const sh = .5 * eio(lin(t, T.slam - .5, T.slam)); aimH(.3 + sh, 2.5, 20.3 - .3 * k, sh, -.28, .1); LENS.k = eback(lin(t, T.slam - .1, T.slam + .2));
+  if (LENS.k > 0) { scene.updateMatrixWorld(true); const q = V(-.02, FY + .26, .1); rig.updateWorldMatrix(true, false); const c = rig.localToWorld(q).project(camH); LENS.p = [(c.x + 1) / 2 * W_, (1 - c.y) / 2 * H_]; const D = LENS.r * 2, z = 2.5; camH.setViewOffset(W_, H_, LENS.p[0] - W_ / z / 2, LENS.p[1] - H_ / z / 2, W_ / z, H_ / z); RH.render(scene, camH); LENS.x.clearRect(0, 0, D, D); LENS.x.drawImage(RH.domElement, W_ / 2 - LENS.r, H_ / 2 - LENS.r, D, D, 0, 0, D, D); camH.clearViewOffset(); }
+}
+const POSE = {
+  0: t => { vis(1); walls.visible = true; floor.position.y = FY - .5; rig.rotation.set(0, -.45, 0); room.position.y = FY; good.position.set(0, FY + .07 + DHt / 2, 0); good.rotation.y = 0;
+    const m = new THREE.Matrix4(), on = lin(t, T.L2 - .3, T.spl); dp.forEach(([a, b, c, d, e], i) => { const ph = (t * (1.15 + .4 * d) + e) % 1, x0 = (a - .5) * 1.5, z0 = .95 + b * .35, vy = 1.5 + 1.5 * c, x = x0 + (d - .5) * .35 * ph, z = z0 - ph * (1.0 + .35 * b) * .92, y = Math.max(.01, vy * ph * .62 - 2.0 * ph * ph * .62), s = on * (z < .09 ? 0 : .5 + .9 * c); m.makeScale(s, s, s); m.setPosition(x, FY + y, Math.max(z, .08)); drp.setMatrixAt(i, m); }); drp.instanceMatrix.needsUpdate = true; pud.position.set(.05, FY + .012, .72); pud.scale.set(1.5, 1, .62);
+    const up = eio(lin(t, T.edge - .1, T.L2e + .15)), H = .05 + .5 * up, p = dmpG.attributes.position; for (let i = 0; i < p.count; i++) { const top = i < 61, x = p.getX(i); p.setY(i, top ? H * (1 + .14 * Math.sin(x * 6 + t) + .07 * Math.sin(x * 15)) : 0); } p.needsUpdate = true; DMP.opacity = .8 * lin(t, T.edge - .15, T.edge + .15); dmp.position.set(0, FY + .07, DT / 2 + .012);
+    const z = eio(lin(t, T.L2 - .2, T.every)); aimP(.55, 2.3, 12.4 - 1.3 * z, .02, -.38 - .12 * z, .25); },
+  2: t => { vis(3); floor.position.y = FY - .25; rig.rotation.set(0, -.5 + .12 * lin(t, T.L4, T.L4e), 0); good.position.set(0, FY + DHt / 2 + .1, 0); good.rotation.y = 0; const w = [T.edge4 - .1, T.edge4 + .1, T.sealed - .1, T.bot4 - .15]; edges.forEach((e, i) => { const k = eo(lin(t, w[i], w[i] + .32)), u = e.userData, q = .45 * (1 - k); e.visible = k > 0; e.position.set(u.x + Math.sign(u.x) * (i === 1 || i === 2 ? q : 0), good.position.y + u.y + (i === 0 ? q : i === 3 ? -q * .5 : 0), 0); });
+    const z = eio(lin(t, T.even - .2, T.bot4 + .1)); aimP(.5, 1.6 - 5.6 * z, 10.4 - .7 * z, -.12, .02 - .1 * z, 0); floor.visible = z < .3; PT.b = pj(V(.3, FY + .07, .06)); },
+};
+// ---------------- 2D art ----------------
+function art1(t, inkK) { A(ghost(inkK), () => {
+  plateAt(28, 92, 'SPLASHES', 15, false, lin(t, T.spl - .1, T.spl + .2)); plateAt(208, 418, 'THE BOTTOM EDGE SOAKS IT UP', 15, true, lin(t, T.edge - .05, T.edge + .25), 'center'); }); }
+// panel 2: three close-ups of the door's bottom edge, then the door jamming in its frame
+function art2(t, inkK) { A(ghost(inkK), () => {
+  const ks = lin(t, T.swell - .15, T.swell + .25), kp = lin(t, T.peel - .12, T.peel + .25), ko = lin(t, T.soft - .12, T.soft + .3), sh = eio(lin(t, T.door3 - .35, T.door3)), W1 = '#c79d6c';
+  A(1 - sh, () => { const card = (i, n, k, f) => { const x = 22 + i * 126, y = 110; A(Math.max(.42, k, t < T.L3 - .2 ? 1 : 0), () => { bx(x, y, 118, 210, '#fff'); clip(x + 1, y + 1, 116, 208, () => { bx(x, y + 186, 118, 30, '#9db0b7'); f(x + 59, y, k); }); txt(n, x + 59, y + 232, F(700, 15), PAL.ink, 'center', .5); }); };
+    const grain = (cx, hw, y0, y1, bul) => { g.save(); g.strokeStyle = 'rgba(90,60,30,.55)'; g.lineWidth = 1.8; for (let i = -2; i <= 2; i++) { g.beginPath(); for (let j = 0; j <= 20; j++) { const y = y0 + (y1 - y0) * j / 20, b = bul * Math.max(0, (j - 9) / 11) ** 2, x = cx + i / 2.6 * (hw + b) ; j ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } g.restore(); };
+    const sec = (cx, y, hw, bul, col, rot = 0) => { const L = [], Rr = []; for (let j = 0; j <= 24; j++) { const yy = y + 6 + j / 24 * 166, b = bul * Math.max(0, (j - 11) / 13) ** 2; L.push([cx - hw - b, yy]); Rr.unshift([cx + hw + b, yy]); } pth([...L, ...Rr], col); grain(cx, hw, y + 8, y + 170, bul); };
+    card(0, 'SWELLS', ks, (cx, y, k) => { sec(cx, y, 24, 20 * eo(k), W1); if (k > 0) for (const s of [-1, 1]) ARO(cx + s * 30, y + 120, cx + s * 52, y + 120, PAL.org, 5, k); });
+    card(1, 'PEELS', kp, (cx, y, k) => { sec(cx, y, 24, 12, W1); const q = eo(k); g.save(); g.lineCap = 'round'; for (const s of [-1, 1]) { g.strokeStyle = PAL.ink; for (const [lw, c] of [[9, PAL.ink], [5, '#8fa9b0']]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(cx + s * 27, y + 6); g.lineTo(cx + s * 27, y + 84); g.bezierCurveTo(cx + s * (28 + 4 * q), y + 110, cx + s * (32 + 22 * q), y + 124, cx + s * (34 + 16 * q), y + 158 - 26 * q); g.stroke(); } } g.restore(); });
+    card(2, 'GOES SOFT', ko, (cx, y, k) => { sec(cx, y, 24, 14, W1); const r = rnd(8); A(k, () => { const P = []; for (let i = 0; i <= 16; i++) P.push([cx - 39 + 78 * i / 16, y + 128 + 12 * Math.sin(i * 1.9) + (r() - .5) * 8]); P.push([cx + 40, y + 173], [cx + 20, y + 170], [cx + 6, y + 176], [cx - 12, y + 169], [cx - 40, y + 173]); pth(P, '#6b4a2f', PAL.ink, 2); for (let i = 0; i < 16; i++) { cir(cx - 32 + r() * 64, y + 138 + r() * 28, 2 + r() * 3, '#3f2b19', 0, null); } for (let i = 0; i < 9; i++) cir(cx - 46 + r() * 92, y + 180 + r() * 6, 2 + r() * 2.5, '#8d6440', 1, PAL.ink); }); }); });
+  // the door seen from the front: it catches on the frame and stays open a crack
+  A(sh, () => { const X = 116, Y = 100, Wd = 176, H = 262; bx(X - 14, Y - 14, Wd + 28, H + 14, '#efe9dc'); bx(X, Y, Wd, H, '#3a3f42'); bx(14, Y + H, 388, 12, '#9db0b7'); const cl3 = eo(lin(t, T.door3 - .2, T.stops)), jam = t > T.stops ? .012 * Math.sin((t - T.stops) * 26) * Math.exp(-(t - T.stops) * 3) : 0, op = .2 + .55 * (1 - cl3) + jam, x1 = X + Wd * (1 - op * .62), sk = 34 * op;
+    pth([[X, Y], [x1, Y + sk * .5], [x1, Y + H + sk * .35 - 2], [X, Y + H - 2]], '#8fa9b0'); const p = (u, v) => [X + (x1 - X) * u, Y + (H) * v + sk * .5 * u - sk * .15 * u * v]; for (const [a, b] of [[.08, .44], [.52, .86]]) pth([p(.16, a), p(.84, a), p(.84, b), p(.16, b)], null, PAL.ink, 1.8); const h = p(.88, .5); cir(h[0], h[1], 5, '#55595c', 2);
+    // swollen bottom
+    const B = [p(0, .9)]; for (let i = 0; i <= 14; i++) B.push(p(i / 14, .885 + .02 * Math.sin(i * 1.7))); B.push([x1 + 12, Y + H - 14], [x1 + 14, Y + H + sk * .35 + 2], [X, Y + H - 2]); pth(B, t > T.stops - .1 ? PAL.org : '#a87f52', PAL.ink, 2.2);
+    const q = lin(t, T.stops - .05, T.stops + .2); A(q, () => { for (const a of [-.9, -.35, .2]) line([x1 + 20 + Math.cos(a) * 8, Y + H - 20 + Math.sin(a) * 8], [x1 + 20 + Math.cos(a) * 26, Y + H - 20 + Math.sin(a) * 26], PAL.org, 5); }); });
+  plateAt(208, 418, sh < .5 ? 'WET WOOD CHANGES' : 'THE DOOR STOPS CLOSING', 16, true, sh < .5 ? lin(t, T.swell - .05, T.swell + .25) : lin(t, T.stops - .2, T.stops + .1), 'center'); }); }
+function art3(t, inkK) { A(ghost(inkK), () => {
+  plateAt(28, 92, 'MADE FOR WET PLACES', 15, false, lin(t, T.wet - .1, T.wet + .2));
+  plateAt(208, 418, t < T.even ? 'EVERY EDGE SEALED' : 'EVEN THE BOTTOM ONE', 16, true, t < T.even ? lin(t, T.edge4 - .05, T.edge4 + .25) : lin(t, T.even, T.even + .3), 'center'); }); }
+// panel 4: section through the door at floor level. Bathroom on the left, a little lower and sloping away from the door
+function art4(t, inkK) { A(ghost(inkK), () => {
+  const kg = lin(t, T.small - .1, T.gap + .1), kw = eio(lin(t, T.L5 + .1, T.small + .2)), DX = 226, DB = 262, FL = 300;
+  // floors
+  pth([[16, FL + 32], [DX - 16, FL], [DX - 16, FL + 84], [16, FL + 84]], '#cbc6ba'); pth([[16, FL + 18], [DX - 16, FL - 14], [DX - 16, FL], [16, FL + 32]], '#9db0b7'); for (const u of [.25, .5, .75]) line([16 + (DX - 32) * u, FL + 18 - 32 * u], [16 + (DX - 32) * u, FL + 32 - 32 * u], PAL.ink, 1.8);
+  pth([[DX - 16, FL - 12], [DX + 42, FL - 12], [DX + 42, FL + 84], [DX - 16, FL + 84]], '#b7b2a6'); bx(DX + 42, FL - 12, 394 - DX - 42, 14, '#dccfb8'); bx(DX + 42, FL + 2, 394 - DX - 42, 82, '#cbc6ba'); speck(18, FL + 40, DX - 38, 42, 40, 4); speck(DX - 12, FL - 6, 50, 86, 30, 6); speck(DX + 46, FL + 8, 110, 72, 34, 7);
+  // water runs down the slope and collects, level, at the low end by the drain
+  A(kw, () => { const L = FL + 2, xe = 16 + (DX - 32) * (18 - 2) / 32, P = [[16, FL + 18]]; for (let i = 0; i <= 20; i++) P.push([16 + (xe - 16) * i / 20, L + 1.2 * Math.sin(i * 1.3 + t * 5)]); pth(P, 'rgba(79,159,214,.85)', '#2C66AC', 2); for (let i = 0; i < 5; i++) { const u = (t * .7 + i / 5) % 1, x = DX - 34 - (DX - 34 - xe + 10) * u, y = FL + 18 - 32 * (x - 16) / (DX - 32); A(Math.sin(Math.PI * u), () => { g.fillStyle = PAL.water; g.beginPath(); g.ellipse(x, y - 3, 9, 3.6, -.17, 0, 7); g.fill(); g.strokeStyle = '#2C66AC'; g.lineWidth = 1.6; g.stroke(); }); } ARO(182, FL - 42, 104, FL - 27, PAL.blue, 6, lin(t, T.stand - .1, T.stand + .3)); });
+  // door leaf, sealed at the bottom
+  const dy = -0; clip(DX - 20, 92, 70, 400, () => { bx(DX - 2, 60, 30, DB - 60, '#c79d6c'); g.save(); g.strokeStyle = 'rgba(90,60,30,.5)'; g.lineWidth = 1.6; for (const a of [6, 13, 20]) { g.beginPath(); g.moveTo(DX - 2 + a, 92); g.lineTo(DX - 2 + a, DB - 4); g.stroke(); } g.restore(); bx(DX - 7, 60, 5, DB - 55, '#8fa9b0', PAL.ink, 1.8); bx(DX + 28, 60, 5, DB - 55, '#8fa9b0', PAL.ink, 1.8); bx(DX - 7, DB, 40, 6, '#8fa9b0', PAL.ink, 1.8); });
+  A(kg, () => { bx(DX - 7, DB + 6, 40, FL - 12 - DB - 6, 'rgba(239,75,6,.35)', null); line([DX + 52, DB + 6], [DX + 76, DB + 6], PAL.org, 4); line([DX + 52, FL - 12], [DX + 76, FL - 12], PAL.org, 4); line([DX + 64, DB + 6], [DX + 64, FL - 12], PAL.org, 5); });
+  plateAt(38, 120, 'BATHROOM', 14, false, 1); plateAt(390, 120, 'ROOM', 14, false, 1, 'right'); txt('DOOR, CUT ACROSS', DX + 13, 82, F(700, 12), PAL.ink, 'center', .3);
+  plateAt(208, 418, t < T.stand - .15 ? 'A SMALL GAP BELOW' : "IT DOESN'T STAND IN WATER", 16, true, t < T.stand - .15 ? lin(t, T.gap - .2, T.gap + .1) : lin(t, T.stand - .15, T.stand + .15), 'center'); }); }
+const ART = [art1, art2, art3, art4];
+
+function inkOf(i, t) { const k = [T.pageIn[1] - .3, T.pageIn[1] - .2, T.pageIn[1] - .1, T.pageIn[1]][i]; return lin(t, k, k + .25); }
+// 3D panels: rendered live while in focus or panning; a still of the first pose stands in on the overview page
+const THUMB = {};
+function live(i, t) { if (active(t) === i) return true; for (const m of [1, 2, 3]) if (i === m - 1 && t > MOVES[m][0] && t < MOVES[m][1]) return true; return false; }
+function draw3D(i, t) { POSE[i](t); scene.updateMatrixWorld(true); RP.render(scene, camP); return RP.domElement; }
+function page(t) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt(CFG.kick, 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  txt(CFG.title, 90, 312, F(800, 58), PAL.ink);
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64, 5); g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (POSE[i]) { g.save(); g.globalAlpha *= ghost(ik); g.drawImage(live(i, t) ? draw3D(i, t) : THUMB[i], 0, 62, PW, PH - 64); g.restore(); }
+    ART[i](t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+// ---------------- captions (word-synced) ----------------
+const HOT = CFG.hot;
+const DISP = [];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0); hookOver(t);
+  const slam = t >= T.slam - .02;
+  const pk = lin(t, T.slam - .02, T.slam + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(slam ? CFG.k2 : CFG.k1, -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  (slam ? CFG.h2 : CFG.h1).forEach(([s, y, c]) => txt(s, -372, y, F(800, 88), c ? PAL.org : PAL.ink));
+  g.restore();
+}
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(CFG.sk, 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt(CFG.s1, 170, cy + 230, F(800, 72), PAL.ink); txt(CFG.s2, 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = CFG.items;
+  items.forEach((s, i) => { const x = 170 + i * CFG.gap, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt(CFG.foot, 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.slam && t < T.slam + .17) { const f = Math.floor((t - T.slam) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+for (const i in POSE) { const c = document.createElement('canvas'); c.width = RP.domElement.width; c.height = RP.domElement.height; const src = draw3D(+i, MOVES[i][0]); c.getContext('2d').drawImage(src, 0, 0); THUMB[i] = c; }
+window.renderAt(0); window.READY = true;
+</script></body></html>

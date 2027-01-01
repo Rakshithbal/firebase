@@ -1,0 +1,3 @@
+- The damage on the old door is exaggerated so it can be seen on a phone.
+- In panel 1 the orange patch shows water climbing into the wood from the bottom edge. Contractor to confirm this is a fair picture (V1).
+- Panel 4 is a section: the bathroom floor slopes away from the door and water collects at the low end. No gap size or slope is given.
