@@ -1,0 +1,3 @@
+- Drawing types: kitchen elevation (hook and save card), top-view close-ups, a sample kitchen plan.
+- Top views: the wall lets the door reach about a right angle, and the door's inner racks then sit in the drawer's path. With a gap the door swings past that and the drawer clears it.
+- The slam is on "can" ("But can its door open?") so the hook card stays up long enough to read.
