@@ -1,0 +1,3 @@
+- Drawing types used: ground section (hook), plan from above, three close-up sections, marked plot plan, section with the clear gap.
+- The plot plan is an invented sample and says so on screen. No spread, depth or distance is given: "How wide?" stays a question.
+- L03 keeps the script's "can": paving lifting, a root in an old pipe joint and a root crowding the wall are examples, not a claim about every tree. Please confirm the three pictures (V1).
