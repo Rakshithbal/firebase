@@ -1,0 +1,4 @@
+- Safety reel: no flames, no injury, no alarm signs. The leak is shown as quiet dots that sink and stay near the floor.
+- Drawing types: kitchen elevation (hook), cupboard view, section through the cupboard, section with a low opening to outside air, sample kitchen plan.
+- L04 shows the cylinder indoors beside a low opening to outside, away from the stove and switches, with no distances. Gas agency: please confirm this picture is acceptable (V2).
+- L05 marks two possible spots with question marks only; neither is recommended.
