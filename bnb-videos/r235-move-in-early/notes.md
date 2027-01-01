@@ -1,0 +1,4 @@
+- Drawing types: house elevation, two cut-away panes, a section through stair, balcony and terrace, a door with a lens on the lock, an office front with a paper.
+- The wiring pane shows an open box against a closed one. It is not a wiring diagram. Electrician to confirm what makes the wiring safe to live with.
+- The completion paper is a sample with a question mark, because the rule differs by local authority.
+- No railing height or other figure is shown.
