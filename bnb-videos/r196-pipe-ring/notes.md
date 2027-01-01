@@ -1,0 +1,3 @@
+- Drawing types used: looking up at the ceiling (hook), plan lined up with a section, large section, view from above with view from below, parts dropping into place.
+- The gap is drawn as a ring around the pipe, through the full slab.
+- L05 shows the waterproofing turned up around the pipe. The labels ask what is used; no material is named. Please confirm the turn-up (V2).
