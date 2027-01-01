@@ -1,0 +1,4 @@
+- Drawing types: section of a sloping floor (hook), tube close-up, section between two far walls, magnified bubble, three-room cutaway.
+- The water is at the same height in both ends in every scene except L04, where a trapped bubble is shown giving a wrong level (V2).
+- L02: one end is raised and the water still settles on the same line.
+- The slam lands on "show" (L01), so the level line stays on screen long enough to read.
