@@ -1,0 +1,2 @@
+- Drawing types used: elevation (hook), plan with the door swinging, three damage close-ups, side section of two stoppers, plan with the walking line.
+- The two stoppers are generic shapes, not products. Fixing into a tiled floor or wall needs care: the installer should check for pipes and wires before drilling (not in the script).
