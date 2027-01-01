@@ -1,0 +1,3 @@
+- Drawing types used: inside elevation (hook), cut seen from above, close-up lens, parts sliding together, side cut with spray and lens.
+- L03 shows only a thin plug of cement at the outside with a hollow behind it. L04 shows the gap filled through the full depth, with a seal on the outside edge. Neither material is named: the labels ask the question, as the script does.
+- V1: please confirm the gap drawn on both sides of the frame is a fair picture of the leak point.
