@@ -1,0 +1,3 @@
+- Drawing types: site elevation with a week strip, two site panes, the diary page, a plan with the photo spot, a table in side view.
+- The diary and the drawing are invented samples with no dates, amounts or names. Day names appear only as a week strip.
+- No people are shown; the last scene uses two chairs and two cups.
