@@ -1,0 +1,2 @@
+- Drawing types: staircase view (hook), top view of the stairs, room view, ground-floor plan, section from gate to landing.
+- The stair, plan and furniture are invented samples. No sizes or heights are shown; the double arrows mark what to measure.
