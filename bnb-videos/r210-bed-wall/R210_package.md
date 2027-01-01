@@ -48,5 +48,5 @@ Voice: Kokoro TTS (am_michael). Visuals: code-drawn (canvas / three.js). Music a
 
 ## Notes
 
-- Drawing types: bedroom plan (hook), four wall elevations, plan with the blocked door, plan with the bed first, bed wall seen from inside.
+- Drawing types: bedroom plan (hook), four wall elevations, plan with the blocked door, plan with the bed first, bed wall seen from inside (door and window on the side walls, only bed, side tables and plug points on the bed wall).
 - The bedroom is an invented sample with no sizes.

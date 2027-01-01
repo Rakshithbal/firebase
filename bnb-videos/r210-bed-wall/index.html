@@ -224,16 +224,22 @@ SCN(4,'Start again','Bed first,','one full wall.',t=>{
   if(k>0){ const R=[[bx-62,by+40],[bx-62,by+bh+62],[bx+bw+62,by+bh+62],[bx+bw+62,by+40]]; line(R,C.chalk,8,k,[4,20]); if(k>=1) arrow(bx+bw+62,by+90,bx+bw+62,by+34,C.chalk,8,1); lab('SPACE TO WALK',540,by+bh+160,28,C.chalk,k); }
   tagBox('FULL WALL FOR THE BED',540,RY-0+0+TH/2+0,C.point,C.chalk,1,0); mono('One full wall for the bed',540,RY+26,24,C.chalk,'center',f,600);
 });
-// s5: the bed wall seen from inside, with everything else fitted around it.
+// s5: looking into the room at the bed wall: only the bed, side tables and plug points on it; door on the left wall, window on the right wall.
 SCN(5,'Then the rest','Everything fits','around the bed.',t=>{
-  const d=Q(t,'L05','doors'),w=Q(t,'L05','window'),p=Q(t,'L05','plug'),F=1236; room(60,650,960,696,F);
-  // bed front view
-  rr(360,960,360,F-960,18,FURN,C.chalk,5); rr(384,1040,140,70,18,C.chalk,C.ground,3); rr(556,1040,140,70,18,C.chalk,C.ground,3); rr(346,1096,388,90,16,LT,C.chalk,5); box(346,1150,388,F-1150+14,MD,C.chalk,5);
-  for(const x of [250,746]){ box(x,1120,84,F-1120,FURN,C.chalk,4); line([[x+24,1160],[x+60,1160]],C.chalk,6); }
-  // door on the left side wall, window on the right
-  G(mix(.28,d),()=>{ box(88,800,140,F-800,MD,C.chalk,4); box(100,812,116,F-812,FURN,C.chalk,4); dot(200,1040,9,LT,null); }); G(mix(.28,w),()=>wind0(866,800,130,240));
-  G(mix(.28,p),()=>{ socket(300,1040,.9,p>0?1:0); socket(782,1040,.9,p>0?1:0); });
-  mono('Door',158,780,24,C.chalk,'center',mix(.4,d),600); mono('Window',931,776,24,C.chalk,'center',mix(.4,w),600); tagBox('PLUG POINTS BY THE BED',540,880,C.point,C.chalk,28,p); if(p>0){ arrow(400,906,322,1000,C.point,8,p); arrow(680,906,768,1000,C.point,8,p); } frame(60,650,960,696);
+  const d=Q(t,'L05','doors'),w=Q(t,'L05','window'),p=Q(t,'L05','plug'), L=250,R=830,T=750,F=1130;
+  const top=x=>{ const k=x<L?L-x:x>R?x-R:0; return T-k*.474; }, bot=x=>{ const k=x<L?L-x:x>R?x-R:0; return F+k*.872; }, at2=(x,h)=>[x,lerp(top(x),bot(x),h)], q=(x0,x1,h0,h1)=>[at2(x0,h0),at2(x1,h0),at2(x1,h1),at2(x0,h1)];
+  poly([[60,top(60)],[L,T],[R,T],[1020,top(1020)],[1020,650],[60,650]],'#0c2743',null); poly([[60,bot(60)],[L,F],[R,F],[1020,bot(1020)],[1020,1346],[60,1346]],'#0f2a48',null);
+  for(let k=-5;k<=5;k++){ const x=540+k*58, e=540+k*58*(1346-880)/(F-880); line([[x,F],[clamp(e,60,1020),F+(clamp(e,60,1020)-x)/((e-x)||1)*(1346-F)||1346]],C.chalk4,2); }
+  box(L,T,R-L,F-T,WALL,null); poly(q(60,L,0,1),'#0f2c4b',null); poly(q(R,1020,0,1),'#0f2c4b',null); box(L,T,R-L,F-T,null,C.chalk,4); for(const [a,b] of [[60,L],[1020,R]]){ line([[a,top(a)],[b,T]],C.chalk,4); line([[a,bot(a)],[b,F]],C.chalk,4); }
+  // door, left wall
+  G(mix(.32,d),()=>{ poly(q(98,216,.20,1),MD,C.chalk,4); poly(q(110,205,.235,1),FURN,C.chalk,4); poly(q(124,191,.30,.56),null,C.chalk2,3); poly(q(124,191,.64,.92),null,C.chalk2,3); dot(...at2(197,.62),8,LT,null); });
+  // window, right wall
+  G(mix(.32,w),()=>{ poly(q(868,986,.20,.66),MD,C.chalk,4); poly(q(880,974,.24,.62),'#4f8fc2',C.chalk,3); line([at2(925,.24),at2(925,.62)],C.chalk,7); poly(q(860,994,.66,.70),LT,C.chalk,3); });
+  // side tables, headboard, bed coming toward us
+  for(const x of [286,714]){ box(x,1040,80,100,FURN,C.chalk,4); line([[x+22,1076],[x+58,1076]],C.chalk,6); }
+  rr(384,930,312,170,16,FURN,C.chalk,5); poly([[390,1056],[690,1056],[732,1180],[348,1180]],LT,C.chalk,5); poly([[379,1092],[701,1092],[732,1180],[348,1180]],MD,C.chalk,4); rr(408,1016,122,58,16,C.chalk,C.ground,3); rr(550,1016,122,58,16,C.chalk,C.ground,3); box(348,1180,384,84,'#8fa3ba',C.chalk,5); for(const x of [362,702]) box(x,1264,16,18,LT,C.chalk,3);
+  G(mix(.32,p),()=>{ socket(326,984,.85,p>0?1:0); socket(754,984,.85,p>0?1:0); });
+  lab('DOOR',157,776,24,C.chalk,mix(.5,d)); lab('WINDOW',927,776,24,C.chalk,mix(.5,w)); tagBox('PLUG POINTS BY THE BED',540,832,C.point,C.chalk,27,p); if(p>0){ arrow(420,860,344,946,C.point,8,p); arrow(660,860,736,946,C.point,8,p); } frame(60,650,960,696);
 });
 SAVE('Save this before','you freeze the plan.','Education only. Check with your architect.',t=>{ ctx.save(); ctx.translate(0,-10); shell(); bedP(390,RY+TH+4,300,380); ctx.restore(); },960);
 
