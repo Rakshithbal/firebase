@@ -1,0 +1,3 @@
+- Drawing types used: window elevation (hook), section at the window head, close-up of screws in the board, two-option section pair, ceiling plan looking up, finished window on the save card.
+- The support above the track is drawn as a generic block fixed to the slab. Its material and fixing are for the ceiling contractor to decide (V1).
+- No weights, gaps or board thickness are stated.
