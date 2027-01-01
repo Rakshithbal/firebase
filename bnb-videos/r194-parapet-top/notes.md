@@ -1,0 +1,5 @@
+- **Style experiment.** This reel is not the flat Blueprint drawing. It is a lit 3D scale model in the rain (three.js), under the usual header, headline, captions, BNB colours, one slam and end card. If the owner doesn't like it, it can be redrawn in Blueprint.
+- L04: the cap slopes to the outside, so the water drips off clear of the wall. L05 then asks which way it should slope, with a two-way arrow, because the script leaves that to the engineer.
+- The cap overhangs the wall on both sides and has a small drip groove under its outer edge. Please confirm this is a fair picture (V2).
+- The parapet is drawn as brick with plaster, standing on the slab, with the crack running from the top down inside.
+- Rebuild needs `style-samples/10-manual-teardown/three.module.js` in the checkout.
