@@ -1,0 +1,3 @@
+- Drawing types used: wall section (hook), front view with a lens, three-step faults in section, wall seen from above with a string, wall in 3D view.
+- The wall's bulge is drawn larger than life so it reads on a phone.
+- L04 uses a tight horizontal string with the gap to the wall shown behind it. Please confirm it as a fair check before plastering.
