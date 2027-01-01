@@ -1,0 +1,2 @@
+- Drawing types: front-door view (hook), entrance plan, steps in section, covered corner in elevation, top-view pair of the door swing.
+- Footwear only, no people. The plan is an invented sample with no sizes.
