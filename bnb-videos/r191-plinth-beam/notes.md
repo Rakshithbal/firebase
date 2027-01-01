@@ -1,0 +1,5 @@
+- Drawing types: house elevation (hook), plan of the beams, two columns with a wall rising, without-and-with pair, beam cut across before the pour.
+- The beam sits just above the ground, between the columns, with the walls on top of it.
+- L04 compares the same uneven settlement with and without the beam. The movement is exaggerated, and the screen says "can help", as the script does (V2).
+- L05 shows bars, a ring, cover blocks, side boards and a lean concrete bed. The bar count is only illustrative and is not a design.
+- The slam lands on "near" (L01), so the tag and the word "ground" arrive together.
