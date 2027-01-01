@@ -1,0 +1,3 @@
+- Drawing types used: kitchen elevation (hook), side view, painted wall face beside a section, tile and stone close-ups with a section strip, elevation with the tiled area.
+- The tiled area covers only the wall behind and beside the stove. Its height and width stay questions, with no sizes shown.
+- No flame is drawn. Oil is shown in yellow; orange marks only where it lands.
