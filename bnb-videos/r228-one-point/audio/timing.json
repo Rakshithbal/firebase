@@ -1,0 +1,41 @@
+{
+ "total_duration": 28.98,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.989,
+   "vo": "Your electrician charges by the point. But what's one point?"
+  },
+  {
+   "id": 2,
+   "start": 4.339,
+   "end": 8.447,
+   "vo": "A fan is a point. A light is a point. What about the switch for it?"
+  },
+  {
+   "id": 3,
+   "start": 8.847,
+   "end": 13.842,
+   "vo": "Each electrician may count it differently. So the same house gets different totals."
+  },
+  {
+   "id": 4,
+   "start": 14.292,
+   "end": 19.407,
+   "vo": "Ask for it in writing. What's in one point? Wire, pipe, box, switch, fixing?"
+  },
+  {
+   "id": 5,
+   "start": 19.707,
+   "end": 23.194,
+   "vo": "Then mark every point on your plan, and count them together."
+  },
+  {
+   "id": 6,
+   "start": 23.694,
+   "end": 26.176,
+   "vo": "Save this before you compare electricians."
+  }
+ ]
+}
