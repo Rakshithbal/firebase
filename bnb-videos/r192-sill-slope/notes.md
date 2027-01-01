@@ -1,0 +1,5 @@
+- Drawing types: section through the sill (hook), flat and inward pair, close-up of the right slope, view from the room with the water test, section with the window waiting.
+- Outside is on the left in every section. The right sill falls to the outside (V1).
+- "Groove under the edge" in L03 is a common detail drawn under the outer edge. It is not in the script, so please confirm it can stay.
+- The slope and the damp patch are exaggerated so they can be seen.
+- The slam lands on "which" (L01), so the arrows stay on screen long enough to read.
