@@ -1,0 +1,3 @@
+- Drawing types used: mirror elevation (hook), section through the bathroom, two-option pair, opened wall, before-and-after-tiles sequence with a sealed fitting.
+- No person is shown: the mirror has light and a plain dark outline with no features, and the section uses a plain block marked "You stand here".
+- No wiring diagram, height or safety rating is given. The electrician decides the fitting, its position and its distance from water (V1).
