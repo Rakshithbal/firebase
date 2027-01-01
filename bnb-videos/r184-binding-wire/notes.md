@@ -1,0 +1,4 @@
+- Each crossing shows one diagonal loop of wire, twisted on top. Real sites use other tie patterns too. Engineer to confirm the picture is fair.
+- Panel 2 shows the steel trembling as the wet concrete rolls in, with three blue arrows. The steel sits on cover blocks above the shuttering.
+- Panel 3 exaggerates how far loose bars slide, so the lost gap is easy to see. The sample drawing has no figures.
+- Panel 4 uses a work glove as an object, no person.
