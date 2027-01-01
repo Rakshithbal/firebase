@@ -1,0 +1,4 @@
+- **Style experiment (allowed for this reel):** an overhead flat-lay instead of the blueprint sheet. Pale stone, steel bowls, oil, turmeric, tea and lemon lie on a navy worktop, all drawn in code. The header, headline type, captions, BNB orange, single slam and end card are unchanged. If the owner prefers plain Blueprint, this reel can be redrawn.
+- The stone is a generic pale stone, not a named type. Results differ from stone to stone.
+- L05 links the oil mark to sealing and the lemon spot to choosing another stone. Please confirm that sealing usually doesn't stop lemon marks (V3).
+- "Overnight" is the script's own word; no hours are given.
