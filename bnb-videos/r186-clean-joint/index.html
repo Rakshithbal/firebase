@@ -1,0 +1,344 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R186 Clean it first</title>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../style-samples/10-manual-teardown/Inter-var.woff)}
+@font-face{font-family:NotoDeva;font-weight:600;src:url(../style-samples/fonts/NotoDeva-600.woff)}
+@font-face{font-family:Plex;font-weight:500;src:url(../style-samples/10-manual-teardown/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// R186 · "Clean it first" · style 10 (instruction manual + 3D teardown), R61/R64/R126 engine.
+// Pure renderAt(t). Every beat is locked to a spoken word via W(line, word).
+// 3D footing top with starter bars, dust and loose bits; a section through the joint; a brushed rough surface; looking down into column shuttering. No figures shown.
+import * as THREE from '../style-samples/10-manual-teardown/three.module.js';
+const TM = await (await fetch('timing_michael.json')).json();
+const W_ = 1080, H_ = 1920, TOTAL = TM.video_total;
+const PAL = { paper: '#F4F1EA', ink: '#1E1D1B', w1: '#ECE8DF', w2: '#DCD7CC', g1: '#9C988F', g2: '#6B6862', org: '#EF4B06', blue: '#2C66AC',
+  pipe: '#F0E6CB', fit: '#DDCFA8', tile: '#E3E8E8', water: '#7FB3D9' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const F = (w, s, f = 'Inter') => `${w} ${s}px ${f}, NotoDeva, sans-serif`;
+const LN = Object.fromEntries(TM.lines.map(l => [l.id, l]));
+const clean = s => s.toLowerCase().replace(/[\u0964\u0965]/g, '').replace(/[^a-z'\u0900-\u097f]/g, '');
+const W = (id, word, nth = 0) => { const cu = TM.cue && TM.cue[id] && TM.cue[id][word]; if (cu) { word = clean(cu[0]); nth = cu[1] || 0; } let k = 0; for (const w of LN[id].words) if (clean(w.w) === word) { if (k === nth) return w.s; k++; } throw new Error(id + ' ' + word); };
+// ---------------- beats ----------------
+const T = {
+  L1e: LN.L01.end, L2: LN.L02.start, L2e: LN.L02.end, L3: LN.L03.start, L3e: LN.L03.end, L4: LN.L04.start, L4e: LN.L04.end, L5: LN.L05.start, L5e: LN.L05.end, L7: LN.L06.start, save: W('L06', 'save'), L7e: LN.L06.end,
+  slam: W('L01', 'dusty'), newc: W('L01', 'new'), start: W('L02', 'starts'), conc: W('L02', 'concrete'), hard: W('L02', 'hardened'), col: W('L02', 'column'),
+  dust: W('L03', 'dust'), mud: W('L03', 'mud'), loose: W('L03', 'loose'), weak: W('L03', 'weak'), joint: W('L03', 'joint'),
+  rough: W('L04', 'rough'), loose4: W('L04', 'loose'), clean4: W('L04', 'clean'), free: W('L04', 'free'), pieces: W('L04', 'pieces'), look: W('L05', 'look'), inside: W('L05', 'inside'), shut: W('L05', 'shuttering'), eng: W('L05', 'engineer'), ready: W('L05', 'ready'), ask: W('L05', 'ask'),
+};
+T.end = Math.min(TOTAL - 2.4, T.L7e + .35);
+T.hookOut = [T.L1e + .05, T.L1e + .25];
+T.pageIn = [T.L1e, T.L1e + .16];
+const done = [T.L2e + .02, T.L3e + .02, T.L4e + .02, T.L5e + .02];
+const CFG = { lab: ['THE JOINT', 'WHAT GETS IN', 'GET IT READY', 'LOOK INSIDE'], kick: 'SITE CHECK', title: 'CLEAN IT FIRST',
+  k1: 'COLUMN JOINT', h1: [['NEW CONCRETE', -32], ['ON DUST?', 72]], k2: 'BEFORE THE POUR', h2: [['CLEAN IT', -32], ['FIRST.', 72, 1]],
+  hot: { L01: ['dusty'], L02: ['hardened'], L03: ['dust', 'mud', 'loose', 'weak'], L04: ['rough', 'clean', 'free'], L05: ['inside', 'ready'], L06: ['save'] },
+  sk: 'BEFORE YOUR NEXT POUR', s1: 'Save this before', s2: 'your next pour.', items: ['Rough', 'Clean', 'Nothing loose'], gap: 200, foot: 'Your engineer confirms the joint is ready.' };
+window.BEATS = T;
+
+// ---------------- layout (page space) ----------------
+const P1 = [[90, 385], [535, 385], [90, 865], [535, 865]], PW = 415, PH = 455;
+const LAB = CFG.lab, NUM = ['1', '2', '3', '4'];
+const ZS = 2.3, ZY = 790;
+const pc = i => [P1[i][0] + PW / 2, P1[i][1] + PH / 2];
+const ST = { page: { s: 1.04, px: 540, py: 930, sx: 540, sy: 930 }, z: i => ({ s: ZS, px: pc(i)[0], py: pc(i)[1], sx: 540, sy: ZY }) };
+const MOVES = [
+  [T.L2 + .4, T.L2 + 1.0, ST.z(0), 0],
+  [T.L3 - .45, T.L3 + .2, ST.z(1), .26],
+  [T.L4 - .45, T.L4 + .2, ST.z(2), .26],
+  [T.L5 - .3, T.L5 + .25, ST.z(3), .26],
+];
+const lerpS = (A, B, u) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * u; return o; };
+function camera(t) {
+  let cur = ST.page;
+  for (const [a, b, to, dip] of MOVES) {
+    if (t >= b) { cur = to; continue; }
+    if (t > a) { const u = eio(lin(t, a, b)); const c = lerpS(cur, to, u); c.s *= 1 - dip * Math.sin(Math.PI * u); return c; }
+    break;
+  }
+  return cur;
+}
+const active = t => t < MOVES[0][0] ? -1 : t < MOVES[1][0] ? 0 : t < MOVES[2][0] ? 1 : t < MOVES[3][0] ? 2 : 3;
+
+// ---------------- 3D ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 1.3));
+const key = new THREE.DirectionalLight(0xfff4e8, 2.3); key.position.set(-3, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 25 }); key.shadow.radius = 6; key.shadow.bias = -.0006;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(4, 2, 3); scene.add(fill);
+const RH = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RH.setPixelRatio(1); RH.setSize(W_, H_, false); RH.setClearColor(0, 0);
+RH.toneMapping = THREE.NeutralToneMapping; RH.toneMappingExposure = 1.05; RH.shadowMap.enabled = true; RH.shadowMap.type = THREE.PCFSoftShadowMap;
+const camH = new THREE.PerspectiveCamera(30, W_ / H_, .1, 60);
+const RW = Math.round(PW * ZS), RHh = Math.round((PH - 64) * ZS), SS = 1.2;
+const RP = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+RP.setPixelRatio(1); RP.setSize(RW * SS, RHh * SS, false); RP.setClearColor(0, 0);
+RP.toneMapping = THREE.NeutralToneMapping; RP.toneMappingExposure = 1.05; RP.shadowMap.enabled = true; RP.shadowMap.type = THREE.PCFSoftShadowMap;
+const camP = new THREE.PerspectiveCamera(26, RW / RHh, .1, 60);
+const rig = new THREE.Group(); scene.add(rig);
+const std = (c, r = .9, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const mk = (geo, mat, x, y, z, par = rig) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+// ---------------- 2D ----------------
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const img = async s => { const i = new Image(); i.src = s; await i.decode(); return i; };
+const mark = await img('../brand/bnb_mark_orange.png'), logo = await img('../brand/bnb_logo_orange.png');
+let paper;
+{ paper = document.createElement('canvas'); paper.width = W_; paper.height = H_; const q = paper.getContext('2d');
+  q.fillStyle = PAL.paper; q.fillRect(0, 0, W_, H_);
+  let s = 22; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  q.strokeStyle = 'rgba(120,110,95,.08)'; q.lineWidth = .8;
+  for (let i = 0; i < 900; i++) { const x = r() * W_, y = r() * H_, a = r() * 6.28, l = 3 + r() * 9; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke(); } }
+function txt(s, x, y, font, col, align = 'left', track = 0) { g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.fillStyle = col; g.fillText(s, x, y); g.letterSpacing = '0px'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+const ghost = p => .26 + .74 * cl(p);
+function check(x, y, r, col, p = 1) { if (p <= 0) return; g.save(); g.globalAlpha *= eo(cl(p)); const sc = eback(cl(p)); g.translate(x, y); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-r * .45, 0); g.lineTo(-r * .1, r * .38); g.lineTo(r * .5, -r * .42); g.stroke(); g.restore(); }
+function plateAt(x, y, name, size, hot, p = 1, align = 'left') {
+  if (p <= 0) return; g.save(); const sc = hot ? eback(cl(p)) : 1; g.globalAlpha *= eo(cl(p)); g.font = F(700, size); g.letterSpacing = (hot ? 1.2 : .4) + 'px';
+  const w = g.measureText(name).width + size * 1.1, h = size * 1.75; const x0 = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  g.translate(x0 + w / 2, y); g.scale(sc, sc); g.translate(-w / 2, 0);
+  g.fillStyle = hot ? PAL.org : '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2; rr(0, -h / 2, w, h, 8); g.fill(); if (!hot) g.stroke();
+  txt(name, size * .55, 1, F(700, size), hot ? '#fff' : PAL.ink, 'left', hot ? 1.2 : .4); g.restore();
+}
+function line(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+function panelFrame(x, y, w, h, i, act) {
+  g.save(); g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; rr(x, y, w, h, 18); g.fill(); g.stroke();
+  txt(NUM[i], x + 26, y + 46, F(800, 50), act ? PAL.org : PAL.ink);
+  txt(LAB[i], x + w - 24, y + 44, F(500, 20, 'Plex'), act ? PAL.ink : PAL.g1, 'right', 2);
+  g.restore();
+}
+function drop(x, y, s, a = 1) { g.save(); g.globalAlpha *= a; g.fillStyle = PAL.water; g.beginPath(); g.moveTo(x, y - 12 * s); g.quadraticCurveTo(x + 9 * s, y + 2 * s, x, y + 8 * s); g.quadraticCurveTo(x - 9 * s, y + 2 * s, x, y - 12 * s); g.fill(); g.restore(); }
+// ---------------- shared kit ----------------
+const FY = -1.6;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const PT = {};   // points of each 3D panel projected into panel space, filled by its pose
+const pj = (v, o = rig) => { o.updateWorldMatrix(true, false); const q = o.localToWorld(v.clone()).project(camP); return [(q.x + 1) / 2 * PW, 62 + (1 - q.y) / 2 * (PH - 64)]; };
+function aimP(x, y, z, a, b, c) { camP.position.set(x, y, z); camP.lookAt(V(a, b, c)); camP.updateProjectionMatrix(); camP.updateMatrixWorld(true); camP.matrixWorldInverse.copy(camP.matrixWorld).invert(); }
+function aimH(x, y, z, a, b, c) { camH.position.set(x, y, z); camH.lookAt(V(a, b, c)); camH.updateProjectionMatrix(); camH.updateMatrixWorld(); }
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const sst = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const orange = new THREE.Color(0xEF4B06), tmpC = new THREE.Color();
+const tint = (m, base, k) => { m.color.copy(tmpC.set(base)).lerp(orange, k); };
+const ARO = (x0, y0, x1, y1, col, lw, k = 1) => { if (k <= 0) return; const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, a = Math.atan2(y1 - y0, x1 - x0); g.save(); line([x0, y0], [x - Math.cos(a) * 9, y - Math.sin(a) * 9], col, lw); g.fillStyle = col; g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.cos(a - .5) * lw * 3, y - Math.sin(a - .5) * lw * 3); g.lineTo(x - Math.cos(a + .5) * lw * 3, y - Math.sin(a + .5) * lw * 3); g.fill(); g.restore(); };
+function rod(pts, w = 10, col = '#77716a') { const p = () => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }; g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PAL.ink; g.lineWidth = w; p(); g.strokeStyle = col; g.lineWidth = w - 4; p(); g.restore(); }
+const bx = (x, y, w, h, f, s = PAL.ink, lw = 2.4) => { g.save(); if (f) { g.fillStyle = f; g.fillRect(x, y, w, h); } if (s) { g.strokeStyle = s; g.lineWidth = lw; g.strokeRect(x, y, w, h); } g.restore(); };
+const cir = (x, y, r, f, lw = 2.4, s = PAL.ink) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = lw; g.stroke(); } g.restore(); };
+const pth = (pts, f, s = PAL.ink, lw = 2.4, close = true) => { g.save(); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); } g.restore(); };
+const A = (a, f) => { if (a <= 0) return; g.save(); g.globalAlpha *= cl(a); f(); g.restore(); };
+const clip = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); f(); g.restore(); };
+// small label with a leader line to a point
+function lead(p, x, y, name, k, al = 'center', size = 14) { if (k <= 0) return; A(eo(cl(k)), () => { line(p, [x, y], PAL.ink, 2); cir(p[0], p[1], 3.6, PAL.ink, 0, null); plateAt(x, y, name, size, false, 1, al); }); }
+function speck(x, y, w, h, n, seed, col = 'rgba(30,29,27,.38)') { const r = rnd(seed); g.save(); g.fillStyle = col; for (let i = 0; i < n; i++) { const a = x + 3 + r() * (w - 6), b = y + 3 + r() * (h - 6), s = 1 + r() * 2.2; g.beginPath(); g.moveTo(a, b - s); g.lineTo(a + s, b + s); g.lineTo(a - s, b + s); g.fill(); } g.restore(); }
+function paperSheet(x, y, w, h, title, full = false) { pth([[x, y], [x + w - 20, y], [x + w, y + 20], [x + w, y + h], [x, y + h]], '#fff'); pth([[x + w - 20, y], [x + w - 20, y + 20], [x + w, y + 20]], null, PAL.ink, 2, false); txt(title, x + 11, y + 20, F(500, 12.5, 'Plex'), PAL.ink, 'left', .2); txt('For illustration', x + 11, y + 38, F(500, 11), PAL.g2); txt('Not a real document', x + 11, y + 52, F(500, 11), PAL.g2); }
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = FY - .2; floor.receiveShadow = true; scene.add(floor);
+const CON = std(0xb3b0a8, 1), WOOD = std(0xc49a63, .85), WOOD2 = std(0xa97f4c, .9), STEELM = std(0x6a655e, .55, .4);
+// a ribbed steel bar along +x, centred
+function bar(len, r, mat = STEELM) { const o = new THREE.Group(); const c = mk(new THREE.CylinderGeometry(r, r, len, 20), mat, 0, 0, 0, o); c.rotation.z = Math.PI / 2; const n = Math.floor(len / (r * .85)), im = new THREE.InstancedMesh(new THREE.TorusGeometry(r, r * .1, 6, 20), mat, n), m = new THREE.Matrix4(), e = new THREE.Euler(0, Math.PI / 2 - .32, 0); for (let i = 0; i < n; i++) { m.makeRotationFromEuler(e); m.setPosition(-len / 2 + (i + .5) * len / n, 0, 0); im.setMatrixAt(i, m); } im.castShadow = im.receiveShadow = true; o.add(im); for (const s of [-1, 1]) mk(new THREE.BoxGeometry(len, r * .16, r * .18), mat, 0, 0, s * r, o); return o; }
+const tube = (pts, r, mat, par, seg = 80, closed = false) => mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), seg, r, 8, closed), mat, 0, 0, 0, par);
+// ---------------- 3D: a footing top, starter bars, dirt, column shuttering ----------------
+const rr1 = rnd(91), NS = [...Array(14)].map((_, i) => [(rr1() - .5) * (6 + i * 2.6), (rr1() - .5) * (6 + i * 2.6), rr1() * 6.28]);
+const nzz = (x, z) => NS.reduce((s, [a, b, c]) => s + Math.sin(a * x + b * z + c), 0) / 6;
+const OLD = std(0xb3b0a8, 1), OLDT = std(0xbab7af, 1), NEWM = new THREE.MeshStandardMaterial({ color: 0x8b8a86, roughness: .8, transparent: true, opacity: .55, depthWrite: false });
+function roughTop(w, d, amp, n = 90) { const q = new THREE.PlaneGeometry(w, d, n, n); q.rotateX(-Math.PI / 2); const p = q.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = Math.min(w / 2 - Math.abs(x), d / 2 - Math.abs(z)); p.setY(i, amp * Math.max(-1, Math.min(1.1, nzz(x, z))) * sst(0, .12, e)); } q.computeVertexNormals(); return q; }
+const ftg = new THREE.Group(); rig.add(ftg); mk(new THREE.BoxGeometry(3.3, .55, 2.5), OLD, 0, -.3, 0, ftg); const ftT = mk(roughTop(3.3, 2.5, .03), OLDT, 0, -.02, 0, ftg);
+const bars3 = new THREE.Group(); rig.add(bars3); const BX = [-.48, 0, .48], BZ = [-.34, .34]; for (const x of BX) for (const z of BZ) { const b = bar(2.3, .05); b.rotation.z = Math.PI / 2; b.position.set(x, 1.1, z); bars3.add(b); }
+function hoop(y) { const c = new THREE.Group(), w = .56, d = .42; const pts = [[-w, -d], [w, -d], [w, d], [-w, d]]; const cp = new THREE.CurvePath(); pts.forEach((p, i) => { const q = pts[(i + 1) % 4]; cp.add(new THREE.LineCurve3(V(p[0], 0, p[1]), V(q[0], 0, q[1]))); }); mk(new THREE.TubeGeometry(cp, 120, .026, 8, true), STEELM, 0, 0, 0, c); c.position.y = y; return c; } const hoops = [.3, .68, 1.06, 1.44, 1.82].map(y => { const h = hoop(y); bars3.add(h); return h; });
+const colN = mk(new THREE.BoxGeometry(1.5, 1, 1.16), NEWM, 0, .5, 0, ftg); colN.castShadow = false; colN.receiveShadow = false; const colE = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5, 1, 1.16)), new THREE.LineBasicMaterial({ color: 0x1e1d1b })); colN.add(colE);
+const JM = new THREE.MeshStandardMaterial({ color: 0xEF4B06, roughness: .7, transparent: true, opacity: 0 }), jl = mk(new THREE.BoxGeometry(1.56, .05, 1.22), JM, 0, .02, 0, ftg); jl.castShadow = false;
+// dirt: dust patches, mud lumps, loose chips
+const DUST = std(0xa9865a, 1), MUD = std(0x6b4a2f, 1), CHIP = std(0x8e8b84, 1), dirt = []; const dg = new THREE.Group(); rig.add(dg);
+{ const r = rnd(33); const put = (geo, mat, x, z, y, s) => { const m = mk(geo, mat, x, y, z, dg); m.scale.set(...s); m.rotation.y = r() * 6; dirt.push({ m, x, z, y, a: r(), b: r(), c: r(), s }); };
+  for (let i = 0; i < 46; i++) { const a = r() * 6.28, q = Math.sqrt(r()); put(new THREE.SphereGeometry(.16, 14, 8), DUST, Math.cos(a) * q * 1.0, Math.sin(a) * q * .8, .0, [1 + r() * .8, .16 + r() * .14, .8 + r() * .7]); }
+  for (let i = 0; i < 9; i++) put(new THREE.DodecahedronGeometry(.1, 1), MUD, (r() - .5) * 1.8, (r() - .5) * 1.4, .03, [1 + r() * .7, .6, 1 + r() * .5]);
+  for (let i = 0; i < 34; i++) put(new THREE.DodecahedronGeometry(.055), CHIP, (r() - .5) * 2.1, (r() - .5) * 1.6, .045, [1 + r(), .8 + r() * .5, 1 + r()]); }
+// fine dust thrown up when new concrete lands
+const puff = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.022), new THREE.MeshStandardMaterial({ color: 0xb08c5e, roughness: 1, transparent: true, opacity: .7 }), 420), pp = [...Array(420)].map(() => [rr1() * 6.28, .5 + rr1(), .3 + rr1(), rr1()]); rig.add(puff);
+// the falling lump of new concrete for the hook
+const lump = mk(new THREE.BoxGeometry(1.5, .8, 1.16, 24, 14, 20), std(0x85837e, .55), 0, 0, 0); { const p = lump.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)); v.addScaledVector(v.clone().normalize(), .022 * nzz(v.x * .7 + v.y, v.z * .7)); p.setXYZ(i, v.x, v.y, v.z); } lump.geometry.computeVertexNormals(); lump.receiveShadow = false; }
+// panel 3: a close-up of the surface with a wire brush
+const cu = new THREE.Group(); rig.add(cu); mk(new THREE.BoxGeometry(3.3, .5, 2.4), OLD, 0, -.33, 0, cu); const SURF = new THREE.MeshStandardMaterial({ color: 0xbab7af, roughness: 1, flatShading: true }), cuT = mk(roughTop(3.3, 2.4, .03, 64), SURF, 0, 0, 0, cu); { const p = cuT.geometry.attributes.position, r = rnd(19), n = 64, pits = [...Array(46)].map(() => [(r() - .5) * 3, (r() - .5) * 2.1, .08 + r() * .14, .03 + r() * .06]); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = sst(0, .1, Math.min(1.65 - Math.abs(x), 1.2 - Math.abs(z))); let y = p.getY(i) + (r() - .5) * .05 * e; for (const [a, b, q, h] of pits) { const d = Math.hypot(x - a, z - b) / q; if (d < 1) y -= h * (1 - d * d) * e; } p.setY(i, y); } }
+const brush = new THREE.Group(); rig.add(brush); { mk(new THREE.BoxGeometry(.42, .14, 1.15), WOOD, 0, .42, 0, brush); const h = mk(new THREE.CapsuleGeometry(.075, 1.0, 6, 16), WOOD2, .0, .62, .95, brush); h.rotation.x = Math.PI / 2 - .32; const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, .36, 5), std(0x77777a, .4, .6), 190), m = new THREE.Matrix4(); for (let i = 0; i < 190; i++) { m.makeRotationZ((rr1() - .5) * .3); m.setPosition(-.17 + (i % 10) * .038, .2, -.52 + Math.floor(i / 10) * .0575); im.setMatrixAt(i, m); } im.castShadow = true; brush.add(im); }
+const cd = []; { const r = rnd(57); for (let i = 0; i < 130; i++) { const k = i < 66 ? 0 : i < 84 ? 1 : 2, m = mk(k === 0 ? new THREE.SphereGeometry(.17, 12, 8) : new THREE.DodecahedronGeometry(k === 1 ? .11 : .07), [DUST, MUD, CHIP][k], 0, 0, 0); const o = { m, x: (r() - .5) * 2.9, z: (r() - .5) * 2.05, y: [.03, .09, .1][k], a: r(), k }; m.scale.set(1 + r() * .8, k === 0 ? .3 : .8, .8 + r() * .8); m.rotation.y = r() * 6; cd.push(o); } }
+// panel 4: column shuttering, open at the top
+const box4 = new THREE.Group(); rig.add(box4); const BH = 1.55; function bd(w, x, z, ry) { const o = new THREE.Group(); mk(new THREE.BoxGeometry(w, BH, .07), WOOD, 0, BH / 2, 0, o); for (const y of [.25, .8, 1.35]) mk(new THREE.BoxGeometry(w + .24, .13, .1), WOOD2, 0, y, .085, o); o.position.set(x, 0, z); o.rotation.y = ry; box4.add(o); return o; }
+bd(1.64, 0, -.63, Math.PI); bd(1.26, -.8, 0, -Math.PI / 2); bd(1.26, .8, 0, Math.PI / 2); const frontB = bd(1.64, 0, .63, 0);
+const spot = new THREE.SpotLight(0xffe2b0, 0, 9, .42, .6, 1.2); spot.position.set(.25, FY + 4.4, .5); spot.target.position.set(0, FY + .3, 0); scene.add(spot); scene.add(spot.target);
+const inT = mk(roughTop(1.5, 1.16, .03, 60), std(0xc4c0b6, 1), 0, .012, 0, box4);
+const vis = k => { ftg.visible = k !== 3; bars3.visible = k !== 3; colN.visible = jl.visible = k === 1; dg.visible = k === 0 || k === 1; puff.visible = lump.visible = k === 0; cu.visible = brush.visible = k === 3; cd.forEach(o => o.m.visible = k === 3); box4.visible = k === 4; spot.intensity = 0; hoops.forEach(h => h.visible = k !== 0); };
+function setDirt(show) { dirt.forEach(d => { d.m.visible = show; d.m.position.set(d.x, FY + .55 + d.y, d.z); }); }
+function poseHook(t) {
+  vis(0); floor.position.y = FY - .1; rig.rotation.set(0, -.5, 0); ftg.position.y = FY + .5; bars3.position.y = FY + .5; setDirt(true); bars3.position.x = 0; 
+  const fall = lin(t, T.newc - .3, T.slam), yy = 2.1 - 1.68 * fall * fall; const sq = t > T.slam ? .16 * Math.exp(-(t - T.slam) * 5) * Math.cos((t - T.slam) * 16) : 0; lump.position.set(0, FY + .53 + yy + .0, 0); lump.scale.set(1 + sq * .5, 1 - sq, 1 + sq * .5);
+  const a = t - T.slam; puff.visible = a > 0; const m = new THREE.Matrix4(); pp.forEach(([an, v, h, q], i) => { const d = .7 + v * (1 - Math.exp(-a * 3.2)) * .95, y = h * 1.1 * (1 - Math.exp(-a * 4)) - .35 * a * q, s = (1 + 1.8 * a) * Math.max(0, 1 - a / (1.0 + q)); m.makeScale(s, s, s); m.setPosition(Math.cos(an) * d, FY + .58 + Math.max(0, y), Math.sin(an) * d * .8); puff.setMatrixAt(i, m); }); puff.instanceMatrix.needsUpdate = true;
+  tint(DUST, 0xa9865a, eo(lin(t, T.slam, T.slam + .2)));
+  const u = eio(lin(t, 0, T.L1e)); aimH(.6, 5.6 - .2 * u, 17.2 - .6 * u, .0, -.42, 0);
+}
+const POSE = {
+  0: t => { vis(1); tint(DUST, 0xa9865a, 0); floor.position.y = FY - .1; rig.rotation.set(0, -.45, 0); ftg.position.y = FY + .5; bars3.position.y = FY + .5; setDirt(false); const up = eio(lin(t, T.L2 - .2, T.conc + .1)), h = .02 + 1.75 * up; colN.scale.y = h; colN.position.y = h / 2 + .0; JM.opacity = eo(lin(t, T.conc, T.conc + .3)); jl.scale.setScalar(1); aimP(.6, 3.3, 10.4, 0, -.75, 0); PT.n = pj(V(.55, FY + 1.75, .58)); PT.o = pj(V(1.2, FY + .3, 1.25)); PT.j = pj(V(-.78, FY + .53, .6)); },
+  2: t => { vis(3); tint(DUST, 0xa9865a, 0); floor.position.y = FY - .1; rig.rotation.set(0, -.32, 0); cu.position.y = FY + .55; const Y = FY + .56, s0 = T.L4 + .3, s1 = T.loose4 + .15, u = lin(t, s0, s1);
+    // two strokes, left to right, back row then front row
+    const st = u < .5 ? 0 : 1, q = eio(lin(u, st * .5, st * .5 + .42)), bx0 = -1.7 + 3.15 * q, bz = st ? .55 : -.55, inn = eo(lin(t, s0 - .4, s0)), out = lin(t, s1, s1 + .4); brush.visible = t > s0 - .4 && out < 1; brush.position.set(u > .42 && u < .5 ? 1.45 - 3.15 * eio((u - .42) / .08) : bx0, Y + .04 + 1.4 * (1 - inn) + 1.5 * out + (u > .42 && u < .5 ? .5 * Math.sin((u - .42) / .08 * Math.PI) : 0), bz); brush.rotation.set(0, 0, -.12);
+    cd.forEach(o => { const row = o.z < 0 ? 0 : 1, done2 = u > 0 && (st > row || (st === row && bx0 > o.x)); const ahead = st === row && u > 0 && bx0 > o.x - .1; const x = st > row || (st === row && u >= row * .5 + .42) ? 9 : ahead ? bx0 + .25 + o.a * .45 : o.x; o.m.visible = x < 1.6; o.m.position.set(x, Y + o.y + (ahead ? .05 * o.a : 0), o.z); });
+    SURF.color.set(0xbab7af); aimP(.5, 5.0, 8.6, 0, -1.02, .05); },
+  3: t => { vis(4); floor.position.y = FY - .1; rig.rotation.set(0, -.4, 0); ftg.position.y = FY + .5; box4.position.y = FY + .5; bars3.position.y = FY + .5; const z = eio(lin(t, T.look - .1, T.shut + .1)); const sw = 0; spot.intensity = 46 * lin(t, T.inside, T.inside + .5); frontB.visible = true; aimP(.55 - .5 * z, 3.6 + 5.6 * z, 10.6 - 9.0 * z, .0, -.8 + .3 * z, .0 + .05 * z); PT.s = [[-.7, -.54], [.7, -.54], [.7, .54], [-.7, .54]].map(([x, z]) => pj(V(x, FY + .54, z))); },
+};
+// ---------------- 2D art ----------------
+function art1(t, inkK) { A(ghost(inkK), () => {
+  lead(PT.n || [240, 200], 330, 118, 'NEW COLUMN', lin(t, T.start - .3, T.start), 'center'); lead(PT.o || [300, 330], 322, 374, 'OLD CONCRETE', lin(t, T.hard - .2, T.hard + .1), 'center');
+  plateAt(200, 418, 'NEW MEETS OLD HERE', 17, true, lin(t, T.conc, T.conc + .3), 'center'); }); }
+// panel 2: section through the joint, cut across
+function art2(t, inkK) { A(ghost(inkK), () => {
+  const X = 34, Wd = 347, top = 94, J = 244, bot = 372; const kd = lin(t, T.dust - .15, T.dust + .2), km = lin(t, T.mud - .12, T.mud + .18), kl = lin(t, T.loose - .1, T.loose + .25), kw = lin(t, T.weak - .1, T.weak + .25);
+  bx(X, top, Wd, J - top, '#a9a7a1'); speck(X, top, Wd, J - top, 130, 11, 'rgba(255,255,255,.55)'); { const r = rnd(5); for (let i = 0; i < 26; i++) { const a = X + 14 + r() * (Wd - 28), b = top + 12 + r() * (J - top - 34), q = 5 + r() * 7; pth([[a - q, b], [a - q * .4, b - q * .8], [a + q * .7, b - q * .6], [a + q, b + q * .3], [a, b + q * .8]], '#8d8a83', 'rgba(30,29,27,.5)', 1.4); } }
+  bx(X, J, Wd, bot - J, '#cfcabd'); speck(X, J, Wd, bot - J, 110, 21); { const r = rnd(9); for (let i = 0; i < 22; i++) { const a = X + 14 + r() * (Wd - 28), b = J + 26 + r() * (bot - J - 40), q = 5 + r() * 7; pth([[a - q, b], [a - q * .4, b - q * .8], [a + q * .7, b - q * .6], [a + q, b + q * .3], [a, b + q * .8]], '#aba698', 'rgba(30,29,27,.5)', 1.4); } }
+  for (const x of [98, 318]) { bx(x - 7, top - 0, 14, bot - top, '#77716a', PAL.ink, 2.2); for (let y = top + 8; y < bot - 6; y += 13) line([x - 7, y + 4], [x + 7, y - 3], 'rgba(30,29,27,.6)', 1.8); }
+  // what is trapped: dust, mud, loose bits
+  const hotc = (c) => kw > 0 ? PAL.org : c; clip(X + 1, J - 46, Wd - 2, 66, () => {
+    A(kd, () => { const p = [[X, J + 3]]; for (let i = 0; i <= 40; i++) p.push([X + Wd * i / 40, J - 5 - 4 * Math.sin(i * 1.7) - 3 * Math.sin(i * .6)]); p.push([X + Wd, J + 3]); pth(p, hotc('#c39a66'), PAL.ink, 1.8); });
+    const r = rnd(15); A(km, () => { for (const a of [136, 214, 268]) pth([...Array(12)].map((_, i) => [a + (17 + 4 * Math.sin(i * 2.1)) * Math.cos(i * .524), J - 9 + 9 * Math.sin(i * .524)]), hotc('#6b4a2f'), PAL.ink, 2); });
+    A(kl, () => { for (const a of [54, 122, 168, 190, 240, 292, 344, 362]) { const q = 7 + r() * 5, y = J - 11 - r() * 6; pth([[a - q, y + q * .4], [a - q * .3, y - q * .8], [a + q * .8, y - q * .4], [a + q, y + q * .5], [a, y + q * .8]], hotc('#e5e0d4'), PAL.ink, 2); } }); });
+  if (kw > 0) for (const s of [0, 1]) A(kw, () => { const y = J + (s ? 4 : -22); });
+  txt('NEW', 208, 122, F(800, 17), PAL.ink, 'center', 1); txt('ALREADY HARD', 208, 356, F(800, 17), PAL.ink, 'center', 1);
+  plateAt(64, 196, 'DUST', 15, false, kd, 'left'); plateAt(208, 196, 'MUD', 15, false, km, 'center'); plateAt(366, 196, 'LOOSE BITS', 15, false, kl, 'right');
+  plateAt(204, 418, 'A WEAK JOINT', 17, true, kw, 'center'); }); }
+function art3(t, inkK) { A(ghost(inkK), () => {
+  [['ROUGH', T.rough, 20], ['CLEAN', T.clean4, 128], ['NOTHING LOOSE', T.free, 236]].forEach(([n, w, x]) => { const k = lin(t, w - .1, w + .2); A(k, () => { check(x + 10, 96, 10, PAL.blue, k); txt(n, x + 26, 97, F(700, 15), PAL.ink, 'left', .3); }); });
+  plateAt(204, 418, 'THEN THE NEW CAN GRIP', 17, true, lin(t, T.pieces - .2, T.pieces + .1), 'center'); }); }
+function art4(t, inkK) { A(ghost(inkK), () => {
+  plateAt(28, 92, 'ASK YOUR ENGINEER', 15, false, lin(t, T.eng - .1, T.eng + .2));
+  const k = lin(t, T.ask - .1, T.ask + .3); if (k > 0 && PT.s) A(k * (.7 + .3 * Math.cos((t - T.ask) * 5)), () => pth(PT.s, 'rgba(239,75,6,.22)', PAL.org, 4));
+  plateAt(204, 418, t < T.ready - .45 ? 'LOOK INSIDE FIRST' : 'IS THE JOINT READY?', 17, true, t < T.ready - .45 ? lin(t, T.inside - .1, T.inside + .2) : lin(t, T.ready - .45, T.ready - .15), 'center'); }); }
+const ART = [art1, art2, art3, art4];
+
+function inkOf(i, t) { const k = [T.pageIn[1] - .3, T.pageIn[1] - .2, T.pageIn[1] - .1, T.pageIn[1]][i]; return lin(t, k, k + .25); }
+// 3D panels: rendered live while in focus or panning; a still of the first pose stands in on the overview page
+const THUMB = {};
+function live(i, t) { if (active(t) === i) return true; for (const m of [1, 2, 3]) if (i === m - 1 && t > MOVES[m][0] && t < MOVES[m][1]) return true; return false; }
+function draw3D(i, t) { POSE[i](t); scene.updateMatrixWorld(true); RP.render(scene, camP); return RP.domElement; }
+function page(t) {
+  g.save(); g.globalAlpha *= 1 - lin(t, MOVES[0][0], MOVES[0][0] + .2);
+  txt(CFG.kick, 90, 262, F(500, 24, 'Plex'), PAL.g2, 'left', 2);
+  txt(CFG.title, 90, 312, F(800, 58), PAL.ink);
+  g.fillStyle = PAL.org; g.fillRect(90, 350, 64, 5); g.restore();
+  const act = active(t);
+  for (let i = 0; i < 4; i++) { const [x, y] = P1[i]; const ik = inkOf(i, t);
+    panelFrame(x, y, PW, PH, i, act === i);
+    g.save(); rr(x, y, PW, PH, 18); g.clip(); g.translate(x, y);
+    if (POSE[i]) { g.save(); g.globalAlpha *= ghost(ik); g.drawImage(live(i, t) ? draw3D(i, t) : THUMB[i], 0, 62, PW, PH - 64); g.restore(); }
+    ART[i](t, ik);
+    g.restore();
+    check(x + PW - 38, y + PH - 38, 18, PAL.blue, lin(t, done[i], done[i] + .3)); }
+}
+
+// ---------------- captions (word-synced) ----------------
+const HOT = CFG.hot;
+const DISP = [];
+const CAPF = F(600, 44), CAPMAX = 760;
+const CHUNKS = [];
+{ g.font = CAPF; const wd = ws => g.measureText(ws.map(x => x.w).join(' ')).width;
+  const best = ws => { if (wd(ws) <= CAPMAX || ws.length < 2) return [ws];
+    let bs = null, bm = 1e9;
+    for (let i = 1; i < ws.length; i++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i)]; } }
+    if (bm <= CAPMAX) return bs;
+    for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) { const m = Math.max(wd(ws.slice(0, i)), wd(ws.slice(i, j)), wd(ws.slice(j))); if (m < bm) { bm = m; bs = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)]; } }
+    return bs; };
+  const disp = words => { const out = []; for (let i = 0; i < words.length; i++) { let hit = null;
+      for (const [seq, rep] of DISP) if (seq.every((s, k) => words[i + k] && words[i + k].w.toLowerCase() === s)) { hit = [seq.length, rep]; break; }
+      if (hit) { out.push({ w: hit[1], s: words[i].s, e: words[i + hit[0] - 1].e }); i += hit[0] - 1; } else out.push(words[i]); } return out; };
+  for (const l of TM.lines) { let ph = [], phrases = [];
+    for (const w of disp(l.words)) { ph.push(w); if (/[.,?\u0964]$/.test(w.w)) { phrases.push(ph); ph = []; } }
+    if (ph.length) phrases.push(ph);
+    const merged = []; for (const p of phrases) { const last = merged[merged.length - 1]; if (last && (p.length < 3 || last.length < 3) && wd([...last, ...p]) <= CAPMAX) merged[merged.length - 1] = [...last, ...p]; else merged.push(p); }
+    for (const p of merged) for (const c of best(p)) CHUNKS.push({ id: l.id, words: c }); }
+  for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1], le = LN[c.id].end;
+    c.a = Math.max(0, c.words[0].s - .1); c.b = nx ? Math.min(nx.words[0].s - .1, le + .45) : le + .45; }
+  CHUNKS[0].a = 0; }
+window.CHUNKS = CHUNKS;
+function caption(t) {
+  for (const c of CHUNKS) { if (t < c.a || t > c.b) continue;
+    const al = Math.min(c.a === 0 ? 1 : lin(t, c.a, c.a + .12), 1 - lin(t, c.b - .12, c.b));
+    g.save(); g.globalAlpha = al; g.font = CAPF; const s = c.words.map(w => w.w).join(' '), tw = g.measureText(s).width;
+    g.fillStyle = 'rgba(255,255,255,.94)'; rr(540 - tw / 2 - 28, 1428, tw + 56, 86, 14); g.fill(); g.strokeStyle = 'rgba(30,29,27,.18)'; g.lineWidth = 2; g.stroke();
+    let x = 540 - tw / 2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (const w of c.words) { const hot = (HOT[c.id] || []).includes(clean(w.w));
+      g.fillStyle = t >= w.s - .04 ? (hot ? PAL.org : PAL.ink) : 'rgba(30,29,27,.32)'; g.fillText(w.w, x, 1472); x += g.measureText(w.w + ' ').width; }
+    g.restore(); }
+}
+
+// ---------------- hook (screen space) ----------------
+function hook(t) {
+  poseHook(t); scene.updateMatrixWorld(true); RH.render(scene, camH);
+  g.drawImage(paper, 0, 0); g.drawImage(RH.domElement, 0, 0);
+  const slam = t >= T.slam - .02;
+  const pk = lin(t, T.slam - .02, T.slam + .32), sc = slam ? 1 + .09 * Math.sin(Math.PI * pk) * (1 - pk * .3) : 1;
+  g.save(); g.translate(540, 400); g.scale(sc, sc);
+  g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 3; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 10; rr(-420, -150, 840, 300, 22); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(slam ? CFG.k2 : CFG.k1, -370, -102, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  (slam ? CFG.h2 : CFG.h1).forEach(([s, y, c]) => txt(s, -372, y, F(800, 88), c ? PAL.org : PAL.ink));
+  g.restore();
+}
+
+// ---------------- closing cards ----------------
+function bookmark(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = PAL.org; g.beginPath(); g.moveTo(-34, -50); g.lineTo(34, -50); g.lineTo(34, 52); g.lineTo(0, 28); g.lineTo(-34, 52); g.closePath(); g.fill(); g.restore(); }
+function saveCard(t) {
+  const dim = lin(t, T.L7 - .45, T.L7 - .25); if (dim <= 0) return;
+  g.save(); g.globalAlpha = dim; g.drawImage(paper, 0, 0); g.restore();
+  if (t < T.L7 - .25) return;
+  const up = eo(lin(t, T.L7 - .25, T.L7 + .15)), cy = 480 + 60 * (1 - up);
+  g.save(); g.globalAlpha = up; g.fillStyle = '#fff'; g.strokeStyle = PAL.ink; g.lineWidth = 2.4; g.shadowColor = 'rgba(30,29,27,.12)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  rr(100, cy, 880, 640, 26); g.fill(); g.shadowColor = 'transparent'; g.stroke();
+  txt(CFG.sk, 170, cy + 92, F(500, 24, 'Plex'), PAL.g2, 'left', 3);
+  const bk = lin(t, T.save, T.save + .35); if (bk > 0) bookmark(860, cy + 120, eback(bk));
+  txt(CFG.s1, 170, cy + 230, F(800, 72), PAL.ink); txt(CFG.s2, 170, cy + 320, F(800, 72), PAL.ink);
+  g.fillStyle = PAL.ink; g.fillRect(170, cy + 372, 360 * eo(lin(t, T.save + .5, T.L7e)), 5);
+  const items = CFG.items;
+  items.forEach((s, i) => { const x = 170 + i * CFG.gap, y = cy + 470; check(x + 16, y, 16, PAL.blue, 1); txt(s, x + 42, y, F(600, 30), PAL.ink); });
+  txt(CFG.foot, 170, cy + 560, F(500, 24, 'Plex'), PAL.g2);
+  g.restore();
+}
+function endCard(t) {
+  const k = lin(t, T.end, T.end + .25); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.drawImage(paper, 0, 0); g.restore();       // fully opaque paper first
+  const lk = lin(t, T.end + .2, T.end + .6); if (lk <= 0) return;
+  g.save(); g.globalAlpha = eo(lk);
+  const s = .96 + .04 * eo(lk), lw = 600 * s, lh = lw * 525 / 945;
+  g.drawImage(logo, 540 - lw / 2, 820 - lh / 2, lw, lh);
+  g.restore();
+}
+
+// ---------------- frame ----------------
+window.renderAt = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(paper, 0, 0);
+  const pageA = lin(t, T.pageIn[0], T.pageIn[1]);
+  if (pageA > 0) {
+    const c = camera(t);
+    const tx = c.sx - c.px * c.s, ty = c.sy - c.py * c.s;
+    g.save(); g.globalAlpha = pageA; g.setTransform(c.s, 0, 0, c.s, tx, ty); page(t);
+    // zoom focus: everything outside the panel in focus (and the next one mid-pan) goes back to paper
+    const z = lin(c.s, 1.15, 1.7); const ai = active(t);
+    if (z > 0 && ai >= 0) { const cut = [ai]; for (const m of [1, 2, 3]) if (t > MOVES[m][0] && t < MOVES[m][1]) cut.push(m - 1);
+      g.globalAlpha = z; g.beginPath(); g.rect(-400, -400, W_ + 800, H_ + 800);
+      for (const i of cut) { const [x, y] = P1[i]; g.roundRect(x - 3, y - 3, PW + 6, PH + 6, 20); }
+      g.fillStyle = PAL.paper; g.fill('evenodd'); }
+    g.restore();
+  }
+  saveCard(t);
+  const hookA = 1 - lin(t, T.hookOut[0], T.hookOut[1]);
+  if (hookA > 0) { g.save(); g.globalAlpha = hookA;
+    let sx = 0, sy = 0; if (t > T.slam && t < T.slam + .17) { const f = Math.floor((t - T.slam) * 30); sx = [10, -8, 6, -3, 1, 0][f] || 0; sy = [-7, 8, -4, 2, 0, 0][f] || 0; }
+    g.translate(sx, sy); hook(t); g.restore(); }
+  endCard(t);
+  if (t < T.end + .25) { g.save(); g.globalAlpha = 1 - lin(t, T.end, T.end + .25); g.drawImage(mark, 900, 156, 92, 92 * 431 / 945); g.restore(); }
+  if (t < T.end) caption(t);
+};
+await document.fonts.load('800 50px Inter'); await document.fonts.load('600 44px NotoDeva'); await document.fonts.load('500 24px Plex');
+for (const i in POSE) { const c = document.createElement('canvas'); c.width = RP.domElement.width; c.height = RP.domElement.height; const src = draw3D(+i, MOVES[i][0]); c.getContext('2d').drawImage(src, 0, 0); THUMB[i] = c; }
+window.renderAt(0); window.READY = true;
+</script></body></html>

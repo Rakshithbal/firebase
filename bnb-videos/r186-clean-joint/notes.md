@@ -1,0 +1,4 @@
+- The hook shows a lump of new concrete landing on a dusty surface. It is a picture of the idea, not of how a column is poured.
+- Panel 2 is a section through the joint. The dust layer is drawn thicker than real life so it can be seen.
+- Panel 3 shows a wire brush cleaning a roughened surface. The script names no tool or method. Engineer to confirm this is a fair picture.
+- Panel 4 looks down into the column shuttering with a light on the joint.
