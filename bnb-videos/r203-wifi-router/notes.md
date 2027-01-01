@@ -1,0 +1,3 @@
+- Drawing types: section through two rooms (hook), house plan, two-floor section, plan with the new spot, wall elevation with the pipe.
+- L05: the empty pipe is drawn down the wall, under the floor finish and up to the router's spot, so no long sideways cut is shown in the wall. Electrician: please confirm this route suits the site (V1).
+- The house plan is an invented sample with no sizes.
