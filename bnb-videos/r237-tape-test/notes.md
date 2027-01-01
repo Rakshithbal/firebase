@@ -1,0 +1,3 @@
+- Drawing types: wall elevation, press-and-pull pair, section through the wall face, four safety panes, exploded paint layers.
+- The mask and scraper are shown as objects, no person. "Children away" is shown as toys outside a shut door.
+- Old paint may contain lead. The reviewer should confirm the mask type and dust precautions, also for the sanding step, before posting. The picture shows a simple dust mask and names no type.
