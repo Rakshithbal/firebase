@@ -1,0 +1,4 @@
+- Drawing types: stack with a lens (hook), bar close-up with its cut section, flaking bar with its cut section, rub test, bar kept aside on blocks.
+- "Often fine" on screen matches the script's "often not a problem". It does not say the steel is approved (V1).
+- The worn bar is drawn smaller inside a dashed original outline. The loss is exaggerated so it can be seen, with no percentage or limit.
+- The slam lands on "should" (L01), so the lens stays on screen long enough to read.
