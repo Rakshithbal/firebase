@@ -1,0 +1,1 @@
+Names and signatures are unreadable pen scribbles. There is no emblem, office name, amount, year or ownership claim on the sample receipt. The advocate should check the two script statements in Section 3 before posting.

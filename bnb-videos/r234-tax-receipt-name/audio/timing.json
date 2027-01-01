@@ -1,0 +1,41 @@
+{
+ "total_duration": 27.47,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.4,
+   "end": 3.828,
+   "vo": "Before you buy a plot, ask for the property tax receipt."
+  },
+  {
+   "id": 2,
+   "start": 4.178,
+   "end": 7.282,
+   "vo": "Whose name is on it? Is it the person selling to you?"
+  },
+  {
+   "id": 3,
+   "start": 7.682,
+   "end": 11.611,
+   "vo": "If the names don't match, ask why. There may be a simple reason."
+  },
+  {
+   "id": 4,
+   "start": 12.061,
+   "end": 16.73,
+   "vo": "Ask if any tax is still unpaid, so it doesn't become your problem later."
+  },
+  {
+   "id": 5,
+   "start": 17.03,
+   "end": 22.123,
+   "vo": "A tax receipt alone doesn't prove ownership. Show all the papers to your advocate."
+  },
+  {
+   "id": 6,
+   "start": 22.623,
+   "end": 24.667,
+   "vo": "Save this before you pay an advance."
+  }
+ ]
+}
