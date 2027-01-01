@@ -1,0 +1,4 @@
+- Drawing types used: window elevation (hook), house plan, house front with one opening window per floor, window with the key beside it, hinge close-up pair.
+- Safety reel: no flames, no smoke, no people, no injury. Fire is only mentioned in the voice.
+- The script gives no opening size. The reviewer must confirm which window suits this, how big the clear opening must be, and a safe way down from upper floors (V2).
+- "Keep the key close by": please also advise on keeping it out of reach from outside (not in the script).
