@@ -1,0 +1,5 @@
+- Drawing types: column form cut open (hook), close-up where the fall meets the steel, bottom of the column with a lens, pour through a pipe, closed form from outside.
+- Stones collect at the bottom of the column, with the gaps between them lit in orange (V1).
+- L04: the pipe reaches down near the concrete and rises as the column fills. "Short drop" on screen gives no height (V2).
+- L05 asks how the concrete will get down and does not choose a method.
+- The slam lands on "can" (L01), so the tag stays on screen long enough to read.
