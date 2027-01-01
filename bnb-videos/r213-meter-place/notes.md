@@ -1,0 +1,4 @@
+- Drawing types: view from the road (hook), two-room pair, gate-side niche in the rain, close-up of two meters, wall still to be built.
+- The ticks beside "Electricity office" and "Your electrician" mean "ask them", not that approval was given.
+- The meters are generic boxes with no readings or brand. No wiring or open meter is shown.
+- Electrician and electricity office: please confirm the gate-side spot and the gap to the water meter (V1, V2).
