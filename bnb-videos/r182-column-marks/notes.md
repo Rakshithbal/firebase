@@ -1,0 +1,4 @@
+- Drawing types: elevation of a frame (hook), perspective of marks turning into columns, sample drawing beside the site, house plan, close-up of one mark.
+- The column grid and the house plan are invented samples. The drawing is labelled as a sample, with no sizes or names.
+- The hook shows a misplaced column running up through every floor, with marks on the slabs to mean trouble. It is a picture of the idea, not a real failure pattern (V1).
+- Boot prints are used for "walk to each mark", with no people.
