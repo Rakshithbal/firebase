@@ -1,0 +1,4 @@
+- Drawing types used: plan (hook), section at the doorway with both floors level, the same section with the bathroom lower, big-step and small-step pair, threshold close-up, formwork section on the save card.
+- The bathroom floor is always the lower one. No drop is given: "How much?" stays a question for the architect.
+- The sloped "easy edge" in L05 is one example drawn on the bathroom side; the architect decides its slope, finish and side. Please confirm (V1).
+- The step is drawn larger than life so it can be read on a phone.
