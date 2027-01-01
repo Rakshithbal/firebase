@@ -1,0 +1,25 @@
+@font-face{font-family:Arc;src:url(fonts/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:One;src:url(fonts/onest-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Ant;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Jet;src:url(fonts/jetbrains-mono-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Out;src:url(fonts/outfit-latin-200-normal.woff2);font-weight:200}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:One,sans-serif}
+.sc{position:absolute;inset:0;overflow:hidden;display:none}
+.sc *{position:absolute}
+.sc span.i,.sc b,.sc i.i{position:relative;font-style:normal}
+.p{width:1080px;height:1280px;transform-origin:540px 150px;left:0;top:0}
+.big{font-family:Arc;font-weight:900;font-stretch:125%;line-height:.86;white-space:nowrap;letter-spacing:-.035em;color:#121212}
+.h{font-weight:800;font-size:112px;line-height:1.08;letter-spacing:-.035em;white-space:nowrap}
+.yel{background:radial-gradient(900px 1100px at 50% 45%,#FFE81A,#FFD900)}
+.blu{background:radial-gradient(900px 1100px at 50% 40%,#1C3BFF,#0620E6)}
+.key{width:150px;height:150px;border-radius:30px;background:linear-gradient(#fff,#e9e9ec);box-shadow:0 12px 0 #b9bac2,0 26px 40px #0005;font:700 76px Inter,"Segoe UI Symbol",sans-serif;color:#222;display:flex;align-items:center;justify-content:center}
+.cur{width:76px;height:96px;filter:drop-shadow(0 8px 10px #0006)}
+.sheet{left:0;width:1080px;height:1100px;background:#fff;border-radius:56px 56px 0 0;box-shadow:0 -20px 60px #0003}
+.sk{background:#ECECEF;border-radius:18px;height:26px}
+.ava{border-radius:50%;background:linear-gradient(#c9ccd6,#a6aab8);overflow:hidden}
+.ava:before{content:"";position:absolute;left:32%;top:20%;width:36%;height:36%;border-radius:50%;background:#fff}
+.ava:after{content:"";position:absolute;left:16%;top:62%;width:68%;height:70%;border-radius:50%;background:#fff}
+.lbl{background:#151515;color:#fff;font-weight:700;font-size:38px;padding:12px 24px;border-radius:40px;white-space:nowrap}
+.up{z-index:3}

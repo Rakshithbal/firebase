@@ -25,6 +25,7 @@ It takes about 20 s a clip, longer for 4K. Then **open every `*_sheet.jpg` with 
 | In the clips | Start with | Then maybe |
 |---|---|---|
 | One person talking, space above the head | X14, X18 | T9, L6, G15, X9 |
+| One person talking, still camera, wants a fast premium film | `film-sticker-cards` | G15, X9 |
 | One person talking, face fills the frame | X2, X11 | C3 push-ins, T10, T12 |
 | Person posing, outfits, places, no speech | S1, T2, P5 | P6, X18, L2 |
 | Food, product, craft | C1, P10, C4 | S5, P5, X10 |

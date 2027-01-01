@@ -144,5 +144,6 @@ Made from: F = the footage, FA = footage plus something drawn, A = must be drawn
 | `film-quiz-show` | a quiz, guess the answer or general knowledge video or a series of them is wanted |
 | `film-landmarks-rise` | forts, temples, wonders or city landmarks should rise out of the land one after another with their names |
 | `film-screen-in-dark-room` | a render or video should be seen on a laptop at night, filmed by hand |
+| `film-sticker-cards` | one person talks to a still camera and should become a fast sticker film: cut out, a new look every 1 to 3 s, strong sound |
 | `cinematic-3d-film` | a premium 3D film of a real place is wanted, like the Banaras ghat film |
 | `style-recipes` | a drawing or design look is wanted (69 looks with colours and rules) |

@@ -1,0 +1,13 @@
+# footage and results never go into the repository
+person/
+person_test.jpg
+out/
+stills/
+stills.jpg
+_frames.npy*
+*.mp4
+*.mov
+*.wav
+*.mp3
+sfx.json
+extra.json
