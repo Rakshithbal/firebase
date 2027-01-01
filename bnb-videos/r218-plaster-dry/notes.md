@@ -1,0 +1,3 @@
+- Drawing types used: wall elevation with a lens (hook), wall section, painted face beside a paint-film section, elevation with dark spots and a hand, two-step sequence.
+- The plaster layer is drawn much thicker than real so the dry face and the damp inside can be seen.
+- No drying time is stated. A hand is shown (no person, no face).
