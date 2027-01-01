@@ -1,0 +1,3 @@
+- Drawing types used: dark room plan (hook), front view in two steps, full house plan, front view at the door, plan with a walking route.
+- The house plan is an invented sample and is labelled so. It shows four doors and no sizes.
+- The switch in L04 sits just beyond the handle side of the door frame. The exact distance and height are left to the electrician.
